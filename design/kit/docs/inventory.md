@@ -32,7 +32,7 @@
 
 ## Level 1, atoms
 
-*Contain no other kit component. 16 components.*
+*Contain no other kit component. 16 components at stage 08, 17 since the Cannot line joined at stage 09 step 5.*
 
 | # | Component | Axes and values | Grey screens | Colour screens | Photo |
 |---|---|---|---|---|---|
@@ -52,6 +52,7 @@
 | 14 | **Error text** `.wf-err` | one form. Stands inside a field and also on its own, on five screens, so it is not folded into Field | 7 | 1 | no |
 | 15 | **Error code** `.wf-errcode` | one form. **Added at step 2**, see below | 2 | 0 | no |
 | 16 | **Document switch** `.wf-switch` | **state**: rest, hover, `on`. **Renamed at step 2**, see below | 1 | 0 | no |
+| 17 | **Cannot line** `.wf-cannot` | none, one form. **Added at stage 09 step 5**: left the holding pen of `oneoff.css` by the user's decision (backlog S12), because 7.0 Share with owner needs the same job; 7.0 wears it from stage 12 | 1 | 1 | no |
 
 **Textarea is a variant of Input, not a component.** The markup is `class="wf-input wf-textarea"` on every occurrence: it is the input box with a resting height and vertical resize. Same anatomy, same zones, one added property. It was a separate row at stage 07 because the form-control exception listed it by name, and the exception is about **entering the kit with one appearance**, not about being a component of its own.
 
@@ -145,9 +146,11 @@ The privacy strip on 42 of 99 screens is the most repeated component in the prod
 
 Each of these appears on exactly one screen. They stay where they are until stage 12 proves otherwise.
 
-`.wf-person` (about), `.wf-plans` and `.wf-plan` (pricing), `.wf-faq`, `.wf-faqrow`, `.wf-faqq`, `.wf-faqa` (security and privacy), `.wf-toc`, `.wf-doc`, `.wf-legal`, `.wf-updated`, `.wf-pending` (legal), `.wf-flow` (security and privacy), `.wf-team` (about), `.wf-search` (help), `.wf-pill` and `.wf-eta` (maintenance), `.wf-quick` (not found), `.wf-rec` and `.wf-hyp` (pricing), `.wf-show` and `.wf-showrow` (reset password), `.wf-usebar` (settings plan), `.wf-saved` (check-in submit error), `.wf-cannot` (check-in privacy), `.wf-contact` (contact), plus the six home page classes named above.
+`.wf-person` (about), `.wf-plans` and `.wf-plan` (pricing), `.wf-faq`, `.wf-faqrow`, `.wf-faqq`, `.wf-faqa` (security and privacy), `.wf-toc`, `.wf-doc`, `.wf-legal`, `.wf-updated`, `.wf-pending` (legal), `.wf-flow` (security and privacy), `.wf-team` (about), `.wf-search` (help), `.wf-pill` and `.wf-eta` (maintenance), `.wf-quick` (not found), `.wf-rec` and `.wf-hyp` (pricing), `.wf-show` and `.wf-showrow` (reset password), `.wf-usebar` (settings plan), `.wf-saved` (check-in submit error), plus the six home page classes named above.
 
-**Counted again at step 2, against the whole 99 screen corpus.** One row left this list (`.wf-errcode`, two screens, promoted to a component). Everything else measured exactly one, so the list is not carrying a component in disguise. Three entries are worth watching, because they are one-offs today and patterns tomorrow: `.wf-cannot` ("what they never see"), `.wf-saved` ("answers saved") and `.wf-pending`. All three carry the trust argument, and if a second screen picks any of them up it moves into the kit rather than being copied.
+`.wf-contact` was listed here until stage 09, while the section below placed it in `layout.css`, where it is; the row was removed at stage 09 step 6.
+
+**Counted again at step 2, against the whole 99 screen corpus.** One row left this list (`.wf-errcode`, two screens, promoted to a component). Everything else measured exactly one, so the list is not carrying a component in disguise. Three entries are worth watching, because they are one-offs today and patterns tomorrow: `.wf-cannot` ("what they never see"), `.wf-saved` ("answers saved") and `.wf-pending`. All three carry the trust argument, and if a second screen picks any of them up it moves into the kit rather than being copied. **`.wf-cannot` did, at stage 09 step 5:** 7.0 Share with owner needs the same job, and it became the Cannot line component.
 
 ## Layout helpers, in the system but not components
 
@@ -198,7 +201,7 @@ Nothing is deferred to the backlog from this list. The backlog at step 6 collect
 
 ## What this means for the system
 
-- 37 components: **16 atoms, 9 molecules, 12 organisms**. The coloured sample carries 33 of them; four have no coloured instance and are built from the grey product.
+- 37 components at stage 08: **16 atoms, 9 molecules, 12 organisms**; 38 since stage 09 step 5, when the Cannot line entered as the 17th atom. The coloured sample carries 33 of them; four have no coloured instance and are built from the grey product.
 - The `@import` order, the build rounds at step 5 and the stand groups all read the level column of this file, in this order, and nothing reads it by purpose.
 - Two components need photography: the media slot and the hero. Both are in the coloured sample.
 - The privacy strip, the state block and the pulse card carry the product's argument and repeat across clusters. A drift in those three would cost the most.
@@ -246,5 +249,28 @@ Nothing is deferred to the backlog from this list. The backlog at step 6 collect
 | Split auth | 3 | `components/auth.css` | `auth.html` | 2 | 1 |
 | State block | 3 | `components/state.css` | `state.html` | 17 | 6 |
 | System block | 3 | `components/system-block.css` | `system-block.html` | 2 | 0 |
+| Cannot line | 1 | `components/cannot.css` | `cannot.html` | 1 | 1 |
 
 **The rename map is executed.** All four rows were carried out at step 6 and are recorded in the third list of `tokens-audit.md`.
+
+
+---
+
+## Patterns, the second level of the system (stage 09)
+
+*A pattern is a composition that stands on three grey screens or more. It has a css file in `design/system/patterns/`, a page in `design/kit/`, a row in the Patterns group of `design/kit/_nav.js` (after Organisms) and an `@import` after every component. It carries no colour and no new value, and it selects the markup that already exists, so no screen gains a class (`docs/decisions.md` D-24). Screens are counted by the composition the file arranges: a screen counts when the pattern applies on it.*
+
+| Pattern | css | Page | Composed of | Grey screens (IA nodes) | In colour (`design/`): screens are IA nodes, pages are their state pages |
+|---|---|---|---|---|---|
+| **Page header** | no file since stage 09 step 6: base type carries it, its rule lives in `base.css` (D-26) | `page-header.html` | `.wf-eyebrow`, `h1`, `.wf-lead` (base type) | 18: 1.6, 4.0, 4.1, 4.2, 5.0, 5.1, 5.2, 6.0, 7.0, 7.1, 7.2, 7.3, 8.0, 8.1, 8.2, 8.3, 8.4, 11.4 | 4 screens (12 pages): dashboard, dashboard-alert, dashboard-empty, dashboard-error, dashboard-loading, dashboard-noprogram, dashboard-open, program-library, program-library-empty, team-roster, team-roster-manage, share-owner |
+| **Action pair** | `patterns/action-pair.css` | `action-pair.html` | Button, solid and outline, in `.wf-btns` | 21: 0.0, 1.1, 1.2, 1.3, 1.5, 3.1, 3.3, 4.0, 4.1, 4.2, 5.0, 5.1, 5.2, 6.0, 7.0, 7.1, 7.2, 7.3, 11.3, 11.4, server-error | 5 screens (5 pages): contact-sent, dashboard-error, index, team-roster-manage, share-owner |
+| **Outcome head** | `patterns/outcome-head.css` | `outcome-head.html` | Outcome badge, `h1`, `.wf-lead`, then Privacy strip or Button | 7: 2.2, 2.3, 2.4, 10.3, 10.4, 10.5, 10.6 | 4 screens (4 pages): checkin-already, checkin-complete, checkin-expired, checkin-submit-error |
+| **Read card** | `patterns/read-card.css` | `read-card.html` | Card, `h2`, Spark (optional), Metric, `.wf-micro` | 5: 4.0, 4.1, 6.0, 9.0, 9.2 | 2 screens (3 pages): dashboard, dashboard-alert, team-roster |
+| **Privacy card** | `patterns/privacy-card.css` | `privacy-card.html` | Card, Privacy strip, `.wf-micro` link | 5: 4.0, 4.1, 4.2, 5.1, 5.2 | 1 screen (5 pages): dashboard, dashboard-alert, dashboard-empty, dashboard-noprogram, dashboard-open |
+| **Form stack** | `patterns/form-stack.css` | `form-stack.html` | Field, Button (solid, block), `.wf-micro` after the form | 6: 1.3, 2.0, 2.1, 2.4, 3.0, 10.4 | 3 screens (4 pages): checkin-expired, contact, signup, signup-error |
+| **Closing CTA** | `patterns/closing-cta.css` | `closing-cta.html` | `h2`, `.wf-body`, Button (solid) | 7: 0.0, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5 | 2 screens (2 pages): contact, index |
+| **Feature section** | `patterns/feature-section.css` | `feature-section.html` | `h2`, `.wf-grid3`, Card, Icon slot | 3: 0.0, 1.2, 1.5 | 1 screen (1 page): index |
+
+**How the count was taken.** Step 1 counted exact sequences of children on every grey page and found 25 compositions on three nodes or more: 11 were the anatomy of an existing component, 3 too generic to be a composition (a heading over text), 2 folded into the Page header, and 9 candidates, of which 8 became patterns and the marketing page was left out by decision. The numbers above are measured again by each pattern's own selector, which is looser than an exact sequence, so several grew: Page header 17 to 18, Action pair 18 to 21, Privacy card 4 to 5, Form stack 4 to 6.
+
+**Candidates**, with no file: settings list page (8.0, 8.3) and icon beside the privacy strip (1.0, 1.4) on two screens; decision card (4.2, 5.1, 7.0) and owner pulse with a metric (9.0, 9.2, 7.0) on three since step 5, held as candidates by the user's decision until stage 12 can prove them in colour (D-26). Shown on `patterns.html`.

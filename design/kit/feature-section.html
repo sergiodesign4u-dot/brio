@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature section, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Pattern</p>
+<h1 class="kit-h1">Feature section</h1>
+<p class="kit-lede">How Brio works in three steps: a heading over a row of three cards, each with an icon chosen by its place in the row.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-content"><div class="wf-mkt"><section aria-label="How Brio works"><h2>How Brio works</h2><div class="wf-grid3"><div class="wf-card"><span class="wf-ico" aria-hidden="true"></span><div class="wf-card-h">1. Pick a program</div><p class="wf-body">Brio recommends a first program by your team size. You launch it, you do not build it.</p></div><div class="wf-card"><span class="wf-ico" aria-hidden="true"></span><div class="wf-card-h">2. The team checks in</div><p class="wf-body">A weekly check-in takes under 30 seconds. No account is needed for the first one.</p></div><div class="wf-card"><span class="wf-ico" aria-hidden="true"></span><div class="wf-card-h">3. You read the pulse</div><p class="wf-body">A plain-language score, what it means, and one next step. Aggregate only, never who.</p></div></div></section></div></div></div></div><ul class="kit-legend"><li><code>h2</code><span>the section heading, <a href="typography.html">Typography</a></span></li><li><code>.wf-grid3</code><span>three columns, one under 720px, <a href="geometry.html">Geometry</a></span></li><li><code>.wf-card</code><span>a step, <a href="card.html">Card</a></span></li><li><code>.wf-ico</code><span>the glyph, chosen by position: grid, lock, chart, <a href="icon-slot.html">Icon slot</a></span></li></ul>
+<h2 class="kit-h2">Variants</h2>
+<p class="kit-p">One form on every screen it stands on. The anatomy above is the whole pattern.</p>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">On the home page, about and the segment landings, in the discovery part of flow 1, where Priya decides whether Brio is something worth running.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> Exactly three cards in the order of the work: pick, check in, read. The glyphs follow the position, so the first card is always the program, the second the private check-in, the third the read.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this.</b> Four items are not this pattern: a four up row is the <code class="kit-code">.wf-grid4</code> layout helper on pricing and help. And the cards are not reordered without the glyphs, because the glyph is chosen by position, not by content.</p></div>
+<h2 class="kit-h2">Where it stands</h2>
+<p class="kit-p"><b>3 grey screens</b>, counted on <code class="kit-code">wireframes/</code>, where the whole product is: <a href="../../wireframes/home-operator.html">Home 0.0</a>, <a href="../../wireframes/about.html">About 1.2</a>, <a href="../../wireframes/segment-landing.html">Category / segment landing 1.5</a>.</p>
+<p class="kit-p"><b>1 of them already in colour</b>, the rest wait for the roll-out at stage 12: <a href="../index.html">index</a>.</p>
+<p class="kit-note">Counted by the composition itself, the selector the pattern file arranges, so a screen counts when the pattern actually applies on it. The threshold for a pattern is three screens.</p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>File</th><td><code class="kit-code">design/system/patterns/feature-section.css</code></td></tr><tr><th>Composed of</th><td><a href="card.html">Card</a>, <a href="geometry.html">Geometry</a>, <a href="icon-slot.html">Icon slot</a>, <a href="typography.html">Typography</a></td></tr><tr><th>Moved into this file</th><td>from <code class="kit-code">layout.css</code>: <code class="kit-code">.wf-grid3</code> and its single column under 720px; from <code class="kit-code">components/icon-slot.css</code>: the three glyphs picked by <code class="kit-code">.wf-grid3 .wf-card:nth-child(n)</code>.</td></tr><tr><th>Own colour or new value</th><td>none: a pattern only arranges what the components already are</td></tr><tr><th>In the product</th><td>3 grey screens, 1 in colour</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;section aria-label=&quot;How Brio works&quot;&gt;
+&lt;h2&gt;How Brio works&lt;/h2&gt;
+&lt;div class=&quot;wf-grid3&quot;&gt;
+&lt;div class=&quot;wf-card&quot;&gt;
+&lt;span class=&quot;wf-ico&quot; aria-hidden=&quot;true&quot;&gt;
+&lt;/span&gt;
+&lt;div class=&quot;wf-card-h&quot;&gt;1. Pick a program&lt;/div&gt;
+&lt;p class=&quot;wf-body&quot;&gt;Brio recommends a first program by your team size. You launch it, you do not build it.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;wf-card&quot;&gt;
+&lt;span class=&quot;wf-ico&quot; aria-hidden=&quot;true&quot;&gt;
+&lt;/span&gt;
+&lt;div class=&quot;wf-card-h&quot;&gt;2. The team checks in&lt;/div&gt;
+&lt;p class=&quot;wf-body&quot;&gt;A weekly check-in takes under 30 seconds. No account is needed for the first one.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;wf-card&quot;&gt;
+&lt;span class=&quot;wf-ico&quot; aria-hidden=&quot;true&quot;&gt;
+&lt;/span&gt;
+&lt;div class=&quot;wf-card-h&quot;&gt;3. You read the pulse&lt;/div&gt;
+&lt;p class=&quot;wf-body&quot;&gt;A plain-language score, what it means, and one next step. Aggregate only, never who.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;</pre>
+</div>
+</main>
+</body>
+</html>

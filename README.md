@@ -25,6 +25,10 @@ Employee wellbeing SaaS for small businesses with no HR team. Gives the person h
 - **UI + Visual - Coloured screens:** https://sergiodesign4u-dot.github.io/brio/design/overview.html
 - **UI + Visual - Component kit:** https://sergiodesign4u-dot.github.io/brio/design/kit/kit.html
 - **UI + Visual - Product home in colour:** https://sergiodesign4u-dot.github.io/brio/design/index.html
+- **Tokens + Components - The system stand:** https://sergiodesign4u-dot.github.io/brio/design/kit/overview.html
+- **Design System - The system guide:** https://sergiodesign4u-dot.github.io/brio/design/kit/why.html
+- **Design System - Patterns:** https://sergiodesign4u-dot.github.io/brio/design/kit/patterns.html
+- **Design System - The test screen, Owner 7.0:** https://sergiodesign4u-dot.github.io/brio/design/share-owner.html
 
 ---
 
@@ -43,7 +47,7 @@ Employee wellbeing SaaS for small businesses with no HR team. Gives the person h
 | Concept | Done. The visual language, proven on the screen rather than described in a table. Brand plate A and layout direction 02 chosen; root DESIGN-artifacts.md holds the brand with an origin on every value; design/concept/ carries the references, the attributes, the three layout directions and the concept stand; design/_theme.css was the single place a value lived at the time (it has since moved twice, to design/kit/kit.css and then to design/system/tokens.css); 15 coloured copies in design/ (4.0 Dashboard with six states, the employee check-in with eight screens) with zero structural drift from the grey originals. Critique in two instruments plus the mechanical detector, log in design/concept/docs/critique.md, summary on the stand. |
 | UI + Visual | Done. The language became a kit. Root DESIGN.md (product tokens from real code, each with an origin), design/kit/ (inventory read from all 99 wireframes with levels and a control census, the flat kit, shell markup, showcase, critique log), design/visuals/ (Brio's own imagery, one grade, prompts recorded), design/overview.html with an honest coverage map. Critique in three instruments, contrast clean on every text node, 360 measured. **24 of 99 screens are in colour; the other 75 stay grey and wait for the roll-out at stage 12.** |
 | Tokens + Components | Done. The kit became a system. design/system/ (tokens.css at two levels, 106 primitives and 23 colour roles, every role paired in a dark theme; base.css, layout.css, oneoff.css; index.css importing by level; 37 component files), design/kit/ (five foundation pages, a page per component with five blocks, the hub, docs/). The look did not change except in three named places, and every one of 554 measured differences across 24 screens and two viewports is attributed to one of them. Critique in two instruments plus the detector plus a contract checklist; contrast clean in both themes on 24 screens and 45 stand pages; a dry run over the still grey product put five holes in the backlog. |
-| Design System | Not started |
+| Design System | Done. The system became a product with its own users. design/system/patterns/ (eight patterns, each on three grey screens or more, seven with a file and the page header carried by base type), twelve usage rules each with its source and a Constraints block on every component it names, the patterns showcase and a page per pattern, design/kit/why.html (the system guide: why it looks this way, where the values came from, four doors, how to grow it, the backlog), the contribution rule in four places. The self-sufficiency test built the next real screen, 7.0 Share with owner, from the system alone; what it lacked went to the backlog first, and seven gaps were then closed in the system, one of them a new component (the Cannot line). Verified in four sets (Codex, a clean reader, the browser, impeccable audit) and a second pass; summary on design/kit/pixel-proof.html. |
 | Responsive | Not started |
 | Animation | Not started |
 | Rollout | Not started |
@@ -73,6 +77,16 @@ The same look, a new architecture, and the honesty test of the stage is that the
 - **Three named changes of look**, and nothing else: the boundary of a control raised from 1.5:1 to 3.19:1, the selected chip given a 3:1 boundary, and a program grid that finally lays out because `--size-progcard` had been referenced and never declared.
 - **What the split surfaced:** a rule that only worked by accident of position in a flat file. `.wf-auth-proof .wf-ico` was dead under source order and would have come alive under level order.
 - **What is open:** five classes that stand on two or more still grey screens and that the stage 07 inventory never recorded. They are in `design/kit/docs/backlog.md` with a reason each, and stage 12 starts with them.
+
+## The design system, its guide
+
+The system has users of its own: you tomorrow asking why a card is like this, the developer at handoff asking which variants exist, and Claude in a new session asking where something new goes. The guide for all three is [design/kit/why.html](design/kit/why.html).
+
+- **Patterns from the grey product, proof on the coloured one.** A composition becomes a pattern on its third grey screen. Eight did; four candidates wait, two of them on three screens since the test and held until colour can prove them.
+- **A pattern adds no class.** It selects the markup the screens already carry, so the 75 grey screens wear it unchanged when stage 12 colours them (D-24).
+- **Twelve usage rules, each with its source:** a count over the grey corpus, a decision taken earlier, or a defect caught twice. They live on Architecture and, as Constraints, on the page of each component they name.
+- **Anything new goes into the system first.** The test screen proved it: 7.0 was built with no style of its own, its gaps went to the backlog, and the fixes went into the system and reached the screen by themselves (D-26).
+- **What is open:** 19 rows of `design/kit/docs/backlog.md` for stages 10 to 12, among them the Chip used as a label on nine grey screens and the section headings of 7.0.
 
 ## People
 

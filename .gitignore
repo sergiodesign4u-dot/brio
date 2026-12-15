@@ -6,3 +6,6 @@
 
 # Brand plate sources: 64MB of generated PNG. The web-sized JPEGs beside them are what the pages use.
 design/concept/assets/*.png
+
+# working snapshots of the impeccable tool; the critique itself lives in design/kit/docs/critique.md
+.impeccable/

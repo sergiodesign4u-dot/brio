@@ -56,7 +56,7 @@ window.NAV = [
     wip: true,
     children: [
       { label: 'Tokens + Components', page: 'design/kit/overview.html', done: true },
-      { label: 'System guide', page: 'design/kit/why.html', done: false },
+      { label: 'System guide', page: 'design/kit/why.html', done: true },
       { label: 'Responsive', page: 'design/kit/responsive.html', done: false },
       { label: 'Animation', page: 'design/kit/motion.html', done: false },
     ],

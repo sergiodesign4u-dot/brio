@@ -5,25 +5,6 @@
  * a component with the full five: css, page, registry row, inventory row, @import.
  * Listed on design/kit/architecture.html so that nothing here is invisible.
  */
-.wf-cannot {
-  position: relative;
-  font-size: var(--text-13);
-  color: var(--text-secondary);
-  padding-left: var(--space-icon-inset-sm);
-  margin-top: var(--space-4);
-}
-.wf-cannot::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: var(--space-hair);
-  width: var(--size-icon-sm);
-  height: var(--size-icon-sm);
-  color: var(--text-secondary);
-  background-color: currentColor;
-  -webkit-mask: var(--icon-cross) center / contain no-repeat;
-  mask: var(--icon-cross) center / contain no-repeat;
-}
 .wf-saved {
   display: inline-flex;
   align-items: center;

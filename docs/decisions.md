@@ -277,3 +277,29 @@
 **Why not leave the pattern without a file:** a pattern that stands on 17 screens and has no rule is not empty, it is undocumented; this rule is the first thing it owns, and stage 10 will add its breakpoints here.
 
 **Proof:** the computed style diff against the state before stage 09 reports exactly this rule and nothing else: `margin-left` 213.25px to 0 on one element of two screens, at 1280 only, in both themes. At 360 the lead fills the column and nothing moves. 46 of 48 screenshot pairs are byte identical; the two that differ are those two screens at 1280. The grey pages are untouched, and the 14 grey page headers that carry a lead will wear the rule when stage 12 colours them.
+
+---
+
+## D-26 - The lead aligns with its heading at the root, and the self-sufficiency test closes seven gaps in the system
+
+**Decision.** At stage 09 step 5 the user chose to close S1, S2, S3, S4, S5, S8 and S12 of the self-sufficiency backlog in the system before the stage closes. S2 is closed at its cause: `.wf-lead` in `design/system/base.css` no longer carries `margin: 0 auto` but `margin: 0 0 var(--space-5)`, so a lead stands at the edge of its own heading in every context. The page header rule of D-25 became a second copy of that and was removed; `patterns/page-header.css` keeps its file and its page with no rule.
+
+**Why at the root.** The step 5 test found the D-25 defect again inside a card on 7.0 (132px off its h2 at 1280), and a scan of every coloured page found it a third time in the public hero of contact (197px). Three contexts and one cause is a base rule, not three patterns. Every centred lead in the product is centred by `text-align: center` in its own pattern (Outcome head), and a centred block inside a narrow column measured no change, so nothing that was meant to be centred moved.
+
+**What else.** Spark gets a 58% step (S1). Content grid spaces the block after it by one grid gap (S3). Action pair gets two contexts, after a Privacy strip and before the helper line (S4, S5). Every link reads `--color-focus` on `focus-visible` (S8). The "what they never see" one-off leaves `oneoff.css` and becomes the Cannot line component, level 1, on its second job (S12); 7.0 moves onto it at stage 12 because its grey original is frozen. The decision card and the owner pulse with a metric reached three screens and stay candidates until stage 12 can prove them in colour (S9, S10). The 7.0 copy conflicts go to the voice pass of stage 12 (S13).
+
+**Measured.** Computed style on all 25 coloured pages, both widths and both themes, against a capture taken before the change: the look moved on share-owner, contact (hero lead), index (helper line under the hero buttons, 12px) and nowhere else. program-library kept its look; only an invisible right margin changed.
+
+---
+
+## D-27 - What stage 09 made a pattern, what it did not, and what it left to the roll-out
+
+**Patterns extracted, eight, each on three grey screens or more:** Page header (18), Action pair (21), Outcome head (7), Read card (5), Privacy card (5), Form stack (6), Closing CTA (7), Feature section (3). Seven have a file in `design/system/patterns/`. The Page header has none since the close of the stage: its one rule became the root rule of D-26, the pack allows no empty file, and by the user's decision the file and its `@import` were removed while the pattern keeps its page and registry row. The next arrangement the composition needs creates the file again.
+
+**Rejected, with the reason.** The marketing page (a Hero, sections, a Closing CTA) stands on six screens but is the template of a whole page, not a block inside one; its one rule lives in `base.css`. A page header followed by a Content grid or by a section, five screens each, has no rule of its own and folds into the Page header. Six components that never repeat on a screen became composition bans instead (U3 to U7), by the same count read the other way.
+
+**No component level of token.** The pack allows one point by point where a state lands on no role; none did. Every state of every interactive component reads a semantic role present in both themes, and the stage added no colour role at all (one primitive height step for the Spark).
+
+**Candidates waiting.** Settings list page (8.0, 8.3) and icon beside the privacy strip (1.0, 1.4) on two screens. Decision card (4.2, 5.1, 7.0) and owner pulse with a metric (9.0, 9.2, 7.0) on three since the test of step 5, held by the user until stage 12 colours their screens and the pattern can be proved in pixels.
+
+**Left to the roll-out by decision:** the Chip used as a label on nine grey screens, the section headings and lists of 7.0, the copy conflicts of 7.0 for the voice pass, the nested Pulse and List inside a card (backlog S6, S7, S11, S13, V5, V10). The group counter "2/4" the pack asks for in the roadmap was not added: the root renderer has no counters, and one number is not worth a change to the render of every page.

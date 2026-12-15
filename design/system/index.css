@@ -32,6 +32,7 @@
 @import url('components/error-text.css');   /* Error text */
 @import url('components/error-code.css');   /* Error code */
 @import url('components/switch.css');   /* Document switch */
+@import url('components/cannot.css');   /* Cannot line */
 
 /* ---- LEVEL 2, molecules: contain atoms ---- */
 @import url('components/field.css');   /* Field */
@@ -61,7 +62,6 @@
 /* ---- PATTERNS: compositions standing on 3+ screens, built only from the components above.
    After every component, because a pattern arranges them. No pattern contains another,
    so the order inside this group carries no weight. ---- */
-@import url('patterns/page-header.css');   /* Page header */
 @import url('patterns/action-pair.css');   /* Action pair */
 @import url('patterns/form-stack.css');   /* Form stack */
 @import url('patterns/outcome-head.css');   /* Outcome head */

@@ -13,10 +13,15 @@
   display: flex;
   gap: var(--space-5);
   flex-wrap: wrap;
-  padding: var(--space-5);
+  padding: var(--space-2) var(--space-5);
   font-size: var(--text-13);
 }
+/* the link is the touch target, 44px tall; the bar keeps its height because the
+   padding above and below gave back what the link took (stage 09 step 6, V8) */
 .wf-appfoot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
   color: var(--text-secondary);
   text-decoration: none;
 }

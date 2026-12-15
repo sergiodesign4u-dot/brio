@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outcome head, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Pattern</p>
+<h1 class="kit-h1">Outcome head</h1>
+<p class="kit-lede">The top of a screen that reports how something ended: the badge first, then the heading and the sentence that explains it, centred.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-content"><div class="wf-narrow"><div class="wf-badge ok" aria-hidden="true">&#10003;</div><h1>You are done.</h1><p class="wf-lead">Your answer joined your team's aggregate. It is never shown on its own.</p><p class="wf-strip2">You will not see a personal score. Results are team-level only, and this screen never shows an individual number.</p></div></div></div></div><ul class="kit-legend"><li><code>.wf-badge</code><span>the outcome, before a word is read: ok or warn, <a href="badge.html">Outcome badge</a></span></li><li><code>h1</code><span>what happened, in one line, <a href="typography.html">Typography</a></span></li><li><code>.wf-lead</code><span>why, and what it means for you, <a href="typography.html">Typography</a></span></li><li><code>.wf-strip2</code><span>the reassurance, before any action, <a href="privacy-strip.html">Privacy strip</a></span></li></ul>
+<h2 class="kit-h2">Variants</h2>
+<div class="kit-row stretch"><div class="kit-cell"><div class="kit-scene"><div class="wf-screen"><div class="wf-content"><div class="wf-narrow"><div class="wf-badge ok" aria-hidden="true">&#10003;</div><h1>You are done.</h1><p class="wf-lead">Your answer joined your team's aggregate. It is never shown on its own.</p></div></div></div></div><p class="kit-mark"><b>it happened</b><br>ok badge, the check-in is complete</p></div><div class="kit-cell"><div class="kit-scene"><div class="wf-screen"><div class="wf-content"><div class="wf-narrow"><div class="wf-badge warn" aria-hidden="true">!</div><h1>We could not send your answers</h1><p class="wf-lead">This looks like a connection problem, or something on our side. It was not anything you did.</p><p class="wf-strip2">Your answers are saved on this screen. Nothing was lost, and you will not have to answer again.</p><a class="wf-btn solid block" href="#">Try again</a></div></div></div></div><p class="kit-mark"><b>it did not</b><br>warn badge, then the reassurance, then Try again</p></div></div>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">Yemi meets it at the end of flow 2, the private check-in under 30 seconds: complete, already answered, an expired link, an error on submit. Priya meets the same composition on the auth screens that report a sent link or a reset password.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> The badge carries the outcome, the heading says it in words, the lead says what it means. When it went wrong, the reassurance stands before the action: &quot;Your answers are saved&quot; is read before &quot;Try again&quot;.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this, use <a href="state.html">State block</a> instead.</b> When the outcome belongs to a working screen, an empty dashboard or an error inside a page the person stays on, it is a <a href="state.html">State block</a> inside that page, not a whole screen given to the outcome.</p></div>
+<div class="kit-gap"><h3 class="kit-h3">Constraints</h3><p class="kit-p"><a href="architecture.html#u6">U6</a>, composition. One Outcome badge per screen.</p><p class="kit-note">Usage rules are written once, in <a href="architecture.html#usage-rules">Architecture, usage rules</a>; this is the extract that names this pattern.</p></div>
+<h2 class="kit-h2">Where it stands</h2>
+<p class="kit-p"><b>7 grey screens</b>, counted on <code class="kit-code">wireframes/</code>, where the whole product is: <a href="../../wireframes/magic-link-sent.html">Magic-link sent 2.2</a>, <a href="../../wireframes/link-expired.html">Invalid or expired link 2.3</a>, <a href="../../wireframes/reset-password-error.html">Reset password 2.4</a>, <a href="../../wireframes/checkin-complete.html">Check-in complete 10.3</a>, <a href="../../wireframes/checkin-expired.html">Invite link expired 10.4</a>, <a href="../../wireframes/checkin-already.html">Already submitted 10.5</a>, <a href="../../wireframes/checkin-submit-error.html">Submit error 10.6</a>.</p>
+<p class="kit-p"><b>4 of them already in colour</b>, the rest wait for the roll-out at stage 12: <a href="../checkin-already.html">checkin-already</a>, <a href="../checkin-complete.html">checkin-complete</a>, <a href="../checkin-expired.html">checkin-expired</a>, <a href="../checkin-submit-error.html">checkin-submit-error</a>.</p>
+<p class="kit-note">Counted by the composition itself, the selector the pattern file arranges, so a screen counts when the pattern actually applies on it. The threshold for a pattern is three screens.</p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>File</th><td><code class="kit-code">design/system/patterns/outcome-head.css</code></td></tr><tr><th>Composed of</th><td><a href="badge.html">Outcome badge</a>, <a href="privacy-strip.html">Privacy strip</a>, <a href="typography.html">Typography</a></td></tr><tr><th>Moved into this file</th><td>from <code class="kit-code">components/badge.css</code>: the five <code class="kit-code">.wf-narrow:has(&gt; .wf-badge)</code> rules that centre the head and tighten the lead under 520px.</td></tr><tr><th>Own colour or new value</th><td>none: a pattern only arranges what the components already are</td></tr><tr><th>In the product</th><td>7 grey screens, 4 in colour</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;div class=&quot;wf-badge ok&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/div&gt;
+&lt;h1&gt;You are done.&lt;/h1&gt;
+&lt;p class=&quot;wf-lead&quot;&gt;Your answer joined your team&#x27;s aggregate. It is never shown on its own.&lt;/p&gt;
+&lt;p class=&quot;wf-strip2&quot;&gt;You will not see a personal score. Results are team-level only, and this screen never shows an individual number.&lt;/p&gt;</pre>
+</div>
+</main>
+</body>
+</html>

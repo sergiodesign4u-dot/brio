@@ -40,7 +40,7 @@ body { padding-top: var(--size-rail-bar); }
 .o-screens span .o-dot { background: var(--line-control); }
 .o-meter { height: 8px; border-radius: var(--radius-full); background: var(--line-hairline); overflow: hidden; margin-top: var(--space-4); }
 .o-meter i { display: block; height: 100%; background: var(--bg-action); }
-.o-fill { width: 24%; }   /* 24 of 99 state pages, the number and not a rounding of it */
+.o-fill { width: 25%; }   /* 25 of 99 state pages, the number and not a rounding of it */
 .o-foot p + p { margin-top: var(--space-2); }
 .o-foot { margin-top: 72px; padding-top: var(--space-5); border-top: 1px solid var(--line-control); font-size: var(--text-13); color: var(--text-secondary); }
 </style>
@@ -57,7 +57,7 @@ body { padding-top: var(--size-rail-bar); }
     <h1>The product in colour</h1>
     <p class="o-lede">The sample assembled at stage 07: seven screens with their states, built from the component kit rather than drawn. The rest of the product is still grey and waits for the roll-out at stage 12, which is honest work rather than a gap: a screen is built once, when everything it needs already exists.</p>
     <div class="o-meter" aria-hidden="true"><i class="o-fill"></i></div>
-    <p class="o-note"><b>24 of 99 state pages are in colour</b>, across 13 of 47 screens. The bar above is that number and not a rounding of it.</p>
+    <p class="o-note"><b>25 of 99 state pages are in colour</b>, across 14 of 47 screens. The bar above is that number and not a rounding of it.</p>
   </header>
 
   <section class="o-sec" id="kit">
@@ -96,7 +96,7 @@ body { padding-top: var(--size-rail-bar); }
     </div>
 
     <div class="o-group">
-      <h3>Operator <span class="o-count">11 of 45 state pages in colour</span></h3>
+      <h3>Operator <span class="o-count">12 of 45 state pages in colour</span></h3>
       <div class="o-screens">
         <a href="dashboard.html"><i class="o-dot"></i>Dashboard 4.0</a>
         <a href="dashboard-open.html"><i class="o-dot"></i>Cycle open</a>
@@ -109,11 +109,12 @@ body { padding-top: var(--size-rail-bar); }
         <a href="program-library-empty.html"><i class="o-dot"></i>Programs, no results</a>
         <a href="team-roster.html"><i class="o-dot"></i>Team 6.0</a>
         <a href="team-roster-manage.html"><i class="o-dot"></i>Team, manage</a>
+        <a href="share-owner.html"><i class="o-dot"></i>Owner 7.0</a>
         <span><i class="o-dot"></i>Onboarding wizard 3.x, in grey</span>
         <span><i class="o-dot"></i>Team pulse 4.1 and 4.2, in grey</span>
         <span><i class="o-dot"></i>Program detail 5.1, in grey</span>
         <span><i class="o-dot"></i>Invites 6.1, in grey</span>
-        <span><i class="o-dot"></i>Owner share and upgrade 7.x, in grey</span>
+        <span><i class="o-dot"></i>Invite owner, upgrade and payment 7.1 to 7.3, in grey</span>
         <span><i class="o-dot"></i>Settings 8.x, in grey</span>
       </div>
     </div>
@@ -176,9 +177,10 @@ body { padding-top: var(--size-rail-bar); }
 
   <footer class="o-foot">
     <p><b>Brio, stage 07.</b> The kit: <code>design/kit/</code>. The language: the root <code>DESIGN.md</code>. The grey prototype it all came from: <a href="../wireframes/overview.html">wireframes</a>, still grey, still frozen.</p>
-    <p>Coverage is stated as a number rather than implied by a page that looks finished. 24 of 99.</p>
+    <p>Coverage is stated as a number rather than implied by a page that looks finished. 24 of 99 at stage 07, 25 of 99 since stage 09.</p>
     <h3 style="margin-top:28px">And what stage 08 did to all of it</h3>
     <p>The flat kit became <a href="kit/overview.html">a system</a>: two levels of token, a dark theme paired role by role, and 37 component files loaded by level. The screens changed one stylesheet link and nothing else. Three things do look different, and each one is written down: the boundary of a control was raised from 1.5:1 to 3.19:1, the selected chip was given a boundary of its own, and the program library finally lays out because a variable it read had never been declared. <b>554 measured differences across these 24 screens in two viewports, every one of them attributable to one of those three.</b> The evidence is on <a href="kit/pixel-proof.html">the proof page</a>.</p>
+    <p><b>And stage 09 added one screen.</b> <a href="share-owner.html">Owner 7.0</a> was the test of the system: assembled from its components, patterns and tokens alone, with no style on the screen. What the system lacked is not drawn in by hand; it is written into the system backlog on <a href="kit/why.html#backlog">the system guide</a>.</p>
   </footer>
 
 </div>

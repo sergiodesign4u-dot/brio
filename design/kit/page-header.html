@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page header, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Pattern</p>
+<h1 class="kit-h1">Page header</h1>
+<p class="kit-lede">The top of every working screen: where you are, what this screen answers, and, when it needs saying, what to do here.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-content"><header><p class="wf-eyebrow">Programs</p><h1>Programs</h1><p class="wf-lead">Pick a program. Brio runs it and reads the team pulse for you.</p></header></div></div></div><ul class="kit-legend"><li><code>.wf-eyebrow</code><span>where you are, in the eyebrow step of the type ramp, <a href="typography.html">Typography</a></span></li><li><code>h1</code><span>what the screen answers, the one heading of the screen, <a href="typography.html">Typography</a></span></li><li><code>.wf-lead</code><span>what to do here, held under the heading and aligned with it, <a href="typography.html">Typography</a></span></li></ul>
+<h2 class="kit-h2">Variants</h2>
+<div class="kit-row stretch"><div class="kit-cell"><div class="kit-scene"><div class="wf-screen"><div class="wf-content"><header><p class="wf-eyebrow">Welcome back, Priya</p><h1>Your team pulse</h1></header></div></div></div><p class="kit-mark"><b>eyebrow and heading</b><br>the dashboard, where the screen says itself</p></div><div class="kit-cell"><div class="kit-scene"><div class="wf-screen"><div class="wf-content"><header><p class="wf-eyebrow">Programs</p><h1>Programs</h1><p class="wf-lead">Pick a program. Brio runs it and reads the team pulse for you.</p></header></div></div></div><p class="kit-mark"><b>eyebrow, heading and lead</b><br>the program library, where the first visit needs one sentence of help</p></div></div>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">Priya meets it on every screen of the operator app in flow 1 (run wellbeing without HR training) and flow 4 (know early if the team is struggling): the dashboard, programs, the team, settings. Marcus meets it on the owner dashboard in flow 3. It never stands on a public page, where the Hero opens the page, and never on a check-in or outcome screen, where the Outcome head does.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> The eyebrow names the place, the heading names the question the screen answers, and a lead appears only when the first visit needs a sentence of help. &quot;Programs&quot; over &quot;Pick a program. Brio runs it and reads the team pulse for you.&quot; is the whole pattern.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this, use <a href="hero.html">Hero</a> instead.</b> On a public page the top is a <a href="hero.html">Hero</a>: a larger heading, a reason to stay, and the action. The page header is for screens where the person is already working and needs orientation, not persuasion.</p></div>
+<div class="kit-gap"><h3 class="kit-h3">Constraints</h3><p class="kit-p"><a href="architecture.html#u1">U1</a>, composition. One h1 per screen.</p><p class="kit-note">Usage rules are written once, in <a href="architecture.html#usage-rules">Architecture, usage rules</a>; this is the extract that names this pattern.</p></div>
+<h2 class="kit-h2">Where it stands</h2>
+<p class="kit-p"><b>18 grey screens</b>, counted on <code class="kit-code">wireframes/</code>, where the whole product is: <a href="../../wireframes/legal.html">Legal documents 1.6</a>, <a href="../../wireframes/dashboard-alert.html">Dashboard 4.0</a>, <a href="../../wireframes/team-pulse-empty.html">Team pulse 4.1</a>, <a href="../../wireframes/threshold-alert-error.html">Threshold alert 4.2</a>, <a href="../../wireframes/program-library-empty.html">Program library 5.0</a>, <a href="../../wireframes/program-detail-error.html">Program detail 5.1</a>, <a href="../../wireframes/check-in-setup-error.html">Check-in setup 5.2</a>, <a href="../../wireframes/team-roster-empty.html">Team roster 6.0</a>, <a href="../../wireframes/share-owner.html">Share with owner 7.0</a>, <a href="../../wireframes/invite-owner.html">Invite owner + upgrade 7.1</a>, <a href="../../wireframes/upgrade.html">Upgrade / paywall 7.2</a>, <a href="../../wireframes/payment-failed.html">Payment failed 7.3</a>, <a href="../../wireframes/settings.html">Settings shell 8.0</a>, <a href="../../wireframes/settings-plan.html">Plan / subscription 8.1</a>, <a href="../../wireframes/settings-privacy.html">Privacy center 8.2</a>, <a href="../../wireframes/settings-notifications.html">Notifications 8.3</a>, <a href="../../wireframes/settings-account-delete.html">Account settings 8.4</a>, <a href="../../wireframes/toast.html">Toast / inline notification 11.4</a>.</p>
+<p class="kit-p"><b>4 of them already in colour</b> (12 pages, since a screen in colour carries its states as pages), the rest wait for the roll-out at stage 12: <a href="../dashboard-alert.html">dashboard-alert</a>, <a href="../dashboard-empty.html">dashboard-empty</a>, <a href="../dashboard-error.html">dashboard-error</a>, <a href="../dashboard-loading.html">dashboard-loading</a>, <a href="../dashboard-noprogram.html">dashboard-noprogram</a>, <a href="../dashboard-open.html">dashboard-open</a>, <a href="../dashboard.html">dashboard</a>, <a href="../program-library-empty.html">program-library-empty</a>, <a href="../program-library.html">program-library</a>, <a href="../team-roster-manage.html">team-roster-manage</a>, <a href="../team-roster.html">team-roster</a>, <a href="../share-owner.html">share-owner</a>.</p>
+<p class="kit-note">Counted by the composition itself, the selector the pattern file arranges, so a screen counts when the pattern actually applies on it. The threshold for a pattern is three screens.</p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>File</th><td>none. Since stage 09 step 6 the composition has no rule of its own: base type carries it, and the one rule it needed, the lead at the edge of its heading, lives in <code class="kit-code">design/system/base.css</code> for every context (D-26). The file was removed rather than kept empty; the next arrangement this composition needs creates <code class="kit-code">patterns/page-header.css</code> again</td></tr><tr><th>Composed of</th><td><a href="typography.html">Typography</a></td></tr><tr><th>Moved into this file</th><td>nothing was moved: the composition is carried by base type alone. Step 1 gave the file one rule, <code class="kit-code">.wf-content &gt; header &gt; .wf-lead { margin-left: 0 }</code> (D-25), because the lead stood 213px to the right of its own heading. Step 5 found the same defect in a card and in the public hero, from one cause, <code class="kit-code">margin: 0 auto</code> on <code class="kit-code">.wf-lead</code>; the cause was fixed in base.css (D-26) and the rule here was removed as a second copy. The file stays: the composition opens 18 screens, and the next arrangement it needs lands here.</td></tr><tr><th>Own colour or new value</th><td>none: a pattern only arranges what the components already are</td></tr><tr><th>In the product</th><td>18 grey screens, 4 in colour</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;header&gt;
+&lt;p class=&quot;wf-eyebrow&quot;&gt;Programs&lt;/p&gt;
+&lt;h1&gt;Programs&lt;/h1&gt;
+&lt;p class=&quot;wf-lead&quot;&gt;Pick a program. Brio runs it and reads the team pulse for you.&lt;/p&gt;
+&lt;/header&gt;</pre>
+</div>
+</main>
+</body>
+</html>

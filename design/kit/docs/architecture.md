@@ -23,7 +23,7 @@ There is no component level as a layer. A component token is created point by po
 
 | Level | Rule | Count in Brio |
 |---|---|---|
-| **atoms** | contain no other component of the kit | 16 |
+| **atoms** | contain no other component of the kit | 17 (16 at stage 08; the Cannot line joined at stage 09) |
 | **molecules** | contain atoms | 9 |
 | **organisms** | contain molecules, or are the frame a screen stands in | 12 |
 
@@ -118,10 +118,28 @@ The theme lives in `tokens.css` and nowhere else. A role is declared twice at th
 
 ## The holding pen
 
-`design/system/oneoff.css` holds rules that stand on exactly one screen: the testimonial, the logo strip, the avatar, the maintenance pill, the "answers saved" pill and the "what they never see" list. None of them is a component, because the entry rule of the kit is two screens. They are not dead either: every one is on a real screen and cannot live there, because a screen carries no styles.
+`design/system/oneoff.css` holds rules that stand on exactly one screen: the testimonial, the logo strip, the avatar, the maintenance pill, and the "answers saved" pill. The "what they never see" line left at stage 09 step 5 and is the Cannot line component now. None of them is a component, because the entry rule of the kit is two screens. They are not dead either: every one is on a real screen and cannot live there, because a screen carries no styles.
 
-They are listed rather than hidden, and the moment a second screen picks one of them up it leaves the file and becomes a component with the full five. Three are worth watching, because all three carry the trust argument: `.wf-cannot`, `.wf-saved` and `.wf-pending`.
+They are listed rather than hidden, and the moment a second screen picks one of them up it leaves the file and becomes a component with the full five. One is worth watching, because it carries the trust argument: `.wf-saved`, the "answers saved" pill.
 
+**And 22 one-offs that are not in the system at all.** They live only in the grey wireframes, styled by `wireframes/_wf.css`, because the screens they stand on are not in colour yet: `.wf-plans`, `.wf-plan`, `.wf-rec`, `.wf-hyp` (pricing 1.0); `.wf-faq`, `.wf-faqrow`, `.wf-faqq`, `.wf-faqa`, `.wf-flow` (security and privacy 1.1); `.wf-person`, `.wf-team` (about 1.2); `.wf-search` (help 1.4); `.wf-toc`, `.wf-doc`, `.wf-legal`, `.wf-updated`, `.wf-pending` (legal 1.6); `.wf-show`, `.wf-showrow` (reset password 2.4); `.wf-usebar` (plan and subscription 8.1); `.wf-eta` (maintenance); `.wf-quick` (not found). Counted at stage 08 and listed in `inventory.md`, section "One-off, not going into the kit". They are named here so that a builder does not take a known one-off for a first occurrence: the plan card of 7.1 Invite owner + upgrade (a `.plan` styled inline in its grey original) is the second screen of `.wf-plan` on pricing, so by the entry rule it is a component, built first in `design/system/components/`, not a rule for `oneoff.css`.
+
+
+---
+
+## Contribution to the system
+
+**Anything new appears first in `design/system/`, then on a screen, never the other way round.** A screen is assembled from the system and carries no style of its own, so whatever a screen needs and the system lacks is an order for the system, not an exception on the screen. Five kinds of new thing, five addresses:
+
+| What is new | Where it goes, all of it, before any screen wears it |
+|---|---|
+| **A component** | `design/system/components/<name>.css`; a page `design/kit/<name>.html` with the five blocks (anatomy, variants, when to use it, the rule and the anti rule, states), every state in both themes; a row in `design/kit/_nav.js` **in the group of its own level**; a row in `design/kit/docs/inventory.md` **with the level**; an `@import` in `design/system/index.css` **in the group of its own level, never at the end of the file**. Missing any one of them, the component is not ready. The last two are named on purpose: once the system is built, appending a line at the end feels safe, and that is how the ladder of levels falls apart within a few months |
+| **A usage rule** | a row in Usage rules below, with "where it comes from" filled: counted on the grey screens, decided above, or caught by a critique on two screens or more; plus a "Constraints" block on the page of every component it names, linking back to the row. A rule that lives in somebody's head or in a chat does not fire next time |
+| **A composition** | on **three** grey screens or more (counted on `wireframes/`, never on the coloured sample): a file in `design/system/patterns/`, a page in `design/kit/`, a row in the Patterns group of the registry, an `@import` in `index.css` **after every component**, a row in the inventory. The same five, one rung higher, and still no style of its own. On **two** screens it stays markup and is listed as a candidate on `patterns.html` |
+| **A value** | `design/system/tokens.css` at its own level: a colour as a semantic role, a raw value as a primitive. A state token is declared in `:root` and in `[data-theme="dark"]` in the same edit |
+| **Anything else on a screen** | forbidden. A screen in `design/` declares no styles of its own; a value written on a page is a second copy of that value, and drift starts there. The grey originals in `wireframes/` are frozen and keep the inline styles of the stage 04 contract; a coloured copy does not carry them across |
+
+The component part is the five things above with its reasoning; the composition part is the rule of `patterns.html`; this section is the one place that holds all five together.
 
 ---
 

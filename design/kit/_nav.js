@@ -5,6 +5,8 @@
  * project is a different registry (/_nav.js) and lives only on overview.html; the
  * two never share a global.
  *
+ * The first group, System, is the door: the hub and the guide that explains the
+ * system (stage 09). Every group after it is a LEVEL, not a purpose.
  * Groups are LEVELS, not purposes. By purpose a button and a log in dialog are both
  * "forms" and would sit side by side in the panel, although one lives inside the
  * other. The order below is the order of @import in design/system/index.css and the
@@ -16,6 +18,10 @@
  */
 window.KIT_NAV = {
   groups: [
+    { label: 'System', items: [
+      { f: 'overview.html', s: 'Overview' },
+      { f: 'why.html',      s: 'System guide' },
+    ] },
     { label: 'Foundations', items: [
       { f: 'architecture.html', s: 'Architecture' },
       { f: 'color.html',        s: 'Colour' },
@@ -40,6 +46,7 @@ window.KIT_NAV = {
       { f: 'error-text.html', s: 'Error text' },
       { f: 'error-code.html', s: 'Error code' },
       { f: 'switch.html', s: 'Document switch' },
+      { f: 'cannot.html', s: 'Cannot line' },
     ] },
     { label: 'Molecules', items: [
       { f: 'field.html', s: 'Field' },
@@ -65,6 +72,17 @@ window.KIT_NAV = {
       { f: 'app-footer.html', s: 'App footer' },
       { f: 'public-footer.html', s: 'Public footer' },
       { f: 'content-grid.html', s: 'Content grid' },
+    ] },
+    { label: 'Patterns', items: [
+      { f: 'patterns.html', s: 'Patterns' },
+      { f: 'page-header.html', s: 'Page header' },
+      { f: 'action-pair.html', s: 'Action pair' },
+      { f: 'outcome-head.html', s: 'Outcome head' },
+      { f: 'read-card.html', s: 'Read card' },
+      { f: 'privacy-card.html', s: 'Privacy card' },
+      { f: 'form-stack.html', s: 'Form stack' },
+      { f: 'closing-cta.html', s: 'Closing CTA' },
+      { f: 'feature-section.html', s: 'Feature section' },
     ] },
     { label: 'Verification', items: [
       { f: 'pixel-proof.html', s: 'Proof and audit' },
@@ -104,7 +122,7 @@ window.KIT_NAV = {
       back.href = 'overview.html';
       head.appendChild(back);
       head.appendChild(el('span', 'kp-badge', 'DESIGN SYSTEM'));
-      head.appendChild(el('span', 'kp-sub', 'tokens and components'));
+      head.appendChild(el('span', 'kp-sub', 'tokens, components and patterns'));
       mount.appendChild(head);
 
       var open = null;
@@ -123,6 +141,14 @@ window.KIT_NAV = {
           a.href = i.f;
           if (i.f === here) a.setAttribute('aria-current', 'page');
           box.appendChild(a);
+          /* the sections of the current page, when it declares them */
+          if (i.f === here && window.NAV_SECTIONS) {
+            window.NAV_SECTIONS.forEach(function (sec) {
+              var sa = el('a', 'kp-sec', sec.label);
+              sa.href = '#' + sec.id;
+              box.appendChild(sa);
+            });
+          }
         });
         gh.addEventListener('click', function () {
           var shut = box.classList.toggle('is-shut');

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cannot line, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Atom</p>
+<h1 class="kit-h1">Cannot line</h1>
+<p class="kit-lede">One line of what the other side never sees, marked with a cross. The privacy boundary said as a fact on the surface where the data is asked for.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-content"><div class="wf-narrow"><p class="wf-cannot">They never see: your name, your answer, or any group smaller than 5.</p></div></div></div></div><ul class="kit-legend"><li><code>.wf-cannot</code><span>the line, at the micro step in secondary ink, set in from the left by the width of the glyph and one gutter</span></li><li><code>.wf-cannot::before</code><span>the cross glyph from the icon set, painted through a CSS mask in the same ink, so the markup carries no icon element</span></li></ul>
+<h2 class="kit-h2">Variants and sizes</h2>
+<p class="kit-p">One form. It is a single line today; a list of several withheld things, as on 7.0 Share with owner, is the same line repeated, and that use arrives with the roll-out at stage 12.</p>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">Where somebody is about to give or share data and needs to know, in one sentence, what the other side will never see: before the first question of a check-in (10.1), and on 7.0 where the operator hands the owner the team read and the owner's "never sees" list stands beside what the owner does see.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> Name the withheld things concretely: "your name, your answer, or any group smaller than 5". The cross carries the boundary; the sentence carries the facts.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this, use <a href="privacy-strip.html">Privacy strip</a> instead.</b> The mechanism itself, "aggregate only, minimum of 5, no live count", is a <a href="privacy-strip.html">Privacy strip</a> with its shield. The cannot line lists what is withheld; it does not explain how.</p></div>
+<h2 class="kit-h2">States</h2>
+<p class="kit-p"><b>No states: this component is not interactive.</b></p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>Level</th><td>1, atom</td></tr><tr><th>File</th><td><code class="kit-code">design/system/components/cannot.css</code></td></tr><tr><th>Roles it reads</th><td><code class="kit-code">--text-secondary</code></td></tr><tr><th>In the product</th><td>1 of 99 screens today, 10.1 Before you answer; 7.0 Share with owner is its second job and wears it from stage 12</td></tr><tr><th>In colour</th><td>1 screen: <a href="../checkin-privacy.html">checkin-privacy</a></td></tr><tr><th>Where it came from</th><td>the holding pen of <code class="kit-code">oneoff.css</code>, cut and moved unchanged at stage 09 step 5 by the user's decision (backlog S12). The kit entry rule is two screens; this one entered on its second job, named, rather than on a second screen wearing it</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;p class="wf-cannot"&gt;They never see: your name, your answer, or any group smaller than 5.&lt;/p&gt;</pre>
+</div>
+</main>
+</body>
+</html>

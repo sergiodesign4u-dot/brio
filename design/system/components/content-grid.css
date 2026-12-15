@@ -10,9 +10,17 @@
   align-items: start;
   margin-top: var(--space-5);
 }
+/* what follows the grid stands one grid gap below it, so the page keeps the rhythm
+   of its own columns (stage 09 step 5, backlog S3) */
+.wf-grid + * {
+  margin-top: var(--space-6);
+}
 @media (max-width: 720px) {
   .wf-grid {
     grid-template-columns: 1fr;
     gap: var(--space-4);
+  }
+  .wf-grid + * {
+    margin-top: var(--space-4);
   }
 }

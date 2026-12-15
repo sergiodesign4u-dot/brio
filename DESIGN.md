@@ -352,14 +352,28 @@ Nothing replaces this list. What stage 08 leaves open is in `design/kit/docs/bac
 
 *Born at stage 08 step 5 with the button, the first component that wears them, and born paired.*
 
-| Token | Light | Dark | What it is |
-|---|---|---|---|
-| `--text-hover` | `--ink-900` | `--slate-200` | a link under the pointer |
-| `--line-hover` | `--slate-600` | `--slate-400` | the border of a bordered control under the pointer |
-| `--color-focus` | `--blue-600` | `--blue-400` | the keyboard ring, `focus-visible` only, measured at 3:1 in both themes |
-| `--opacity-disabled` | `.45` | `.5` | a control that cannot be pressed, muted rather than repainted |
+| Token | Light | Dark | What it is | Measured against | Light ratio | Dark ratio | Threshold |
+|---|---|---|---|---|---|---|---|
+| `--text-hover` | `--ink-900` | `--slate-200` | a link under the pointer | `--bg-surface` | 16.86 | 13.65 | 4.5, ink |
+| `--line-hover` | `--slate-600` | `--slate-400` | the border of a bordered control under the pointer | `--bg-surface` | 6.19 | 7.07 | 3.0, line |
+| `--color-focus` | `--blue-600` | `--blue-400` | the keyboard ring, `focus-visible` only, on every control and, since stage 09 step 5, every link | `--bg-surface` | 4.53 | 8.01 | 3.0, line |
+| `--color-focus` | `--blue-600` | `--blue-400` | the same ring on the page ground | `--bg-page` | 4.27 | 8.81 | 3.0, line |
+| `--opacity-disabled` | `.45` | `.5` | a control that cannot be pressed, muted rather than repainted | not a colour | | | none |
+
+*The ratios are the ones measured for the semantic roles above, where each state token also has its row; they are repeated here so the pair of a state can be read in one place.*
 
 **A state does not move the layout.** Hover and active change fill, ink and border colour. They do not shift the element, do not change its size, and do not add a border where there was none.
+
+## Contribution to the system
+
+The product language grows in one direction only: **from the system to the screen.** A screen in `design/` is assembled from `design/system/index.css` and declares nothing of its own, so when a screen needs something the system does not have, the system grows first and the screen wears the result.
+
+- **A new value** becomes a token at its own level in `design/system/tokens.css`: a colour as a semantic role with its contrast measured, a raw size as a primitive. A state token is declared in both themes at once, or it does not exist.
+- **A new component** arrives as five things together: its css file, its page on the stand with its states in both themes, its row in the stand registry and in the inventory with its level, and its `@import` in the group of its level.
+- **A new composition** becomes a pattern only once it stands on three screens of the product. A pattern arranges components and tokens and adds no colour and no value of its own.
+- **A new usage rule** is written once, with the place it comes from, and shown on every component page it names.
+
+The full rule, with the address of each kind, is the section "Contribution to the system" in `design/kit/docs/architecture.md`, visible on `design/kit/architecture.html`.
 
 ## Sources
 

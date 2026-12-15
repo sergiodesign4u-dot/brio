@@ -54,3 +54,87 @@ Neither amendment touches what an attribute claims, only the technique line that
 | Stand pages use a heading scale off the product ramp | Declared in `DESIGN.md` under "Documentation chrome is not the product". A document that reads like the product it documents is harder to read as a document |
 | The detector reports "34 em-dashes" in `kit.html` | **Withdrawn at verification.** The file contains zero U+2014; the detector is counting plain hyphens. Recorded rather than silently ignored |
 | Six kit classes are used by no screen in the sample | Expected and correct: the system block, the document switch, the pill and the chip row belong to screens that are still grey. The kit knows the whole product; the sample colours part of it |
+
+---
+
+# Design System, verification log (stage 09, step 6)
+
+*Four sets, taken independently and in full before any merge. Codex read only (`codex exec --sandbox read-only`, stdin closed) over the file classes of the pack's taxonomy; a reader subagent with a clean context, asked the question of the next stage (assemble 7.1 Invite owner + upgrade from the system) and forbidden this log, the backlog and the chat; my own pass in the browser over the three classes that need one (desync, a state that moves the layout, legend format); and `/impeccable audit` over the four pages this stage added. Deduplication after all four were in. Status on every row; "withdrawn at verification" carries its reason.*
+
+## First pass, the merged table
+
+| # | Class | Where | What is wrong | How to fix | Found by | Verification |
+|---|---|---|---|---|---|---|
+| V1 | Documentation lies | `inventory.md` 263 to 270, the hub inventory, `patterns.html` cards, the pattern pages | The "In colour" column says "3 screens" and lists 11 pages: the number counts IA nodes, the list counts pages, and nothing says so. And 7.0 (`share-owner`) wears Page header and Action pair since step 5 and is missing from both counts | Write "N screens (M pages)", add 7.0 to Page header (4 screens) and Action pair (5 screens) on every surface that carries the count | Codex (counts), Claude (7.0 missing) | Confirmed. Codex read the number as wrong; it is a different unit, unnamed. Both halves are real |
+| V2 | Documentation lies | `patterns.html` Candidates, `read-card.html` | Decision card and owner pulse with a metric are still "on two screens"; since step 5 they stand on three (S9, S10) and are held as candidates by the user's decision | Say three screens, name 7.0, and the reason they wait: stage 12 proves them in colour | reader (could not understand 3), Claude | Confirmed |
+| V3 | Documentation lies | `architecture.md` and `architecture.html`, The holding pen | Names `.wf-pending` as a one-off to watch in `oneoff.css`; `.wf-pending` is not in the system at all, it lives only in the grey wireframes | Name `.wf-saved` alone as the watched one-off in the pen, and `.wf-pending` with the grey-only one-offs (V4) | Claude | Confirmed: `grep wf-pending design/system/` is empty |
+| V4 | Could not understand, understood wrongly | `architecture.html` The holding pen, `why.html` How to grow it | About 25 one-offs live only in the grey corpus (`inventory.md`, "One-off, not going into the kit"), among them `.wf-plans` and `.wf-plan` on pricing. No page a builder reads shows them, so the reader decided the 7.1 plan card is a first occurrence and belongs in `oneoff.css`, while it is the second screen of the pricing plan card and by the kit's rule a component | Show the grey-only one-offs on `architecture.html` beside the pen, with the rule: a second screen makes it a component | reader | Confirmed. The decision the reader would take is the wrong one, and the page the reader was sent to is the reason |
+| V5 | Could not understand | `chip.html` against `wireframes/invite-owner.html`, 7 other grey screens | The grey screens use `.wf-tag` (Chip) for non-interactive labels ("Current", "Your upgrade"); the Chip page forbids exactly that and sends labels to the Status pill, whose words are limited to the four of the voice dictionary. System and frozen markup disagree | A backlog row for stage 12: either the Status pill gets the plan words through the voice pass, or the Chip gets a named label variant | reader | Confirmed: `.wf-tag` on 9 grey screens, the anti rule on `chip.html` |
+| V6 | Could not understand | `why.html` How to use it | How a coloured copy takes its shell (the markup on `shell.html`, the design-only panel, the scripts, links into `../wireframes/`) is written nowhere a builder is sent | One paragraph in How to use it, door one, pointing at `shell.html` and naming the recipe | reader | Confirmed |
+| V7 | Could not understand | `architecture.md` Contribution to the system | "A screen carries no style" does not say it binds the coloured copies in `design/` and not the frozen grey wireframes, which carry inline styles by the stage 04 contract | One clause in the row "Anything else on a screen" | reader | Confirmed |
+| V8 | Accessibility | `components/app-footer.css`, every coloured operator screen | App footer links are 20px tall at 360 (Privacy 46x20, Help 28x20): below the 44px touch target the rest of the system keeps | A minimum height on the footer link from the touch primitive; a change of look on every operator screen, so the user decides | impeccable audit | Confirmed by measurement on 7.0 at 360 |
+| V9 | Accessibility | `components/tabbar.css` | Tab bar items measure 90x43 at 360, one pixel under 44 | Minimum height from the touch primitive | impeccable audit | Confirmed |
+| V10 | Accessibility | `design/share-owner.html` (markup from the frozen grey 7.0) | Three of the four sections are titled by `.wf-card-h` divs, not headings; the two lists are divs, not lists. A screen reader hears one h2 for four sections | Backlog row for stage 12 with the voice and markup pass; the grey original is frozen | impeccable audit | Confirmed: headings on the page are h1 and one h2 |
+| V11 | Readability, stand only | `design/kit/_page.css` `.kit-p` | `max-width: 72ch` in Inter renders about 95 characters a line; 14 paragraphs on `why.html`, 9 on `patterns.html`, 3 on `cannot.html` | Narrow `.kit-p` to a measure near 70 characters | impeccable audit | Confirmed. Stand chrome, not product |
+| V12 | Page format, stand only | 40 component and pattern pages at 360 | The Technical table scrolls sideways with no cue, so the second column reads as cut off | Stack the two-column Technical table under 520px in `_page.css` | Claude (step 5) | Confirmed. Stand chrome |
+| V13 | Page format | `privacy-strip.html`, `checkbox.html`, `select.html` legends | Legend rows name "a inside", `accent-color`, `background-image`, `padding-right`: a zone or a property instead of a selector | Name the selector. But the pack allows exactly one touch to the five stage 08 blocks, the Constraints sub-block, so this is the user's call | Claude | Confirmed; fix is gated by the stage contract |
+| W1 | Could not understand | privacy strip wording | Reader could not check whether "Your owner sees aggregate only, never individual data" satisfies the strip rule | none | reader | **Withdrawn at verification.** The answer is P2 of `voice/docs/voice.md`, outside the set the reader was given |
+| W2 | Could not understand | `card.html` | Whether the 7.1 form card needs an h2 | none | reader | **Withdrawn at verification.** The rule counts the things a card says; a form is one |
+| W3 | Could not understand | `form-stack.html` | Whether a helper line inside the form is Form stack | none | reader | **Withdrawn at verification.** Covered by Action pair, `.wf-btns + .wf-micro`, which the reader found and cited in list 2 |
+| W4 | Could not understand | `field.html` | How the error text hides by default | none | reader | **Withdrawn at verification.** Each state is its own page in this product (`CLAUDE.md`, Wireframes); nothing hides |
+| W5 | Screen with its own style | `design/overview.html` 12, 181 | A `<style>` block and an inline style | none at this stage | Codex | **Withdrawn at verification.** Present since stage 07 (in commit 9e6bc0a), and the page is the coverage hub, not a product screen; the class asks for styles that appeared at this stage |
+| W6 | Desync | `radio.html` | The first instance on the page has a blue boundary; no product radio does | none | Claude | **Withdrawn at verification.** The anatomy shows the checked state first; same css, same `index.css` |
+| W7 | Nested cards, undersized text, low contrast, overused font, kicker | `share-owner.html`, `patterns.html` (detector) | | none | impeccable audit | **Withdrawn at verification.** Nested cards on 7.0 are S6 and S7 already in the backlog; on `patterns.html` they are the stand's own demo frames; small text and low contrast are the roadmap sidebar; the font and the eyebrow are system decisions taken at stage 06 |
+| W8 | Layout, stand only | `design/kit/_page.css` `.kp`, every stand page at 1280 | The stand panel is sticky with `max-height: 100vh` and `align-self: start`, so when its content is shorter than the window its ground stops mid screen | `height: 100vh` on desktop, `height: auto` under 900px | Claude (noted at step 2) | **First withdrawn, then reinstated.** The first check measured the roadmap sidebar of a product page (`position: fixed`, full height) instead of the stand panel; a viewport screenshot of `pixel-proof.html` at 1280 showed the stand panel ending at 670 of 900px. Confirmed and fixed after the second pass |
+
+**Clean, checked and nothing found.** Codex: state without a theme pair (every role and state token has both themes), snapshot without a difference, state snapshot diverged from code, declared list without idle control, state as a value, focus, page format (five blocks on every component page), pattern with its own styles, pattern without a screen, usage rule without a source, broken usage rule on 7.0, component or token without a page, cascade order, state overridden from above, mixed folders, the new step 5 screen, frozen folder. Claude in the browser: desync, 33 components on their page against the product at 1280, every one matches (4 have no coloured instance yet: error code, document switch, system block, tab bar); a state that moves the layout, 1081 controls hovered across 25 product pages and 57 stand pages, none changed its size, border or the position of its neighbour.
+
+**The reader's list 2, against what was meant.** 26 decisions; 24 match the intent. Item 19 (a plan card is a first occurrence, so `oneoff.css`) is wrong for the reason in V4. Item 26 (do not carry `.wf-tag` across) is the open question of V5, not a mistake.
+
+## Second pass, Codex over the files the fixes touched
+
+Fixed by the user's go-ahead, "as recommended": V1, V2, V3, V4, V6, V7, V8, V9, V11, V12 in the files; V5 and V10 written into `backlog.md` and onto `why.html#backlog` for stage 12; V13 left, the stage contract allows one touch to the five stage 08 blocks. V8 and V9 changed the look, measured on all 25 coloured pages against a capture taken before: the App footer keeps its height (61px) with its links grown from 20 to 44px, and the Tab bar grows from 43.6 to 45px at 360. Nothing else moved.
+
+| # | Class | Where | What is wrong | Found by | Verification |
+|---|---|---|---|---|---|
+| R1 | Documentation lies | `inventory.md` atoms heading, `architecture.md` and `architecture.html` levels table | Atoms still 16 after the Cannot line made 17 | Codex | Confirmed, fixed. The stage 08 step 2 table ("Rows in the inventory 37") states its own time and stays as history |
+| R2 | Documentation lies | `page-header.html`, `action-pair.html`, Technical | "3 in colour" and "4 in colour" beside the corrected 4 and 5 | Codex | Confirmed, fixed |
+| R3 | Documentation lies | `patterns.html` | Heading "waiting for a third screen" over two rows that have three | Codex | Confirmed, fixed: "waiting for a third screen or for colour" |
+| R4 | Documentation lies | `inventory.md` 149 | `.wf-cannot` still listed as a one-off | Codex | **Withdrawn at verification.** Removed at step 5; the line no longer holds it |
+| R5 | Documentation lies | `inventory.md` 149 against 157 | `.wf-contact` listed as a one-off and, below, as a layout helper in `layout.css` | Codex | Confirmed, fixed: removed from the one-off list, with the reason written |
+| R6 | Mixed folders | `design/kit/_page.css` | Stand css names product classes (`.kit-scene .wf-screen`, `.kit-card .mini .wf-screen`) | Codex | **Withdrawn at verification.** Every such selector is scoped by a `.kit-*` stand container and only sizes the demo frame; no product page loads `_page.css`, and the desync pass found every component identical to the product |
+
+Clean in the second pass: state as a value, focus and states overridden from above in the two component files, raw values that should be tokens, broken links and anchors, em dash, `backlog.md` against `why.html`. A third look after R1 to R5: 57 stand pages in both widths and both themes with no problem, 1087 controls hovered with no layout shift, `wireframes/` untouched.
+
+## The contract of the stage, row by row
+
+*The third instrument. Both passes above read what exists; a step that never happened is in no file. Each line of "Done when", the entry and exit and the gates of the pack, answered: done, not done, or skipped on purpose with the reason.*
+
+| Contract line | Answer |
+|---|---|
+| Constraints sub-block on every component a usage rule names; the five stage 08 blocks untouched | Done: 12 pages carry Constraints; Codex found every page with its five blocks |
+| Entry checked: the system arrived whole from stage 08 | Done at the gate |
+| Counting on the grey corpus, proof on the coloured sample, both numbers named apart | Done: "N grey screens, M in colour" on every pattern surface |
+| `patterns/` holds only patterns with three named screens; candidates listed | **Not done at first, then closed at the close.** `patterns/page-header.css` was left with no rule when D-26 moved its rule into `base.css`, against "no empty files". By the user's decision the file and its `@import` were removed; the Page header stays a pattern with its page and registry row, carried by base type |
+| No colour or visual decision in a pattern file; pattern imports after components | Done |
+| Usage rules with a source on every row, page rebuilt, one main action rule restated in system classes | Done: U1 to U12, U2 is the one main action rule |
+| The step 5 screen walked through the usage rules by name | Done: 12 of 12 hold |
+| Every pattern used where it can be; coloured screens moved with no pixel change; pairs in both widths | Done: 46 of 48 identical, 2 named (D-25); no pattern without a coloured instance |
+| `patterns.html` with the rule of choice, cards and candidates; a page per pattern | Done |
+| `why.html` with the attributes, the plate, `references.md`, the lineage, four doors with the fourth named, the growth rule and the backlog | Done |
+| `references.md` read and used | Done: its table is on `why.html` |
+| The contribution rule in four places | Done at step 4 |
+| The next product page built from the system, chosen by the user from candidates | Done: 7.0 Share with owner, the regular branch |
+| IA updated if the screen came from a reserve branch | Skipped on purpose: the regular branch, the node exists |
+| The screen flat in `design/`, on `index.css`, with the panel, registered, on the coverage map; no `examples/` | Done |
+| A grey pair exists for a regular-branch screen | Done: `wireframes/share-owner.html` |
+| The screen built purely from the system, no component added on the way | Done with a note: the gaps went to the backlog first; seven were closed in the system afterwards by the user's decision (D-26), one of them a component, and the screen was not edited for any of them |
+| `sitemap.md` label removed | Skipped on purpose: 7.0 is an MVP node with no "later" label |
+| Backlog filled with level and priority | Done: 30 rows |
+| Every md visible in a browser | Done: `architecture.md`, `inventory.md`, `backlog.md` each on its page |
+| Stage 09 section on `pixel-proof.html` | Done |
+| `/impeccable audit` run, verified, fixed, second pass | Done: 17/20 before the fixes |
+| No moves, no `design-system/`, no `git mv` | Done |
+| `wireframes/` unchanged | Done: `git status` empty for the folder |
+| Closing ritual, README status, README section, `/_nav.js` with System guide done and the group still wip, route from the root in two or three clicks | Done after the user's go-ahead: root `index.html` to `why.html` to a component page is two clicks |
+| The group in the roadmap shows a counter "2/4" | **Skipped on purpose, by the user's decision.** The root renderer has no counters; adding one changes the render of every page for one number, and open stages already carry WIP |

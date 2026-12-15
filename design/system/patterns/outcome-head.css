@@ -1,7 +1,10 @@
 /* Outcome head, pattern.
  * Composed of: the top of an outcome screen: Outcome badge, h1 and .wf-lead centred in .wf-narrow, then the Privacy strip or the action.
  * Moved here at stage 09 (cut, not copied): components/badge.css: the five .wf-narrow:has(> .wf-badge) rules that centre the head and tighten the lead under 520px.
- * Stands on 7 grey screens: 2.2 Magic link sent, 2.3 Link expired, 2.4 Reset password, 10.3 Check-in complete, 10.4 Link expired, 10.5 Already answered, 10.6 Submit error. In colour: checkin-already, checkin-complete, checkin-expired, checkin-submit-error.
+ * Stands on 7 grey screens: 2.2 Magic-link sent, 2.3 Invalid or expired link, 2.4
+ * Reset password, 10.3 Check-in complete, 10.4 Invite link expired, 10.5 Already
+ * submitted, 10.6 Submit error. In colour, 4 of them: checkin-already, checkin-
+ * complete, checkin-expired, checkin-submit-error.
  * Page: design/kit/outcome-head.html
  * A pattern carries no colour and no new value: only arrangement of what the
  * components already are, read from primitives. It selects existing markup and

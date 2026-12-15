@@ -73,6 +73,10 @@ main {
   color: var(--text-primary);
   text-underline-offset: var(--underline-offset);
 }
+a:focus-visible {
+  outline: var(--line-2) solid var(--color-focus);
+  outline-offset: var(--space-hair);
+}
 .wf-content a:not(.wf-btn):hover {
   text-decoration-thickness: var(--underline-thickness);
 }
@@ -89,7 +93,7 @@ main {
   color: var(--text-secondary);
   font-size: var(--text-15);
   max-width: 60ch;
-  margin: 0 auto var(--space-5);
+  margin: 0 0 var(--space-5);
 }
 .wf-narrow fieldset {
   border: 0;

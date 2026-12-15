@@ -16,13 +16,13 @@
 
 /* ---- side panel ---- */
 .kp {
-  position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto;
+  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; /* the full height, so its ground does not stop mid screen when the panel is shorter than the window (stage 09 step 6, W8) */
   background: var(--bg-surface); border-right: var(--line-1) solid var(--line-hairline);
   padding: var(--space-5) var(--space-4) var(--space-6);
   display: flex; flex-direction: column; gap: var(--space-1);
   min-width: 0;
 }
-@media (max-width: 900px) { .kp { position: static; max-height: none; border-right: 0; border-bottom: var(--line-1) solid var(--line-hairline); } }
+@media (max-width: 900px) { .kp { position: static; height: auto; max-height: none; border-right: 0; border-bottom: var(--line-1) solid var(--line-hairline); } }
 .kp-head { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
 .kp-back {
   display: inline-flex; align-items: center; align-self: flex-start;
@@ -67,11 +67,11 @@
 .kit-lede { font-size: var(--text-16); color: var(--text-secondary); max-width: 62ch; }
 .kit-h2 { font-family: var(--font-display); font-size: var(--text-24); font-weight: var(--weight-strong); margin-top: var(--space-7); padding-top: var(--space-5); border-top: var(--line-1) solid var(--line-hairline); }
 .kit-h3 { font-size: var(--text-15); font-weight: var(--weight-strong); margin-top: var(--space-5); }
-.kit-p { max-width: 72ch; }
+.kit-p { max-width: 62ch; }
 /* a link inside stand prose. Without this the browser default blue arrives, which is
    unreadable in the dark theme: measured 1.99 on the anti rule links. */
-.kit-wrap a { color: var(--text-primary); text-decoration: underline; text-underline-offset: var(--underline-offset); }
-.kit-wrap a:hover { text-decoration-thickness: var(--underline-thickness); }
+.kit-wrap a:where(:not(.wf-btn)) { color: var(--text-primary); text-decoration: underline; text-underline-offset: var(--underline-offset); }
+.kit-wrap a:where(:not(.wf-btn)):hover { text-decoration-thickness: var(--underline-thickness); }
 .kit-wrap a:focus-visible { outline: var(--line-2) solid var(--color-focus); outline-offset: var(--space-hair); }
 .kit-card b a { text-decoration: none; }
 .kit-p + .kit-p { margin-top: var(--space-3); }
@@ -100,6 +100,14 @@
 /* safety net: a table that reached a page without its scroll wrapper still scrolls
    inside itself rather than pushing the page sideways at 360. */
 .kit-wrap > table.kit-table { display: block; overflow-x: auto; }
+/* a two column table of the form "th | td" per row (Technical) stacks under 520px
+   instead of scrolling sideways, where its second column read as cut off (stage 09 step 6, V12) */
+@media (max-width: 520px) {
+  .kit-wrap > table.kit-table:not(:has(th + th)) { display: table; overflow: visible; }
+  .kit-wrap > table.kit-table:not(:has(th + th)) :is(tbody, tr, th, td) { display: block; }
+  .kit-wrap > table.kit-table:not(:has(th + th)) th { border-bottom: 0; padding-bottom: 0; }
+  .kit-wrap > table.kit-table:not(:has(th + th)) .kit-code { overflow-wrap: anywhere; }
+}
 
 .kit-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-3); }
 .kit-sw { border: var(--line-1) solid var(--line-hairline); border-radius: var(--radius-md); overflow: hidden; }
@@ -157,3 +165,20 @@
 
 .kit-mark { font-size: var(--text-12); color: var(--text-secondary); }
 .kit-tag { display: inline-block; font-size: var(--text-11); font-weight: var(--weight-strong); letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); border: var(--line-1) solid var(--line-control); border-radius: var(--radius-sm); padding: 0 var(--space-1); }
+
+/* a pattern is shown inside the frame it stands in on a screen (.wf-screen > .wf-content),
+   because its rules select that frame. The frame keeps its geometry here, only the
+   full viewport height a real screen asks for is given back to the scene. */
+.kit-scene .wf-screen { min-height: 0; }
+/* a pattern card shows the top of its composition, inside the same frame, at the
+   width of a narrow screen, so a tall pattern is read from its first line. */
+.kit-card .mini > .fit.top { top: var(--space-3); transform: translateX(-50%) scale(.62); transform-origin: top center; width: 420px; }
+.kit-card .mini .wf-screen { min-height: 0; }
+.kit-card .mini .wf-content { padding: 0; }
+/* the system guide (stage 09): the chosen plate shown whole, the line of a value as
+   numbered steps, and the sections of the current page under its row in the panel */
+.kit-plate img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.kit-steps { padding-left: var(--space-5); margin: 0 0 var(--space-4); max-width: 72ch; }
+.kit-steps li { margin-bottom: var(--space-2); }
+.kp-sec { display: block; font-size: var(--text-12); color: var(--text-secondary); text-decoration: none; padding: var(--space-hair) 0 var(--space-hair) var(--space-5); }
+.kp-sec:hover { color: var(--text-hover); }

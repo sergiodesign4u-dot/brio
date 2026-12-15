@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy card, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Pattern</p>
+<h1 class="kit-h1">Privacy card</h1>
+<p class="kit-lede">The privacy promise as a mechanism on a working screen: the strip that says what is aggregated, and the link to exactly what the owner can and cannot see.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-content"><div class="wf-card"><div class="wf-strip2">Aggregate only. You never see who answered.</div><a class="wf-micro" href="#">What your owner can and cannot see</a></div></div></div></div><ul class="kit-legend"><li><code>.wf-card</code><span>the surface, <a href="card.html">Card</a></span></li><li><code>.wf-strip2</code><span>the mechanism, in one sentence, <a href="privacy-strip.html">Privacy strip</a></span></li><li><code>.wf-micro</code><span>the link to the proof, under the strip, <a href="typography.html">Typography</a></span></li></ul>
+<h2 class="kit-h2">Variants</h2>
+<p class="kit-p">One form on every screen it stands on. The anatomy above is the whole pattern.</p>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">In the rail of the operator&#x27;s working screens in flows 1 and 4: the dashboard in every state, the team pulse, the threshold alert, the program detail and check-in setup. It is how the operator is reminded, on the screen where the team is read, of exactly what the operator can and cannot see.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> One sentence of mechanism, &quot;Aggregate only. You never see who answered.&quot;, and one link to the whole proof. Nothing else goes in the card.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this, use <a href="disclosure.html">Proof disclosure</a> instead.</b> When the person has to see the proof itself, the exact view the manager gets, it is a <a href="disclosure.html">Proof disclosure</a>, which opens in place. The privacy card only points at the proof.</p></div>
+<h2 class="kit-h2">Where it stands</h2>
+<p class="kit-p"><b>5 grey screens</b>, counted on <code class="kit-code">wireframes/</code>, where the whole product is: <a href="../../wireframes/dashboard-alert.html">Dashboard 4.0</a>, <a href="../../wireframes/team-pulse-nodata.html">Team pulse 4.1</a>, <a href="../../wireframes/threshold-alert-recovered.html">Threshold alert 4.2</a>, <a href="../../wireframes/program-detail-draft.html">Program detail 5.1</a>, <a href="../../wireframes/check-in-setup.html">Check-in setup 5.2</a>.</p>
+<p class="kit-p"><b>1 of them already in colour</b>, the rest wait for the roll-out at stage 12: <a href="../dashboard-alert.html">dashboard-alert</a>, <a href="../dashboard-empty.html">dashboard-empty</a>, <a href="../dashboard-noprogram.html">dashboard-noprogram</a>, <a href="../dashboard-open.html">dashboard-open</a>, <a href="../dashboard.html">dashboard</a>.</p>
+<p class="kit-note">Counted by the composition itself, the selector the pattern file arranges, so a screen counts when the pattern actually applies on it. The threshold for a pattern is three screens.</p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>File</th><td><code class="kit-code">design/system/patterns/privacy-card.css</code></td></tr><tr><th>Composed of</th><td><a href="card.html">Card</a>, <a href="privacy-strip.html">Privacy strip</a>, <a href="typography.html">Typography</a></td></tr><tr><th>Moved into this file</th><td>from <code class="kit-code">components/privacy-strip.css</code>: the placement of the link under the strip.</td></tr><tr><th>Own colour or new value</th><td>none: a pattern only arranges what the components already are</td></tr><tr><th>In the product</th><td>5 grey screens, 1 in colour</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;div class=&quot;wf-card&quot;&gt;
+&lt;div class=&quot;wf-strip2&quot;&gt;Aggregate only. You never see who answered.&lt;/div&gt;
+&lt;a class=&quot;wf-micro&quot; href=&quot;#&quot;&gt;What your owner can and cannot see&lt;/a&gt;
+&lt;/div&gt;</pre>
+</div>
+</main>
+</body>
+</html>

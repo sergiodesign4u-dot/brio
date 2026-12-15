@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action pair, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Pattern</p>
+<h1 class="kit-h1">Action pair</h1>
+<p class="kit-lede">The row an action stands in: the one solid button for what the screen is for, and the outline buttons for the way out.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-content"><div class="wf-state"><div class="n">Could not load your pulse</div><p class="sub">Something went wrong on our side. Your team data is safe. Try again, or head to your programs in the meantime.</p><div class="wf-btns"><a class="wf-btn solid" href="#">Try again</a><a class="wf-btn" href="#">Browse programs</a></div></div></div></div></div><ul class="kit-legend"><li><code>.wf-btns</code><span>the row: wraps on a narrow screen, the gap read from spacing, <a href="geometry.html">Geometry</a></span></li><li><code>.wf-btn.solid</code><span>the one action the screen is for, <a href="button.html">Button</a></span></li><li><code>.wf-btn</code><span>the way out, in outline, <a href="button.html">Button</a></span></li></ul>
+<h2 class="kit-h2">Variants</h2>
+<div class="kit-row stretch"><div class="kit-cell"><div class="kit-scene"><div class="wf-screen"><div class="wf-content"><div class="wf-state"><div class="n">Could not load your pulse</div><p class="sub">Something went wrong on our side. Your team data is safe.</p><div class="wf-btns"><a class="wf-btn solid" href="#">Try again</a><a class="wf-btn" href="#">Browse programs</a></div></div></div></div></div><p class="kit-mark"><b>inside a State block</b><br>centred, because the block is centred</p></div><div class="kit-cell"><div class="kit-scene"><div class="wf-screen"><div class="wf-content"><div class="wf-pulse"><div class="read">Steady</div><p class="interp">The team is holding steady this week, in line with last.</p><div class="act-lbl">Suggested next step</div><a class="wf-btn solid" href="#">Share with your owner</a></div><div class="wf-btns"><a class="wf-btn" href="#">View full pulse</a><a class="wf-btn" href="#">Browse programs</a></div></div></div></div><p class="kit-mark"><b>after a Pulse card</b><br>the next steps under the read, with a gap above them</p></div></div>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">Wherever a screen asks for a decision: the next step under the pulse on the dashboard (flows 1 and 4), the way back from an error (&quot;Try again&quot; beside a way out), the two answers of a dialog, and the start of the public pages in flow 1. The row does the same work everywhere, which is why its spacing lives in one file.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> One solid button for what the screen is for, then outline buttons for the alternatives. On an error the solid one is &quot;Try again&quot; and the outline one is a real way out, &quot;Browse programs&quot;, so nobody is stuck on the error.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this, use <a href="dialog.html">Dialog</a> instead.</b> Two solid buttons in one row means two equal answers to one question, and that is a <a href="dialog.html">Dialog</a>, not a row on the screen. A minor link of lower weight is a <code class="kit-code">.wf-micro</code> link under the row, not a third button.</p></div>
+<div class="kit-gap"><h3 class="kit-h3">Constraints</h3><p class="kit-p"><a href="architecture.html#u2">U2</a>, composition. Outside the App bar and a Dialog, every solid button on a screen leads to the same place.</p><p class="kit-p"><a href="architecture.html#u3">U3</a>, composition. One Dialog at a time, and at most one solid Button inside it.</p><p class="kit-note">Usage rules are written once, in <a href="architecture.html#usage-rules">Architecture, usage rules</a>; this is the extract that names this pattern.</p></div>
+<h2 class="kit-h2">Where it stands</h2>
+<p class="kit-p"><b>21 grey screens</b>, counted on <code class="kit-code">wireframes/</code>, where the whole product is: <a href="../../wireframes/home-operator.html">Home 0.0</a>, <a href="../../wireframes/security-privacy.html">Security and privacy 1.1</a>, <a href="../../wireframes/about.html">About 1.2</a>, <a href="../../wireframes/contact-error.html">Contact / Support 1.3</a>, <a href="../../wireframes/segment-landing.html">Category / segment landing 1.5</a>, <a href="../../wireframes/onboarding-program.html">First program confirm 3.1</a>, <a href="../../wireframes/invite-send-error.html">Invite-send error 3.3</a>, <a href="../../wireframes/dashboard-error.html">Dashboard 4.0</a>, <a href="../../wireframes/team-pulse-error.html">Team pulse 4.1</a>, <a href="../../wireframes/threshold-alert-error.html">Threshold alert 4.2</a>, <a href="../../wireframes/program-library-error.html">Program library 5.0</a>, <a href="../../wireframes/program-detail-draft.html">Program detail 5.1</a>, <a href="../../wireframes/check-in-setup-error.html">Check-in setup 5.2</a>, <a href="../../wireframes/team-roster-error.html">Team roster 6.0</a>, <a href="../../wireframes/share-owner.html">Share with owner 7.0</a>, <a href="../../wireframes/invite-owner-sent.html">Invite owner + upgrade 7.1</a>, <a href="../../wireframes/upgrade.html">Upgrade / paywall 7.2</a>, <a href="../../wireframes/payment-failed.html">Payment failed 7.3</a>, <a href="../../wireframes/cookie-consent-manage.html">Cookie consent 11.3</a>, <a href="../../wireframes/toast.html">Toast / inline notification 11.4</a>, <a href="../../wireframes/server-error.html">Server error</a>.</p>
+<p class="kit-p"><b>5 of them already in colour</b>, the rest wait for the roll-out at stage 12: <a href="../contact-sent.html">contact-sent</a>, <a href="../dashboard-error.html">dashboard-error</a>, <a href="../index.html">index</a>, <a href="../team-roster-manage.html">team-roster-manage</a>, <a href="../share-owner.html">share-owner</a>.</p>
+<p class="kit-note">Counted by the composition itself, the selector the pattern file arranges, so a screen counts when the pattern actually applies on it. The threshold for a pattern is three screens.</p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>File</th><td><code class="kit-code">design/system/patterns/action-pair.css</code></td></tr><tr><th>Composed of</th><td><a href="button.html">Button</a>, <a href="geometry.html">Geometry</a></td></tr><tr><th>Moved into this file</th><td>from <code class="kit-code">components/button.css</code>: <code class="kit-code">.wf-btns</code>, its four context margins (after a Pulse card, inside <code class="kit-code">.wf-narrow</code>, a Dialog and a Program card) and its centring inside a State block. Two contexts added at stage 09 step 5, from the self-sufficiency test on 7.0: after a Privacy strip (<code class="kit-code">.wf-strip2 + .wf-btns</code>) and the helper line under the row (<code class="kit-code">.wf-btns + .wf-micro</code>), which until then stood 0px from the buttons.</td></tr><tr><th>Own colour or new value</th><td>none: a pattern only arranges what the components already are</td></tr><tr><th>In the product</th><td>21 grey screens, 5 in colour</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;div class=&quot;wf-state&quot;&gt;
+&lt;div class=&quot;n&quot;&gt;Could not load your pulse&lt;/div&gt;
+&lt;p class=&quot;sub&quot;&gt;Something went wrong on our side. Your team data is safe. Try again, or head to your programs in the meantime.&lt;/p&gt;
+&lt;div class=&quot;wf-btns&quot;&gt;
+&lt;a class=&quot;wf-btn solid&quot; href=&quot;#&quot;&gt;Try again&lt;/a&gt;
+&lt;a class=&quot;wf-btn&quot; href=&quot;#&quot;&gt;Browse programs&lt;/a&gt;
+&lt;/div&gt;
+&lt;/div&gt;</pre>
+</div>
+</main>
+</body>
+</html>

@@ -1,7 +1,9 @@
 /* Form stack, pattern.
  * Composed of: a form of Fields ending in one solid Button, with the .wf-micro line after the form.
  * Moved here at stage 09 (cut, not copied): base.css: .wf-narrow form and form + .wf-micro.
- * Stands on 4 grey screens: 2.0 Sign up, 2.1 Log in, 3.0 Company setup, 10.4 Link expired. In colour: signup, signup-error, checkin-expired.
+ * Stands on 6 grey screens: 1.3 Contact / Support, 2.0 Sign up, 2.1 Log in, 2.4
+ * Reset password, 3.0 Company setup, 10.4 Invite link expired. In colour, 3 of
+ * them: checkin-expired, contact, signup, signup-error.
  * Page: design/kit/form-stack.html
  * A pattern carries no colour and no new value: only arrangement of what the
  * components already are, read from primitives. It selects existing markup and

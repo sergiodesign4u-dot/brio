@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form stack, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Pattern</p>
+<h1 class="kit-h1">Form stack</h1>
+<p class="kit-lede">A short form in one column: the fields in reading order, one solid button at the end, and a line of help after the form.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-content"><div class="wf-narrow"><form><label class="wf-field"><span class="k">Work email</span><input class="wf-input" type="email" placeholder="you@company.com"></label><label class="wf-field"><span class="k">Password</span><input class="wf-input" type="password" placeholder="At least 12 characters"></label><a class="wf-btn solid block" href="#">Create account</a></form><p class="wf-micro">Already have an account? <a href="#">Log in</a></p></div></div></div></div><ul class="kit-legend"><li><code>form</code><span>the stack, with its gap from what stands above it, <a href="geometry.html">Geometry</a></span></li><li><code>.wf-field</code><span>a label and its control, <a href="field.html">Field</a></span></li><li><code>.wf-btn.solid.block</code><span>the one action, full width, <a href="button.html">Button</a></span></li><li><code>form + .wf-micro</code><span>the line of help after the form, centred, <a href="typography.html">Typography</a></span></li></ul>
+<h2 class="kit-h2">Variants</h2>
+<div class="kit-row stretch"><div class="kit-cell"><div class="kit-scene"><div class="wf-screen"><div class="wf-content"><div class="wf-narrow"><form><label class="wf-field"><span class="k">Work email</span><input class="wf-input" type="email" placeholder="you@company.com"></label><label class="wf-field"><span class="k">Password</span><input class="wf-input" type="password" placeholder="At least 12 characters"></label><a class="wf-btn solid block" href="#">Create account</a></form></div></div></div></div><p class="kit-mark"><b>two fields</b><br>sign up</p></div><div class="kit-cell"><div class="kit-scene"><div class="wf-screen"><div class="wf-content"><div class="wf-narrow"><form><label class="wf-field"><span class="k">Have a fresh code?</span><input class="wf-input" type="text" placeholder="Enter the new join code" aria-label="Fresh join code"></label><a class="wf-btn solid block" href="#">Continue</a></form></div></div></div></div><p class="kit-mark"><b>one field</b><br>an expired check-in link</p></div></div>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">At the start of flow 1 (sign up, log in, company setup, reset password), on the contact page, and in flow 2 when a check-in link has expired and Yemi enters a fresh code.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> Fields in the order the person thinks of them, one solid button at the end that says what happens, &quot;Create account&quot;, and the help line after the form, not between the fields.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this, use <a href="copy-field.html">Copy field</a> instead.</b> A single value to hand on with a button beside it, an invite link, is a <a href="copy-field.html">Copy field</a>, not a form of one field.</p></div>
+<div class="kit-gap"><h3 class="kit-h3">Constraints</h3><p class="kit-p"><a href="architecture.html#u2">U2</a>, composition. Outside the App bar and a Dialog, every solid button on a screen leads to the same place.</p><p class="kit-note">Usage rules are written once, in <a href="architecture.html#usage-rules">Architecture, usage rules</a>; this is the extract that names this pattern.</p></div>
+<h2 class="kit-h2">Where it stands</h2>
+<p class="kit-p"><b>6 grey screens</b>, counted on <code class="kit-code">wireframes/</code>, where the whole product is: <a href="../../wireframes/contact.html">Contact / Support 1.3</a>, <a href="../../wireframes/signup-error.html">Sign up 2.0</a>, <a href="../../wireframes/login-error.html">Log in 2.1</a>, <a href="../../wireframes/reset-password-loading.html">Reset password 2.4</a>, <a href="../../wireframes/onboarding-company-error.html">Company setup 3.0</a>, <a href="../../wireframes/checkin-expired.html">Invite link expired 10.4</a>.</p>
+<p class="kit-p"><b>3 of them already in colour</b>, the rest wait for the roll-out at stage 12: <a href="../checkin-expired.html">checkin-expired</a>, <a href="../contact.html">contact</a>, <a href="../signup-error.html">signup-error</a>, <a href="../signup.html">signup</a>.</p>
+<p class="kit-note">Counted by the composition itself, the selector the pattern file arranges, so a screen counts when the pattern actually applies on it. The threshold for a pattern is three screens.</p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>File</th><td><code class="kit-code">design/system/patterns/form-stack.css</code></td></tr><tr><th>Composed of</th><td><a href="button.html">Button</a>, <a href="field.html">Field</a>, <a href="geometry.html">Geometry</a>, <a href="typography.html">Typography</a></td></tr><tr><th>Moved into this file</th><td>from <code class="kit-code">base.css</code>: <code class="kit-code">.wf-narrow form</code> and <code class="kit-code">form + .wf-micro</code>.</td></tr><tr><th>Own colour or new value</th><td>none: a pattern only arranges what the components already are</td></tr><tr><th>In the product</th><td>6 grey screens, 3 in colour</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;form&gt;
+&lt;label class=&quot;wf-field&quot;&gt;
+&lt;span class=&quot;k&quot;&gt;Work email&lt;/span&gt;
+&lt;input class=&quot;wf-input&quot; type=&quot;email&quot; placeholder=&quot;you@company.com&quot;&gt;
+&lt;/label&gt;
+&lt;label class=&quot;wf-field&quot;&gt;
+&lt;span class=&quot;k&quot;&gt;Password&lt;/span&gt;
+&lt;input class=&quot;wf-input&quot; type=&quot;password&quot; placeholder=&quot;At least 12 characters&quot;&gt;
+&lt;/label&gt;
+&lt;a class=&quot;wf-btn solid block&quot; href=&quot;#&quot;&gt;Create account&lt;/a&gt;
+&lt;/form&gt;
+&lt;p class=&quot;wf-micro&quot;&gt;Already have an account? &lt;a href=&quot;#&quot;&gt;Log in&lt;/a&gt;
+&lt;/p&gt;</pre>
+</div>
+</main>
+</body>
+</html>

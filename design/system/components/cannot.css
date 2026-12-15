@@ -1,0 +1,28 @@
+/* Cannot line, level 1.
+ * Roles read: --text-secondary
+ * Page: design/kit/cannot.html
+ * Stands on 1 of the 99 screens in the product today, in colour: checkin-privacy (10.1).
+ * Left the holding pen of oneoff.css at stage 09 step 5 by the user's decision (backlog
+ * S12): 7.0 Share with owner needs the same job, a line of what the other side never
+ * sees, marked with a cross, and is its second screen. 7.0 wears .wf-list in its grey
+ * original, which is frozen, so it moves over to this component at stage 12.
+ */
+.wf-cannot {
+  position: relative;
+  font-size: var(--text-13);
+  color: var(--text-secondary);
+  padding-left: var(--space-icon-inset-sm);
+  margin-top: var(--space-4);
+}
+.wf-cannot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-hair);
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  color: var(--text-secondary);
+  background-color: currentColor;
+  -webkit-mask: var(--icon-cross) center / contain no-repeat;
+  mask: var(--icon-cross) center / contain no-repeat;
+}

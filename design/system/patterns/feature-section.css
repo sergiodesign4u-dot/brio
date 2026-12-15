@@ -1,7 +1,8 @@
 /* Feature section, pattern.
  * Composed of: an h2 over a row of three Cards, each with an Icon slot, whose glyph is chosen by the card's position.
  * Moved here at stage 09 (cut, not copied): layout.css: .wf-grid3 and its single column under 720px; components/icon-slot.css: the three glyphs picked by .wf-grid3 .wf-card:nth-child(n).
- * Stands on 3 grey screens, exactly the threshold: 0.0 Home, 1.2 About, 1.5 Segment landing. In colour: index.
+ * Stands on 3 grey screens: 0.0 Home, 1.2 About, 1.5 Category / segment landing.
+ * In colour, 1 of them: index.
  * Page: design/kit/feature-section.html
  * A pattern carries no colour and no new value: only arrangement of what the
  * components already are, read from primitives. It selects existing markup and

@@ -46,6 +46,7 @@ window.DESIGN_NAV = {
       { f: 'program-library-empty.html', s: 'Programs, no results' },
       { f: 'team-roster.html',           s: 'Team 6.0' },
       { f: 'team-roster-manage.html',    s: 'Team, manage' },
+      { f: 'share-owner.html',           s: 'Owner 7.0' },
     ] },
     { label: 'Employee', screens: [
       { f: 'checkin-entry.html',            s: 'Entry 10.0' },

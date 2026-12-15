@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read card, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Pattern</p>
+<h1 class="kit-h1">Read card</h1>
+<p class="kit-lede">A supporting number with the sentence that says what it means: a card with a heading, an optional trend, a metric and its interpretation.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-content"><div class="wf-card"><h2>This week</h2><div class="wf-spark" aria-hidden="true"><span class="bar h40"></span><span class="bar h55"></span><span class="bar h48"></span><span class="bar hi h52"></span><span class="bar hi h50"></span></div><p class="wf-metric">72% <span>of the team answered</span></p><p class="wf-micro">Holding steady over the last five cycles. Aggregate only, never who.</p></div></div></div></div><ul class="kit-legend"><li><code>.wf-card</code><span>the surface, <a href="card.html">Card</a></span></li><li><code>h2</code><span>what the number is about, <a href="typography.html">Typography</a></span></li><li><code>.wf-spark</code><span>the trend, when there is one, <a href="spark.html">Spark</a></span></li><li><code>.wf-metric</code><span>the number and its unit, <a href="metric.html">Metric</a></span></li><li><code>.wf-micro</code><span>the sentence that interprets the number, never left out, <a href="typography.html">Typography</a></span></li></ul>
+<h2 class="kit-h2">Variants</h2>
+<div class="kit-row stretch"><div class="kit-cell"><div class="kit-scene"><div class="wf-screen"><div class="wf-content"><div class="wf-card"><h2>This week</h2><div class="wf-spark" aria-hidden="true"><span class="bar h40"></span><span class="bar h55"></span><span class="bar h48"></span><span class="bar hi h52"></span><span class="bar hi h50"></span></div><p class="wf-metric">72% <span>of the team answered</span></p><p class="wf-micro">Holding steady over the last five cycles. Aggregate only, never who.</p></div></div></div></div><p class="kit-mark"><b>with a trend</b><br>the dashboard rail</p></div><div class="kit-cell"><div class="kit-scene"><div class="wf-screen"><div class="wf-content"><div class="wf-card"><h2>Participation</h2><p class="wf-metric">72% <span>of 18 answered last cycle</span></p><p class="wf-micro">A share, never who. You never see individual answers.</p></div></div></div></div><p class="kit-mark"><b>without a trend</b><br>the team roster</p></div></div>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">Beside the pulse on the dashboard (flows 1 and 4), on the team roster, and on the owner dashboard and the monthly digest Marcus reads in flow 3. It carries the number that supports the read, participation or the trend, never the read itself.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> The number always comes with the sentence that says what it means: &quot;72% of the team answered&quot; and under it &quot;Holding steady over the last five cycles. Aggregate only, never who.&quot; A number without its interpretation is what the first voice principle forbids.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this, use <a href="pulse.html">Pulse card</a> instead.</b> The team score itself, with its read word and its next step, is a <a href="pulse.html">Pulse card</a>. The read card holds the numbers that support the read, never the read.</p></div>
+<div class="kit-gap"><h3 class="kit-h3">Constraints</h3><p class="kit-p"><a href="architecture.html#u8">U8</a>, context. A Metric never carries a number on a screen of an open cycle.</p><p class="kit-note">Usage rules are written once, in <a href="architecture.html#usage-rules">Architecture, usage rules</a>; this is the extract that names this pattern.</p></div>
+<h2 class="kit-h2">Where it stands</h2>
+<p class="kit-p"><b>5 grey screens</b>, counted on <code class="kit-code">wireframes/</code>, where the whole product is: <a href="../../wireframes/dashboard-alert.html">Dashboard 4.0</a>, <a href="../../wireframes/team-pulse-empty.html">Team pulse 4.1</a>, <a href="../../wireframes/team-roster-open.html">Team roster 6.0</a>, <a href="../../wireframes/owner-dashboard.html">Owner dashboard 9.0</a>, <a href="../../wireframes/owner-digest.html">Monthly owner digest 9.2</a>.</p>
+<p class="kit-p"><b>2 of them already in colour</b>, the rest wait for the roll-out at stage 12: <a href="../dashboard-alert.html">dashboard-alert</a>, <a href="../dashboard.html">dashboard</a>, <a href="../team-roster.html">team-roster</a>.</p>
+<p class="kit-note">Counted by the composition itself, the selector the pattern file arranges, so a screen counts when the pattern actually applies on it. The threshold for a pattern is three screens.</p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>File</th><td><code class="kit-code">design/system/patterns/read-card.css</code></td></tr><tr><th>Composed of</th><td><a href="card.html">Card</a>, <a href="metric.html">Metric</a>, <a href="spark.html">Spark</a>, <a href="typography.html">Typography</a></td></tr><tr><th>Moved into this file</th><td>from <code class="kit-code">components/metric.css</code>: the gap between the Metric and the sentence under it.</td></tr><tr><th>Own colour or new value</th><td>none: a pattern only arranges what the components already are</td></tr><tr><th>In the product</th><td>5 grey screens, 2 in colour</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;div class=&quot;wf-card&quot;&gt;
+&lt;h2&gt;This week&lt;/h2&gt;
+&lt;div class=&quot;wf-spark&quot; aria-hidden=&quot;true&quot;&gt;
+&lt;span class=&quot;bar h40&quot;&gt;
+&lt;/span&gt;
+&lt;span class=&quot;bar h55&quot;&gt;
+&lt;/span&gt;
+&lt;span class=&quot;bar h48&quot;&gt;
+&lt;/span&gt;
+&lt;span class=&quot;bar hi h52&quot;&gt;
+&lt;/span&gt;
+&lt;span class=&quot;bar hi h50&quot;&gt;
+&lt;/span&gt;
+&lt;/div&gt;
+&lt;p class=&quot;wf-metric&quot;&gt;72% &lt;span&gt;of the team answered&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class=&quot;wf-micro&quot;&gt;Holding steady over the last five cycles. Aggregate only, never who.&lt;/p&gt;
+&lt;/div&gt;</pre>
+</div>
+</main>
+</body>
+</html>
