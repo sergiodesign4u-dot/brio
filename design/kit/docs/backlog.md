@@ -26,6 +26,16 @@
 
 ---
 
+## Breaches of the usage rules (stage 09, step 1)
+
+*A usage rule is checked by name on every screen; a breach is cured on the screen, never by bending the rule.*
+
+| Rule | Screen | What breaks it | Who closes it |
+|---|---|---|---|
+| **U2**, one destination for every solid button | `contact` (1.3), grey and in colour | "Send message" in the form and "Start free" in the Closing CTA are two different main actions on one screen. Decided by the user at stage 09: a breach, not an exception. On a screen where somebody writes to support, a sign up call competes with the reason they came | Stage 12, roll-out: the Closing CTA leaves the contact page. `wireframes/` is frozen, so the grey page keeps it until then |
+
+---
+
 ## Deferred by decision, not by oversight
 
 | What | Why | Who closes it |

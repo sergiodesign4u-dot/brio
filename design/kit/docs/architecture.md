@@ -121,3 +121,37 @@ The theme lives in `tokens.css` and nowhere else. A role is declared twice at th
 `design/system/oneoff.css` holds rules that stand on exactly one screen: the testimonial, the logo strip, the avatar, the maintenance pill, the "answers saved" pill and the "what they never see" list. None of them is a component, because the entry rule of the kit is two screens. They are not dead either: every one is on a real screen and cannot live there, because a screen carries no styles.
 
 They are listed rather than hidden, and the moment a second screen picks one of them up it leaves the file and becomes a component with the full five. Three are worth watching, because all three carry the trust argument: `.wf-cannot`, `.wf-saved` and `.wf-pending`.
+
+
+---
+
+## Usage rules
+
+*Stage 09, step 1. A pattern is what repeated on three screens or more; a usage rule is what never happened once although it could have. Both come from one pass over the 99 grey pages, because the whole product exists only there until stage 12, and counting the coloured sample would be an observation about 24 pages wearing the name of a rule.*
+
+**Two classes, and neither is an anti rule.** The anti rule on a component page names a **replacement** ("not a badge, a tag"), and stays there. A **composition** rule says how many and next to what: the component is right, its number is wrong. A **context** rule says where it never appears: the component is right in itself and in number, the place is wrong. They are checked differently: composition by counting on the screen, context by the list of screens where the component must not be.
+
+**Where each rule also stands.** Every component a rule names carries a short extract of it under "Constraints" on its own page, inside the rule and anti rule block, with a link back here. One author, two visible places.
+
+| # | Rule | Class | Where it comes from | Components | Check at a glance |
+|---|---|---|---|---|---|
+| U1 | One `h1` per screen. | composition | Counter: 100 of 100 grey pages, never two. Decided above: the wireframe contract in `CLAUDE.md` and `wireframes/docs/conventions.md` line 27 | none, base type | count `h1`: exactly one |
+| U2 | Outside the App bar and a Dialog, every `.wf-btn.solid` on a screen leads to the same place. A second action takes the outline `.wf-btn`. | composition | Decided above: "exactly one main action per screen" in the wireframe contract of `CLAUDE.md`, `conventions.md` lines 49 and 71. Counter: the literal "one solid per screen" fails on 15 pages, all of them repeats of one action (Pricing says "Start free" four times); by destination it holds on 98 of 99 pages. The one breach, `contact`, is in `backlog.md` | Button, Action pair | list the targets of every solid button outside `.wf-appbar` and `.wf-dialog`: one target |
+| U3 | One Dialog at a time, and at most one solid Button inside it. | composition | Counter: 7 grey screens carry a dialog, never two, never two solid buttons in one | Dialog, Button | count `.wf-dialog` and the solid buttons inside it: at most one each |
+| U4 | One State block per screen. A screen is in one state. | composition | Counter: 17 grey screens, never two | State block | count `.wf-state`: at most one |
+| U5 | One Pulse card per screen. A screen gives one team read. | composition | Counter: 9 grey screens, never two | Pulse card | count `.wf-pulse`: at most one |
+| U6 | One Outcome badge per screen. | composition | Counter: 8 grey screens, never two | Outcome badge | count `.wf-badge`: at most one |
+| U7 | One Hero and one Content grid per screen. | composition | Counter: Hero on 12 grey screens and Content grid on 33, never two of either | Hero, Content grid | count `.wf-hero` and `.wf-grid`: at most one each |
+| U8 | A Metric never carries a number on a screen of an open cycle. It reads "Cycle open" or "Waiting", and the score waits for the close. | context | Decided above: `docs/decisions.md` D-02 and the non-negotiables in `CLAUDE.md`, no live count in a small team. Counter: 4 open cycle screens, no digit in any Metric | Metric | on a screen of an open cycle, no digit inside `.wf-metric` |
+| U9 | A Media slot stands only on the public pages and the sign up and log in panel, never inside the operator, employee or owner app. | context | Decided above: `docs/decisions.md` D-19 and attribute A5 as amended in `design/concept/docs/concept.md`. Critique: stage 06 log, row 24. Counter: 6 grey pages, all public or auth | Media slot | no `.wf-media` on a screen whose shell is operator, employee, wizard or owner |
+| U10 | The Bottom tab bar and the App footer stand only in the operator shell. | context | Counter: on 49 of 49 operator pages, on none of the 50 others | Bottom tab bar, App footer | no `.wf-tabbar` or `.wf-appfoot` outside the operator shell |
+| U11 | The Public footer stands only on public pages, and never on a screen that has the App footer. | context | Counter: 16 of 16 public pages, never beside the App footer | Public footer, App footer | `.wf-pubfoot` and `.wf-appfoot` never on one screen |
+| U12 | A Hero stands only on public pages. | context | Counter: 12 of 12 public | Hero | no `.wf-hero` outside the public shell |
+
+**Considered and left out.** A maximum of one is a candidate, not a rule, and these three were judged coincidence:
+
+- **Spark and Alert banner, one per screen.** Spark stands on 10 screens and Alert on 3, never two. Too thin to be a rule rather than a coincidence; the counter keeps them in view.
+- **No Pulse card, Spark or Metric on a public page.** Holds on the counter, but nothing above it was ever decided, so it would be the counter speaking alone.
+- **Claims list, Proof disclosure, Error code, Split auth, Document switch, System block, one per screen.** Each stands on one or two screens. A maximum of one there means only that it has not repeated yet.
+
+**How the count was taken.** Every grey page loaded in a browser with its shell rendered, every component counted per page, the dialog layer and the system pages included. The coloured sample was not used to count. `design/kit/docs/census.md` measures the forms of controls on the sample and cannot say how many of a thing stand on one screen, so it was not a cross check here; the per component totals in `inventory.md` were, and they agree for every component this section names.

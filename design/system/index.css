@@ -57,3 +57,15 @@
 @import url('components/app-footer.css');   /* App footer */
 @import url('components/public-footer.css');   /* Public footer */
 @import url('components/content-grid.css');   /* Content grid */
+
+/* ---- PATTERNS: compositions standing on 3+ screens, built only from the components above.
+   After every component, because a pattern arranges them. No pattern contains another,
+   so the order inside this group carries no weight. ---- */
+@import url('patterns/page-header.css');   /* Page header */
+@import url('patterns/action-pair.css');   /* Action pair */
+@import url('patterns/form-stack.css');   /* Form stack */
+@import url('patterns/outcome-head.css');   /* Outcome head */
+@import url('patterns/privacy-card.css');   /* Privacy card */
+@import url('patterns/read-card.css');   /* Read card */
+@import url('patterns/feature-section.css');   /* Feature section */
+@import url('patterns/closing-cta.css');   /* Closing CTA */

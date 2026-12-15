@@ -26,6 +26,7 @@
 <p class="kit-p">Seventeen screens, and six named states: empty, error, waiting, no programme, link expired, already answered. It is the component that carries principle 2 more than any other: every one of these screens says what happened, why, and what to do next.</p>
 <h2 class="kit-h2">The rule, and the anti rule</h2>
 <div class="kit-do"><p class="kit-p"><b>Do this.</b> Always all three parts. A title without a next step leaves the operator exactly where they were, which is the feeling the product exists to remove.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this, use <a href="badge.html">Outcome badge</a> instead.</b> A screen that has one thing to report and nothing to do next is an <a href="badge.html">Outcome badge</a> with a heading, not a state block.</p></div>
+<div class="kit-gap"><h3 class="kit-h3">Constraints</h3><p class="kit-p"><a href="architecture.html#u4">U4</a>, composition. One State block per screen. A screen is in one state.</p><p class="kit-note">Usage rules are written once, in <a href="architecture.html#usage-rules">Architecture, usage rules</a>; this is the extract that names this component.</p></div>
 <h2 class="kit-h2">States</h2>
 <p class="kit-p"><b>No states: this component is not interactive.</b> Not interactive: the button inside it is a Button. The error mark is drawn from the aria-label of the surrounding region rather than from a class, because the coloured copy may not add a class to markup that belongs to the grey original.</p>
 <h2 class="kit-h2">Technical</h2>

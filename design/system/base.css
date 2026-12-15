@@ -91,18 +91,10 @@ main {
   max-width: 60ch;
   margin: 0 auto var(--space-5);
 }
-.wf-narrow form {
-  margin-top: var(--space-5);
-}
 .wf-narrow fieldset {
   border: 0;
   padding: 0;
   margin: 0 0 var(--space-2);
-}
-form + .wf-micro {
-  display: block;
-  text-align: center;
-  margin-top: var(--space-5);
 }
 .wf-mkt section {
   margin-bottom: var(--space-7);

@@ -8,17 +8,6 @@
     margin-bottom: var(--space-3);
   }
 }
-@media (max-width: 520px) {
-  .wf-narrow:has(> .wf-badge) > .wf-lead {
-    margin-bottom: var(--space-3);
-  }
-}
-.wf-narrow:has(> .wf-badge) h1,
-.wf-narrow:has(> .wf-badge) > .wf-lead,
-.wf-narrow:has(> .wf-badge) > .wf-micro,
-.wf-narrow:has(> .wf-badge) > p:has(> .wf-saved) {
-  text-align: center;
-}
 .wf-badge {
   width: var(--size-badge-box);
   height: var(--size-badge-box);

@@ -153,7 +153,7 @@ Each of these appears on exactly one screen. They stay where they are until stag
 
 *Compositions rather than components: they arrange things and carry no identity of their own. No colour, no type, no radius. They go to `design/system/layout.css` and are shown on `geometry.html`.*
 
-`.wf-grid3` and `.wf-grid4` (three and four up card rows on the marketing pages), `.wf-tags` (a row of chips), `.wf-cta-final` (the closing call to action band), `.pg-facets` and `.pg-grid` (the program library filter row and its reflowing grid), `.wf-contact` (the contact page's two column split). `.wf-hero-grid` is **not** in this list: it is the hero's own composition and moves into `hero.css` with it.
+`.wf-grid4` (a four up card row on the marketing pages), `.wf-tags` (a row of chips), `.pg-facets` and `.pg-grid` (the program library filter row and its reflowing grid), `.wf-contact` (the contact page's two column split). **Moved out at stage 09:** `.wf-grid3` and `.wf-cta-final` stand on three and seven screens and became the Feature section and Closing CTA patterns in `design/system/patterns/`. `.wf-hero-grid` is **not** in this list: it is the hero's own composition and moves into `hero.css` with it.
 
 ---
 

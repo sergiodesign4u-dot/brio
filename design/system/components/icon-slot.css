@@ -31,18 +31,6 @@
   -webkit-mask: var(--icon-pulse) center / contain no-repeat;
   mask: var(--icon-pulse) center / contain no-repeat;
 }
-.wf-grid3 .wf-card:nth-child(1) .wf-ico::before {
-  -webkit-mask-image: var(--icon-grid);
-  mask-image: var(--icon-grid);
-}
-.wf-grid3 .wf-card:nth-child(2) .wf-ico::before {
-  -webkit-mask-image: var(--icon-lock);
-  mask-image: var(--icon-lock);
-}
-.wf-grid3 .wf-card:nth-child(3) .wf-ico::before {
-  -webkit-mask-image: var(--icon-chart);
-  mask-image: var(--icon-chart);
-}
 .wf-grid4 .wf-card:nth-child(1) .wf-ico::before {
   -webkit-mask-image: var(--icon-pulse);
   mask-image: var(--icon-pulse);

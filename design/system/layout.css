@@ -3,16 +3,6 @@
  * design/kit/docs/inventory.md and shown on geometry.html, because a selector in
  * the system that appears in no list is a decision nobody made.
  */
-.wf-grid3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-4);
-}
-@media (max-width: 720px) {
-  .wf-grid3 {
-    grid-template-columns: 1fr;
-  }
-}
 .wf-grid4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -27,10 +17,6 @@
   display: flex;
   gap: var(--space-2);
   flex-wrap: wrap;
-}
-.wf-cta-final {
-  text-align: center;
-  padding: var(--space-2) 0;
 }
 .pg-facets {
   display: flex;

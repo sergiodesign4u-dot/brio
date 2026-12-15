@@ -46,6 +46,7 @@ Employee wellbeing SaaS for small businesses with no HR team. Gives the person h
 | Design System | Not started |
 | Responsive | Not started |
 | Animation | Not started |
+| Rollout | Not started |
 | Handoff | Not started |
 
 ---

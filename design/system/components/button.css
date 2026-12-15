@@ -36,20 +36,6 @@ a.wf-btn:hover, button.wf-btn:hover {
   outline: var(--line-2) solid var(--color-focus);
   outline-offset: var(--space-hair);
 }
-.wf-btns {
-  display: flex;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-}
-.wf-pulse + .wf-btns,
-.wf-narrow .wf-btns,
-.wf-dialog .wf-btns,
-.wf-progcard .wf-btns {
-  margin-top: var(--space-4);
-}
-.wf-state .wf-btns {
-  justify-content: center;
-}
 .wf-btn.block {
   display: flex;
   width: 100%;

@@ -16,6 +16,3 @@
   font-size: var(--text-14);
   letter-spacing: 0;
 }
-.wf-card .wf-metric + .wf-micro {
-  margin-top: var(--space-2);
-}

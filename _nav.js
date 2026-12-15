@@ -49,10 +49,20 @@ window.NAV = [
   },
 
   { label: 'UI + Visual', page: 'design/overview.html', done: true },
-  { label: 'Tokens + Components', page: 'design/kit/overview.html', done: true },
-  { label: 'Design System', page: 'design/kit/why.html', done: false },
-  { label: 'Responsive', page: null, done: false },
-  { label: 'Animation', page: null, done: false },
+  /* Stages 08-11 all lead into one stand, design/kit/, so they are one group.
+     wip sits on the GROUP from stage 08 and is lifted only by stage 11. */
+  {
+    label: 'Design System',
+    wip: true,
+    children: [
+      { label: 'Tokens + Components', page: 'design/kit/overview.html', done: true },
+      { label: 'System guide', page: 'design/kit/why.html', done: false },
+      { label: 'Responsive', page: 'design/kit/responsive.html', done: false },
+      { label: 'Animation', page: 'design/kit/motion.html', done: false },
+    ],
+  },
+
+  { label: 'Rollout (full product)', page: null, done: false },
   { label: 'Handoff', page: null, done: false },
 ];
 
@@ -184,6 +194,9 @@ window.NAV = [
     var sub = el('div', 'nav-sub');
 
     if (stage.children) {
+      /* Inside a group only the first unfinished child is the one being built;
+         the ones after it have not started, so they read Soon, not WIP or Next. */
+      var firstOpen = stage.children.filter(function (c) { return c.page && !c.done; })[0];
       stage.children.forEach(function (child) {
         if (child.subhead) {
           sub.appendChild(el('div', 'nav-subhead', child.subhead));
@@ -196,7 +209,7 @@ window.NAV = [
           row.href = base + child.page;
         } else {
           row = el('span', 'nav-subitem is-soon', child.label);
-          row.appendChild(badge(badgeKind(idx)));
+          row.appendChild(badge(child === firstOpen ? badgeKind(idx) : 'soon'));
         }
         sub.appendChild(row);
         if (here) { var s = sectionsBlock(); if (s) sub.appendChild(s); }

@@ -1,0 +1,13 @@
+/* Privacy card, pattern.
+ * Composed of: a Card holding the Privacy strip and the .wf-micro link to what the owner can and cannot see.
+ * Moved here at stage 09 (cut, not copied): components/privacy-strip.css: the placement of the link under the strip.
+ * Stands on 4 grey screens: 4.0 Dashboard, 4.1 Team pulse, 4.2 Threshold alert, 5.1 Program detail. In colour: dashboard, dashboard-alert, dashboard-empty, dashboard-noprogram, dashboard-open.
+ * Page: design/kit/privacy-card.html
+ * A pattern carries no colour and no new value: only arrangement of what the
+ * components already are, read from primitives. It selects existing markup and
+ * adds no class, so the grey screens wear it unchanged when stage 12 colours them.
+ */
+.wf-card .wf-strip2 + .wf-micro {
+  display: inline-block;
+  margin-top: var(--space-3);
+}

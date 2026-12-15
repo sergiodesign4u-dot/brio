@@ -237,3 +237,43 @@
 **Why not build them:** all five are **variant questions rather than missing components**. In each case the system already holds the family and what is unknown is whether the grey screen shows a new value on an existing axis or a new anatomy, and that is answered by colouring the screen. Building five components to be safe would put five rows in the registry that the roll-out then has to merge back, and a merge costs more than a gap that is written down.
 
 **What it buys:** stage 12 starts from a list of five known questions instead of a blank sheet, and the first act on each is a decision recorded in the inventory before any css is written.
+
+---
+
+## D-23 - Stages 08 to 11 become one group in the roadmap, and Rollout gets its row
+
+**Decided:** stage 09, entry gate.
+
+**Decided:** in `/_nav.js` the four stages that lead into `design/kit/` are children of one group, "Design System": Tokens + Components, System guide, Responsive, Animation, with `wip:true` on the group. The roll-out is its own row, "Rollout (full product)", between the group and Handoff, and the README status table carries a Rollout row.
+
+**Why now:** stage 08 should have built the group at its first step and closed with flat rows instead. Stages 10 and 11 set `done:true` on their child of the group and read the counter `3/4` and `4/4`, so a missing group would have broken the hand-over two stages later. Rollout was missing from both status owners while README and the backlog already pointed at "stage 12" four times.
+
+**What else the gate found:** the stage list on the root `index.html` is written by hand and had not moved since stage 05. It still read Concept as Next and UI + Visual and Tokens + Components as Not started, on the deployed front door. It was corrected by hand.
+
+**Open:** that list is a third place that holds status, beside README and `/_nav.js`, which is exactly how it went stale. Rendering it from the registry would remove the copy; it is not done here because the front door carries a note and links per stage that the registry does not hold. Until it is decided, the closing ritual of every stage updates it alongside README.
+
+---
+
+## D-24 - A pattern selects the markup that exists, and no screen changes
+
+**Decided:** stage 09, step 1.
+
+**Decided:** the seven patterns in `design/system/patterns/` address compositions through the markup the screens already carry (`.wf-btns`, `.wf-narrow:has(> .wf-badge)`, `.wf-card .wf-metric + .wf-micro` and so on). No pattern class was added to any screen, so "moving the screens onto the pattern" changed no html at all: what moved is where each composition rule lives. Every rule was cut from its old file (`button.css`, `badge.css`, `metric.css`, `privacy-strip.css`, `icon-slot.css`, `base.css`, `layout.css`) and pasted into the pattern, never copied.
+
+**Why not new classes, as the pipeline pack suggests:** two rules of this project forbid it. A coloured copy owns the visual layer only and "asks markup that already exists, never a class added for the occasion" (`CLAUDE.md`, Concept onward), and the zero structural drift between every copy and its grey original is the proof stage 06 to 08 rest on (D-18). A pattern class on a copy would break that proof on the first screen, and at stage 12 the roll-out would have to add it to 75 screens by hand. Selected through existing markup, a pattern reaches the grey screens the moment they are coloured.
+
+**Proof:** 24 coloured screens at 360 (measured `clientWidth` 360) and 1280, both themes, computed style of every element before and after: 0 differences in 96 dumps; 48 screenshot pairs at threshold 0: 0 differing pixels. The instrument was checked against a control: with one pattern's `@import` removed it reported 1384 differences on 9 screens.
+
+---
+
+## D-25 - The page header gets one rule, and it is the only change of look in stage 09
+
+**Decided:** stage 09, step 1, by the user.
+
+**Decided:** `design/system/patterns/page-header.css` holds one declaration, `.wf-content > header > .wf-lead { margin-left: 0 }`. The page header stands on 17 grey screens but had no rule of its own to move: it was carried by base type alone. Extracting it exposed a defect: `.wf-lead` carries `margin: 0 auto` in `base.css`, so under a left aligned h1 the lead sat as a centred block, 213px right of its own heading on `program-library` and `program-library-empty` at 1280.
+
+**Why it survived two critiques:** stages 07 and 08 measured contrast, overflow at 360 and the computed style against the previous stage. All three compare a screen with itself or with its own earlier state, so a defect present from the start reads as correct. Only the first look at the header as a composition, with the h1 and the lead side by side, put the question.
+
+**Why not leave the pattern without a file:** a pattern that stands on 17 screens and has no rule is not empty, it is undocumented; this rule is the first thing it owns, and stage 10 will add its breakpoints here.
+
+**Proof:** the computed style diff against the state before stage 09 reports exactly this rule and nothing else: `margin-left` 213.25px to 0 on one element of two screens, at 1280 only, in both themes. At 360 the lead fills the column and nothing moves. 46 of 48 screenshot pairs are byte identical; the two that differ are those two screens at 1280. The grey pages are untouched, and the 14 grey page headers that carry a lead will wear the rule when stage 12 colours them.

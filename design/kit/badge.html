@@ -27,6 +27,7 @@
 <p class="kit-p">The top of an outcome screen in the employee flow: check-in done, link expired, already answered, could not send. It is the first thing the eye lands on and it says which of the two kinds of screen this is before a single word is read.</p>
 <h2 class="kit-h2">The rule, and the anti rule</h2>
 <div class="kit-do"><p class="kit-p"><b>Do this.</b> One badge per screen, at the top, above the heading. The screen it stands on has exactly one thing to say.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this, use <a href="state.html">State block</a> instead.</b> Do not put a badge on a screen that continues. A screen with a next step and a state to report is a <a href="state.html">State block</a>, which carries a title, a sentence and an action together.</p></div>
+<div class="kit-gap"><h3 class="kit-h3">Constraints</h3><p class="kit-p"><a href="architecture.html#u6">U6</a>, composition. One Outcome badge per screen.</p><p class="kit-note">Usage rules are written once, in <a href="architecture.html#usage-rules">Architecture, usage rules</a>; this is the extract that names this component.</p></div>
 <h2 class="kit-h2">States</h2>
 <p class="kit-p"><b>No states: this component is not interactive.</b> Not interactive: it reports, it does not respond. The responsive step below 520px is a size change and not a state, and it now lives in badge.css rather than in a :root override that used to resize the Icon slot along with it by accident.</p>
 <h2 class="kit-h2">Technical</h2>
