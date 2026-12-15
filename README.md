@@ -53,6 +53,22 @@ Employee wellbeing SaaS for small businesses with no HR team. Gives the person h
 | Rollout | Not started |
 | Handoff | Not started |
 
+### Where we stopped
+
+*Updated 15 December 2026, after stage 09 closed (commit `c6a6ff6`). This block is the hand-over to the next session; the rules themselves live in `CLAUDE.md`.*
+
+- **Last closed:** stage 09, Design System. The system guide is [design/kit/why.html](design/kit/why.html); the full stage log is `design/kit/docs/critique.md`, section stage 09; the summary is on [design/kit/pixel-proof.html](design/kit/pixel-proof.html#stage-09).
+- **Next:** stage 10, Responsive. In the roadmap it is the third child of the group "Design System", page `design/kit/responsive.html` (registered, not yet built). The group keeps its WIP mark until stage 11 closes.
+- **What stage 10 inherits, by name:**
+  - **Breakpoints are bare numbers.** Fourteen media queries read 520, 640, 700, 720, 760 and 900 directly; naming them as tokens is stage 10's job (`design/kit/docs/backlog.md`, "Deferred by decision").
+  - **The Page header pattern has no css file** since stage 09: its one rule became a root rule in `base.css` (D-26). The first breakpoint it needs creates `design/system/patterns/page-header.css` again, with its `@import` after the components (D-27).
+  - **The marketing page** (Hero, sections, Closing CTA, six screens) was left out as a pattern; stage 10 decides it again if its breakpoints need a home (`design/kit/patterns.html`, candidates).
+  - **Every screen in colour is accepted at 360 and 1280 only, in both themes.** The widths in between were never walked; that is what stage 10 adds.
+- **Left for stage 11, Animation:** motion tokens. There is no duration, no easing and no transition in the system; the one animation is the disclosure chevron.
+- **Left for stage 12, Roll-out:** the other 75 of 99 state pages in colour, and 19 open rows of `design/kit/docs/backlog.md`. Among them the Chip used as a label on nine grey screens (V5), the section headings and lists of 7.0 (V10), the nested Pulse and List inside a card (S6, S7), the 7.0 copy for the voice pass (S11, S13), the second main action on contact (U2), and two pattern candidates on three screens held until colour can prove them (decision card, owner pulse with a metric).
+- **How a change to the system is checked here, so the next stage does not reinvent it:** capture the computed style of every coloured page at 360 and 1280 in both themes before the change and after it; anything that moved and is not named is a defect (D-26). Critique runs as independent sets (Codex read only, a reader with a clean context, the browser, `/impeccable`) merged only after all are in. The capture and comparison scripts used so far lived in a session scratchpad and are not in the repository.
+- **Read first in a new session:** `CLAUDE.md`, then `design/kit/why.html`, then `design/kit/docs/backlog.md`.
+
 ---
 
 ## Concept, the visual language
