@@ -10,12 +10,18 @@
  */
 .wf-grid3 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;   /* one card a row first */
   gap: var(--space-4);
 }
-@media (max-width: 720px) {
+/* Width, stage 10. The pattern adapts once, in its own file, and every screen
+ * that wears it follows, the grey ones included when stage 12 colours them.
+ * Measured on the PLACE, the content column: three cards a row over 42.5rem
+ * (the content column of a 720px screen, where the media query switched), one a
+ * row at or under it. Three is not fitted by auto-fit, which would pass through
+ * two and one orphan. Listed in design/kit/docs/responsive.md. */
+@container (width > 42.5rem) {
   .wf-grid3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 .wf-grid3 .wf-card:nth-child(1) .wf-ico::before {

@@ -5,22 +5,31 @@
  */
 .wf-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: var(--space-6);
+  grid-template-columns: 1fr;   /* one column first; two when the place allows, below */
+  gap: var(--space-4);
   align-items: start;
   margin-top: var(--space-5);
 }
 /* what follows the grid stands one grid gap below it, so the page keeps the rhythm
    of its own columns (stage 09 step 5, backlog S3) */
 .wf-grid + * {
-  margin-top: var(--space-6);
+  margin-top: var(--space-4);
 }
-@media (max-width: 720px) {
+/* Width, stage 10. The grid measures its PLACE: the content column, declared as
+ * a container in base.css. Threshold 42.5rem (680px of place): under it the rail
+ * would be narrower than about 250px, (680 - 28) / 2.6, and a card in it wraps
+ * its number and its sentence; so the grid is one column there, the main column
+ * first. 42.5rem is the content column of a 720px screen (720 - 2 x 20px), so on
+ * a screen without a scrollbar it switches where the media query at 720px did,
+ * and in step with the shell. Written mobile first: the base is one column, and
+ * the query adds the second. Was @media (max-width: 720px) until stage 10.
+ * Listed in design/kit/docs/responsive.md, Container thresholds. */
+@container (width > 42.5rem) {
   .wf-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
+    grid-template-columns: 1.6fr 1fr;
+    gap: var(--space-6);
   }
   .wf-grid + * {
-    margin-top: var(--space-4);
+    margin-top: var(--space-6);
   }
 }

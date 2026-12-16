@@ -27,6 +27,7 @@ window.KIT_NAV = {
       { f: 'color.html',        s: 'Colour' },
       { f: 'typography.html',   s: 'Typography' },
       { f: 'geometry.html',     s: 'Geometry' },
+      { f: 'responsive.html',   s: 'Responsive' },
       { f: 'icons.html',        s: 'Icons' },
     ] },
     { label: 'Atoms', items: [

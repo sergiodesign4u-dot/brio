@@ -9,7 +9,7 @@
   margin-top: var(--space-5);
 }
 .wf-pubfoot-inner {
-  max-width: var(--size-content);
+  max-width: var(--container-page);
   margin: 0 auto;
   padding: var(--space-7) var(--space-5);
 }
@@ -22,13 +22,20 @@
 }
 .wf-foot-cols {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-5);
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6) var(--space-4);
 }
-@media (max-width: 720px) {
+/* Width, stage 10. The public footer is part of the page frame: it runs full
+ * bleed under every public page and its width is the screen's, so it answers the
+ * SHELL query, the literal value of --bp-shell-wide, like the app bar above it.
+ * Four columns need 4 x about 140px plus gaps; under 45rem they are two by two.
+ * auto-fit was tried on paper and rejected: with four columns it passes through
+ * three and one, an orphan column on a row of its own. Was @media (max-width:
+ * 720px), desktop first; now mobile first on the registry number. */
+@media (min-width: 45rem) {
   .wf-foot-cols {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-6) var(--space-4);
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
   }
 }
 .wf-foot-col h3 {

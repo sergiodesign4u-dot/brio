@@ -38,9 +38,17 @@ main {
   flex: 1 0 auto;
 }
 .wf-content {
-  max-width: var(--size-content);
+  max-width: var(--container-page);
   margin: 0 auto;
-  padding: var(--space-6) var(--space-5) var(--space-7);
+  padding: var(--space-page-top) var(--space-page-x) var(--space-page-bottom);
+  /* Stage 10: the content column is the PLACE its components measure. The
+     container-type is declared here, by the placer, never by a component: a
+     component does not know where it stands. width: 100% comes with it, because
+     inline-size containment drops the intrinsic width to zero, and in the
+     .wf-screen flex column the column was sized to fit its content; it now
+     always takes the width it is given, up to --container-page. */
+  width: 100%;
+  container-type: inline-size;
 }
 .wf-screen h1 {
   font-family: var(--font-display);
@@ -68,6 +76,7 @@ main {
   font-size: var(--text-13);
   color: var(--text-secondary);
   line-height: var(--leading-lead);
+  max-width: var(--container-text);   /* stage 10: small text is running text too */
 }
 .wf-content a:not(.wf-btn) {
   color: var(--text-primary);
@@ -80,11 +89,6 @@ a:focus-visible {
 .wf-content a:not(.wf-btn):hover {
   text-decoration-thickness: var(--underline-thickness);
 }
-@media (max-width: 520px) {
-  .wf-content {
-    padding: var(--space-4) var(--space-4) var(--space-6);
-  }
-}
 .wf-narrow {
   max-width: var(--size-narrow);
   margin: 0 auto;
@@ -92,7 +96,7 @@ a:focus-visible {
 .wf-lead {
   color: var(--text-secondary);
   font-size: var(--text-15);
-  max-width: 60ch;
+  max-width: var(--container-text);
   margin: 0 0 var(--space-5);
 }
 .wf-narrow fieldset {
@@ -116,4 +120,5 @@ a:focus-visible {
 .wf-body {
   font-size: var(--text-15);
   color: var(--text-secondary);
+  max-width: var(--container-text);   /* stage 10: running text keeps its measure on a wide screen */
 }

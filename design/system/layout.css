@@ -5,12 +5,16 @@
  */
 .wf-grid4 {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);   /* two by two first, never three and one */
   gap: var(--space-3);
 }
-@media (max-width: 720px) {
+/* Width, stage 10: measured on the PLACE, the content column declared in
+ * base.css, with the content grid's threshold: over 42.5rem, the content column
+ * of a 720px screen, where the media query switched until stage 10. Mobile first.
+ * Listed in design/kit/docs/responsive.md, Container thresholds. */
+@container (width > 42.5rem) {
   .wf-grid4 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 .wf-tags {
@@ -26,17 +30,21 @@
 }
 .pg-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--size-progcard), 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(var(--grid-col-min), 1fr));
+  gap: var(--grid-gap);
 }
 .wf-contact {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: 1fr;   /* the form first, the aside under it */
   gap: var(--space-6);
   align-items: start;
 }
-@media (max-width: 720px) {
+/* Width, stage 10: measured on the PLACE, the content column declared in
+ * base.css, with the content grid's threshold: over 42.5rem, the content column
+ * of a 720px screen, where the media query switched until stage 10. Mobile first.
+ * Listed in design/kit/docs/responsive.md, Container thresholds. */
+@container (width > 42.5rem) {
   .wf-contact {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1.4fr 1fr;
   }
 }

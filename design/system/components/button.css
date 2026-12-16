@@ -49,7 +49,7 @@ a.wf-btn:hover, button.wf-btn:hover {
 .wf-btn.block + .wf-micro {
   display: block;
   text-align: center;
-  margin: var(--space-4) 0;
+  margin: var(--space-4) auto;   /* stage 10: the micro keeps a measure, so the centred box is centred too */
 }
 .wf-btn.compact {
   padding: var(--space-2) var(--space-4);

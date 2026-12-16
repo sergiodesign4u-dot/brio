@@ -16,4 +16,5 @@ form + .wf-micro {
   display: block;
   text-align: center;
   margin-top: var(--space-5);
+  margin-inline: auto;   /* stage 10: the micro keeps a measure, so the centred box is centred too */
 }

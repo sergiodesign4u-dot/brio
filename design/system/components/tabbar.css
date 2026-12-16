@@ -4,7 +4,11 @@
  * Stands on 49 of the 99 screens in the product, 11 of them in colour: dashboard-alert, dashboard-empty, dashboard-error, dashboard-loading, dashboard-noprogram, dashboard-open and 5 more
  */
 .wf-tabbar {
-  display: none;
+  display: flex;   /* the narrow shell: the four tabs under the thumb */
+  position: sticky;
+  bottom: 0;
+  background: var(--bg-surface);
+  border-top: var(--line-1) solid var(--line-hairline);
 }
 .wf-tabbar a {
   flex: 1;
@@ -19,12 +23,15 @@
   color: var(--text-primary);
   font-weight: var(--weight-strong);
 }
-@media (max-width: 720px) {
+/* THE SHELL, stage 10. Form A, chosen by the user from the navigation model of
+   stage 03a: four job tabs plus Settings, no persistent second level, no screen
+   taking side space. One carrier of top-level navigation at any width: below
+   --bp-shell-wide this bottom tab bar, from it the tabs in the app bar. The query is
+   mobile first and carries the registry value as a literal, because @media cannot
+   read var(): 45rem = --bp-shell-wide. The shell is the only place where @media
+   is legal: it measures the viewport because it is the viewport. */
+@media (min-width: 45rem) {
   .wf-tabbar {
-    display: flex;
-    position: sticky;
-    bottom: 0;
-    background: var(--bg-surface);
-    border-top: var(--line-1) solid var(--line-hairline);
+    display: none;   /* removed from the accessibility tree too, not only from the eye */
   }
 }

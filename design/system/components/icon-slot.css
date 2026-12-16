@@ -48,10 +48,6 @@
   mask-image: var(--icon-team);
 }
 
-/* The same step as the badge, and now written where it can be seen. */
-@media (max-width: 520px) {
-  .wf-ico {
-    width: var(--size-badge-box-sm);
-    height: var(--size-badge-box-sm);
-  }
-}
+/* Width, stage 10. The same ramp as the outcome badge, read from one token:
+ * --size-badge-box goes from 44px at 360 to 56px at 520 by itself, so the slot
+ * carries no query. .wf-ico.sm stays on --size-control-h at every width. */

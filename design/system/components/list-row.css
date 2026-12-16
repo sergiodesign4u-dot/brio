@@ -5,6 +5,7 @@
  */
 .wf-list-row {
   display: flex;
+  flex-wrap: wrap;   /* stage 10: what does not fit beside the name goes under it */
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
@@ -17,8 +18,18 @@
 .wf-list-row .who {
   font-size: var(--text-15);
   color: var(--text-primary);
+  /* Stage 10. The name had no floor: with flex: 1 and min-width: 0, a long helper
+     line beside it (6.0 Team, "14 more team members") squeezed it to 2px and
+     painted it over the status pill, at 360 as well. Now the name keeps at least
+     8rem, about fourteen characters, and when name, status and action cannot all
+     keep their width on one line, the last of them wraps under the name
+     (flex-wrap above). Every row that fitted before, a name with a status and a
+     link at 360 or a question with Read, renders exactly as before. break-word,
+     not anywhere, for one word longer than the whole row: it breaks only when it
+     would overflow. */
   flex: 1;
-  min-width: 0;
+  min-width: min(8rem, 100%);
+  overflow-wrap: break-word;
 }
 .wf-list-row .who small {
   display: block;

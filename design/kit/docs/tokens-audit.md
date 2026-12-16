@@ -379,3 +379,82 @@ The rest state of a control fails and its hover state passes. That is the shape 
 **Where the two disagreed.** One class, ten rows: the literals of section A.4. Codex reported them as values bypassing a variable; nine are withdrawn at verification, because the file names them as deliberate literals and because a spacing token and a line width are two different roles that share a number. The disagreement is not put to a vote and it is not deleted: the row that survives it is the real one, which is that no primitive for a line width exists yet, and step 3 creates one.
 
 **Where the two agreed exactly.** 83 variables, 0 orphans, 53 origins beside the declaration, and one single value from nowhere, `--size-logo-h`. Two instruments reaching the same four numbers from different directions is the strongest line in this file.
+
+---
+
+## Stage 10, step 2: values that changed for width
+
+*One rule for the whole pipeline: a value never changes silently. Every row is variable, was, now, and why. The measured result is beside it: a computed-style capture of the 25 coloured pages at 360 and 1280 in both themes, before and after.*
+
+### Unit moves, same pixels at the default root
+
+| Variable | Was | Now | Why |
+|---|---|---|---|
+| `--space-1` … `--space-7` | 4, 8, 12, 16, 20, 28, 40px | 0.25, 0.5, 0.75, 1, 1.25, 1.75, 2.5rem | The rhythm follows the reader's font size. The four derived steps (`--space-hair`, `--space-icon-*`) stay px: each is a px icon plus a gutter |
+| `--text-11` … `--text-26` | 11, 12, 13, 14, 15, 16, 20, 22, 24, 26px | 0.6875 … 1.625rem | Same reason. Stays a fixed step: body readability on a wide screen is carried by the measure, not by a bigger letter |
+| `--size-dialog` | 440px | 27.5rem | A container, and containers are rem |
+| `--size-narrow` | 480px | 30rem | Same |
+| `--size-auth` | 960px | 60rem | Same |
+
+### Renames, value unchanged
+
+| Was | Now | Readers switched | Why |
+|---|---|---|---|
+| `--size-content: 1140px` | `--container-page: 71.25rem` | `base.css` `.wf-content`, `appbar.css`, `app-footer.css`, `public-footer.css` | The page column is a container, named as one, so stage 12 finds it by its job |
+| `--size-progcard: 240px` | `--grid-col-min: 15rem` | `layout.css` `.pg-grid` | The program card set the number; every card grid now shares it |
+
+### New tokens
+
+| Variable | Value | First reader | Why |
+|---|---|---|---|
+| `--bp-shell-wide` | 45rem | the registry comment; the literal `45rem` in the shell queries from step 3 | The one breakpoint. Replaces 640, 720 and 760; reason in `responsive.md` |
+| `--container-text` | 60ch | `base.css` `.wf-lead` (was the literal 60ch), `.wf-body` (new) | The measure of running text |
+| `--grid-gap` | `var(--space-4)` | `layout.css` `.pg-grid` (was `var(--space-4)`) | The gap of a card grid, one name for every grid from step 4 |
+
+### Fluid display steps, the deliberate change of value
+
+| Variable | Was | Now | At 360 | Reaches the ceiling at |
+|---|---|---|---|---|
+| `--text-display` | `clamp(26px, 3.4vw, 34px)` | `clamp(1.625rem, 1.34375rem + 1.25vw, 2.125rem)` | 26px, unchanged | 1000px, unchanged |
+| `--text-read` | `clamp(30px, 4vw, 40px)` | `clamp(1.875rem, 1.5234rem + 1.5625vw, 2.5rem)` | 30px | 1000px |
+| `--text-hero` | `clamp(30px, 5vw, 46px)` | `clamp(1.875rem, 1.2321rem + 2.8571vw, 2.875rem)` | 30px | 920px |
+| `--text-section` | `clamp(20px, 2.4vw, 26px)` | `clamp(1.25rem, 1.0625rem + 0.8333vw, 1.625rem)` | 20px | 1080px |
+| `--text-quote` | `clamp(18px, 2vw, 22px)` | `clamp(1.125rem, 1.0033rem + 0.5405vw, 1.375rem)` | 18px | 1100px |
+| `--text-code` | `clamp(56px, 12vw, 96px)` | `clamp(3.5rem, 1.4545rem + 9.0909vw, 6rem)` | 56px | 800px |
+
+**Why the value changes.** The old middle term was a bare vw. It ignored the reader's font size, so text did not grow with zoom (WCAG 1.4.4), and it sat on the floor until 600 to 900px and then climbed steeply. The new middle term carries a rem intercept and the ramp starts exactly at 360, so the floor and the ceiling are the stage 08 values and only the widths between them move, smoothly. The intercepts are rounded down, so at 360 the middle term never exceeds the floor.
+
+### What the capture measured
+
+- **360, both themes, 25 pages: 0 differences of geometry.** The one changed property is the computed `max-width` of `.wf-body` on `contact` and `index` (none to 60ch), which constrains nothing at that width.
+- **1280, both themes: one explained change.** `.wf-body` on `contact` and `index` now stops at 60ch (568px) instead of running 1005px; the sentence wraps to a second line and everything below it moves down 23 to 46px. Audit rows 0.0 and 1.3. The display steps show no difference at 1280, because every ramp has reached its stage 08 ceiling by 1100px.
+- **Between 360 and 1100** the six display steps now differ from stage 08 by design. The width sweep of step 6 walks them.
+
+## Stage 10, step 4, round 1 (atoms): two jumps became one ramp
+
+The outcome badge and the icon slot each carried a copy of the same 520px jump, over a second size token and two type steps that nothing else read. The jump became one fluid token, and the copies went with it.
+
+| Variable | Was | Now | Readers | Why |
+|---|---|---|---|---|
+| `--size-badge-box` | `56px`, with `--size-badge-box-sm: 44px` under `@media (max-width: 520px)` in two files | `clamp(2.75rem, 1.0625rem + 7.5vw, 3.5rem)`: 44px at 360, 56px from 520 | `badge.css`, `icon-slot.css` | One ramp in one place instead of one jump in two |
+| `--size-badge-box-sm` | `44px` | removed | none left | The floor of the ramp now |
+| `--text-22`, `--text-26` | `1.375rem`, `1.625rem`, switched under 520px | removed | none left | Their only reader was the badge glyph |
+| `--text-badge` | new | `clamp(1.375rem, 0.8125rem + 2.5vw, 1.625rem)`: 22px at 360, 26px from 520 | `badge.css` | The glyph ramps with its box |
+
+**Removed as dead, not moved.** `badge.css` had a second query under 520px setting `margin-bottom: var(--space-3)`. It stood above the base rule, which wins on source order, so it never applied: the badge kept `--space-5` at every width (capture: 20px at 360 and at 1280).
+
+**What the capture measured.** 360 and 1280, both themes, 25 pages: 0 differing values against the step 3 capture. Between 360 and 520 the box and glyph now grow by steps of about 3px per 40px instead of standing still and jumping at 520 (44 / 50 / 56px at 360 / 440 / 520, measured on the check-in done screen and 0.0 Home).
+
+## Stage 10, step 4, round 4 (layout): the page inset ramps
+
+The content column, `.wf-content`, carried the last viewport jump outside the shell: 28 / 20 / 40px (top, sides, bottom), and 16 / 16 / 28px under `@media (max-width: 520px)` in `base.css`. The jump became three fluid primitives over the same band, so both ends are the old values and only the band between them moved.
+
+| Variable | Was | Now | Readers | Why |
+|---|---|---|---|---|
+| `--space-page-top` | new; the rule read `--space-6`, and `--space-4` under 520px | `clamp(1rem, -0.6875rem + 7.5vw, 1.75rem)`: 16px at 360, 28px from 520 | `base.css` `.wf-content` | One ramp instead of a jump; geometry, so a primitive, no theme pair |
+| `--space-page-x` | new; `--space-5`, and `--space-4` under 520px | `clamp(1rem, 0.4375rem + 2.5vw, 1.25rem)`: 16px at 360, 20px from 520 | same | same |
+| `--space-page-bottom` | new; `--space-7`, and `--space-6` under 520px | `clamp(1.75rem, 0.0625rem + 7.5vw, 2.5rem)`: 28px at 360, 40px from 520 | same | same |
+
+The scale steps `--space-4` to `--space-7` keep their values and their other readers; nothing else read the jump.
+
+**What the capture measured.** 360 and 1280, both themes, 25 pages: 0 differing values against round 3. Measured on 4.0 Dashboard: 16 / 16 / 28 at 360, 22 / 18 / 34 at 440, 28 / 20 / 40 at 520 and above. The alert banner and the outcome head measure 30rem of this column, which is now exactly the content column of a 520px screen (520 - 2 x 20).

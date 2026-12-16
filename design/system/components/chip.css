@@ -24,4 +24,19 @@ button.wf-tag {
   cursor: pointer;
   font-family: inherit;
   background: var(--bg-control);
+  position: relative;
+}
+/* Stage 10, critique C14: a pressable chip is 23px tall, under the 24px of WCAG
+ * 2.5.8 and far under --size-touch. The hit area grows to --size-touch without
+ * changing the look: a transparent layer centred on the chip, as tall as a touch
+ * target and as wide as the chip. Only the pressable chip gets it; a chip used as
+ * a label (backlog V5) is not a target. */
+button.wf-tag::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-touch);
+  transform: translateY(-50%);
 }

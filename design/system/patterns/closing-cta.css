@@ -13,3 +13,11 @@
   text-align: center;
   padding: var(--space-2) 0;
 }
+/* Width, stage 10. The sentence under the heading is .wf-body, which keeps its
+ * --container-text measure on a wide screen (base.css). A measured block in a
+ * centred section has to be centred as a block too, or on a wide screen its text
+ * centres inside a 60ch box that sits on the left: caught on 0.0 Home and 1.3
+ * Contact at 1280, sentence 219px off the axis of its heading and button. */
+.wf-cta-final .wf-body {
+  margin-inline: auto;
+}

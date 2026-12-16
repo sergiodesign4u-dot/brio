@@ -182,3 +182,40 @@
 .kit-steps li { margin-bottom: var(--space-2); }
 .kp-sec { display: block; font-size: var(--text-12); color: var(--text-secondary); text-decoration: none; padding: var(--space-hair) 0 var(--space-hair) var(--space-5); }
 .kp-sec:hover { color: var(--text-hover); }
+
+/* ---- responsive.html, the live examples of stage 10. Stand chrome: the demo shell
+   below is a drawing of the product shell, not the shell itself, so its one query
+   lives here. The number is the registry value --bp-shell-wide, as a literal,
+   because @media cannot read var(). ---- */
+.rs-drag { resize: horizontal; overflow: auto; width: 100%; min-width: 15rem; max-width: 100%; border: var(--line-1) dashed var(--line-control); border-radius: var(--radius-md); padding: var(--space-3); background: var(--bg-surface); }
+.rs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--grid-col-min), 1fr)); gap: var(--grid-gap); }
+.rs-grid .wf-card { margin: 0; }
+.rs-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-4); }
+.rs-pair p { font-size: var(--text-15); color: var(--text-secondary); }
+.rs-pair p.rs-measured { max-width: var(--container-text); }
+.rs-out { font-size: var(--text-12); color: var(--text-secondary); margin-top: var(--space-2); font-variant-numeric: tabular-nums; }
+.rs-shell { border: var(--line-1) solid var(--line-hairline); border-radius: var(--radius-md); overflow: hidden; background: var(--bg-page); }
+.rs-shell-top, .rs-shell-bottom { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--bg-surface); font-size: var(--text-13); }
+.rs-shell-top { border-bottom: var(--line-1) solid var(--line-hairline); }
+.rs-shell-top b { font-family: var(--font-display); font-size: var(--text-15); }
+.rs-shell-top .rs-sp { flex: 1; }
+.rs-shell-bottom { border-top: var(--line-1) solid var(--line-hairline); justify-content: space-around; }
+.rs-shell-body { padding: var(--space-5) var(--space-4); font-size: var(--text-13); color: var(--text-secondary); min-height: 4rem; }
+.rs-shell .rs-on { color: var(--text-primary); font-weight: var(--weight-strong); }
+.rs-shell-tabs { display: none; gap: var(--space-4); }
+@media (min-width: 45rem) {
+  .rs-shell-tabs { display: flex; }
+  .rs-shell-bottom { display: none; }
+}
+/* stage 10 step 3: two live windows onto a real screen, each its own viewport */
+.rs-frames { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-start; }
+.rs-frame { margin: 0; flex: none; }
+.rs-frame iframe { display: block; border: var(--line-1) solid var(--line-hairline); border-radius: var(--radius-md); background: var(--bg-page); }
+.rs-frame-narrow iframe { width: 375px; height: 640px; }
+.rs-frame-wide > div { width: 461px; height: 288px; overflow: hidden; }
+.rs-frame-wide iframe { width: 1024px; height: 640px; transform: scale(.45); transform-origin: 0 0; }
+.rs-frame figcaption { margin-top: var(--space-2); font-size: var(--text-13); color: var(--text-secondary); }
+/* stage 10 step 4: a stand scene that is a PLACE, so a component's @container
+   answers inside the kit the way it answers inside .wf-content on a screen */
+.kit-cq { container-type: inline-size; }
+.kit-cq-narrow { max-width: 22rem; }

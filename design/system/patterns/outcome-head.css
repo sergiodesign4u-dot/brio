@@ -10,7 +10,11 @@
  * components already are, read from primitives. It selects existing markup and
  * adds no class, so the grey screens wear it unchanged when stage 12 colours them.
  */
-@media (max-width: 520px) {
+/* Width, stage 10. In a place of 30rem or less, the content column of a 520px
+ * screen, the lead tightens to --space-3 so the action stays above the fold of a
+ * phone; the same threshold as the Alert banner, measured on the content column
+ * declared in base.css. Was @media (max-width: 520px). */
+@container (max-width: 30rem) {
   .wf-narrow:has(> .wf-badge) > .wf-lead {
     margin-bottom: var(--space-3);
   }

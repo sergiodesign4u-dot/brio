@@ -39,22 +39,25 @@
 .wf-alert .sp {
   margin-left: auto;
 }
-@media (max-width: 520px) {
+/* Width, stage 10. The banner measures its PLACE, not the screen: one
+ * container query where there were four media queries at 520px. Threshold 30rem
+ * (480px of container): at or under it the sentence takes a line of its own and
+ * the action drops under it at full width, because beside the tag and the
+ * sentence it would be squeezed to a few words a line. 30rem is the width of the
+ * content column on a 520px screen, so on a phone nothing moves; inside a
+ * narrower place on a wide screen the banner now stacks too, which a media query
+ * could not know. The container is declared by its placer, .wf-content in
+ * base.css. Listed in design/kit/docs/responsive.md, Container thresholds. */
+@container (max-width: 30rem) {
   .wf-alert {
     align-items: flex-start;
   }
-}
-@media (max-width: 520px) {
   .wf-alert .sp {
     display: none;
   }
-}
-@media (max-width: 520px) {
   .wf-alert > span:not(.tag):not(.sp) {
     flex: 1 1 100%;
   }
-}
-@media (max-width: 520px) {
   .wf-alert .wf-btn {
     flex: 1 1 100%;
     justify-content: center;

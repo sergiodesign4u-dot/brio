@@ -5,14 +5,14 @@
  */
 .wf-auth-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--space-7);
   align-items: center;
   max-width: var(--size-auth);
   margin: 0 auto;
 }
 .wf-auth-brand {
-  display: flex;
+  display: none;   /* the narrow auth shell is one fast column, the form alone */
   flex-direction: column;
   gap: var(--space-4);
 }
@@ -42,13 +42,18 @@
   -webkit-mask-image: var(--icon-shield);
   mask-image: var(--icon-shield);
 }
-@media (max-width: 760px) {
+/* THE AUTH SHELL, stage 10. Split auth is the wide form of the auth shell, so its
+   query is a shell query and reads the one registry value, 45rem = --bp-shell-wide.
+   This is where that number comes from: the form column is
+   (width - 2 x 20px padding - 40px gap) / 2, and below 45rem it would drop under
+   20rem, the width the same form has on a 360px phone. It switched at 760px until
+   stage 10; between 720 and 760 the proof panel now shows, named in
+   design/kit/docs/responsive.md. */
+@media (min-width: 45rem) {
   .wf-auth-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
-}
-@media (max-width: 760px) {
   .wf-auth-brand {
-    display: none;
+    display: flex;
   }
 }

@@ -32,13 +32,13 @@ colors:
 typography:
   display:
     fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "clamp(26px, 3.4vw, 34px)"
+    fontSize: "clamp(1.625rem, 1.34375rem + 1.25vw, 2.125rem)"
     fontWeight: 700
     lineHeight: 1.12
     letterSpacing: "-0.02em"
   read:
     fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "clamp(30px, 4vw, 40px)"
+    fontSize: "clamp(1.875rem, 1.5234rem + 1.5625vw, 2.5rem)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.03em"
@@ -87,6 +87,9 @@ spacing:
   s5: "20px"
   s6: "28px"
   s7: "40px"
+  page-top: "clamp(16px to 28px over 360 to 520)"
+  page-x: "clamp(16px to 20px over 360 to 520)"
+  page-bottom: "clamp(28px to 40px over 360 to 520)"
 components:
   button-primary:
     backgroundColor: "{colors.blue-600}"
@@ -129,7 +132,7 @@ components:
     backgroundColor: "{colors.blue-300}"
     textColor: "{colors.ink-900}"
     rounded: "{rounded.full}"
-    size: "56px"
+    size: "clamp(2.75rem, 1.0625rem + 7.5vw, 3.5rem)"
   tag-alert:
     backgroundColor: "{colors.white}"
     textColor: "{colors.red-700}"
@@ -252,15 +255,16 @@ Two real families, chosen at stage 06 against the character of plate A and appro
 | `--text-15` | 15px | running UI text, a button label, a card heading | technical decision |
 | `--text-16` | 16px | body text on a marketing page | technical decision |
 | `--text-20` | 20px | a state block title, the wordmark, a program card title | pixel of plate A, identity zone, for the wordmark |
-| `--text-22` | 22px | the badge glyph under 520px | technical decision |
 | `--text-24` | 24px | participation, the one number on a card | attribute A4 |
-| `--text-26` | 26px | the glyph inside an outcome badge | technical decision |
 | `--text-display` | clamp 26 to 34 | the page h1 | attribute A3, restraint: the heading states, it does not shout |
 | `--text-read` | clamp 30 to 40 | the pulse read, the word that answers the question | attribute A4, the read is the thing being read |
 | `--text-hero` | clamp 30 to 46 | the marketing display step, never inside the product | technical decision |
 | `--text-section` | clamp 20 to 26 | a marketing section heading | technical decision |
 | `--text-quote` | clamp 18 to 22 | the one testimonial | technical decision |
+| `--text-badge` | clamp 22 to 26, 360 to 520 | the glyph inside an outcome badge (replaced the fixed 22 and 26 at stage 10) | technical decision |
 | `--text-code` | clamp 56 to 96 | the error code on 404 and 500 | carried from the wireframe at stage 08 |
+
+*Stage 10: every step is rem (the pixels above are at the default 16px root), and the six clamp steps ramp linearly from 360px with a rem term in the middle, so they grow with zoom (WCAG 1.4.4) and a 360px screen does not move. Floors and ceilings unchanged; each value is a row in `design/kit/docs/tokens-audit.md`.*
 
 **Weight and rhythm are tokens too.** `--weight-regular` 400, `--weight-medium` 500, `--weight-strong` 600, `--weight-bold` 700, and five leading steps: `--leading-tight` 1, `--leading-heading` 1.12, `--leading-quote` 1.45, `--leading-lead` 1.5, `--leading-body` 1.55. The link carries `--underline-offset` 3px and `--underline-thickness` 2px.
 
@@ -268,12 +272,24 @@ Two real families, chosen at stage 06 against the character of plate A and appro
 
 ## Layout
 
-- **Content column** `--size-content: 1140px`, centred, with the app bar and the footer rules running full bleed so the page reads as one surface rather than a stack of boxes. Origin: technical decision.
-- **Focused column** `--size-narrow: 480px` for the employee check-in: one question, one action, under thirty seconds. Origin: layout direction 01, kept for the check-in when direction 02 was chosen for the operator (D-15).
-- **The operator layout is two columns**, `1.6fr` main and `1fr` rail, collapsing to one column at 720px. Origin: layout direction 02, the working desk (D-15). The pulse, the participation, the privacy line and the next program are on one screen without scrolling.
-- **Spacing is a 4px scale**, `--space-1` to `--space-7` (4, 8, 12, 16, 20, 28, 40). Origin: attribute A3, restraint carried by rhythm rather than by decoration. Three named insets are derived from the icon size rather than from the scale: `--space-icon-inset` 42, `--space-icon-inset-sm` 26, `--space-icon-stack` 34.
+- **Content column** `--container-page: 71.25rem` (1140px; named `--size-content` until stage 10), centred, with the app bar and the footer rules running full bleed so the page reads as one surface rather than a stack of boxes. Origin: technical decision.
+- **Focused column** `--size-narrow: 30rem` (480px) for the employee check-in: one question, one action, under thirty seconds. Origin: layout direction 01, kept for the check-in when direction 02 was chosen for the operator (D-15).
+- **The operator layout is two columns**, `1.6fr` main and `1fr` rail, one column first and both side by side in a place over 42.5rem, a container query on the content column since stage 10 (42.5rem is the content column of a 720px screen; the width story is in `design/kit/docs/responsive.md`). Origin: layout direction 02, the working desk (D-15). The pulse, the participation, the privacy line and the next program are on one screen without scrolling.
+- **Spacing is a 4px scale**, `--space-1` to `--space-7` (4, 8, 12, 16, 20, 28, 40 pixels at the default root; rem since stage 10, so the rhythm follows the reader's font size). Origin: attribute A3, restraint carried by rhythm rather than by decoration. Three named insets are derived from the icon size rather than from the scale: `--space-icon-inset` 42, `--space-icon-inset-sm` 26, `--space-icon-stack` 34. The page inset ramps instead of jumping: `--space-page-top` 16 to 28, `--space-page-x` 16 to 20, `--space-page-bottom` 28 to 40, over 360 to 520 (stage 10).
 - **Touch targets** are at least `--size-touch: 44px`. Origin: technical decision, WCAG 2.5.5, found by audit at stage 06 step 8 when controls stood at 41.
 - **Mobile chrome:** the shared roadmap is a fixed 52px bar under 900px and a 220px left rail above it. That is portfolio chrome, not product chrome.
+
+## Responsive
+
+*Stage 10. One layout that breathes, not a phone, a tablet and a desktop version. The full reasoning, the census, the audit of every screen and the critique: `design/kit/docs/responsive.md`, shown on `design/kit/responsive.html`.*
+
+- **Three ways, in this order.** Fluid first (`clamp()` in rem, `%`, `auto-fill`, `flex-wrap`), then the container and the measure (`max-width`, `ch`, `@container`), and a breakpoint only where neither can do it, with the reason written down. Origin: technical decision, the ladder of stage 10.
+- **One breakpoint, named by what changes.** `--bp-shell-wide: 45rem` (720px at the default root): the shell changes form there and nowhere else. The app tabs leave the bottom bar for the app bar, the public header shows its links, the sign up form gets its proof panel, the public footer stands in one row of four. Why here: below 45rem the auth form column falls under 20rem, the width the same form has on a phone. In rem, so it moves with the reader's own font size (at 200% text the shell stays narrow until 1440px). Origin: audit rows 2.0 and 2.1 plus every operator node, `responsive.md` Registry of breakpoints. Rejected: 768 and 1024 (devices, not content), 520 and 760 (a size and a place question, and a second shell).
+- **The shell is form A.** The four operator tabs move into the app bar; there is no rail, because the navigation model of `ia/docs/sitemap.md` has four top-level items and no permanent second level. One navigation carrier at every width, checked by computed style and by Tab. Origin: stage 10 step 3, the user's choice.
+- **Components answer to their place, not the screen.** The content column `.wf-content` declares `container-type`; seven rules measure it, on three thresholds, each the content column of a screen width the product already switched at: 30rem (Alert banner, Outcome head), 42.5rem (Content grid, `.wf-grid4`, `.wf-contact`, Feature section) and 45rem (Hero). Origin: stage 10 step 4, `responsive.md` Container thresholds.
+- **Measure.** Running text stops at `--container-text: 60ch` (the hero lead 62ch, the state sentence 46ch, the pulse sentence 44ch); the page column at `--container-page: 71.25rem`. A measured block in a centred place is centred as a block too. Origin: technical decision, two defects of stage 10 (the closing band, the micro after a block button).
+- **Type and inset ramp, never switch.** The six display steps are `clamp()` with a rem term, equal to the stage 08 scale at 360. The outcome badge (44 to 56px) and the page inset (16 to 28 / 20 / 40px) ramp over 360 to 520. No font size inside a query. Origin: WCAG 1.4.4, `tokens-audit.md`.
+- **The screen holds no width.** No `@media` in a screen file, ever: adaptation lives in a token, a component, a pattern or the shell (`architecture.md` Contribution to the system, `design/system/CLAUDE.md` rule 7). Origin: the inline style of stage 04, which this rule prevents from happening again at stage 12.
 
 ## Elevation & Depth
 
@@ -307,9 +323,9 @@ Each entry is what the code actually does today on `design/dashboard.html`, its 
 - **Card.** White, 16px radius, one hairline, 20px padding, no shadow. Origin: attribute A1 and A3.
 - **Pulse card.** The aha of the product: the read at `--size-read`, the plain-language interpretation under it, a hairline, then the suggested next step. A number never appears without its interpretation and never as a lone metric tile. Origin: attribute A4, voice P1 and P4.
 - **Privacy strip.** Paper inside a white card, 8px radius, a shield drawn from a CSS mask in the action colour, text at `--size-ui`. It carries the mechanism sentence and it repeats on almost every screen. Origin: attribute A2, voice P2.
-- **Alert banner.** White, hairline, the warning icon and the tag in `--color-alert`, the sentence in ink. It wraps under 520px rather than pushing the page sideways. Origin: voice P3, a dip is stated and never dramatised.
+- **Alert banner.** White, hairline, the warning icon and the tag in `--color-alert`, the sentence in ink. It wraps in a place of 30rem or less (a container query since stage 10) rather than pushing the page sideways. Origin: voice P3, a dip is stated and never dramatised.
 - **State block.** A centred title, a muted sentence under it, and the action. The error variant carries the warning icon above the title, selected through the `aria-label` the wireframe already had. Origin: attribute A1.
-- **Outcome badge.** 56px circle in the soft accent with an ink glyph, 44px on mobile. There is no green here. Origin: voice P3, decision D-16.
+- **Outcome badge.** A circle in the soft accent with an ink glyph, 44px at 360 growing to 56px at 520 (one fluid token since stage 10). There is no green here. Origin: voice P3, decision D-16.
 - **Form field.** Label at `--size-label` in ink, input with an 8px radius and a `--color-line-strong` border, hint in muted under it. The focus ring is the action colour. The radio option is a full-width row; the chosen one takes the action colour on its border. Origin: attribute A1 and the wireframe structure.
 - **Trend spark.** Five bars, `--size-bar` wide, soft accent with the last two in the action colour, 56px tall. It shows the shape of five cycles and no axis, because the interpretation is written beside it in words. Origin: attribute A4.
 - **Claims list and the proof disclosure.** The five mechanism claims as rows in one card, and a `details` block that opens the actual owner view. It carries a chevron in the action colour, because proof that nobody opens is a promise again. Origin: attribute A2.

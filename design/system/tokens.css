@@ -76,14 +76,25 @@
   --dslate-a55: rgba(160, 167, 184, .55); /* derived from --slate-400, control boundary, dark */
   --black-a60:  rgba(0, 0, 0, .60);       /* the dialog ground on dark */
 
-  /* ---- space: 4px step, attribute A3, restraint carried by rhythm ---- */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 28px;
-  --space-7: 40px;
+  /* ---- space: 4px step, attribute A3, restraint carried by rhythm.
+         In rem since stage 10: the same pixels at the default 16px root, and a
+         rhythm that grows with the reader's own font size instead of staying
+         cramped around enlarged text. The four derived steps below stay in px,
+         because each is an icon size plus a gutter and the icons are px. ---- */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.75rem;   /* 28px */
+  --space-7: 2.5rem;    /* 40px */
+  /* The inset of the page column, .wf-content. Until stage 10 it jumped at a
+     520px media query from 16 / 16 / 28px to 28 / 20 / 40px (top, sides, bottom);
+     now each side ramps over the same 360 to 520 band, so 360 and every width
+     from 520 are unchanged. The page frame breathes like the type does. */
+  --space-page-top:    clamp(1rem, -0.6875rem + 7.5vw, 1.75rem);    /* 16 to 28px, 360 to 520 */
+  --space-page-x:      clamp(1rem, 0.4375rem + 2.5vw, 1.25rem);     /* 16 to 20px, 360 to 520 */
+  --space-page-bottom: clamp(1.75rem, 0.0625rem + 7.5vw, 2.5rem);   /* 28 to 40px, 360 to 520 */
   --space-hair: 2px;             /* the smallest optical nudge, an icon against a line of text */
   --space-icon-inset: 42px;      /* icon 20 plus the gutters on both sides */
   --space-icon-inset-sm: 26px;   /* icon 16 plus one gutter */
@@ -110,22 +121,40 @@
          --size-eyebrow, --size-h2 beside --size-ui). The purpose now lives in the
          class that reads the step, which is where it belongs; the value moved
          nowhere, so nothing changed by a pixel. ---- */
-  --text-11: 11px;
-  --text-12: 12px;
-  --text-13: 13px;
-  --text-14: 14px;
-  --text-15: 15px;
-  --text-16: 16px;
-  --text-20: 20px;
-  --text-22: 22px;
-  --text-24: 24px;
-  --text-26: 26px;
-  --text-display: clamp(26px, 3.4vw, 34px);   /* the scale published on the concept stand */
-  --text-read:    clamp(30px, 4vw, 40px);     /* the score, the one number a screen exists for */
-  --text-hero:    clamp(30px, 5vw, 46px);     /* the marketing display step. The product interior never uses it */
-  --text-section: clamp(20px, 2.4vw, 26px);   /* a marketing section heading */
-  --text-quote:   clamp(18px, 2vw, 22px);     /* the one testimonial, a step between body and state title */
-  --text-code:    clamp(56px, 12vw, 96px);    /* the error code on 404 and 500, carried from the wireframe */
+  /* Stage 10: the ten fixed steps moved from px to rem, the same pixels at the
+     default 16px root. They stay fixed on purpose: body and label sizes are read
+     at arm's length on every width, and what keeps a paragraph readable on a
+     wide screen is the measure (--container-text), not a bigger letter. */
+  --text-11: 0.6875rem;  /* 11px */
+  --text-12: 0.75rem;    /* 12px */
+  --text-13: 0.8125rem;  /* 13px */
+  --text-14: 0.875rem;   /* 14px */
+  --text-15: 0.9375rem;  /* 15px */
+  --text-16: 1rem;       /* 16px */
+  --text-20: 1.25rem;    /* 20px */
+  --text-24: 1.5rem;     /* 24px */
+  /* The six display steps are FLUID, and since stage 10 every one is
+     clamp(floor rem, intercept rem + slope vw, ceiling rem):
+     - both ends in rem, so they follow the reader's font size;
+     - the middle carries a rem term, never a bare vw: a bare vw ignores the
+       reader's font size and stops the text scaling with zoom (WCAG 1.4.4);
+     - the floor is the value stage 08 accepted at 360px and the ramp starts
+       exactly at 360, so a 360px screen does not move by a pixel;
+     - the ceiling is the stage 08 ceiling, reached at the same width as before.
+     The ramp now runs from 360 instead of standing still until 600-900px; every
+     value is a row in design/kit/docs/tokens-audit.md. A font-size is never
+     switched at a breakpoint: the ramp IS the adaptation. */
+  --text-display: clamp(1.625rem, 1.34375rem + 1.25vw, 2.125rem);  /* 26 to 34px, 360 to 1000. The page heading */
+  --text-read:    clamp(1.875rem, 1.5234rem + 1.5625vw, 2.5rem);    /* 30 to 40px, 360 to 1000. The score, the one number a screen exists for */
+  --text-hero:    clamp(1.875rem, 1.2321rem + 2.8571vw, 2.875rem);  /* 30 to 46px, 360 to 920. The marketing display step. The product interior never uses it */
+  --text-section: clamp(1.25rem, 1.0625rem + 0.8333vw, 1.625rem);   /* 20 to 26px, 360 to 1080. A marketing section heading */
+  --text-quote:   clamp(1.125rem, 1.0033rem + 0.5405vw, 1.375rem);  /* 18 to 22px, 360 to 1100. The one testimonial */
+  --text-code:    clamp(3.5rem, 1.4545rem + 9.0909vw, 6rem);        /* 56 to 96px, 360 to 800. The error code on 404 and 500 */
+  /* The glyph inside the outcome badge. Until stage 10 it was two fixed steps,
+     22 under 520px and 26 above, switched by a media query; now one ramp over
+     the same 360 to 520 band, so 360 and every width from 520 are unchanged.
+     It replaces --text-22 and --text-26, which nothing else read. */
+  --text-badge:   clamp(1.375rem, 0.8125rem + 2.5vw, 1.625rem);     /* 22 to 26px, 360 to 520. The outcome badge glyph */
 
   /* ---- weight and rhythm ---- */
   --weight-regular: 400;
@@ -144,8 +173,13 @@
   --size-icon:        20px;   /* the icon square in a strip or a banner */
   --size-icon-sm:     16px;   /* the icon square in a micro line */
   --size-icon-lg:     24px;   /* the Solar drawing grid */
-  --size-badge-box:   56px;   /* outcome badge, carried from the wireframe */
-  --size-badge-box-sm: 44px;  /* the same badge under 520px, where the action has to stay reachable */
+  /* The outcome badge and the icon slot. On a phone the action of an outcome
+     screen has to stay reachable without scrolling, so the box gives back what
+     it can afford: 44px at 360, 56px from 520. Until stage 10 that was a jump at
+     520px written twice, in badge.css and icon-slot.css, over a second token
+     (--size-badge-box-sm); now it is one ramp in one place, and the two files
+     read it without a query. Fluid in rem plus vw like the display steps. */
+  --size-badge-box:   clamp(2.75rem, 1.0625rem + 7.5vw, 3.5rem);   /* 44 to 56px, 360 to 520 */
   --size-spark:       56px;   /* the trend spark, five cycles */
   --size-bar:         18px;   /* one bar of the spark */
   --size-skel-line:   14px;   /* a line of loading skeleton */
@@ -155,18 +189,57 @@
   --size-touch:       44px;   /* the smallest comfortable pointer target, WCAG 2.5.5 */
   --size-media-sm:   140px;   /* the media slot at its resting size, carried from the wireframe */
   --size-media:      260px;   /* the media slot when it holds a product screenshot, the shot modifier */
-  --size-dialog:     440px;   /* the dialog panel, geometry carried from the wireframe */
+  --size-dialog:     27.5rem; /* 440px. The dialog panel, geometry carried from the wireframe. In rem since stage 10, a container */
   --size-switch:      40px;   /* one segment of the document switch, derived from --size-touch */
   --size-textarea:   120px;   /* the resting height of a textarea, needed by the contact form */
   --size-logo-w:     104px;   /* one logo placeholder in the social proof strip */
   --size-logo-h:      34px;   /* the same placeholder, its height. Origin recovered at stage 08 step 1: it is the pair of --size-logo-w and had lost its comment */
   --size-avatar:      46px;   /* the one testimonial avatar */
-  --size-content:   1140px;   /* the product content column */
-  --size-narrow:     480px;   /* the focused single column, employee check-in */
-  --size-auth:       960px;   /* the split auth column pair, carried from the wireframe */
-  --size-progcard:   240px;   /* the smallest a program card may be before the grid reflows */
+  --size-narrow:     30rem;   /* 480px. The focused single column, employee check-in. In rem since stage 10, a container */
+  --size-auth:       60rem;   /* 960px. The split auth column pair, carried from the wireframe. In rem since stage 10, a container */
   --size-rail:       220px;   /* the shared roadmap rail on desktop. Prototype chrome, not the product */
   --size-rail-bar:    52px;   /* the shared roadmap bar on mobile. Prototype chrome, not the product */
+
+  /* ---- width: stage 10. Geometry, so primitive and read directly, and with NO
+         theme pair: a width does not change with the theme. Full reasoning and the
+         audit every value comes from: design/kit/docs/responsive.md. ---- */
+
+  /* REGISTRY OF BREAKPOINTS. A media query is evaluated before the cascade of
+     custom properties, so @media (min-width: var(--bp-shell-wide)) never matches
+     and raises no error. The query therefore carries this same number as a
+     literal, and this token is the registry it is checked against: no other
+     number may appear in an @media of the product. One breakpoint, not two, said
+     out loud: the audit found one change of behaviour and two is a ceiling. */
+  --bp-shell-wide: 45rem;   /* 720px at the default root. The shell changes form:
+                               the four app tabs leave the bottom bar for the app
+                               bar, the public links appear, the auth form gets its
+                               proof panel. Why here and not lower: the auth form
+                               column is (width - 2 x 20px padding - 40px gap) / 2,
+                               and below 45rem it drops under 20rem, the width the
+                               same form has on a 360px phone. The app bar alone
+                               would fit from 466px (measured), so the shell follows
+                               the narrowest content that breaks, and changes ONCE.
+                               Audit rows: 2.0, 2.1 (split auth) and every operator
+                               and public node (the shell). Replaces 640, 720 and 760 */
+
+  /* CONTAINER AND MEASURE. */
+  --container-page: 71.25rem;  /* 1140px. The page column, renamed from --size-content
+                                  at stage 10. Every page frame and the full bleed bars
+                                  centre their row on it */
+  --container-text: 60ch;      /* the measure of running text. The page lead has held
+                                  60ch since the stage 04 wireframe; on a 1400px screen
+                                  a paragraph without it runs past 150 characters and
+                                  the eye loses the start of the next line */
+
+  /* GRID. The number of columns is NOT a token: a grid reads
+     repeat(auto-fit, minmax(var(--grid-col-min), 1fr)) and counts its own
+     columns, so it keeps working at widths nobody planned for. */
+  --grid-col-min: 15rem;       /* 240px. The smallest a card may be before the grid
+                                  reflows. Renamed from --size-progcard at stage 10:
+                                  the program card set the number, and every card grid
+                                  now shares it */
+  --grid-gap: var(--space-4);  /* the gap between cards in a grid, the step the program
+                                  library has used since stage 07 */
 }
 
 

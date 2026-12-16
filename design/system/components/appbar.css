@@ -8,7 +8,7 @@
   background: var(--bg-surface);
 }
 .wf-appbar-inner {
-  max-width: var(--size-content);
+  max-width: var(--container-page);
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -23,7 +23,7 @@
   color: var(--text-primary);
 }
 .wf-tabs {
-  display: flex;
+  display: none;   /* the narrow shell carries the tabs in .wf-tabbar */
   gap: var(--space-5);
 }
 .wf-appbar-inner .sp {
@@ -52,11 +52,6 @@ a.wf-tab:hover {
 a.wf-settings:hover {
   color: var(--text-hover);
 }
-@media (max-width: 720px) {
-  .wf-appbar .wf-tabs {
-    display: none;
-  }
-}
 .wf-appbar-inner .wf-step {
   display: inline-flex;
   align-items: center;
@@ -75,7 +70,7 @@ a.wf-settings:hover {
   mask: var(--icon-lock) center / contain no-repeat;
 }
 .wf-navlinks {
-  display: flex;
+  display: none;   /* the public pages keep every link in the footer at every width */
   gap: var(--space-5);
 }
 .wf-navlink {
@@ -87,8 +82,16 @@ a.wf-settings:hover {
 .wf-navlink:hover {
   color: var(--text-hover);
 }
-@media (max-width: 640px) {
+/* THE SHELL, stage 10. Form A, chosen by the user from the navigation model of
+   stage 03a: four job tabs plus Settings, no persistent second level, no screen
+   taking side space. One carrier of top-level navigation at any width: below
+   --bp-shell-wide the bottom tab bar, from it the tabs in this bar. The query is
+   mobile first and carries the registry value as a literal, because @media cannot
+   read var(): 45rem = --bp-shell-wide. The shell is the only place where @media
+   is legal: it measures the viewport because it is the viewport. */
+@media (min-width: 45rem) {
+  .wf-tabs,
   .wf-navlinks {
-    display: none;
+    display: flex;
   }
 }

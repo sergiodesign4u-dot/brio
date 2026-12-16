@@ -22,8 +22,8 @@ body { padding-top: var(--size-rail-bar); }
 .k-page a, .k-wrap a, .k-note a, body a:not(.wf-btn):not(.wf-tab):not(.wf-navlink) { color: var(--text-primary); }
     .k-note { margin-top: var(--space-3); font-size: var(--text-13); color: var(--text-secondary); max-width: 76ch; }
 .k-grid { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
-.k-cols-3 { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-.k-cols-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.k-cols-3 { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
+.k-cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 .k-tile { background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: var(--radius-lg); overflow: hidden; }
 .k-tile .k-chip { height: 76px; border-bottom: 1px solid var(--line-hairline); }
 .k-tile .k-meta { padding: var(--space-3) var(--space-4); }

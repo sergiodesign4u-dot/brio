@@ -303,3 +303,25 @@
 **Candidates waiting.** Settings list page (8.0, 8.3) and icon beside the privacy strip (1.0, 1.4) on two screens. Decision card (4.2, 5.1, 7.0) and owner pulse with a metric (9.0, 9.2, 7.0) on three since the test of step 5, held by the user until stage 12 colours their screens and the pattern can be proved in pixels.
 
 **Left to the roll-out by decision:** the Chip used as a label on nine grey screens, the section headings and lists of 7.0, the copy conflicts of 7.0 for the voice pass, the nested Pulse and List inside a card (backlog S6, S7, S11, S13, V5, V10). The group counter "2/4" the pack asks for in the roadmap was not added: the root renderer has no counters, and one number is not worth a change to the render of every page.
+
+## D-28 - One breakpoint, and it is the shell's
+
+**Decided.** The product has one breakpoint, `--bp-shell-wide: 45rem`, named by what changes at it (the shell turns wide), not by a device. Below 45rem the auth form column falls under 20rem, the width the same form has on a 360px phone; that is the narrowest content that breaks, and the shell changes once, there. In rem, so a reader with a larger browser font gets the narrow shell longer (measured: with the font at 200% the shell stays narrow at 1280 and turns wide at 1600).
+
+**Rejected.** 768 and 1024, because they are devices and not content. A second breakpoint at 760 for the auth split alone, because two numbers for one kind of change make two shells. 520, because everything that changed there (the badge size, the page inset, the alert stacking, the outcome lead) was a size or a place question and is now answered by `clamp()` and `@container`. The pack allows two breakpoints as a ceiling; the audit found one change of behaviour, so there is one.
+
+**A media query cannot read a variable.** `@media (min-width: var(--bp-shell-wide))` never matches and raises no error, so the query carries the literal `45rem` and the token is the registry it is checked against. Codex flagged the token as having no reader; it now has one, `responsive.html`, which reads it and checks the shell's literal against it live.
+
+## D-29 - The shell is form A, and components measure their place
+
+**The shell, form A.** From 45rem the four operator tabs move into the app bar and the bottom tab bar is removed from the page (display: none, so out of the accessibility tree as well). Form B, a rail, was not taken: the navigation model of stage 03a has four top-level items and no permanent second level, and no screen claimed side space. Form C, no change, would have left a phone's navigation on a desktop. Chosen by the user from three forms derived from 03a; the model itself was not reopened.
+
+**Containers, not more breakpoints.** A component does not know whether it stands in a wide column or a narrow rail, so it measures its place. The content column `.wf-content` declares `container-type` (the placer declares it, never the component), and seven rules measure it on three thresholds: 30rem, 42.5rem and 45rem, each the content column of a screen width the product already switched at, so nothing moved on a screen without a scrollbar. The fallback considered first in each case, `auto-fit` or `flex-wrap`, was rejected where it produced a row with one orphan card (three or four items) or broke the column ratio (1.6 : 1, 1.4 : 1). The public footer, which runs full bleed under the page, answers the shell query instead, as part of the frame.
+
+**Accepted side effects.** Under a classic 15px scrollbar a container switch happens about 15px later than the window width it was tied to: the block turns when its own room runs out. On the coloured stand the portfolio rail takes 220px from 900px, so container-driven blocks step back to one column between 900 and about 940 to 980px; the product has no rail. Both are recorded in `responsive.md`, Container thresholds.
+
+**Two exceptions to "zero difference at 360", accepted by the user.** The loading column of 4.0 (248 to 313px) and the "14 more team members" row of 6.0 moved at 360, both defects the container work exposed. Every other value at 360 is unchanged in geometry over the whole stage.
+
+## D-30 - No new behaviour at width
+
+The audit of 47 nodes gave none the verdict "new behaviour": 22 stay the same, 25 get wider (grid 20, air 5). Split view was the only candidate shape, and its threshold (two "list + detail" pairs with a job, or one pair of the main flow) was not met: 5.0 + 5.1 has a job but is not in the main flow, which goes through 3.1 where Brio chooses the program; 8.0 + 8.x is a utility without a job; 4.1 and 6.1 are a view and a dialog, not the detail of a list. So no split view, no "nothing selected" state, no new copy and no new surface. Step 5 ran in its short form.

@@ -85,6 +85,8 @@ The privacy mechanism is structural and cannot be turned off:
 
 **Design System.** Counting happens on the grey corpus and proof on the coloured sample, and one number is never given for the other. A pattern stands on three grey screens or more, selects markup the screens already carry and adds no class (D-24). A usage rule exists only with its source - a grey count, an earlier decision, or a defect caught twice - and lives in `architecture.md` plus a Constraints block on every component it names. The guide a newcomer opens first is `design/kit/why.html`.
 
+**Responsive.** One layout that breathes, never a phone, a tablet and a desktop version. Adaptation climbs a ladder: fluid first, then the container and the measure, and a breakpoint only where neither can do it, with the audit row that forced it. The product has one breakpoint, `--bp-shell-wide: 45rem`, named by what changes and not by a device; `@media` cannot read `var()`, so the shell carries the literal and the token is the registry it is checked against. A component answers to its place with `@container`, and whoever places it declares `container-type`. A screen file never holds `@media`. At 360 nothing moves; on a wide screen every change has its audit row, and the proof is a width sweep from 320 to 1600, not three screenshots. Detail: `design/kit/docs/responsive.md`.
+
 ## Contribution to the system
 
 **Anything new appears first in `design/system/`, then on a screen, never the other way round.** A component is five things: its css in `components/`, its page in `design/kit/` with every state in both themes, a row in `design/kit/_nav.js` and in `inventory.md` with its level, and an `@import` in the group of its own level, never at the end. A composition on three grey screens is a pattern in `patterns/`, imported after every component; on two it stays markup and a candidate. A usage rule is a row in "Usage rules" of `design/kit/docs/architecture.md` with its source, plus "Constraints" on each component page it names. A value goes into `tokens.css` at its own level. A screen declares no styles of its own.
@@ -119,3 +121,4 @@ The last step of every stage runs this ritual, in order: gather what changed sin
 | Visual language, brand plates, references | `design/concept/docs/`, `design/concept/assets/` |
 | Code of the design system | `design/system/`, rules in `design/system/CLAUDE.md` |
 | System rules, inventory, audits, backlog | `design/kit/docs/` |
+| Width: census, audit, breakpoint and container thresholds | `design/kit/docs/responsive.md` |

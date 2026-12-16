@@ -25,11 +25,10 @@
   -webkit-mask: var(--icon-shield) center / contain no-repeat;
   mask: var(--icon-shield) center / contain no-repeat;
 }
-@media (max-width: 520px) {
-  .wf-narrow > .wf-strip2 {
-    margin: var(--space-3) 0;
-  }
-}
+/* Stage 10: a query under 520px setting margin: var(--space-3) 0 stood here, above
+ * the rule below. Same selector, earlier in the file, so it never applied: the
+ * strip kept --space-5 at every width (capture: 20px at 360 and 1280). Removed as
+ * dead, not moved. The rule below is not about width and stays as it was. */
 .wf-narrow > .wf-strip2 {
   margin: var(--space-5) 0;
 }

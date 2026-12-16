@@ -32,6 +32,7 @@
 .wf-progcard .desc {
   font-size: var(--text-15);
   color: var(--text-secondary);
+  max-width: var(--container-text);   /* stage 10: a card that spans the row keeps the measure of running text */
 }
 .wf-progcard .badges {
   display: flex;

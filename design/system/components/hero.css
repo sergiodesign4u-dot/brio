@@ -17,13 +17,20 @@
 }
 .wf-hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  gap: var(--space-7);
+  grid-template-columns: 1fr;   /* copy above the visual first; side by side below */
+  gap: var(--space-6);
   align-items: center;
 }
-@media (max-width: 760px) {
+/* Width, stage 10. The hero measures its PLACE, the content column declared in
+ * base.css, not the screen. Over 45rem of place (720px) the copy and the visual
+ * stand side by side; at or under it the visual goes below the copy, because the
+ * copy column would fall under the 18ch the display heading is set to. 45rem is
+ * the content column of a 760px screen (760 - 2 x 20px), where the media query
+ * switched until stage 10, so the switch has not moved on a screen without a
+ * scrollbar. Listed in design/kit/docs/responsive.md, Container thresholds. */
+@container (width > 45rem) {
   .wf-hero-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
+    grid-template-columns: 1.05fr .95fr;
+    gap: var(--space-7);
   }
 }
