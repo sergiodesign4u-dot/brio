@@ -1,7 +1,7 @@
 /* Field, level 2.
  * Roles read: --text-primary
  * Page: design/kit/field.html
- * Stands on 30 of the 99 screens in the product, 7 of them in colour: checkin-entry, checkin-expired, contact, signup-error, signup, team-roster-manage and 1 more
+ * Stands on 33 of the 99 screens in the product: check-in-setup, check-in-setup-error, checkin-entry, checkin-expired, contact, contact-error and 27 more
  */
 .wf-field {
   display: block;

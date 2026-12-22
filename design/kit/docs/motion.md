@@ -119,6 +119,17 @@ Organisms: 12 = 5 that move + 7 that stand still on purpose.
 
 All 38 components: 13 move, 25 stand still on purpose.
 
+### Added at stage 12
+
+| Component | States it has | Verdict | What moves | Job | Token |
+|---|---|---|---|---|---|
+| Status pill as a switch | on, off, hover, focus, disabled | MOVES | border and ink | answer | `--dur-fast` |
+| Toast | open, closed; Dismiss: hover, focus | MOVES | opacity and 12px; Dismiss: ink | link; answer | `--dur-base`; `--dur-fast` |
+| Requirements list | met, not met | still | | | at once: it answers typing |
+| See row, Plan card, Question set | none of their own | still | | | |
+
+The bar of time in the Toast is drawn still: running, it would be a new duration, which is the user's decision. In the table "Screen by screen", 8.3, 8.4 gain the switch (answer) and 11.4 gains the Toast.
+
 ## Screen states
 
 In this prototype every state is its own document, so nothing changes in place between loading, ready, empty and error. The rule for the product is the same: the new state replaces the old one at once, and only the wait itself moves.
@@ -129,7 +140,7 @@ In this prototype every state is its own document, so nothing changes in place b
 | Error, 4.0 | "Could not load your pulse. Something went wrong on our side. Your team data is safe." | at once | none | 0 | none | Agrees: a person needs the sentence, not its entrance |
 | Error in a field, 2.0 | "This email already has an account." | at once | none | 0 | none | Agrees: no shake. It does not blame the reader |
 | Error, 10.x submit | "It was not anything you did." | at once | none | 0 | none | Agrees: phase 3, the most conservative tone in the product |
-| Empty, 4.0 and 5.0 | "Waiting for at least 5 responses", "No active program yet" | at once | none | 0 | none | Agrees: a rise from below reads as loading, and nothing is loading |
+| Empty, 4.0 and 5.0 | "No score for this cycle", "No active program yet" | at once | none | 0 | none | Agrees: a rise from below reads as loading, and nothing is loading |
 | Alert, 4.0 | "Wellbeing dipped this week." | at once | none | 0 | none | Agrees: named plainly. Motion would be an alarm word |
 | Success, 10.3 and 1.3 | "You are done.", "Message sent" | at once | none | 0 | none | Agrees: states the fact and does not celebrate |
 | Success in place, Copy field | "Copied" | 150ms | standard | border colour only | none | Agrees: the same quiet fact, inside one button |
@@ -182,7 +193,7 @@ The inventory below is sorted by moment; this cut is sorted by screen, for whoev
 | 1.3 | contact.html | Input, App bar, Public footer |  |  |
 | 1.4 | help.html | Button, Input, App bar, Public footer |  |  |
 | 1.5 | segment-landing.html | Button, App bar, Public footer |  |  |
-| 1.6 | legal.html | Button, Document switch, App bar, Public footer |  |  |
+| 1.6 | legal.html | Button, App bar, Public footer |  |  |
 | 2.0 | signup-error.html | Input, App bar |  |  |
 | 2.0 | signup-loading.html | Input, App bar |  |  |
 | 2.0 | signup.html | Input, App bar |  |  |

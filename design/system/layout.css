@@ -3,9 +3,12 @@
  * design/kit/docs/inventory.md and shown on geometry.html, because a selector in
  * the system that appears in no list is a decision nobody made.
  */
+.wf-grid4 > .wf-card {   /* stage 12: the gap of the grid is the distance, as in the grid of three */
+  margin-bottom: 0;
+}
 .wf-grid4 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);   /* two by two first, never three and one */
+  grid-template-columns: repeat(auto-fit, minmax(min(max(8rem, 50% - var(--space-3)), 100%), 1fr));   /* two by two first, never three and one; one when the reader doubles the text */
   gap: var(--space-3);
 }
 /* Width, stage 10: measured on the PLACE, the content column declared in
@@ -30,14 +33,15 @@
 }
 .pg-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--grid-col-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-col-min), 100%), 1fr));
   gap: var(--grid-gap);
 }
 .wf-contact {
   display: grid;
-  grid-template-columns: 1fr;   /* the form first, the aside under it */
+  grid-template-columns: minmax(0, 1fr);   /* the form first, the aside under it */
   gap: var(--space-6);
   align-items: start;
+  margin-bottom: var(--space-7);   /* stage 12: the section after the split stood 0px under its last card at 360 */
 }
 /* Width, stage 10: measured on the PLACE, the content column declared in
  * base.css, with the content grid's threshold: over 42.5rem, the content column
@@ -47,4 +51,105 @@
   .wf-contact {
     grid-template-columns: 1.4fr 1fr;
   }
+}
+/* Stage 12. One column at its own measure, for a block or a whole screen: settings,
+ * the owner view, the background of an upgrade. Replaces the inline max-width of
+ * nine grey pages. */
+.wf-col {
+  max-width: var(--size-col);
+}
+.wf-col.lg {
+  max-width: var(--size-col-lg);
+}
+.owner-col {
+  max-width: var(--size-col);
+  margin: 0 auto;
+}
+/* An Icon slot beside a strip or a heading: 1.0 and 1.4 (backlog R5). */
+.wf-beside {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.wf-beside > .wf-ico {
+  flex: none;
+}
+.wf-beside:has(> h2) {
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.wf-beside > h2 {
+  margin: 0;
+}
+/* A legal document: the contents beside the text, over the same 42.5rem of place
+ * as the content grid, and above the text under it (backlog R3). */
+.wf-legal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+  margin-top: var(--space-5);
+}
+@container (width > 42.5rem) {
+  .wf-legal {
+    grid-template-columns: var(--size-rail) 1fr;
+    gap: var(--space-6);
+  }
+  .wf-toc {
+    position: sticky;
+    top: var(--space-5);
+  }
+}
+/* ---- RHYTHM, stage 12. The distance between two blocks that meet on a screen for
+ * the first time. The grey screens set it inline; a coloured one may not. Every
+ * selector is inside :where(), so it weighs nothing: a component or a pattern that
+ * states its own margin always wins, and this only answers where the gap was zero.
+ * Found by dressing all 74 grey pages and measuring the gap between siblings. ---- */
+/* small text under a block */
+:where(.wf-list, .wf-pulse, .wf-grid3, .wf-grid4, .wf-plans, .wf-usebar, .wf-progcard, .wf-copy, .pd-q, .ci-q, .price-total, .wf-dialog-h, .cookie-cat, .wf-radio) + :where(.wf-micro),
+:where(.wf-card, .wf-dialog) > :where(p) + :where(.wf-micro) {
+  margin-top: var(--space-3);
+}
+:where(.wf-metric) + :where(p:not(.wf-micro)),
+:where(.wf-narrow, .email-foot, .wf-card) > :where(.wf-micro, p) + :where(.wf-micro, div:not([class])) {
+  margin-top: var(--space-2);
+}
+/* a block under small text, a metric or another block */
+:where(.wf-micro, .wf-body, .wf-err, .wf-metric, .ci-count) + :where(.wf-field, .wf-copy, .wf-plan, .ci-set, fieldset, .cookie-cat, .ci-q, .wf-btns, .wf-spark, .wf-btn),
+:where(.wf-plan, .price-total, .wf-plans) + :where(.wf-field, fieldset, .wf-micro),
+:where(.wf-list, .wf-pulse, .wf-state, .wf-card, .wf-progcard, .wf-btns) + :where(.wf-list, .wf-card, .wf-strip2, .wf-btns, .wf-pulse):where(:not(.wf-grid3 > *, .wf-grid4 > *, .pg-grid > *)) {   /* the cells of a grid keep the gap of the grid */
+  margin-top: var(--space-4);
+}
+/* a word beside a button, 1.0 */
+:where(.wf-btns) > :where(span.wf-micro) {
+  align-self: center;
+}
+/* a list and a strip between the words and the field of a dialog, 8.4 */
+:where(.wf-dialog) > :where(p) + :where(.wf-list),
+:where(.wf-dialog) > :where(.wf-strip2) + :where(.wf-field) {
+  margin-top: var(--space-4);
+}
+/* the program card under its breadcrumb, 5.1: the card holds the h1 */
+:where(.wf-eyebrow) + :where(.wf-progcard) {
+  margin-top: var(--space-3);
+}
+/* a card after a form, 3.3 (stage 12): the form ends with its buttons */
+:where(form) + :where(.wf-card) {
+  margin-top: var(--space-4);
+}
+/* a heading with no lead before the block, 3.1 error (batch 2) */
+:where(h1) + :where(.wf-state, .wf-list, .wf-card, .wf-progcard) {
+  margin-top: var(--space-5);
+}
+/* the first block under a page header, and the sections of a page without a grid */
+:where(.wf-content, .owner-col) > :where(header) + :where(*) {
+  margin-top: var(--space-5);
+}
+:where(.wf-content) > :where(section) + :where(section) {
+  margin-top: var(--space-6);
+}
+/* a heading after a block of the page: .wf-screen h2 clears its own top, so this one
+   has to weigh more. Members on 6.0 stood 0px under the grid. */
+.wf-content > .wf-grid + h2 {
+  margin-top: var(--space-6);
 }

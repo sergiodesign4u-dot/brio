@@ -11,9 +11,9 @@
 ### Content blocks (mobile-first priority)
 
 1. **Nav + header** (0.1 operator, Dashboard active): H1 "What changed". Back to 4.0. First screen on mobile.
-2. **What dropped**: the specific aggregate signal and its move, plainly, for example "Team wellbeing moved from Steady to Low over the last two cycles." A small down-trend indicator, aggregate only, never who.
+2. **What dropped**: the specific aggregate signal and its move, plainly, for example "Team wellbeing moved from Steady to Dipping over the last two cycles." A small down-trend indicator, aggregate only, never who.
 3. **Plain-language reading (E1)**: what it means, calm and non-alarming, no HR jargon. It names a team-level dip, not a person, and is explicit that it is not a diagnosis of anyone.
-4. **Suggested next action**: one concrete step, the primary CTA, usually See the program that feeds this (to 5.1), or Review the full pulse (to 4.1).
+4. **Suggested next action**: one concrete step, the primary CTA, Copy message: a ready text for the whole team, sent outside Brio. See the program that feeds this (to 5.1) and View full pulse (to 4.1) stand under it.
 5. **Link to the relevant program**: a compact reference to the program tied to this signal, to 5.1.
 6. **Privacy reassurance** (0.3 condensed): the alert is a team-level signal; it never names or points at an individual. To 1.1.
 7. **App shell footer** (minimal): privacy link (1.1) and help.
@@ -37,7 +37,7 @@ Two design principles meet here. Principle 4 (honest signals over flattering one
 
 ### Primary CTA
 
-See the program that feeds this (to 5.1), the concrete action; Review the full pulse (to 4.1) is the secondary path.
+Copy message, the concrete action (stage 12): the page advises a message to the team, so it hands one over. See the program that feeds this (to 5.1) and View full pulse (to 4.1) are secondary.
 
 ### Adaptive (mobile-first)
 

@@ -1,10 +1,16 @@
 /* Error text, level 1.
  * Roles read: --text-alert
  * Page: design/kit/error-text.html
- * Stands on 7 of the 99 screens in the product, 1 of them in colour: signup-error
+ * Stands on 8 of the 99 screens in the product: check-in-setup-error, contact-error, invite-owner, invite-send-error, login-error, onboarding-company-error and 2 more
  */
 .wf-err {
+  display: block;   /* stage 12: a span in a label kept no margin, and a second line stood 24px under the first */
+  line-height: var(--leading-lead);
   font-size: var(--text-13);
   color: var(--text-alert);
   margin-top: var(--space-2);
+}
+/* Waiting for its error, 7.1, stage 12: display: block above would beat the attribute. */
+.wf-err[hidden] {
+  display: none;
 }

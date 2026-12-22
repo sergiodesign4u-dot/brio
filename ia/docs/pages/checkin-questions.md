@@ -10,7 +10,7 @@
 
 ### Content blocks (mobile-first priority)
 
-1. **Minimal check-in top bar with a persistent anonymity anchor**: the Brio mark and the company name, plus a small "Anonymous" reminder (the full disclosure was 10.1; here it is only a quiet anchor so trust carries through every question).
+1. **Minimal check-in top bar with a persistent anonymity anchor**: the Brio mark and the company name, plus a small "Your name is never shown with your answers" reminder (the full disclosure was 10.1; here it is only a quiet anchor so trust carries through every question).
 2. **Progress**: "Question 1 of 3" (or dots), so effort is bounded and the end is visible (J4). A one-question free-tier check-in shows a single step.
 3. **The question**: one question per screen, its text the focus of the screen. One question at a time keeps each screen tiny and each answer considered.
 4. **The answer input**: emoji scale or slider, whichever the operator chose in 5.2. Emoji is a row of options from struggling to great; slider is a track with end labels and a readout. Quick taps, nothing to type.

@@ -98,7 +98,7 @@
     <p>A maintenance window is a normal event, not a failure, so the tone is calm and there is no large error numeral. Like the 500 it is minimal and self-contained, because the app may be intentionally offline.</p>
     <ol>
       <li><strong>Minimal chrome</strong>: only the Brio wordmark, no full nav and no footer, self-contained.</li>
-      <li><strong>Status and heading</strong>: a calm status pill ("Scheduled maintenance") and a friendly heading ("Brio is getting an upgrade" / "Back shortly"). No large error numeral; the 503 is a small technical detail, not a headline.</li>
+      <li><strong>Status and heading</strong>: a calm status pill ("Scheduled maintenance") and a friendly heading ("Brio is down for planned maintenance" / "Back shortly"). No large error numeral; the 503 is a small technical detail, not a headline.</li>
       <li><strong>Plain reason</strong>: "we are doing some scheduled maintenance and will be back shortly".</li>
       <li><strong>Expected return</strong> (optional): an estimated time back <span class="hyp">?</span>, shown as a chip so the wait is bounded; omitted if unknown.</li>
       <li><strong>Recovery (small, static)</strong>: "Try again" (reload) and a quiet "check status" link. No account push, no upsell.</li>
@@ -119,8 +119,8 @@
           <div style="text-align:center;">
             <div class="wf-logo" style="margin-bottom:16px;">Brio</div>
             <div class="wf-statuspill">Scheduled maintenance</div>
-            <div class="wf-errh">Brio is getting an upgrade</div>
-            <div class="wf-errsub">We are doing some scheduled maintenance and will be back shortly.</div>
+            <div class="wf-errh">Brio is down for planned maintenance</div>
+            <div class="wf-errsub">There is nothing you need to do. Try again after the time below.</div>
             <div class="wf-eta">Expected back by about 14:00 UTC <span class="hyp" style="font-size:9px;">?</span></div>
             <div class="wf-erractions">
               <span class="wf-b solid sm">Try again</span>

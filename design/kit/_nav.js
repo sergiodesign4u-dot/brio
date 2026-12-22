@@ -47,8 +47,9 @@ window.KIT_NAV = {
       { f: 'media.html', s: 'Media slot' },
       { f: 'error-text.html', s: 'Error text' },
       { f: 'error-code.html', s: 'Error code' },
-      { f: 'switch.html', s: 'Document switch' },
       { f: 'cannot.html', s: 'Cannot line' },
+      { f: 'requirements.html', s: 'Requirements list' },
+      { f: 'see-row.html', s: 'See row' },
     ] },
     { label: 'Molecules', items: [
       { f: 'field.html', s: 'Field' },
@@ -60,6 +61,9 @@ window.KIT_NAV = {
       { f: 'program-card.html', s: 'Program card' },
       { f: 'list-row.html', s: 'List row' },
       { f: 'claims.html', s: 'Claims list' },
+      { f: 'plan.html', s: 'Plan card' },
+      { f: 'question-set.html', s: 'Question set' },
+      { f: 'toast.html', s: 'Toast' },
     ] },
     { label: 'Organisms', items: [
       { f: 'list.html', s: 'List' },

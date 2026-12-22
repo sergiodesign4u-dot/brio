@@ -1,7 +1,7 @@
 /* Button, level 1.
  * Roles read: --bg-action, --bg-control, --color-focus, --line-action, --line-control, --line-hover, --opacity-disabled, --text-on-action, --text-primary
  * Page: design/kit/button.html
- * Stands on 85 of the 99 screens in the product, 21 of them in colour: checkin-entry, checkin-expired, checkin-privacy, checkin-questions-loading, checkin-questions, checkin-submit-error and 15 more
+ * Stands on 85 of the 99 screens in the product: about, check-in-setup, check-in-setup-error, check-in-setup-loading, checkin-entry, checkin-expired and 79 more
  */
 .wf-btn {
   display: inline-flex;
@@ -43,6 +43,7 @@ a.wf-btn.solid:hover, button.wf-btn.solid:hover {   /* the boundary is part of t
   width: 100%;
   justify-content: center;
   text-align: center;
+  line-height: var(--leading-heading);   /* stage 12: a long label takes two lines at 360, 7.1 and 7.3. One line keeps its height */
 }
 .wf-btn:disabled {
   opacity: var(--opacity-disabled);
@@ -56,4 +57,18 @@ a.wf-btn.solid:hover, button.wf-btn.solid:hover {   /* the boundary is part of t
 .wf-btn.compact {
   padding: var(--space-2) var(--space-4);
   min-height: 0;
+}
+/* Stage 12, backlog R6: the compact button of the public app bar is 33px tall and
+ * answers to 44. */
+.wf-btn.compact {
+  position: relative;
+}
+.wf-btn.compact::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-touch);
+  transform: translateY(-50%);
 }

@@ -1,7 +1,7 @@
 /* Outcome badge, level 1.
  * Roles read: --bg-accent-soft, --bg-surface, --line-alert, --text-alert, --text-primary
  * Page: design/kit/badge.html
- * Stands on 8 of the 99 screens in the product, 4 of them in colour: checkin-already, checkin-complete, checkin-expired, checkin-submit-error
+ * Stands on 10 of the 99 screens in the product: checkin-already, checkin-complete, checkin-expired, checkin-submit-error, invite-owner-sent, link-expired and 4 more
  */
 .wf-badge {
   width: var(--size-badge-box);

@@ -1,0 +1,99 @@
+/* Plan card, level 2.
+ * Roles read: --bg-surface, --line-action, --line-hairline, --text-primary, --text-secondary
+ * Page: design/kit/plan.html
+ * Born at stage 12, before its first coloured screen. Stands on 2 of the 99 screens in the product: invite-owner, pricing
+ */
+.wf-plans {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+/* Three plans a row over 42.5rem of place, the threshold of the content grid; no
+ * auto-fit, which would pass through two and an orphan (backlog R4). */
+@container (width > 42.5rem) {
+  .wf-plans:not(.two) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* Two small plans fit themselves: side by side while each keeps 9rem, otherwise one
+ * under the other. No container is needed for it, so the Dialog declares none
+ * (backlog R2). */
+.wf-plans.two {
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: var(--space-3);
+}
+.wf-plan {
+  display: flex;
+  flex-direction: column;
+  border: var(--line-1) solid var(--line-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--bg-surface);
+}
+.wf-plan.rec {
+  border-color: var(--line-action);
+}
+.wf-plan .ph {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.wf-plan .pn {
+  font-family: var(--font-display);
+  font-size: var(--text-20);
+  font-weight: var(--weight-strong);
+  letter-spacing: -.02em;
+}
+.wf-plan .pp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-14);
+  color: var(--text-secondary);
+  margin: var(--space-2) 0 var(--space-4);
+}
+.wf-plan .pp b {
+  font-family: var(--font-display);
+  font-size: var(--text-24);
+  font-weight: var(--weight-bold);
+  letter-spacing: -.02em;
+  color: var(--text-primary);
+}
+.wf-plan .prow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-15);
+  margin-bottom: var(--space-2);
+}
+.wf-plan .prow.no {   /* what the plan does not have, 1.0 */
+  color: var(--text-secondary);
+}
+.wf-plan .prow .mk {
+  flex: none;
+}
+.wf-plan .pcta {
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+/* Small: a label, a price and two or three lines, inside a Card or a Dialog. */
+.wf-plan.sm {
+  padding: var(--space-4);
+  align-items: flex-start;
+}
+.wf-plan.sm .price {
+  font-family: var(--font-display);
+  font-size: var(--text-16);
+  font-weight: var(--weight-strong);
+  margin: var(--space-2) 0;
+}
+.wf-plan.sm ul {
+  list-style: none;
+}
+.wf-plan.sm li {
+  font-size: var(--text-13);
+  color: var(--text-secondary);
+  padding: var(--space-1) 0;
+}

@@ -11,7 +11,7 @@
 ### Content blocks (mobile-first priority)
 
 1. **Minimal chrome**: only the Brio wordmark, no full nav and no footer, self-contained like the 500, because the app may be intentionally offline during the window.
-2. **Status and heading**: a calm status pill ("Scheduled maintenance") and a friendly heading ("Brio is getting an upgrade" / "Back shortly"). Deliberately no large error numeral; this is a notice, not a fault. The 503 code is a small technical detail, not a headline.
+2. **Status and heading**: a calm status pill ("Scheduled maintenance") and a friendly heading ("Brio is down for planned maintenance" / "Back shortly"). Deliberately no large error numeral; this is a notice, not a fault. The 503 code is a small technical detail, not a headline.
 3. **Plain reason**: a short line ("we are doing some scheduled maintenance and will be back shortly").
 4. **Expected return** (optional): an estimated time back ("expected back by about 14:00 UTC" [?]), if known, so the wait is bounded. Shown as a small chip; omitted if unknown.
 5. **Recovery (small, static)**: "Try again" (reload) and a quiet "check status" link. No account push, no upsell.

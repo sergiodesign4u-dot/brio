@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Brio - Owner (7.0)</title>
+  <title>Share with your owner - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,8 +18,9 @@
 
 <nav id="dz-strip"></nav>
 
-<main>
+<div>
   <div class="wf-screen">
+    <a class="wf-skip" href="#content">Skip to content</a>
     <nav class="wf-appbar" id="wf-appbar" aria-label="Brio app">
       <div class="wf-appbar-inner">
         <span class="wf-brand">Brio</span>
@@ -30,27 +31,27 @@
           <a class="wf-tab on" href="share-owner.html" aria-current="page">Owner</a>
         </div>
         <span class="sp"></span>
-        <a class="wf-settings" href="../wireframes/settings.html">Settings</a>
+        <a class="wf-settings" href="settings.html">Settings</a>
       </div>
     </nav>
 
-    <div class="wf-content">
+    <main class="wf-content" id="content">
       <header>
         <p class="wf-eyebrow">Owner</p>
         <h1>Give your owner the team read</h1>
-        <p class="wf-lead">Your team's pulse is trending up, a good moment to share this with your owner.</p>
+        <p class="wf-lead">Your team's pulse is holding steady, a good moment to share this with your owner.</p>
       </header>
 
       <div class="wf-grid">
         <section aria-label="What your owner will see">
           <div class="wf-card">
-            <div class="wf-card-h">What your owner will see</div>
+            <h2 class="wf-card-h">What your owner will see</h2>
             <div class="wf-pulse">
               <div class="read">Steady</div>
               <p class="wf-metric">7.4 <span>out of 10, holding steady</span></p>
               <p class="interp">Team wellbeing is steady this month. Your owner sees this read, the trend, and how much of the team answered.</p>
               <div class="wf-spark" aria-hidden="true">
-                <span class="bar h40"></span><span class="bar h48"></span><span class="bar h52"></span><span class="bar h55"></span><span class="bar hi h58"></span><span class="bar hi h60"></span>
+                <span class="bar h48"></span><span class="bar h60"></span><span class="bar h55"></span><span class="bar h58"></span><span class="bar hi h56"></span><span class="bar hi h57"></span>
               </div>
               <p class="wf-metric">72% <span>of the team answered</span></p>
             </div>
@@ -60,41 +61,38 @@
 
         <aside aria-label="What the owner can and cannot see">
           <div class="wf-card">
-            <div class="wf-card-h">Your owner sees</div>
-            <div class="wf-list">
-              <div class="wf-list-row"><span class="who">The team wellbeing score</span></div>
-              <div class="wf-list-row"><span class="who">The trend</span></div>
-              <div class="wf-list-row"><span class="who">Participation as a share of the team</span></div>
+            <h2 class="wf-card-h">Your owner sees</h2>
+            <div class="wf-list" role="list">
+              <div class="wf-list-row" role="listitem"><span class="who">The team wellbeing score</span></div>
+              <div class="wf-list-row" role="listitem"><span class="who">The trend</span></div>
+              <div class="wf-list-row" role="listitem"><span class="who">Participation as a share of the team</span></div>
             </div>
           </div>
           <div class="wf-card">
-            <div class="wf-card-h">Your owner never sees</div>
-            <div class="wf-list">
-              <div class="wf-list-row"><span class="who">Any individual's responses</span></div>
-              <div class="wf-list-row"><span class="who">Names, or who answered</span></div>
-              <div class="wf-list-row"><span class="who">Any drill-down into a person</span></div>
-            </div>
+            <h2 class="wf-card-h">Your owner never sees</h2>
+            <p class="wf-cannot">Any individual's responses</p>
+            <p class="wf-cannot">Names, or who answered</p>
+            <p class="wf-cannot">Any drill-down into a person</p>
           </div>
         </aside>
       </div>
 
       <div class="wf-card">
         <h2>Invite your owner</h2>
-        <p class="wf-lead">The owner dashboard is a paid feature. Invite your owner, and if you are on the Free plan you can turn it on in a moment.</p>
-        <div class="wf-strip2">You see a team-level signal only, never any individual's answers.</div>
+        <p class="wf-lead">The owner dashboard is a paid feature. You turn it on when you invite your owner.</p>
+        <div class="wf-strip2">Your owner sees a team-level signal only, never any individual's answers.</div>
         <div class="wf-btns">
-          <a class="wf-btn solid" href="../wireframes/invite-owner.html">Invite your owner</a>
+          <a class="wf-btn solid" href="invite-owner.html">Invite your owner</a>
           <a class="wf-btn" href="dashboard.html">Back to dashboard</a>
         </div>
-        <p class="wf-micro">On a paid plan already? Inviting takes you straight to the owner email, no upgrade needed.</p>
       </div>
-    </div>
+    </main>
 
 
     <footer class="wf-appfoot" id="wf-appfoot">
       <div class="wf-appfoot-inner">
-        <a href="../wireframes/security-privacy.html">Privacy</a>
-        <a href="../wireframes/help.html">Help</a>
+        <a href="security-privacy.html">Privacy</a>
+        <a href="help.html">Help</a>
       </div>
     </footer>
     <nav class="wf-tabbar" id="wf-tabbar" aria-label="Brio app tabs">
@@ -105,7 +103,7 @@
     </nav>
   </div>
 
-</main>
+</div>
 
 <script>
   window.NAV_BASE = '../';

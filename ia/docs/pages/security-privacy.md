@@ -43,7 +43,7 @@ Security and privacy is indexed and is the canonical public source of the five c
 
 **A. Meta tags**
 - **title:** `How Brio keeps team wellbeing private | Brio` (about 45 / 60)
-- **description:** `How Brio keeps employee wellbeing private: aggregate-only results, no score until 5 people answer, no live count, and never an individual response. See how it works.` (about 165, trim to 155 in production [?])
+- **description:** `How Brio keeps employee wellbeing private: aggregate-only results, no score until the check-in closes with at least 5 answers, no live count, and never an individual response. See how it works.` (about 165, trim to 155 in production [?])
 - **canonical:** `https://[production-domain]/security` [? domain]
 - **hreflang:** en-US (primary), en-GB (UK) [?]
 - **robots:** `index, follow`
@@ -59,7 +59,7 @@ Security and privacy is indexed and is the canonical public source of the five c
 - **H2:** Start free in five minutes
 
 **C. Ready SEO text**
-> Brio is built so that no one, not a manager and not the owner, ever sees an individual employee's answer. Every response joins a team aggregate, and no score is shown until at least five people have answered, so a single reply cannot be picked out. While a check-in is open, no one sees a running count. The owner sees a team wellbeing score, its trend, and how many people took part, never who said what. This is the product, not a setting: the subscription pays for the aggregate, and individual data is never shown or sold.
+> No one, not a manager and not the owner, sees an individual answer. A score appears only after the check-in closes, and only if at least 5 people answered. While a check-in is open, no one sees a live count.
 
 **D. Structured data (schema.org)**
 - `WebPage`: name, url, description; part of the Brio site

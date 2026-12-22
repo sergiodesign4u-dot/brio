@@ -2,6 +2,8 @@
 
 *Page node, public marketing / compliance. Source of truth for ia/legal.html. Cluster 1 Public marketing and acquisition, type: page (shared legal-document template), surface [pub] public (pre-auth, indexed). Language: English (US). Mockups are black and white, wireframe level (color arrives at Concept, stage 06). This is NOT three hand-built pages: it is ONE legal-document template rendered as a template map for each document (Privacy Policy, Terms of Service, Cookie Policy). The structure is fixed; the document title, slug, last-updated stamp, and section body vary per document. The legal copy is [?] pending legal review. The LAST node of cluster 1; after it the Step 5 rollout is complete.*
 
+> **Stage 12, the coloured page.** Only the Privacy Policy exists, with short draft texts and one note, "Draft, not legal advice". The switcher and the footer link "Terms" are off until the Terms of Service and the Cookie Policy are written; both are on the hand-off list. Not checked by a lawyer.
+
 ## Page: Legal documents (1.6)
 
 **Purpose:** give Brio a compliant, maintainable home for its legal documents, one consistent template per document, so the Privacy Policy, Terms of Service, and Cookie Policy read the same way, carry a visible last-updated date, and cross-link. The Privacy Policy in particular is the formal counterpart of the 1.1 Security and privacy page and must not contradict it. **Jobs:** compliance (supporting the whole product); the Privacy Policy also backs the Main-job trust story. Persona: Priya (operator) and any employee or owner who follows a legal link; pre-auth or logged-in. Design boundary conditions from CLAUDE.md (ADA, GINA, HIPAA-adjacent, EEOC, GDPR, UK GDPR) are where a real legal review is needed before launch.
@@ -63,7 +65,7 @@ Legal documents are indexed but thin by nature, so their crawl priority is low; 
 - **H2:** How to contact us
 
 **C. Ready SEO text**
-> Legal copy is [?] pending legal review, so it is not fabricated here. The template guarantees a structure: each document has one H1, a last-updated stamp, a contents list, and section headings. For the Privacy Policy, the "how wellbeing answers are handled" section must state, consistently with the 1.1 Security and privacy page, that answers are aggregate only, that no score is shown until at least five people have answered, that there is no live count while a check-in is open, and that individual data is never shown or sold.
+> The Privacy Policy on the coloured page is a draft written at stage 12 by the decision of the user from rules this project already holds (`CLAUDE.md`, Non-negotiables), under the note "Draft, not legal advice". It has not had a legal review. The template guarantees a structure: each document has one H1, a last-updated stamp, a contents list, and section headings. For the Privacy Policy, the "how wellbeing answers are handled" section must state, consistently with the 1.1 Security and privacy page, that answers are aggregate only, that no score is shown until at least five people have answered, that there is no live count while a check-in is open, and that individual data is never shown or sold.
 
 **D. Structured data (schema.org, per document)**
 - `WebPage`: name (the document title), url, description, `dateModified` (the last-updated date)

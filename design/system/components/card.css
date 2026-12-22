@@ -1,7 +1,7 @@
 /* Card, level 2.
  * Roles read: --bg-surface, --line-hairline
  * Page: design/kit/card.html
- * Stands on 49 of the 99 screens in the product, 12 of them in colour: checkin-privacy, contact, dashboard-alert, dashboard-empty, dashboard-error, dashboard-loading and 6 more
+ * Stands on 50 of the 99 screens in the product: about, check-in-setup, check-in-setup-error, check-in-setup-loading, checkin-privacy, contact and 44 more
  */
 .wf-card {
   border: var(--line-1) solid var(--line-hairline);
@@ -19,4 +19,19 @@
   font-weight: var(--weight-strong);
   letter-spacing: -.01em;
   margin-bottom: var(--space-3);
+}
+/* Danger, stage 12: a value on the emphasis axis of the Card, not a component of
+ * its own. The zone of 8.4 where an account is erased. The alert line marks it and
+ * the heading carries the sign, so colour is not alone; the Button inside stays
+ * outline, because the solid one belongs to the way out. */
+.wf-danger {
+  border: var(--line-1) solid var(--line-alert);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--bg-surface);
+  margin-top: var(--space-6);
+}
+/* Stage 12, batch 1 (4.2): a lead that ends the card kept its gap to a next block that is not there. */
+.wf-card > .wf-lead:last-child {
+  margin-bottom: 0;
 }

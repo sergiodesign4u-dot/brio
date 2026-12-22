@@ -1,7 +1,7 @@
 /* Status pill, level 1.
  * Roles read: --bg-control, --line-action, --line-control, --text-primary, --text-secondary
  * Page: design/kit/status.html
- * Stands on 16 of the 99 screens in the product, 3 of them in colour: program-library, team-roster-manage, team-roster
+ * Stands on 16 of the 99 screens in the product: cookie-consent-manage, program-detail, program-detail-draft, program-detail-end, program-detail-ended, program-library and 10 more
  */
 .wf-status {
   display: inline-flex;
@@ -17,8 +17,34 @@
   color: var(--text-primary);
   border-color: var(--line-action);
 }
+/* The switch, stage 12 (backlog M1, the user's decision). A Status pill that is a
+ * button with role="switch": the word On or Off is the state, the border confirms
+ * it, so colour is never the only sign. The answers are those of the Chip. The
+ * hit area is 44px tall without changing the look. */
 button.wf-status {
   background: var(--bg-control);
   cursor: pointer;
   font-family: inherit;
+  position: relative;
+  transition: border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);   /* answer */
+}
+button.wf-status:not(.on):hover {
+  border-color: var(--line-hover);
+}
+button.wf-status:focus-visible {
+  outline: var(--line-2) solid var(--color-focus);
+  outline-offset: var(--space-hair);
+}
+button.wf-status:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+button.wf-status::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-touch);
+  transform: translateY(-50%);
 }

@@ -18,3 +18,18 @@ form + .wf-micro {
   margin-top: var(--space-5);
   margin-inline: auto;   /* stage 10: the micro keeps a measure, so the centred box is centred too */
 }
+/* Stage 12, 2.1 Log in: the small link under the password stands at the end of the
+   field, and the other ways in are centred under the form. */
+.wf-narrow form > .wf-field + p:has(> a.wf-micro) {
+  text-align: end;
+  margin: calc(var(--space-2) * -1) 0 var(--space-4);
+}
+.wf-narrow > form ~ .wf-micro {   /* batch 3: every small line under the form, 2.0 and 2.1 */
+  text-align: center;
+  margin-inline: auto;
+}
+.wf-narrow > form + p:has(> a.wf-micro),
+.wf-narrow > .wf-btn.block + p:has(> a.wf-micro) {
+  text-align: center;
+  margin: var(--space-4) 0;
+}

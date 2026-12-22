@@ -51,7 +51,7 @@ Dialogs open on interaction and are not indexable content; the shell is an acces
 
 ## Adaptive (mobile-first)
 
-- Mobile, base 360px: the dialog becomes a bottom sheet, full width, sliding from the bottom, dismissible by the close control, Escape, or a downward drag. Actions stack, primary on top.
+- Mobile, base 360px: the dialog becomes a bottom sheet, full width, sliding from the bottom, dismissible by the close control, Escape, or a downward drag. Actions stack, primary on top; a destructive primary stands last, under the safe way out (5.1 End program).
 - Desktop, 900px and up: a centered modal over the dimmed page, actions in a row.
 
 ## Canonical reuse

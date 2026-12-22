@@ -167,7 +167,7 @@ INCLUDES: what dropped · plain-language reading · suggested next action · lin
 → 5.1 Program detail · 4.1 Team pulse detail
 
 **4.3 Pre-minimum-N empty** (score not ready) · state (empty) · J3 and E2 privacy math
-INCLUDES: "waiting for at least 5 responses" · no live count · nudge-team CTA (to 6.0)
+INCLUDES: "no score for this cycle", only after it closes · no live count · Edit check-in (to 5.2)
 → 6.0 Team roster
 
 **4.4 Cycle open, no live count** · state (loading) · J3 (no timing inference)
@@ -181,7 +181,7 @@ INCLUDES: 0.1 nav · facet set (category: mental health, physical, financial, so
 → 5.1 Program detail
 
 **5.1 Program detail / manage** · page · Main + item 2
-INCLUDES: title · category · cadence and duration · status (draft / active / ended) · the check-in questions it carries · manage actions (activate / end) · "set up check-in (to 5.2)"
+INCLUDES: title · category · cadence and duration · status (draft / active / ended) · the check-in questions it carries · manage actions (finish setup / end) · "set up check-in (to 5.2)"
 → 5.2 Check-in setup
 
 **5.2 Check-in setup** (questions, cadence) · page · J2 + J4 + item 3
@@ -263,7 +263,7 @@ INCLUDES: "score not available yet, the privacy minimum of 5 is not met" · no i
 ### Cluster 10 - Employee check-in, near-anonymous, third-party, mobile  [E] (linear, under 30s, no account for the first check-in)
 
 **10.0 Check-in entry** (via invite link / join code) · flow entry · J3 + J4
-INCLUDES: minimal top bar (no nav) · "your answers are anonymous" pre-header · link validity check
+INCLUDES: minimal top bar (no nav) · "your name is never shown with your answers" pre-header · link validity check
 → 10.1 Pre-Q1 disclosure (F2) · 10.4 (expired) · 10.5 (already submitted)
 
 **10.1 Pre-Q1 privacy disclosure** · section (persistent, before Question 1) · J3 + E2 + item 4
@@ -440,6 +440,8 @@ No screen is deleted: every other row closes at least one job, and the two blank
 | 1.4 Help / FAQ | The in-product answer to "am I doing this right" is the interpretive layer (backlog 5), which is MVP and cross-cutting. A separate help library is a second, weaker answer to the same job. | E1, already served by 4.0, 3.1, 5.2 |
 | 1.5 Category / segment landing | Pure acquisition breadth: the SEO layer is defined, and the landing multiplies it. Activation (H1) is measured from 1.0 and 2.0, not from segment pages. | growth after H1 is proven |
 | 11.2 Maintenance | An operational state, not a path state. The path can hit 404 and 500; planned maintenance is a deploy practice the MVP does not have yet. | operations |
+
+**Updated at stage 12.** All five LATER nodes are in colour, dressed as the last batch of the rollout. The label keeps its first meaning, which nodes the first release can ship without; it no longer says that a page is missing.
 
 **Nothing in the current build is blocked by this.** All 54 nodes already have a specification and a grey wireframe; the label starts paying at stage 07, where 43 MVP pages plus 6 globals set the order of colour, and at stage 09, where the LATER five are the honest source for "the next screen built straight from the system."
 

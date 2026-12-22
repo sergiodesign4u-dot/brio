@@ -1,7 +1,7 @@
 /* Input, level 1.
- * Roles read: --bg-control, --color-focus, --line-action, --line-control, --text-primary, --text-secondary
+ * Roles read: --bg-control, --color-focus, --line-action, --line-alert, --line-control, --opacity-disabled, --text-primary, --text-secondary
  * Page: design/kit/input.html
- * Stands on 32 of the 99 screens in the product, 7 of them in colour: checkin-entry, checkin-expired, contact, signup-error, signup, team-roster-manage and 1 more
+ * Stands on 32 of the 99 screens in the product: check-in-setup, check-in-setup-error, checkin-entry, checkin-expired, contact, contact-error and 26 more
  */
 .wf-input {
   display: block;
@@ -41,4 +41,16 @@
   outline: var(--line-2) solid var(--color-focus);
   outline-offset: var(--space-hair);
   border-color: var(--line-action);
+}
+/* Stage 12, batch 2. The token named this state since stage 08 and no rule read it: a field
+ * that is being sent looked open. A Select wears .wf-input, so it answers here too. */
+.wf-input:disabled,
+.wf-textarea:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+/* Stage 12, critique of batches 3 and 4. The error was said only by the small line under the
+ * field. The edge now says which fields it is about; under focus the focus edge wins. */
+.wf-input[aria-invalid="true"]:not(:focus-visible) {
+  border-color: var(--line-alert);
 }

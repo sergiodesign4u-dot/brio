@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requirements list, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Atom</p>
+<h1 class="kit-h1">Requirements list</h1>
+<p class="kit-lede">What a value still has to satisfy, one line each, ticked off as it is met.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><ul class="wf-req" aria-label="Password requirements"><li class="met"><span class="mk" aria-hidden="true">&#10003;</span> At least 12 characters</li><li><span class="mk" aria-hidden="true"></span> Not a commonly breached password</li><li><span class="mk" aria-hidden="true"></span> Both entries match</li></ul></div></div><ul class="kit-legend"><li><code>.wf-req</code><span>the list</span></li><li><code>.wf-req .mk</code><span>the ring: empty, or filled with a tick</span></li><li><code>.wf-req li.met</code><span>a line that is satisfied: primary ink, filled ring, tick</span></li></ul>
+<h3 class="kit-h3">Behaviour at width</h3><p class="kit-p">Does not adapt: a line wraps as text.</p>
+<h2 class="kit-h2">Variants and sizes</h2>
+<p class="kit-p">One form. The state belongs to the line and not to the list.</p>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">Under the two password fields of 2.4 Reset password, before the button, so the rule is read before it is broken.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> Keep the lines short and testable: a person can see for each one whether it holds.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this.</b> Do not use it for promises. What Brio promises is a <a href="claims.html">Claims list</a>, and a promise has no unmet state.</p></div>
+<h2 class="kit-h2">States</h2>
+<p class="kit-p">Two, per line: not met and met. Three signs change together, the fill, the tick and the ink, so colour is never alone. The change is at once: it answers typing.</p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>Level</th><td>1, atom</td></tr><tr><th>File</th><td><code class="kit-code">design/system/components/requirements.css</code></td></tr><tr><th>Roles it reads</th><td><code class="kit-code">--bg-action, --line-action, --line-control, --text-on-action, --text-primary, --text-secondary</code></td></tr><tr><th>In the product</th><td>2 of 99 screens</td></tr><tr><th>In colour</th><td>all of them: <a href="../reset-password.html">reset-password</a>, <a href="../reset-password-loading.html">reset-password-loading</a></td></tr><tr><th>Where it came from</th><td>the grey <code class="kit-code">.wf-req</code>; the inventory of stage 07 missed it</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;ul class=&quot;wf-req&quot; aria-label=&quot;Password requirements&quot;&gt;&lt;li class=&quot;met&quot;&gt;&lt;span class=&quot;mk&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt; At least 12 characters&lt;/li&gt;&lt;li&gt;&lt;span class=&quot;mk&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt; Not a commonly breached password&lt;/li&gt;&lt;li&gt;&lt;span class=&quot;mk&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt; Both entries match&lt;/li&gt;&lt;/ul&gt;</pre>
+</div>
+</main>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* Spark, level 1.
  * Roles read: --bg-accent-soft, --bg-action
  * Page: design/kit/spark.html
- * Stands on 10 of the 99 screens in the product, 3 of them in colour: checkin-privacy, dashboard-alert, dashboard
+ * Stands on 10 of the 99 screens in the product: checkin-privacy, dashboard, dashboard-alert, owner-dashboard, owner-digest, share-owner and 4 more
  */
 .wf-spark {
   display: flex;
@@ -21,14 +21,8 @@
 .wf-spark .bar.h32 {
   height: 32%;
 }
-.wf-spark .bar.h40 {
-  height: 40%;
-}
 .wf-spark .bar.h48 {
   height: 48%;
-}
-.wf-spark .bar.h50 {
-  height: 50%;
 }
 .wf-spark .bar.h52 {
   height: 52%;
@@ -41,4 +35,14 @@
 }
 .wf-spark .bar.h60 {
   height: 60%;
+}
+/* Steps added at stage 12, read off the still grey 4.1, 4.2, 9.0 and 9.2. */
+.wf-spark .bar.h44 {
+  height: 44%;
+}
+.wf-spark .bar.h56 {
+  height: 56%;
+}
+.wf-spark .bar.h57 {
+  height: 57%;
 }

@@ -80,3 +80,5 @@ This is the SEO node of cluster 1: the whole point is programmatic acquisition, 
 ## Canonical reuse and next
 
 Category / segment landing is the SEO acquisition template: one canonical structure that renders N indexable target pages (per program category and per company-size segment), each with a per-target hero, unique intro, program list, value points, and a full A to E SEO block, in the public chrome. It reuses the public chrome, the subscription-as-privacy strip, and the 0.4 and 0.6 catalog, and invents nothing global; the target list and per-target copy are [?] pending keyword research, and the SEO checklist explicitly guards against thin and duplicate pages. Next in cluster 1: 1.6 Legal documents (the shared legal template: Privacy Policy, Terms of Service, Cookie Policy), which closes cluster 1 and the Step 5 rollout.
+
+> **Changed at Rollout (stage 12, by the user).** The links to the physical, financial and social pages are gone until those pages exist. The trend is not promised here, because it is on paid plans.

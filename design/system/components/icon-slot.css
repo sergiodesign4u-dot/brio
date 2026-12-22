@@ -1,7 +1,7 @@
 /* Icon slot, level 1.
  * Roles read: --bg-accent-soft, --glyph-strong
  * Page: design/kit/icon-slot.html
- * Stands on 6 of the 99 screens in the product, 2 of them in colour: index, signup
+ * Stands on 9 of the 99 screens in the product: help, index, login, login-error, login-loading, security-privacy and 3 more
  */
 .wf-ico {
   display: inline-flex;

@@ -1103,7 +1103,7 @@
         <span class="ex-label">Example</span>
         <ul>
           <li>"No one sees your individual response. Not your manager, not the owner, no one."</li>
-          <li>"No score appears until at least 5 people have answered, and there is no live count."</li>
+          <li>"A score appears only after the check-in closes, and only if at least 5 people answered. There is no live count."</li>
         </ul>
       </div>
       <div class="ex-block ex-bad">
@@ -1150,7 +1150,7 @@
         <span class="ex-label">Example</span>
         <ul>
           <li>"Suggested next step: Share this with your owner."</li>
-          <li>"Waiting for at least 5 responses. Nudge the team."</li>
+          <li>"This cycle closed with fewer than 5 answers, so there is no score. Edit check-in."</li>
           <li>Error: "Your team data is safe. Try again, or head to your programs in the meantime."</li>
         </ul>
       </div>
@@ -1371,7 +1371,7 @@
             <td>Reminder to already-invited members</td>
             <td class="use-cell"><strong>Nudge the team</strong></td>
             <td>(kept distinct)</td>
-            <td>used only when waiting on responses from people already invited</td>
+            <td>reserved: no screen uses it since stage 12, because a prompt during an open cycle would hint at the count</td>
           </tr>
           <tr>
             <td>Add new members</td>
@@ -1537,7 +1537,7 @@
     <div class="micro-rule">
       <h3>Button</h3>
       <p class="lead">A verb plus its object, so the result is visible before the tap. Never a bare "OK," "Next," "Submit," or "Retry."</p>
-      <p><span class="mc-tag mc-tag-yes">Yes</span> "Send invites," "Browse programs," "View full pulse," "Nudge the team," "Try again."</p>
+      <p><span class="mc-tag mc-tag-yes">Yes</span> "Send invites," "Browse programs," "View full pulse," "Edit check-in," "Try again."</p>
       <p><span class="mc-tag mc-tag-no">No</span> "Submit," "OK," "Continue" (when a specific result is known), "Retry."</p>
       <p class="mc-note">The canonical label for each shared action is fixed in the Dictionary, one action one label.</p>
     </div>
@@ -1576,7 +1576,7 @@
       <h3>Privacy strip (a Brio-specific element, on nearly every screen)</h3>
       <p class="lead">One specific mechanism sentence (P2), phrased for the audience, never a soft reassurance.</p>
       <p><span class="mc-tag mc-tag-line">Operator</span> "Aggregate only. You never see who answered."</p>
-      <p><span class="mc-tag mc-tag-line">Employee</span> "Your answers are anonymous. No named responses, no individual timeline."</p>
+      <p><span class="mc-tag mc-tag-line">Employee</span> "Your name is never shown with your answers. No named responses, no individual timeline."</p>
       <p><span class="mc-tag mc-tag-line">Owner</span> "You only ever see the team aggregate, never individual data."</p>
     </div>
 
@@ -1591,7 +1591,7 @@
     <div class="micro-rule">
       <h3>Empty and pre-minimum-N</h3>
       <p class="lead">Say why it is empty and give the one way out; never a dead end. The empty state is also a privacy moment: it explains the minimum of 5 as protection, not a limitation.</p>
-      <p><span class="mc-tag mc-tag-yes">Line</span> "Waiting for at least 5 responses. No score yet, and no live count while the cycle is open ... Nudge the team."</p>
+      <p><span class="mc-tag mc-tag-yes">Line</span> "No score for this cycle. This cycle closed with fewer than 5 answers, so there is no score. That way no single answer can be singled out. Edit check-in."</p>
     </div>
 
     <div class="micro-rule">
@@ -1631,7 +1631,7 @@
     <div class="micro-rule">
       <h3>Danger action</h3>
       <p class="lead">Before the press, say exactly what happens and what cannot be undone, and require a deliberate confirmation. Where a privacy fact reassures, state it.</p>
-      <p><span class="mc-tag mc-tag-yes">Line</span> "This permanently erases your account and your company's data. It cannot be undone (GDPR erasure). No individual responses to erase, they were never stored by person. Type DELETE to confirm."</p>
+      <p><span class="mc-tag mc-tag-yes">Line</span> "This permanently erases your account and your company's data. It cannot be undone (GDPR erasure). Your team's answers are erased too. They were never shown by person. Type DELETE to confirm."</p>
       <p class="mc-note">The confirm button names the act ("Delete account"), never "OK."</p>
     </div>
 

@@ -122,7 +122,7 @@ The theme lives in `tokens.css` and nowhere else. A role is declared twice at th
 
 They are listed rather than hidden, and the moment a second screen picks one of them up it leaves the file and becomes a component with the full five. One is worth watching, because it carries the trust argument: `.wf-saved`, the "answers saved" pill.
 
-**And 22 one-offs that are not in the system at all.** They live only in the grey wireframes, styled by `wireframes/_wf.css`, because the screens they stand on are not in colour yet: `.wf-plans`, `.wf-plan`, `.wf-rec`, `.wf-hyp` (pricing 1.0); `.wf-faq`, `.wf-faqrow`, `.wf-faqq`, `.wf-faqa`, `.wf-flow` (security and privacy 1.1); `.wf-person`, `.wf-team` (about 1.2); `.wf-search` (help 1.4); `.wf-toc`, `.wf-doc`, `.wf-legal`, `.wf-updated`, `.wf-pending` (legal 1.6); `.wf-show`, `.wf-showrow` (reset password 2.4); `.wf-usebar` (plan and subscription 8.1); `.wf-eta` (maintenance); `.wf-quick` (not found). Counted at stage 08 and listed in `inventory.md`, section "One-off, not going into the kit". They are named here so that a builder does not take a known one-off for a first occurrence: the plan card of 7.1 Invite owner + upgrade (a `.plan` styled inline in its grey original) is the second screen of `.wf-plan` on pricing, so by the entry rule it is a component, built first in `design/system/components/`, not a rule for `oneoff.css`.
+**Updated at stage 12.** The still grey one-offs entered `oneoff.css` before their screens; five classes became components (Requirements list, See row, Plan card, Question set, Toast) and the rest were merged into what exists. The rename map is in `rollout.md`.
 
 
 ---
@@ -172,6 +172,6 @@ The component part is the five things above with its reasoning; the composition 
 
 - **Spark and Alert banner, one per screen.** Spark stands on 10 screens and Alert on 3, never two. Too thin to be a rule rather than a coincidence; the counter keeps them in view.
 - **No Pulse card, Spark or Metric on a public page.** Holds on the counter, but nothing above it was ever decided, so it would be the counter speaking alone.
-- **Claims list, Proof disclosure, Error code, Split auth, Document switch, System block, one per screen.** Each stands on one or two screens. A maximum of one there means only that it has not repeated yet.
+- **Claims list, Proof disclosure, Error code, Split auth, System block, one per screen.** Each stands on one or two screens. A maximum of one there means only that it has not repeated yet.
 
 **How the count was taken.** Every grey page loaded in a browser with its shell rendered, every component counted per page, the dialog layer and the system pages included. The coloured sample was not used to count. `design/kit/docs/census.md` measures the forms of controls on the sample and cannot say how many of a thing stand on one screen, so it was not a cross check here; the per component totals in `inventory.md` were, and they agree for every component this section names.

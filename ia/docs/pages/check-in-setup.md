@@ -16,11 +16,11 @@
 2. **Question picker**: a short curated list for the program's category; the operator selects 1 to 3, with a live "N of 3 selected" counter. Each selected question carries a type control, emoji or slider. Curated, not free-text authoring (that keeps the employee check-in low-effort and consistent). This is the item 3 / J4 surface.
 3. **Cadence**: weekly in the MVP (the free tier is weekly, one question). Shown as a fixed weekly cadence with an optional send day; heavier cadences are deferred [?].
 4. **Privacy mechanics (D1), the key block**: two fixed, non-configurable statements, phrased plainly, not toggles.
-   - **Minimum-N of 5:** "No score appears until at least 5 people have answered." Protects against identifying anyone in a small team.
+   - **Minimum-N of 5:** "A score appears only after the check-in closes, and only if at least 5 people answered." Protects against identifying anyone in a small team.
    - **No live count:** "While a cycle is open, no one, not you and not the team, sees a running count of who has answered." Closes the small-team timing-inference vector (founder decision D1, June 2026, research/strategy.md Section 5).
    These are structural, so they are stated, not offered as settings (Design Principle 1: privacy is not a switch you can turn off).
 5. **Employee preview**: a small preview of what the team will see, a short near-anonymous check-in under 30 seconds with the privacy note before the first question (links to the 10.x employee surface and the 0.3 employee variant). Reinforces J3 and the trust that drives honest answers.
-6. **Save band**: Save (primary) writes the configuration and, for a draft program, activates it; then to 4.1 Team pulse detail (where results will appear), or back to 5.1.
+6. **Save band**: the primary button says what it does. For an active program it is "Save" and the changes apply from the next cycle. For a draft or an ended program it is "Save and activate" and it starts the program; then to 4.1 Team pulse detail (where results will appear), or back to 5.1.
 7. **App shell footer** (minimal): privacy link (1.1) and help.
 
 ### Components used
@@ -29,11 +29,11 @@
 
 ### States
 
-- **New setup (from a draft program):** nothing selected yet; Save is disabled until at least 1 question is chosen. Activating the program depends on completing this.
+- **New setup (from a draft program):** nothing selected yet; "Save and activate" is disabled until at least 1 question is chosen.
 - **Edit (from an active program):** pre-filled with the current questions, types, and cadence; Save updates them for the next cycle, not the open one.
 - **Validation:** at least 1 and at most 3 questions; selecting a fourth is blocked with a hint; a type is required per selected question.
 - **Loading:** skeleton form until the program and its current config resolve.
-- **Error:** "Could not save, retry" plus the form stays filled, never a dead-end (MS4).
+- **Error:** "Could not save, retry" beside the retry button, and the whole form stays filled, never a dead-end (MS4).
 - **Guest / Owner:** redirect to 2.1 Log in / 9.0 Owner dashboard.
 
 ### Primary CTA

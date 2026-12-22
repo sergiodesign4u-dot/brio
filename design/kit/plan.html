@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan card, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Molecule</p>
+<h1 class="kit-h1">Plan card</h1>
+<p class="kit-lede">One plan: its name, its price and what it includes.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-plan rec"><div class="ph"><span class="pn">Starter</span><span class="wf-tag on">Recommended</span></div><div class="pp"><b>$5</b> <span>/ seat / month</span> <span class="wf-tag">Hypothesis</span></div><div class="prow"><span class="mk">&#10003;</span><span>Up to 50 people</span></div><div class="prow"><span class="mk">&#10003;</span><span>Owner dashboard, aggregate only</span></div><div class="pcta"><a class="wf-btn solid block" href="#">Start free</a></div></div></div></div><ul class="kit-legend"><li><code>.wf-plans</code><span>the row of plans: three over 42.5rem of place; <code>two</code> fits itself</span></li><li><code>.wf-plan</code><span>the card</span></li><li><code>.wf-plan.rec</code><span>the one Brio points at: the action line, always with a label that says why</span></li><li><code>.ph .pp .prow .pcta</code><span>head, price, one inclusion, the action at the foot</span></li><li><code>.wf-plan.sm</code><span>small: a label, a price, a short list</span></li></ul>
+<h3 class="kit-h3">Behaviour at width</h3><p class="kit-p">Three a row over 42.5rem of place, one under it. The pair is fluid: side by side while each keeps 9rem.</p>
+<h2 class="kit-h2">Variants and sizes</h2>
+<h3 class="kit-h3">Size</h3><div class="kit-row stretch"><div class="kit-cell"><div class="kit-scene on-surface"><div class="wf-screen"><div class="wf-plan rec"><div class="ph"><span class="pn">Starter</span><span class="wf-tag on">Recommended</span></div><div class="pp"><b>$5</b> <span>/ seat / month</span> <span class="wf-tag">Hypothesis</span></div><div class="prow"><span class="mk">&#10003;</span><span>Up to 50 people</span></div><div class="prow"><span class="mk">&#10003;</span><span>Owner dashboard, aggregate only</span></div><div class="pcta"><a class="wf-btn solid block" href="#">Start free</a></div></div></div></div><p class="kit-mark"><b>default</b><br>1.0 Pricing, with an action</p></div><div class="kit-cell"><div class="kit-scene on-surface"><div class="wf-screen"><div class="wf-plans two"><div class="wf-plan sm"><span class="wf-tag">Current</span><p class="price">Free</p><ul><li>Up to 10 people</li><li>No owner dashboard</li></ul></div><div class="wf-plan sm rec"><span class="wf-tag">Your upgrade</span><p class="price">Starter, $5 / seat / month</p><ul><li>Up to 50 people</li><li>Owner dashboard included</li></ul></div></div></div></div><p class="kit-mark"><b>small</b><br>7.1 and 7.2, inside a Card or a Dialog</p></div></div>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">On 1.0 Pricing to compare three plans, and small where one plan is weighed against another: 7.1 Invite owner, 7.2 Upgrade.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> Mark at most one plan with <code class="kit-code">rec</code>, and say the reason in a label. Every price that is a guess carries the Hypothesis label.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this.</b> A plan in a list of settings, with a link beside it, is a <a href="list-row.html">List row</a>, as on 8.1.</p></div>
+<h2 class="kit-h2">States</h2>
+<p class="kit-p"><b>No states of its own.</b> The Button inside answers.</p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>Level</th><td>2, molecule</td></tr><tr><th>File</th><td><code class="kit-code">design/system/components/plan.css</code></td></tr><tr><th>Roles it reads</th><td><code class="kit-code">--bg-surface, --line-action, --line-hairline, --text-primary, --text-secondary</code></td></tr><tr><th>In the product</th><td>2 of 99 screens</td></tr><tr><th>In colour</th><td>all of them: <a href="../invite-owner.html">invite-owner</a>, <a href="../pricing.html">pricing</a></td></tr><tr><th>Where it came from</th><td>the grey <code class="kit-code">.wf-plan</code> and <code class="kit-code">.plan</code>, one job at two sizes (backlog R2, R4)</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;div class=&quot;wf-plan rec&quot;&gt;&lt;div class=&quot;ph&quot;&gt;&lt;span class=&quot;pn&quot;&gt;Starter&lt;/span&gt;&lt;span class=&quot;wf-tag on&quot;&gt;Recommended&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;pp&quot;&gt;&lt;b&gt;$5&lt;/b&gt; &lt;span&gt;/ seat / month&lt;/span&gt; &lt;span class=&quot;wf-tag&quot;&gt;Hypothesis&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;prow&quot;&gt;&lt;span class=&quot;mk&quot;&gt;&amp;#10003;&lt;/span&gt;&lt;span&gt;Up to 50 people&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;prow&quot;&gt;&lt;span class=&quot;mk&quot;&gt;&amp;#10003;&lt;/span&gt;&lt;span&gt;Owner dashboard, aggregate only&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;pcta&quot;&gt;&lt;a class=&quot;wf-btn solid block&quot; href=&quot;#&quot;&gt;Start free&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;</pre>
+</div>
+</main>
+</body>
+</html>

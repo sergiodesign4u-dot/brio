@@ -1,0 +1,118 @@
+/* Toast, level 2.
+ * Roles read: --bg-accent-soft, --bg-surface, --color-focus, --line-alert, --line-control, --line-hairline, --text-alert, --text-hover, --text-primary, --text-secondary
+ * Page: design/kit/toast.html
+ * Born at stage 12, before its first coloured screen. Stands on 1 of the 99 screens in the product: toast. One screen, and still a component: ia/docs/pages/toast.md gives it to the whole product, and the user ordered it (backlog M2)
+ */
+.fb-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: var(--size-dialog);
+  transition: opacity var(--dur-base) var(--ease-enter), transform var(--dur-base) var(--ease-enter);   /* link: arriving */
+}
+/* The card is as wide as the toast in it. In a narrow place the action goes under the
+   words, which keep the whole line, 11.4. */
+.wf-card:has(> .fb-toast) {
+  container-type: inline-size;
+  max-width: calc(var(--size-dialog) + 2 * var(--space-5));
+}
+/* Closed: the attribute inert, the technique of the Dialog. */
+.fb-toast[inert] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--move-md));
+  transition: opacity var(--dur-base) var(--ease-exit), transform var(--dur-base) var(--ease-exit), visibility 0s var(--dur-base);
+}
+.fb-toast .msg {
+  flex: 1;
+  min-width: 0;
+}
+.fb-toast .msg .t {
+  font-size: var(--text-15);
+}
+.fb-toast .msg .d {
+  font-size: var(--text-13);
+  color: var(--text-secondary);
+}
+/* Success is a filled mark, a failure an alert outline: shape first, colour second. */
+.fb-mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  border: var(--line-1) solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--text-13);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+}
+.fb-mark.ok {
+  background: var(--bg-accent-soft);
+}
+.fb-mark.err {
+  color: var(--text-alert);
+  border-color: var(--line-alert);
+}
+.fb-x {
+  flex: none;
+  position: relative;
+  margin-block: calc((var(--size-touch) - var(--size-icon-lg)) / 2);   /* its centre is the centre of the button beside it */
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  background: none;
+  border: 0;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--text-20);
+  line-height: var(--leading-tight);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard);   /* answer */
+}
+.fb-x:hover {
+  color: var(--text-hover);
+}
+.fb-x:focus-visible {
+  outline: var(--line-2) solid var(--color-focus);
+  outline-offset: var(--space-hair);
+}
+.fb-x::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  transform: translate(-50%, -50%);
+}
+/* How long it stays, drawn still. The bar does not run: a running bar would be a
+   fourth duration, and a new duration is the user's decision. */
+.fb-timer {
+  height: var(--line-2);
+  margin-top: var(--space-3);
+  background: var(--line-hairline);
+  border-radius: var(--radius-full);
+}
+.fb-timer span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: var(--line-control);
+  border-radius: inherit;
+}
+/* Width: last in the file, it corrects the rules above. */
+@container (max-width: 20rem) {
+  .fb-toast {
+    flex-wrap: wrap;
+  }
+  .fb-toast .msg {
+    flex-basis: calc(100% - 2 * (var(--size-icon-lg) + var(--space-3)));
+  }
+  .fb-x {
+    margin-block: 0;   /* no button beside it here */
+  }
+  .fb-toast .wf-btn {
+    order: 1;
+    margin-left: calc(var(--size-icon-lg) + var(--space-3));
+  }
+}

@@ -54,7 +54,7 @@ Help is indexed and is a key SEO surface (the FAQPage schema is primary here). C
 - **H2:** Setting up Brio
 - **H2:** Privacy and your data
 - **H2:** Plans and billing
-- **H2:** Still need a hand?
+- **H2:** Still need help?
 - **H2:** Start free in five minutes
 
 **C. Ready SEO text**
@@ -80,15 +80,17 @@ Help is indexed and is a key SEO surface (the FAQPage schema is primary here). C
 - *How long does a check-in take?* Under 30 seconds, one to three quick questions, with no account needed the first time.
 
 **Privacy and your data** (reuses the 1.1 spine, must not drift)
-- *Can my manager see my answer?* No. Answers are only ever shown as a team aggregate of at least 5 people.
+- *Can my manager see my answer?* No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered.
 - *What if my team is small?* If fewer than 5 answer, no results are shown at all, so no one can be singled out.
 - *Do you sell my data?* No. Individual data is never shown or sold; the subscription pays for the aggregate.
 
 **Plans and billing**
 - *Is there a free plan?* Yes. The free plan covers up to 10 people with one active program and a basic weekly check-in. [?]
 - *What do I get when I upgrade?* Paid plans add the full program library, trends, and the owner dashboard; pricing is per seat. [?]
-- *Can I change or cancel anytime?* Yes, from Settings then Plan; changes take effect from the next billing cycle. [?]
+- *Can I change or cancel anytime?* Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. Changes take effect from the next billing cycle. [?]
 
 ## Canonical reuse and next
 
 Help is the main self-serve support hub and a key SEO surface: three FAQ groups (setup, privacy, billing) in the 1.1 wf-faq pattern, an in-help search, and a contact fallback to 1.3, in the public chrome, with a full A to E SEO block and the FAQPage schema as the primary type. It reuses the public chrome, the wf-faq groups, and the wf-help fallback, and invents nothing global; the privacy answers must not drift from the 1.1 spine, and final query volumes are [?] pending. Next in cluster 1: 1.5 Category / segment landing (the SEO template), then 1.6 Legal documents (the shared legal template), which closes cluster 1 and the Step 5 rollout.
+
+> **Changed at Rollout (stage 12, by the user).** Two answers were added: What counts as a seat, and What does the owner actually see.

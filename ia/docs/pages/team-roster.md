@@ -6,7 +6,7 @@
 
 **Purpose:** the operator invites the team, sees who is in, and reads how much of the team is taking part, all without ever learning who answered what. **Jobs:** Main (run wellbeing without HR training), plus inviting the team and reading participation. Persona: Priya (operator).
 
-**URL / slug:** `/app/team` (operator app). **Breadcrumbs:** none. Team is a top-level job tab (0.1). **Reached from:** the Team tab, 4.0 Dashboard (Nudge the team / invite), 3.2 onboarding. **Forward:** 6.1 Resend or manage invite (a 0.5 dialog), 4.0 Dashboard.
+**URL / slug:** `/app/team` (operator app). **Breadcrumbs:** none. Team is a top-level job tab (0.1). **Reached from:** the Team tab, 4.0 Dashboard (invite), 3.2 onboarding. **Forward:** 6.1 Resend or manage invite (a 0.5 dialog), 4.0 Dashboard.
 
 ### Content blocks (mobile-first priority)
 

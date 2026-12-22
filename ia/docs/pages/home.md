@@ -39,7 +39,7 @@ The SEO block: A meta tags with ready copy (title, description, canonical, hrefl
 8. **Final CTA band**: Start free.
 9. **Footer** (0.2, full public variant).
 
-Social proof (logos, testimonials) is [?], not invented; a placeholder block is reserved and left empty until there is real proof.
+Social proof (logos, testimonials) is [?], not invented; no block for it stands on the coloured page until there is real proof (stage 12, the decision of the user).
 
 ### Components used
 
@@ -67,7 +67,7 @@ Home is indexed (public).
 
 **A. Meta tags (ready copy):**
 - title (46 chars): `Employee wellbeing for teams with no HR | Brio`
-- description (145 chars): `Run real employee wellbeing at a small company with no HR. Brio gives the owner honest team-level proof and never shows any individual's answers.`
+- description (145 chars): `Run real employee wellbeing at a small company with no HR. Brio gives the owner an honest read of how the team is doing and never shows any individual's answers.`
 - canonical: `https://[production-domain]/` [? production domain not confirmed]
 - hreflang: `en-US` (primary), `en-GB` (secondary, UK) [?]
 - robots: `index, follow`
@@ -79,7 +79,7 @@ Home is indexed (public).
 - H2, in block order: `How Brio works` -> `Your team's privacy is the product` -> `Programs for every kind of wellbeing` -> `Start free, upgrade when you are ready` -> `Questions people ask` -> `Start in five minutes`
 
 **C. Ready SEO text (indexable, not a placeholder):**
-`Brio is employee wellbeing software for small companies that have no HR team. Whoever got handed people work, an office manager, an ops lead, or the founder, gets a guided way to run real wellbeing programs. The owner gets honest proof it is working at the team level. Individual answers are never shown to anyone, because the privacy boundary is the product, not a setting you can switch off.`
+`Brio is employee wellbeing software for small companies with no HR team. Whoever got handed people work gets a guided way to run real programs, and the owner gets an honest team read. Individual answers are never shown to anyone.`
 
 **D. Structured data (schema.org):**
 - `Organization` (name Brio, url, logo [? Concept-stage asset])

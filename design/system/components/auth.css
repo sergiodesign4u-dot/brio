@@ -1,7 +1,7 @@
 /* Split auth, level 3.
  * Roles read: --glyph-action, --text-primary
  * Page: design/kit/auth.html
- * Stands on 2 of the 99 screens in the product, 1 of them in colour: signup
+ * Stands on 6 of the 99 screens in the product: login, login-error, login-loading, signup, signup-error, signup-loading
  */
 .wf-auth-grid {
   display: grid;

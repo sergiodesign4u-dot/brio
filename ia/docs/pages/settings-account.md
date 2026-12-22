@@ -15,7 +15,7 @@
 3. **Email**: the current email with a change-email action; a changed email is verified (the confirmation reuses the 2.2 check-your-email pattern), so a typo does not lock the operator out.
 4. **Password and sign-in**: a change-password action, plus a magic-link option (a toggle to allow passwordless sign-in, tying to the 2.x auth choices).
 5. **Sign out**: signs out to 2.1 Log in.
-6. **Delete account (danger)**: a clearly separated destructive action that opens the 0.5 confirm dialog. The confirm states plainly what is erased (the operator account, the company's programs and aggregate history) and requires an explicit confirmation; it is GDPR erasure. Individual employee responses were never stored identifiably (aggregate only), which the confirm notes.
+6. **Delete account (danger)**: a clearly separated destructive action that opens the 0.5 confirm dialog. The confirm states plainly what is erased (the operator account, the company's programs and aggregate history) and requires an explicit confirmation; it is GDPR erasure. The answers of the team are erased with the rest and were never shown by person, which the confirm notes (stage 12: individual responses must remain deletable, so the confirm does not say they were never stored). The way out is the solid button; Delete account waits for the word DELETE.
 
 ### Components used
 

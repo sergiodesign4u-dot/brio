@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Some invites did not send - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <link rel="stylesheet" href="../_nav.css">
+</head>
+<body>
+
+<aside id="sidebar"></aside>
+
+<nav id="dz-strip"></nav>
+
+<div>
+  <div class="wf-screen">
+    <nav class="wf-appbar" aria-label="Brio setup">
+      <div class="wf-appbar-inner">
+        <span class="wf-brand">Brio</span>
+        <span class="sp"></span>
+        <span class="wf-step">Step 3 of 3</span>
+      </div>
+    </nav>
+
+    <main class="wf-content" id="content">
+      <div class="wf-narrow">
+        <p class="wf-eyebrow">Step 3 of 3</p>
+        <h1>Some invites did not send</h1>
+        <p class="wf-lead">Two of three email invites failed, usually a mistyped address. Your join link and code still work, so this never blocks you.</p>
+
+        <form>
+          <label class="wf-field">
+            <span class="k">Email 1</span>
+            <input class="wf-input" type="text" inputmode="email" value="dev@company,com" aria-invalid="true" autocomplete="off">
+            <span class="wf-err" role="alert">Looks mistyped</span>
+          </label>
+          <label class="wf-field">
+            <span class="k">Email 2</span>
+            <input class="wf-input" type="text" inputmode="email" value="ana@compnay.com" aria-invalid="true" autocomplete="off">
+            <span class="wf-err" role="alert">Could not deliver</span>
+          </label>
+          <div class="wf-btns">
+            <a class="wf-btn solid" href="onboarding-invite-loading.html">Try again on the failed ones</a>
+            <a class="wf-btn" href="onboarding-invite.html">Skip for now</a>
+          </div>
+        </form>
+
+        <div class="wf-card">
+          <p class="wf-micro">These always work, no email needed:</p>
+          <div class="wf-copy">
+            <input class="wf-input" value="brio.app/join/steady-otter" readonly aria-label="Join link">
+            <button class="wf-btn" type="button">Copy</button>
+          </div>
+          <p class="wf-micro">Join code: <strong>STEADY-OTTER</strong></p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</div>
+
+<script>
+  window.NAV_BASE = '../';
+  window.NAV_ACTIVE = 'design/overview.html';
+  window.NAV_ACTIVE_LABEL = 'Invite-send error 3.3, Error shown';
+</script>
+<script src="_nav.js"></script>
+<script src="../_nav.js"></script>
+</body>
+</html>

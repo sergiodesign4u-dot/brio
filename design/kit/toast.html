@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Molecule</p>
+<h1 class="kit-h1">Toast</h1>
+<p class="kit-lede">A short word that something happened. It stops nobody and leaves by itself.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-card" role="status" aria-live="polite"><div class="fb-toast"><span class="fb-mark ok" aria-hidden="true">&#10003;</span><div class="msg"><p class="t">Invite sent</p><p class="d">3 teammates invited</p></div><button class="fb-x" type="button" aria-label="Dismiss">&#215;</button></div></div></div></div><ul class="kit-legend"><li><code>.wf-card</code><span>the ground, with the role that announces it</span></li><li><code>.fb-mark</code><span>the sign: filled with a tick, or an alert outline with an exclamation mark</span></li><li><code>.msg .t .d</code><span>the fact, and one detail</span></li><li><code>.fb-x</code><span>the way to dismiss it</span></li><li><code>.fb-timer</code><span>how long it stays, drawn still</span></li></ul>
+<h3 class="kit-h3">Behaviour at width</h3><p class="kit-p">Fluid up to 27.5rem, and the card around it is as wide as the toast. Where the card gives it 20rem or less, the action goes under the words: <code class="kit-code">@container (max-width: 20rem)</code>.</p>
+<h2 class="kit-h2">Variants and sizes</h2>
+<div class="kit-row stretch"><div class="kit-cell"><div class="kit-scene on-surface"><div class="wf-screen"><div class="wf-card" role="status" aria-live="polite"><div class="fb-toast"><span class="fb-mark ok" aria-hidden="true">&#10003;</span><div class="msg"><p class="t">Invite sent</p><p class="d">3 teammates invited</p></div><button class="fb-x" type="button" aria-label="Dismiss">&#215;</button></div></div></div></div><p class="kit-mark"><b>success</b><br>polite</p></div><div class="kit-cell"><div class="kit-scene on-surface"><div class="wf-screen"><div class="wf-card" role="alert" aria-live="assertive"><div class="fb-toast"><span class="fb-mark err" aria-hidden="true">!</span><div class="msg"><p class="t">Could not send</p><p class="d">Check the address and try again.</p></div><button class="wf-btn" type="button">Try again</button><button class="fb-x" type="button" aria-label="Dismiss">&#215;</button></div></div></div></div><p class="kit-mark"><b>failure</b><br>assertive, with the way to try again</p></div></div>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">After an action whose result is not visible where it was pressed: an invite sent, a program ended. On the product today it stands on 11.4, its reference page.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> State the fact and stop: "Invite sent". A failure always carries the next step.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this.</b> Do not repeat what the control already says: a copied link is said by the <a href="copy-field.html">Copy field</a>. An error a person has to fix in place is an <a href="error-text.html">Error text</a>; a decision is a <a href="dialog.html">Dialog</a>.</p></div>
+<h2 class="kit-h2">States</h2>
+<p class="kit-p">Open and closed. Closed carries the attribute <code class="kit-code">inert</code>, like the Dialog, so it leaves the keyboard and the screen reader. Dismiss has hover and focus.</p><h3 class="kit-h3" id="motion">Motion</h3><p class="kit-p"><b>Link.</b> It arrives from 12px below and leaves the same way over <code class="kit-code">--dur-base</code>. The bar of time does not run: it would be a new duration.</p><div class="kit-scene on-surface"><div class="kit-row"><button class="wf-btn" type="button" id="tt">Show or hide</button></div><div class="wf-card" role="status" aria-live="polite"><div class="fb-toast" id="tl"><span class="fb-mark ok" aria-hidden="true">&#10003;</span><div class="msg"><p class="t">Invite sent</p><p class="d">3 teammates invited</p></div><button class="fb-x" type="button" aria-label="Dismiss">&#215;</button></div></div><script>document.getElementById("tt").addEventListener("click",function(){document.getElementById("tl").toggleAttribute("inert")})</script></div>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>Level</th><td>2, molecule</td></tr><tr><th>File</th><td><code class="kit-code">design/system/components/toast.css</code></td></tr><tr><th>Roles it reads</th><td><code class="kit-code">--bg-accent-soft, --bg-surface, --line-alert, --line-control, --line-hairline, --color-focus, --text-alert, --text-hover, --text-secondary</code></td></tr><tr><th>In the product</th><td>1 of 99 screens<code class="kit-code">ia/docs/pages/toast.md</code> gives it to the whole product</td></tr><tr><th>In colour</th><td>all of them: <a href="../toast.html">toast</a></td></tr><tr><th>Where it came from</th><td>ordered by the user at stage 12 (backlog M2)</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;div class=&quot;wf-card&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;div class=&quot;fb-toast&quot;&gt;&lt;span class=&quot;fb-mark ok&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt;&lt;div class=&quot;msg&quot;&gt;&lt;p class=&quot;t&quot;&gt;Invite sent&lt;/p&gt;&lt;p class=&quot;d&quot;&gt;3 teammates invited&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;fb-x&quot; type=&quot;button&quot; aria-label=&quot;Dismiss&quot;&gt;&amp;#215;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;</pre>
+</div>
+</main>
+</body>
+</html>

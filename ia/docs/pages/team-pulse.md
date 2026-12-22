@@ -16,7 +16,7 @@
 2. **Score, number, and reading**: the full interpretive layer, the plain-language reading plus the number behind it (a team wellbeing index [? exact scale deferred]), one line of interpretation, and one suggested next action. Unlike the dashboard card, the number is shown here.
 3. **Trend over time**: a larger chart than the dashboard spark, the aggregate across recent closed cycles, so a decline is visible early (J2). Aggregate only, one value per cycle, never per person.
 4. **Participation rate**: the share of the team who answered this cycle (and its trend), never who. Feeds trust in the reading.
-5. **Minimum-N state**: when fewer than 5 have answered, the score area is replaced by "Waiting for at least 5 responses," with no live count; past cycles that met the threshold still render in the trend. This is the same D1 math as 4.3, shown here in the detail.
+5. **Minimum-N state**: when a cycle closes with fewer than 5 answers, the score area is replaced by "No score for this cycle." Shown only after the cycle has closed; an open cycle always shows the open state, whatever the number of answers, because a change at the fifth answer would be a live count (D-02). Also; past cycles that met the threshold still render in the trend. This is the same D1 math as 4.3, shown here in the detail.
 6. **Actions**: Share with your owner (to 7.0), the primary forward, and Adjust check-in (to 5.2). The interpretive next action from block 2 may point at either.
 7. **Privacy-proof mini** (0.3 condensed): "Aggregate only. You never see who answered," linking to 1.1.
 8. **App shell footer** (minimal): privacy link (1.1) and help.
@@ -28,7 +28,7 @@
 ### States
 
 - **Default (N of 5 or more met):** score, number, interpretation, and next action; trend and participation render.
-- **Minimum-N not met:** the score area shows "Waiting for at least 5 responses," no live count; the trend still shows past cycles that met the threshold; the action becomes Nudge the team (to 6.0). Never a dead-end.
+- **Minimum-N not met:** the cycle has closed and the score area shows "No score for this cycle"; the trend still shows past cycles that met the threshold; the action becomes Edit check-in (to 5.2). Never a dead-end.
 - **Cycle open (4.4 logic):** the current cycle reads "results appear after it closes," no running tally; closed cycles still show.
 - **No data yet (first run):** guidance to set up or invite, rather than an empty chart (to 5.0 or 6.0).
 - **Loading:** skeleton read and chart.

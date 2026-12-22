@@ -1,7 +1,7 @@
 /* Checkbox, level 1.
  * Roles read: --bg-action, --color-focus, --opacity-disabled
  * Page: design/kit/checkbox.html
- * Stands on 3 of the 99 screens in the product, 0 of them in colour: no coloured screen yet
+ * Stands on 3 of the 99 screens in the product: check-in-setup, check-in-setup-error, cookie-consent-manage
  */
 input[type="checkbox"] {
   accent-color: var(--bg-action);

@@ -24,6 +24,9 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+.wf-grid3 > .wf-card {   /* stage 12: the gap of the grid is the distance, the card adds none */
+  margin-bottom: 0;
+}
 .wf-grid3 .wf-card:nth-child(1) .wf-ico::before {
   -webkit-mask-image: var(--icon-grid);
   mask-image: var(--icon-grid);

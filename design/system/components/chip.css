@@ -1,7 +1,7 @@
 /* Chip, level 1.
  * Roles read: --bg-accent-soft, --bg-control, --color-focus, --line-action, --line-control, --line-hover, --text-primary, --text-secondary
  * Page: design/kit/chip.html
- * Stands on 8 of the 99 screens in the product, 2 of them in colour: program-library-empty, program-library
+ * Stands on 10 of the 99 screens in the product: check-in-setup, check-in-setup-error, home-operator, invite-owner, onboarding-program, pricing and 4 more
  */
 .wf-tag {
   display: inline-flex;
@@ -50,4 +50,15 @@ button.wf-tag::after {
   top: 50%;
   height: var(--size-touch);
   transform: translateY(-50%);
+}
+/* The label, stage 12 (backlog V5, the user's decision). A chip that is not a
+ * button names a thing: "Current", "Recommended for your size". It gives up the
+ * 3:1 boundary and the control ground, which are what make the filter look
+ * pressable, and keeps the shape and the type. */
+.wf-tag:not(button) {
+  border-color: transparent;
+  background: var(--bg-skeleton);
+}
+.wf-tag:not(button).on {
+  background: var(--bg-accent-soft);
 }

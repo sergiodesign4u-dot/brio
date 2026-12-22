@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Owner dashboard - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <link rel="stylesheet" href="../_nav.css">
+</head>
+<body>
+
+<aside id="sidebar"></aside>
+
+<nav id="dz-strip"></nav>
+
+<div>
+  <div class="wf-screen">
+    <nav class="wf-appbar" aria-label="Brio">
+      <div class="wf-appbar-inner">
+        <span class="wf-brand">Brio</span>
+        <span class="sp"></span>
+        <span class="wf-step">Owner view, aggregate only</span>
+      </div>
+    </nav>
+
+    <main class="wf-content" id="content">
+      <div class="owner-col">
+        <header>
+          <p class="wf-eyebrow">Acme Co. - Owner view</p>
+          <h1>A score is not available yet</h1>
+        </header>
+
+        <div class="wf-state">
+          <div class="n">Waiting for a minimum of 5 answers</div>
+          <p class="sub">A score appears after a cycle closes with at least 5 answers. There is no partial number and no individual data.</p>
+        </div>
+
+        <div class="wf-card">
+          <h2 class="wf-card-h">What you can and cannot see</h2>
+          <div class="wf-list" role="list">
+            <div class="wf-list-row" role="listitem"><span class="who">Can see<small>The aggregate score, the trend, participation as a share, after a cycle closes with at least 5 answers</small></span></div>
+          </div>
+          <div class="wf-list" role="list">
+            <div class="wf-list-row" role="listitem"><span class="who">Cannot see<small>Individual responses, names, who answered, any drill-down, or any sub-group below 5</small></span></div>
+          </div>
+        </div>
+
+        <p class="wf-micro">This read takes under two minutes.</p>
+      </div>
+    </main>
+  </div>
+
+</div>
+
+<script>
+  window.NAV_BASE = '../';
+  window.NAV_ACTIVE = 'design/overview.html';
+  window.NAV_ACTIVE_LABEL = 'Owner dashboard 9.0, Empty';
+</script>
+<script src="_nav.js"></script>
+<script src="../_nav.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* Alert banner, level 2.
  * Roles read: --bg-surface, --glyph-alert, --line-control, --text-alert
  * Page: design/kit/alert.html
- * Stands on 3 of the 99 screens in the product, 1 of them in colour: dashboard-alert
+ * Stands on 3 of the 99 screens in the product: dashboard-alert, threshold-alert, threshold-alert-recovered
  */
 .wf-alert {
   display: flex;
@@ -62,4 +62,14 @@
     flex: 1 1 100%;
     justify-content: center;
   }
+}
+/* Settled, stage 12: the record of an alert that has passed (4.2, recovered). The
+ * same banner without the alarm: the ink is secondary and the glyph is the pulse. */
+.wf-alert.settled::before {
+  color: var(--text-secondary);
+  -webkit-mask-image: var(--icon-pulse);
+  mask-image: var(--icon-pulse);
+}
+.wf-alert.settled .tag {
+  color: var(--text-secondary);
 }

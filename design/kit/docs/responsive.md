@@ -72,6 +72,11 @@ Every `@container` threshold a component uses, with the place that declares `con
 | Contact split `.wf-contact` | `layout.css` | `@container (width > 42.5rem)`, mobile first | `.wf-content` | Same threshold: under 680px of place the aside would be narrower than about 270px, (680 - 28) / 2.4 |
 | Feature section `.wf-grid3` | `patterns/feature-section.css` | `@container (width > 42.5rem)`, mobile first | `.wf-content` | Same threshold: three cards under about 215px each, (680 - 32) / 3, wrap their sentence to a word a line |
 | Outcome head, the lead's gap | `patterns/outcome-head.css` | `@container (max-width: 30rem)` | `.wf-content` | The Alert banner's threshold, reused: the content column of a 520px screen, where the media query switched. Under it the gap to the action tightens from 20 to 12px |
+| Plan card row `.wf-plans` (stage 12) | `components/plan.css` | `@container (width > 42.5rem)`, mobile first | `.wf-content` | Same threshold: three plans a row, one under it, never two and an orphan |
+| Legal document `.wf-legal` (stage 12) | `layout.css` | `@container (width > 42.5rem)`, mobile first | `.wf-content` | Same threshold: a 220px contents column beside the text; sticky only inside the query |
+| Dialog, the last row (stage 12, batch 4) | `components/dialog.css` | `@container (max-width: 18rem)` | `.wf-dialog` | "Keep running" and "End program" with their gap need 284px; under it they wrapped at two widths |
+
+**Stage 12, no query needed.** `.wf-plans.two`, `.pay-row` and `.wf-copy` fit themselves with `auto-fit` and `flex-wrap`. The Dialog declares `container-type` for its last row only. Two measures joined: `--size-col` 35rem and `--size-col-lg` 45rem.
 
 Three thresholds in all, 30rem, 42.5rem and 45rem, each tied to a screen width the product already switched at, so nothing moved on a screen without a scrollbar. Seven components and patterns read them.
 

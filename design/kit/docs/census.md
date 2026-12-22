@@ -152,3 +152,23 @@ Every family moved up by one or two pixels, and it moved as a ramp rather than o
 | `.wf-media.tall` | 0 | **0** | **Dead. Deleted at step 2**, together with `--size-media-tall` |
 
 **One row, and one only, was genuinely dead.** Four components have no coloured instance and are not dead: the product has 99 screens and 24 of them are in colour, so a component that stands on two grey screens is exactly where it should be. Proposing to delete one of those would be reading the sample as if it were the product.
+
+---
+
+## Third measurement, the whole product (stage 12, step 5)
+
+*`design/kit/tools/census.mjs`: all 99 coloured screens at 360 and 1280. The first two passes saw a sample of 24, so the numbers are not compared row by row: this pass groups a control by its tag and its class, and by the place it stands in when it has no class.*
+
+| What | Number |
+|---|---|
+| Screens where 360 measured exactly 360 | 99 of 99 |
+| Controls | 1926 |
+| Families | 32 |
+| Distinct forms | 44 |
+| Controls that show the look of the browser, the tick of a checkbox and the dot of a radio aside | 0 |
+
+**One job, several forms.** 28 labels stand in more than one form. None is a drift of the component: each form is a declared emphasis (solid, outline, link), and the solid one is where the action is the main one of its screen. Twelve of them are a link in one place and a button in another.
+
+**A control with no form.** None. The four the grey product had, the switch, the password reveal, the search of Help and the cross of the toast, have one.
+
+**A class nobody wears.** 15: `wf-logos`, `wf-logo`, `wf-quote`, `wf-quote-t`, `wf-quote-by`, `wf-avatar`, `wf-person`, `pr`, `wf-pending`, `h34`, `h46`, `h64`, `h76`, `h80`, `wf-switch`. One is a component, the Document switch. Its only screen, 1.6, lost its tabs by the decision of the user. All 15 were deleted at step 6. Rules that wait for a state (open, closed, copied, the dark theme) are counted by the instrument and are not dead.

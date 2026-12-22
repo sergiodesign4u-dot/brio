@@ -6,7 +6,7 @@
 
 **Purpose:** give the operator a plain read of what they are on and what it costs, how many seats are used, a way to change plan, and a record of past charges. It is the billing home for the paying customer. **Jobs:** item 1 (business model, the tiers and pricing) and item 8 (the owner dashboard is the paid unlock, so the upgrade path lives here too). Persona: Priya (operator, the buyer). Design Principle 2 (make the operator feel in control, no billing jargon).
 
-**URL / slug:** `/app/settings/plan`, operator app, rendered as the active section of the 8.0 shell. **Breadcrumbs:** `Settings / Plan`. **Reached from:** 8.0 Settings (the Plan row, the default section on desktop). **Forward:** 7.2 Upgrade or paywall (the same 0.5 modal) for a change of plan; back to 8.0.
+**URL / slug:** `/app/settings/plan`, operator app, rendered as the active section of the 8.0 shell. **Breadcrumbs:** `Settings / Plan`. **Reached from:** 8.0 Settings (the Plan row, the default section on desktop). **Forward:** a change of plan needs its own dialog, since 7.2 only sells Starter to a Free account; it has no wireframe and stands on the hand-off list (stage 12). Until then the actions stay on this page. Back to 8.0.
 
 ### Content blocks (mobile-first priority)
 

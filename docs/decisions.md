@@ -349,3 +349,27 @@ The audit of 47 nodes gave none the verdict "new behaviour": 22 stay the same, 2
 **Decided by the user on 22 December 2026.** `prefers-reduced-motion` redefines the motion tokens, so a component that reads them obeys by itself. The two things a token does not reach are closed by name: the loop is switched off in `skeleton.css`, and the smooth scroll is asked for only where the person has not asked for less motion.
 
 **Rejected.** One rule on `*` that cuts every duration. It would protect a person from a number written by mistake, and it would also make the check green over that mistake. `design/kit/tools/motion.mjs` fails on it instead and names the element.
+
+## D-35 - Eight batches by flow, and the contract tested on the first
+
+**Decided by the user in December 2026.** The 74 grey pages were dressed by flow, not by the alphabet and not in equal parts: 4.1 and 4.2 first, because they carry the most components, then onboarding, access, programs, team and settings, owner and payment, public and system, and the five LATER nodes last, so that the product is in colour whole. The first batch tested the contract, not the look: a defect of the contract costs every screen after it.
+
+**Where the pack was not followed.** An agent took one to four nodes of one flow, not one screen; a batch was 5 to 12 files; one critique covered two batches. The reason is one: screens of a flow share data and words, and split between agents they drift.
+
+**Outside the volume.** States and documents that IA names and no grey screen has. The rollout dresses what is finished; they are listed for stage 13.
+
+## D-36 - The text of the coloured screens left the grey ones behind
+
+**Decided by the user, batch by batch.** At the start the grey screen won over the inventory of texts. The critiques then found promises the product could not keep, and they were changed in colour only, because `wireframes/` is frozen: a score appears only after the check-in closes and only with at least 5 answers (D-02 held to the end); "your name is never shown with your answers" in place of "anonymous", since an answer must stay deletable; no invented customers, no "proof" without one; no advertising cookies; no note of the prototype in shipped copy. From here the text belongs to `voice/docs/microcopy.md`.
+
+**Rejected.** Editing the grey screens too: it would open a frozen stage for a copy nobody ships.
+
+## D-37 - What entered the system, and what left it
+
+Five components entered: Requirements list, See row, Plan card, Question set, Toast. Most were missed by the inventory of stage 07 because their look lived in an inline style or in the `<style>` of a grey page, and an inline style has no class to count. The Document switch left with its only reason, the tabs of 1.6. The Decision card (S9) and the score block (S10) did not become patterns: counted in colour, neither stands whole on three screens.
+
+**Rejected.** Keeping an unused component "for later": git keeps it.
+
+## D-38 - The content column is `main`
+
+**At the final critique.** The whole prototype page stood inside `<main>`, as in the grey files, so a screen reader had no way past the bar. The column became `<main class="wf-content" id="content">` on every screen, with a skip link where the bar carries links. It is the one place where the coloured markup differs from the grey on purpose. At rest nothing moved (396 captures).

@@ -18,7 +18,7 @@
 
 ### Variants
 
-- **Success** (solid check): "Invite sent", "Saved", "Link copied". Polite, auto-dismiss.
+- **Success** (solid check): "Invite sent", "Saved". Polite, auto-dismiss.
 - **Info** (neutral i): a neutral status ("Draft saved"). Polite, auto-dismiss.
 - **Error** (dashed "!"): "Could not send", with an optional "Retry". Assertive, does not auto-dismiss quickly.
 - **With action** (solid check + Undo): "Program ended" with "Undo", for a reversible action.

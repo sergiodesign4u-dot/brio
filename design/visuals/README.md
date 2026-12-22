@@ -47,3 +47,5 @@ These are generated people in a generated room. That is a trade: the product get
 |---|---|
 | `team-table.jpg` | the marketing hero on the product home page, the media slot in the kit, the program library card at stage 12 |
 | `check-in-desk.jpg` | the employee side: the check-in entry screen and, later, the security and privacy page |
+| `product-dashboard.jpg` | the hero of the home page and of Help. A capture of `design/dashboard.html` at 780px, light theme, taken again at stage 12 without the bar of the prototype |
+| `product-owner-view.jpg` | Home, Pricing, Security and privacy. A capture of `design/owner-dashboard.html` at 520px, light theme, from the title to the trend, taken at stage 12. Until then it was drawn from the parts of the system |

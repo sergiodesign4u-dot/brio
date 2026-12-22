@@ -97,7 +97,7 @@ Asked before any rule was written: is there a brand platform, a tone-of-voice gu
 
 **Example.**
 - "Suggested next step: Share this with your owner."
-- "Waiting for at least 5 responses. Nudge the team."
+- "This cycle closed with fewer than 5 answers, so there is no score. Edit check-in."
 - Error: "Your team data is safe. Try again, or head to your programs in the meantime."
 
 **Anti-example.**
@@ -170,7 +170,7 @@ Asked before any rule was written: is there a brand platform, a tone-of-voice gu
 | Go to the owner-share surface | **Share with your owner** | Share this with your owner | |
 | Send the owner their access | **Invite your owner** | (kept distinct from Share) | Share opens the surface; Invite sends the actual owner access. Two acts, two labels |
 | Open the full pulse | **View full pulse** | Review the full pulse, See the current pulse | one label |
-| Reminder to already-invited members | **Nudge the team** | (kept distinct) | used only when waiting on responses from people already invited |
+| Reminder to already-invited members | **Nudge the team** | (kept distinct) | reserved: no screen uses it since stage 12, because a prompt during an open cycle would hint at the count |
 | Add new members | **Invite the team** | (kept distinct) | used only first-run, when there are no members yet |
 | Resend one pending invite | **Resend** | (kept distinct) | one member, one pending invite |
 | Reach support (help action) | **Contact support** | Contact us | fix not-found "Contact us" |
@@ -211,7 +211,7 @@ Asked before any rule was written: is there a brand platform, a tone-of-voice gu
 ### By element type
 
 **Button.** A verb plus its object, so the result is visible before the tap. Never a bare "OK," "Next," "Submit," or "Retry."
-- Yes: "Send invites," "Browse programs," "View full pulse," "Nudge the team," "Try again."
+- Yes: "Send invites," "Browse programs," "View full pulse," "Edit check-in," "Try again."
 - No: "Submit," "OK," "Continue" (when a specific result is known), "Retry."
 - The canonical label for each shared action is fixed in the Dictionary, one action one label.
 
@@ -232,14 +232,14 @@ Asked before any rule was written: is there a brand platform, a tone-of-voice gu
 
 **Privacy strip (a Brio-specific element, on nearly every screen).** One specific mechanism sentence (P2), phrased for the audience, never a soft reassurance.
 - Operator: "Aggregate only. You never see who answered."
-- Employee: "Your answers are anonymous. No named responses, no individual timeline."
+- Employee: "Your name is never shown with your answers. No named responses, no individual timeline."
 - Owner: "You only ever see the team aggregate, never individual data."
 
 ### By state (the tone a state carries)
 
 **Base.** The page the user acts from. The operator pulse card carries score, then read, then one suggested next step, in that order (P4): "Steady. The team is holding steady this week, in line with last. Suggested next step: Share with your owner."
 
-**Empty and pre-minimum-N.** Say why it is empty and give the one way out; never a dead end. "Waiting for at least 5 responses. No score yet, and no live count while the cycle is open ... Nudge the team." The empty state is also a privacy moment: it explains the minimum of 5 as protection, not a limitation.
+**Empty and pre-minimum-N.** Say why it is empty and give the one way out; never a dead end. "No score for this cycle. This cycle closed with fewer than 5 answers, so there is no score. That way no single answer can be singled out. Edit check-in." The empty state is also a privacy moment: it explains the minimum of 5 as protection, not a limitation.
 
 **Cycle open (domain state).** Explain that results come after the cycle closes, and why there is nothing to show now: the no-live-count rule. "This cycle is open. Results appear after it closes. There is no live count, for anyone, so no one can work out who answered or when."
 
@@ -251,7 +251,7 @@ Asked before any rule was written: is there a brand platform, a tone-of-voice gu
 
 **Alert and dip (the honest-signal state).** Name the dip plainly, calmly, early, with one step, and never as a read on any individual (P2, P3). "Wellbeing dipped this week. See what changed." The detail view holds the line: "a team-level move, not a read on any one person ... it is not a diagnosis of anyone."
 
-**Danger action.** Before the press, say exactly what happens and what cannot be undone, and require a deliberate confirmation. Where a privacy fact reassures, state it. "This permanently erases your account and your company's data. It cannot be undone (GDPR erasure). No individual responses to erase, they were never stored by person. Type DELETE to confirm." The confirm button names the act ("Delete account"), never "OK."
+**Danger action.** Before the press, say exactly what happens and what cannot be undone, and require a deliberate confirmation. Where a privacy fact reassures, state it. "This permanently erases your account and your company's data. It cannot be undone (GDPR erasure). Your team's answers are erased too. They were never shown by person. Type DELETE to confirm." The confirm button names the act ("Delete account"), never "OK."
 
 ---
 

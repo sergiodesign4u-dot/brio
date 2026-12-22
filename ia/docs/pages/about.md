@@ -42,7 +42,7 @@ About is indexed. Copy is ready; team bios and photos are [?] pending; final que
 
 **A. Meta tags**
 - **title:** `About Brio: wellbeing without surveillance | Brio` (about 48 / 60)
-- **description:** `Brio helps small companies with no HR run real employee wellbeing without surveillance. Meet the team and the belief behind aggregate-only, privacy-first wellbeing.` (about 160, trim to 155 in production [?])
+- **description:** `Brio helps small companies with no HR run real employee wellbeing without surveillance. The belief behind aggregate-only, privacy-first wellbeing.` (about 160, trim to 155 in production [?])
 - **canonical:** `https://[production-domain]/about` [? domain]
 - **hreflang:** en-US (primary), en-GB (UK) [?]
 - **robots:** `index, follow`
@@ -58,7 +58,7 @@ About is indexed. Copy is ready; team bios and photos are [?] pending; final que
 - **H2:** Start free in five minutes
 
 **C. Ready SEO text**
-> Brio exists because small companies get handed people work with no HR and no playbook, and because wellbeing should never mean watching people. We build employee wellbeing software that is guided enough for a non-expert to run and private by design: individual answers are never shown to anyone, because the privacy boundary is the product, not a setting. We would rather show an owner an honest team signal than a flattering vanity metric.
+> Brio exists because small companies get handed people work with no HR and no playbook. We build employee wellbeing software a non-expert can run, and it never shows an individual answer to anyone. Wellbeing should never mean watching people.
 
 **D. Structured data (schema.org)**
 - `Organization` (primary): name Brio, url, logo [? asset at Concept], sameAs social links [?]
@@ -74,3 +74,5 @@ About is indexed. Copy is ready; team bios and photos are [?] pending; final que
 ## Canonical reuse and next
 
 About is the supporting brand page: the mission (wellbeing without surveillance), the values that map to the design principles, the team, and a contact link, in the public chrome, with a full A to E SEO block and the Organization schema. It reuses the public chrome, and invents nothing global; team bios and photos are [?] pending. Next in cluster 1: 1.3 Contact / Support (get in touch), then 1.4 Help / FAQ, 1.5 Category / segment landing (the SEO template), and 1.6 Legal documents (the shared legal template).
+
+> **Changed at Rollout (stage 12, by the user).** The team grid is gone: it held four placeholder people. It returns with real names.

@@ -1,0 +1,36 @@
+/* See row, level 1.
+ * Roles read: --glyph-action, --text-primary, --text-secondary
+ * Page: design/kit/see-row.html
+ * Born at stage 12, before its first coloured screen. Stands on 2 of the 99 screens in the product: security-privacy, settings-privacy
+ */
+.wf-see-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-15);
+  color: var(--text-primary);
+  margin: var(--space-2) 0;
+}
+/* The mark is drawn, not typed: the + and x of the wireframe stay in the markup and
+   are hidden from sight, as aria-hidden already hides them from a screen reader. */
+.wf-see-row .mk {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  margin-top: var(--space-hair);
+  overflow: hidden;
+  text-indent: 100%;
+  white-space: nowrap;
+  color: var(--glyph-action);
+  background-color: currentColor;
+  -webkit-mask: var(--icon-shield) center / contain no-repeat;
+  mask: var(--icon-shield) center / contain no-repeat;
+}
+.wf-see-row.no {
+  color: var(--text-secondary);
+}
+.wf-see-row.no .mk {
+  color: var(--text-secondary);
+  -webkit-mask-image: var(--icon-cross);
+  mask-image: var(--icon-cross);
+}

@@ -26,6 +26,9 @@ body { padding-top: var(--size-rail-bar); }
 .o-kit a:hover { border-color: var(--bg-action); }
 .o-kit b { font-family: var(--font-display); font-size: var(--text-15); display: block; }
 .o-kit span { display: block; margin-top: var(--space-2); font-size: var(--text-13); color: var(--text-secondary); }
+.o-tbl { overflow-x: auto; margin-top: var(--space-4); }
+.o-tbl table { border-collapse: collapse; width: 100%; font-size: var(--text-13); }
+.o-tbl th, .o-tbl td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line-hairline); }
 .o-group { margin-top: var(--space-6); }
 .o-group h3 { font-family: var(--font-display); font-size: var(--text-15); font-weight: 600; display: flex; align-items: baseline; gap: var(--space-3); }
 .o-count { font-size: var(--text-13); color: var(--text-secondary); font-weight: 400; }
@@ -40,7 +43,7 @@ body { padding-top: var(--size-rail-bar); }
 .o-screens span .o-dot { background: var(--line-control); }
 .o-meter { height: 8px; border-radius: var(--radius-full); background: var(--line-hairline); overflow: hidden; margin-top: var(--space-4); }
 .o-meter i { display: block; height: 100%; background: var(--bg-action); }
-.o-fill { width: 25%; }   /* 25 of 99 state pages, the number and not a rounding of it */
+.o-fill { width: 100%; }   /* 99 of 99 state pages, the number and not a rounding of it */
 .o-foot p + p { margin-top: var(--space-2); }
 .o-foot { margin-top: 72px; padding-top: var(--space-5); border-top: 1px solid var(--line-control); font-size: var(--text-13); color: var(--text-secondary); }
 </style>
@@ -55,9 +58,9 @@ body { padding-top: var(--size-rail-bar); }
   <header class="o-head">
     <p class="o-label">Stage 07, UI and Visual</p>
     <h1>The product in colour</h1>
-    <p class="o-lede">The sample assembled at stage 07: seven screens with their states, built from the component kit rather than drawn. The rest of the product is still grey and waits for the roll-out at stage 12, which is honest work rather than a gap: a screen is built once, when everything it needs already exists.</p>
+    <p class="o-lede">The whole product: 47 screens with their states, 99 pages, assembled from one system rather than drawn. The sample came first at stage 07; the rest was dressed at stage 12, in eight batches.</p>
     <div class="o-meter" aria-hidden="true"><i class="o-fill"></i></div>
-    <p class="o-note"><b>25 of 99 state pages are in colour</b>, across 14 of 47 screens. The bar above is that number and not a rounding of it.</p>
+    <p class="o-note"><b>99 of 99 state pages are in colour</b>, across 47 of 47 screens. The bar above is that number and not a rounding of it.</p>
   </header>
 
   <section class="o-sec" id="kit">
@@ -77,26 +80,35 @@ body { padding-top: var(--size-rail-bar); }
   <section class="o-sec" id="coverage">
     <p class="o-label">Coverage</p>
     <h2>What is coloured, and what is not</h2>
-    <p class="o-lede">Grouped the way the product is grouped. A dashed row is a screen that still exists only in grey; its link goes to the wireframe, because pretending otherwise would hide how much is left.</p>
+    <p class="o-lede">Grouped the way the product is grouped. Every state page that exists in grey now exists in colour.</p>
 
     <div class="o-group">
-      <h3>Public and acquisition <span class="o-count">5 of 12 state pages in colour</span></h3>
+      <h3>Public and acquisition <span class="o-count">24 of 24 state pages in colour</span></h3>
       <div class="o-screens">
         <a href="index.html"><i class="o-dot"></i>Home 0.0</a>
+        <a href="home-operator.html"><i class="o-dot"></i>Home, operator back</a>
+        <a href="home-owner.html"><i class="o-dot"></i>Home, owner back</a>
         <a href="signup.html"><i class="o-dot"></i>Sign up 2.0</a>
         <a href="signup-error.html"><i class="o-dot"></i>Sign up, error</a>
+        <a href="signup-loading.html"><i class="o-dot"></i>Sign up, submitting</a>
         <a href="contact.html"><i class="o-dot"></i>Contact 1.3</a>
         <a href="contact-sent.html"><i class="o-dot"></i>Contact, sent</a>
-        <span><i class="o-dot"></i>Pricing 1.0, in grey</span>
-        <span><i class="o-dot"></i>Security and privacy 1.1, in grey</span>
-        <span><i class="o-dot"></i>Help 1.2, in grey</span>
-        <span><i class="o-dot"></i>About 1.4, in grey</span>
-        <span><i class="o-dot"></i>Log in 2.1 and reset 2.4, in grey</span>
+        <a href="pricing.html"><i class="o-dot"></i>Pricing 1.0</a>
+        <a href="security-privacy.html"><i class="o-dot"></i>Security and privacy 1.1</a>
+        <a href="legal.html"><i class="o-dot"></i>Legal 1.6</a>
+        <a href="contact-error.html"><i class="o-dot"></i>Contact, not sent</a>
+        <a href="help.html"><i class="o-dot"></i>Help 1.4</a>
+        <a href="about.html"><i class="o-dot"></i>About 1.2</a>
+        <a href="segment-landing.html"><i class="o-dot"></i>Segment landing 1.5</a>
+        <a href="login.html"><i class="o-dot"></i>Log in 2.1, three states</a>
+        <a href="magic-link-sent.html"><i class="o-dot"></i>Link sent 2.2</a>
+        <a href="link-expired.html"><i class="o-dot"></i>Link expired 2.3</a>
+        <a href="reset-password.html"><i class="o-dot"></i>Reset password 2.4, four states</a>
       </div>
     </div>
 
     <div class="o-group">
-      <h3>Operator <span class="o-count">12 of 45 state pages in colour</span></h3>
+      <h3>Operator <span class="o-count">58 of 58 state pages in colour</span></h3>
       <div class="o-screens">
         <a href="dashboard.html"><i class="o-dot"></i>Dashboard 4.0</a>
         <a href="dashboard-open.html"><i class="o-dot"></i>Cycle open</a>
@@ -105,17 +117,20 @@ body { padding-top: var(--size-rail-bar); }
         <a href="dashboard-alert.html"><i class="o-dot"></i>Threshold alert</a>
         <a href="dashboard-loading.html"><i class="o-dot"></i>Loading</a>
         <a href="dashboard-error.html"><i class="o-dot"></i>Error</a>
+        <a href="team-pulse.html"><i class="o-dot"></i>Team pulse 4.1, six states</a>
+        <a href="threshold-alert.html"><i class="o-dot"></i>Threshold alert 4.2, four states</a>
         <a href="program-library.html"><i class="o-dot"></i>Programs 5.0</a>
         <a href="program-library-empty.html"><i class="o-dot"></i>Programs, no results</a>
         <a href="team-roster.html"><i class="o-dot"></i>Team 6.0</a>
         <a href="team-roster-manage.html"><i class="o-dot"></i>Team, manage</a>
         <a href="share-owner.html"><i class="o-dot"></i>Owner 7.0</a>
-        <span><i class="o-dot"></i>Onboarding wizard 3.x, in grey</span>
-        <span><i class="o-dot"></i>Team pulse 4.1 and 4.2, in grey</span>
-        <span><i class="o-dot"></i>Program detail 5.1, in grey</span>
-        <span><i class="o-dot"></i>Invites 6.1, in grey</span>
-        <span><i class="o-dot"></i>Invite owner, upgrade and payment 7.1 to 7.3, in grey</span>
-        <span><i class="o-dot"></i>Settings 8.x, in grey</span>
+        <a href="onboarding-company.html"><i class="o-dot"></i>Setup 3.0 to 3.3, nine states</a>
+        <a href="program-library-error.html"><i class="o-dot"></i>Programs, error and loading</a>
+        <a href="program-detail.html"><i class="o-dot"></i>Program detail 5.1, seven states</a>
+        <a href="check-in-setup.html"><i class="o-dot"></i>Check-in setup 5.2, three states</a>
+        <a href="team-roster-empty.html"><i class="o-dot"></i>Team 6.0, five more states</a>
+        <a href="invite-owner.html"><i class="o-dot"></i>Invite owner, upgrade and payment 7.1 to 7.3, four pages</a>
+        <a href="settings.html"><i class="o-dot"></i>Settings 8.0 to 8.4, six pages</a>
       </div>
     </div>
 
@@ -131,16 +146,18 @@ body { padding-top: var(--size-rail-bar); }
         <a href="checkin-already.html"><i class="o-dot"></i>Already answered 10.5</a>
         <a href="checkin-submit-error.html"><i class="o-dot"></i>Submit error 10.6</a>
       </div>
-      <p class="o-note">The only cluster that is complete, and deliberately so: it is where the product makes its argument, and it is the surface a sceptical employee meets first.</p>
+      <p class="o-note">The first cluster that was complete, and deliberately so: it is where the product makes its argument, and it is the surface a sceptical employee meets first.</p>
     </div>
 
     <div class="o-group">
-      <h3>Owner and system <span class="o-count">0 of 9 state pages in colour</span></h3>
+      <h3>Owner and system <span class="o-count">9 of 9 state pages in colour</span></h3>
       <div class="o-screens">
-        <span><i class="o-dot"></i>Owner surface 9.x, in grey</span>
-        <span><i class="o-dot"></i>Maintenance and server error 11.x, in grey</span>
-        <span><i class="o-dot"></i>Cookie consent 11.3, in grey</span>
-        <span><i class="o-dot"></i>Toast 11.4, in grey</span>
+        <a href="owner-dashboard.html"><i class="o-dot"></i>Owner dashboard 9.0 and digest 9.2, three pages</a>
+        <a href="not-found.html"><i class="o-dot"></i>Not found 11.0</a>
+        <a href="server-error.html"><i class="o-dot"></i>Server error 11.1</a>
+        <a href="maintenance.html"><i class="o-dot"></i>Maintenance 11.2</a>
+        <a href="cookie-consent.html"><i class="o-dot"></i>Cookie consent 11.3, two states</a>
+        <a href="toast.html"><i class="o-dot"></i>Toast 11.4</a>
       </div>
     </div>
   </section>
@@ -161,6 +178,14 @@ body { padding-top: var(--size-rail-bar); }
     <p class="o-note"><b>Saturation.</b> The kit stopped growing on the sixth screen: Sign up and Contact added no new component, only new arrangements of the ones already there. That is the signal the pack asks for, and it is why the sample stops at seven rather than running on.</p>
   </section>
 
+  <section class="o-sec" id="rollout">
+    <p class="o-label">Rollout, stage 12</p>
+    <h2>How the rest got its colour</h2>
+    <p class="o-lede">74 of 99 state pages were grey when the stage began. They went in eight batches, by flow. Each one was built from the system by an agent under one written contract, then accepted in a browser before the next one started.</p>
+    <div class="o-tbl"><table><tr><th>Batch</th><th>What</th><th>Files</th><th>Status</th></tr><tr><td>1</td><td>Team pulse and alert: 4.1, 4.2. The contract test</td><td>10</td><td>accepted</td></tr><tr><td>2</td><td>Onboarding: 2.0 loading, 3.0 to 3.3</td><td>10</td><td>accepted</td></tr><tr><td>3</td><td>Log in and access: 2.1 to 2.4</td><td>9</td><td>accepted</td></tr><tr><td>4</td><td>Programs: 5.0 to 5.2</td><td>12</td><td>accepted</td></tr><tr><td>5</td><td>Team and settings: 6.0, 8.0 to 8.4</td><td>11</td><td>accepted</td></tr><tr><td>6</td><td>Owner and payment: 7.1 to 7.3, 9.0, 9.2</td><td>7</td><td>accepted</td></tr><tr><td>7</td><td>Public and system: 0.0, 1.0, 1.1, 1.6, 11.0, 11.1, 11.3, 11.4</td><td>10</td><td>accepted</td></tr><tr><td>8</td><td>LATER, the last batch by the user's decision: 1.2, 1.3 error, 1.4, 1.5, 11.2</td><td>5</td><td>accepted</td></tr></table></div>
+    <p class="o-note">The estimate per screen, the canonical data, the contract word for word, the rename map and the journal of what the system gained: <a href="kit/docs/rollout.md">rollout.md</a>.</p>
+  </section>
+
   <section class="o-sec" id="critique">
     <p class="o-label">Critique</p>
     <h2>Was to now</h2>
@@ -177,7 +202,7 @@ body { padding-top: var(--size-rail-bar); }
 
   <footer class="o-foot">
     <p><b>Brio, stage 07.</b> The kit: <code>design/kit/</code>. The language: the root <code>DESIGN.md</code>. The grey prototype it all came from: <a href="../wireframes/overview.html">wireframes</a>, still grey, still frozen.</p>
-    <p>Coverage is stated as a number rather than implied by a page that looks finished. 24 of 99 at stage 07, 25 of 99 since stage 09.</p>
+    <p>Coverage is stated as a number rather than implied by a page that looks finished. 24 of 99 at stage 07, 25 of 99 since stage 09, 99 of 99 since stage 12.</p>
     <h3 style="margin-top:28px">And what stage 08 did to all of it</h3>
     <p>The flat kit became <a href="kit/overview.html">a system</a>: two levels of token, a dark theme paired role by role, and 37 component files loaded by level. The screens changed one stylesheet link and nothing else. Three things do look different, and each one is written down: the boundary of a control was raised from 1.5:1 to 3.19:1, the selected chip was given a boundary of its own, and the program library finally lays out because a variable it read had never been declared. <b>554 measured differences across these 24 screens in two viewports, every one of them attributable to one of those three.</b> The evidence is on <a href="kit/pixel-proof.html">the proof page</a>.</p>
     <p><b>And stage 09 added one screen.</b> <a href="share-owner.html">Owner 7.0</a> was the test of the system: assembled from its components, patterns and tokens alone, with no style on the screen. What the system lacked is not drawn in by hand; it is written into the system backlog on <a href="kit/why.html#backlog">the system guide</a>.</p>
@@ -191,6 +216,7 @@ body { padding-top: var(--size-rail-bar); }
     {"id":"kit","label":"Kit and tokens"},
     {"id":"coverage","label":"Coverage"},
     {"id":"sample","label":"Why these seven"},
+    {"id":"rollout","label":"Rollout"},
     {"id":"critique","label":"Was to now"}
   ];
 </script>

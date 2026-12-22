@@ -149,7 +149,7 @@
       <li><strong>Score, number, and reading</strong>: the interpretive layer in full, the plain-language reading plus the number behind it (a team wellbeing index <span class="hyp">? scale</span>), one line of interpretation, one suggested next action. The number is shown here, unlike the dashboard card.</li>
       <li><strong>Trend over time</strong>: a larger chart than the dashboard spark, the aggregate across recent closed cycles, so a decline shows early (J2). One value per cycle, never per person.</li>
       <li><strong>Participation rate</strong>: the share who answered this cycle and its trend, never who.</li>
-      <li><strong>Minimum-N state</strong>: under 5 answers, the score area is replaced by "Waiting for at least 5 responses," no live count; past cycles still render. Same D1 math as 4.3.</li>
+      <li><strong>Minimum-N state</strong>: a cycle that closed with under 5 answers shows "No score for this cycle"; an open cycle always shows the open state; past cycles still render. Same D1 math as 4.3.</li>
       <li><strong>Actions</strong>: Share with your owner (to 7.0), the primary forward, and Adjust check-in (to 5.2).</li>
       <li><strong>Privacy-proof mini</strong> (0.3 condensed): "Aggregate only. You never see who answered," to 1.1.</li>
       <li><strong>App shell footer</strong> (minimal): privacy link (1.1) and help.</li>
@@ -166,7 +166,7 @@
         <thead><tr><th>State</th><th>What shows</th><th>Next action</th></tr></thead>
         <tbody>
           <tr><td>Default (N of 5+ met)</td><td>score + number + interpretation; trend and participation</td><td>Share with owner (to 7.0)</td></tr>
-          <tr><td>Minimum-N not met</td><td>"Waiting for at least 5 responses", no live count; past cycles still show</td><td>Nudge the team (to 6.0)</td></tr>
+          <tr><td>Minimum-N not met</td><td>"No score for this cycle", only after the cycle closes; past cycles still show</td><td>Edit check-in (to 5.2)</td></tr>
           <tr><td>Cycle open (4.4 logic)</td><td>current cycle "results after it closes", no tally; closed cycles show</td><td>-</td></tr>
           <tr><td>No data yet (first run)</td><td>guidance instead of an empty chart</td><td>Pick a program (5.0) / Invite (6.0)</td></tr>
           <tr><td>Loading / Error</td><td>skeleton / "Could not load, retry"</td><td>retry or back to 4.0 (MS4)</td></tr>
@@ -242,9 +242,9 @@
     <div class="wf-frame" style="margin-top:22px;">
       <div class="wf-cap">Minimum-N state &middot; score not ready (D1 in the detail)</div>
       <div class="wf-state">
-        <div class="n">Waiting for at least 5 responses</div>
-        <div class="sub">No score yet, and no live count while the cycle is open. Past cycles still show in the trend.</div>
-        <span class="wf-b solid">Nudge the team</span>
+        <div class="n">No score for this cycle</div>
+        <div class="sub">This cycle closed with fewer than 5 answers. Past cycles still show in the trend.</div>
+        <span class="wf-b solid">Edit check-in</span>
       </div>
       <div class="wf-note">the score area is replaced, the trend keeps prior closed cycles; never a dead-end, routes to 6.0.</div>
     </div>

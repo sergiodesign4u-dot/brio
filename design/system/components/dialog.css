@@ -1,7 +1,7 @@
 /* Dialog, level 3.
  * Roles read: --bg-overlay, --bg-surface, --line-hairline
  * Page: design/kit/dialog.html
- * Stands on 7 of the 99 screens in the product, 1 of them in colour: team-roster-manage
+ * Stands on 6 of the 99 screens in the product: cookie-consent-manage, payment-failed, program-detail-end, settings-account-delete, team-roster-manage, upgrade
  */
 .wf-overlay {
   position: fixed;
@@ -24,6 +24,8 @@
   transition: transform var(--dur-slow) var(--ease-enter);
 }
 .wf-dialog h2 {
+  font-family: var(--font-display);   /* the dialog stands outside .wf-screen and missed it */
+  line-height: var(--leading-heading);   /* a title of two lines, 11.3 at 360 */
   margin-bottom: var(--space-2);
 }
 /* Closed, stage 11, ordered by the user. A closed dialog carries the attribute
@@ -40,4 +42,53 @@
 .wf-overlay[inert] > .wf-dialog {
   transform: translateY(var(--move-md));
   transition: transform var(--dur-base) var(--ease-exit);
+}
+/* Stage 12. A dialog taller than the screen scrolls inside itself: 7.2 Upgrade and
+ * 11.3 Cookie settings are, on a phone, and their first line was out of reach. */
+.wf-dialog {
+  max-height: 100%;
+  overflow-y: auto;
+}
+/* The head with a way out beside the title: 7.2 and 7.3. */
+.wf-dialog-h {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+.wf-dialog-h + .wf-badge {   /* 7.3, stage 12 */
+  margin-top: var(--space-4);
+}
+.wf-dialog-h .wf-rowlink::after {   /* "Close" is 35px wide, the finger gets 44 */
+  left: auto;
+  width: var(--size-touch);
+}
+.wf-dialog-h h2 {
+  flex: 1;
+}
+.wf-dialog a:where(:not(.wf-btn)) {
+  color: var(--text-primary);
+  text-underline-offset: var(--underline-offset);
+}
+.wf-dialog fieldset {
+  border: 0;
+  min-width: 0;
+}
+/* An outcome told in a dialog, 7.3: the words stand under the Outcome badge. */
+.wf-dialog:has(> .wf-badge) > p {
+  text-align: center;
+  margin-inline: auto;
+}
+/* Batch 4, 5.1 End: two buttons need 284px in a row. Where the panel gives less, they
+   stand one under the other at one width. */
+.wf-dialog {
+  container-type: inline-size;
+}
+@container (max-width: 18rem) {
+  .wf-dialog .wf-btns.end {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .wf-dialog .wf-btns.end > .wf-btn {
+    justify-content: center;
+  }
 }

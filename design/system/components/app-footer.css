@@ -1,7 +1,7 @@
 /* App footer, level 3.
  * Roles read: --bg-surface, --line-hairline, --text-hover, --text-secondary
  * Page: design/kit/app-footer.html
- * Stands on 49 of the 99 screens in the product, 11 of them in colour: dashboard-alert, dashboard-empty, dashboard-error, dashboard-loading, dashboard-noprogram, dashboard-open and 5 more
+ * Stands on 49 of the 99 screens in the product: check-in-setup, check-in-setup-error, check-in-setup-loading, dashboard, dashboard-alert, dashboard-empty and 43 more
  */
 .wf-appfoot {
   border-top: var(--line-1) solid var(--line-hairline);

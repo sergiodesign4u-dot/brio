@@ -1,7 +1,7 @@
 /* List row, level 2.
  * Roles read: --line-hairline, --text-primary, --text-secondary
  * Page: design/kit/list-row.html
- * Stands on 19 of the 99 screens in the product, 3 of them in colour: index, team-roster-manage, team-roster
+ * Stands on 19 of the 99 screens in the product: help, index, owner-dashboard, owner-dashboard-empty, pricing, security-privacy and 13 more
  */
 .wf-list-row {
   display: flex;
@@ -44,6 +44,56 @@
   white-space: nowrap;
   padding: var(--space-2) 0;
 }
+/* Stage 12, backlog R6: the word stays 13px, the finger gets 44px. A button may
+   wear the class: Download on 8.1, Show on 2.4. */
+.wf-rowlink {
+  position: relative;
+}
+.wf-rowlink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-touch);
+  transform: translateY(-50%);
+}
+button.wf-rowlink {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+button.wf-rowlink:focus-visible {
+  outline: var(--line-2) solid var(--color-focus);
+  outline-offset: var(--space-hair);
+}
 .wf-rowlink:hover {
   text-decoration-thickness: var(--underline-thickness);
+}
+/* A row that is a link as a whole, 8.0, stage 12: only "Open" is underlined. */
+a.wf-list-row {
+  text-decoration: none;
+}
+a.wf-list-row:hover .wf-rowlink {
+  text-decoration-thickness: var(--underline-thickness);
+}
+/* Question and answer, stage 12: a content value of the row, on 1.1 and 1.4. The
+ * answer stands under the question and both are open text. */
+.wf-list-row.qa {
+  display: block;
+}
+.wf-list-row.qa .q,
+.wf-list-row.qa .a {
+  display: block;
+  max-width: var(--container-text);
+}
+.wf-list-row.qa .q {
+  font-size: var(--text-15);
+  font-weight: var(--weight-strong);
+}
+.wf-list-row.qa .a {
+  font-size: var(--text-15);
+  color: var(--text-secondary);
+  margin-top: var(--space-1);
 }

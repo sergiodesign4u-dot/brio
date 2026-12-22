@@ -1,7 +1,7 @@
 /* State block, level 3.
  * Roles read: --bg-surface, --glyph-alert, --line-hairline, --text-secondary
  * Page: design/kit/state.html
- * Stands on 17 of the 99 screens in the product, 6 of them in colour: contact-sent, dashboard-empty, dashboard-error, dashboard-noprogram, dashboard-open, program-library-empty
+ * Stands on 17 of the 99 screens in the product: contact-sent, dashboard-empty, dashboard-error, dashboard-noprogram, dashboard-open, onboarding-program-error and 11 more
  */
 .wf-state {
   border: var(--line-1) solid var(--line-hairline);
@@ -22,6 +22,9 @@
   font-size: var(--text-15);
   margin: var(--space-2) auto var(--space-5);
   max-width: 46ch;
+}
+.wf-state > .sub:last-child {   /* no button under it, 9.0, stage 12 */
+  margin-bottom: 0;
 }
 [aria-label^="Could not load"] .wf-state .n {
   position: relative;

@@ -56,3 +56,5 @@ Sign up sits in the public funnel, but the form itself is not indexed. This is a
 ## Canonical reuse and next
 
 Sign up reuses a reduced 0.1 (pre-auth header), 0.2 (public footer), and a condensed 0.3 trust line, and it links to 1.6 Legal documents; it invents nothing global. It is the entry of the main flow F1 and the self-serve expression of item 1: no credit card, straight into onboarding. Next in cluster 2: 2.1 Log in (return access), then the 2.2 Magic-link sent and 2.3 Invalid or expired link states.
+
+> **Changed at Rollout (stage 12, by the user).** The legal line names the Privacy Policy only. Terms of Service are on the list for the hand-off.

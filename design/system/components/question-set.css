@@ -1,0 +1,63 @@
+/* Question set, level 2.
+ * Roles read: --bg-surface, --line-hairline, --text-primary, --text-secondary
+ * Page: design/kit/question-set.html
+ * Born at stage 12, before its first coloured screen. Stands on 2 of the 99 screens in the product: check-in-setup, check-in-setup-error
+ */
+fieldset.ci-set {
+  min-width: 0;
+  border: var(--line-1) solid var(--line-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  margin: 0 0 var(--space-4);
+  background: var(--bg-surface);
+}
+fieldset.ci-set > legend {
+  font-size: var(--text-14);
+  font-weight: var(--weight-strong);
+  padding: 0 var(--space-2);
+}
+.ci-count {
+  font-size: var(--text-13);
+  color: var(--text-secondary);
+}
+.ci-q,
+.pd-q {
+  display: flex;
+  flex-wrap: wrap;   /* the answer type goes under the question before the question is squeezed */
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  min-height: var(--size-touch);
+  border-bottom: var(--line-1) solid var(--line-hairline);
+}
+.ci-q:last-of-type,
+.pd-q:last-of-type {
+  border-bottom: none;
+}
+.ci-q .qt,
+.pd-q .qt {
+  flex: 1;
+  min-width: min(11rem, 75%);
+  font-size: var(--text-15);
+}
+.ci-q .ci-type {
+  width: auto;
+  font-size: var(--text-13);
+}
+.ci-q input[type="checkbox"] {
+  flex: none;
+}
+/* Batch 4: the finger gets 44px. The label answers for the box beside it, so its
+   transparent layer covers both. */
+.ci-q label.qt {
+  position: relative;
+}
+.ci-q label.qt::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * (var(--space-3) + 1rem));
+  right: 0;
+  top: 50%;
+  height: max(100%, var(--size-touch));
+  transform: translateY(-50%);
+}

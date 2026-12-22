@@ -25,3 +25,30 @@
 .wf-narrow:has(> .wf-badge) > p:has(> .wf-saved) {
   text-align: center;
 }
+/* Stage 12: the badge inside a <header> (7.1 Invite sent), and the two heads that
+ * carry an Error code or a pill where the badge would be (11.0, 11.1, 11.2). */
+.wf-narrow:has(> header > .wf-badge),
+.wf-narrow:has(> .wf-errcode),
+.wf-sys .wf-narrow {
+  text-align: center;
+}
+.wf-narrow:has(> header > .wf-badge) .wf-lead,
+.wf-narrow:has(> .wf-errcode) .wf-lead,
+.wf-narrow:has(> .wf-errcode) > .wf-micro,
+.wf-sys .wf-narrow .wf-lead,
+.wf-sys .wf-narrow .wf-micro {
+  margin-inline: auto;
+}
+.wf-narrow:has(> .wf-errcode) form {
+  text-align: start;
+}
+.wf-sys .wf-narrow > p + h1,
+.wf-narrow > .wf-errcode + h1 {
+  margin-top: var(--space-3);
+}
+.wf-narrow:has(> .wf-badge) > .wf-micro + .wf-btn {
+  margin-top: var(--space-5);
+}
+.wf-sys .wf-eta {
+  margin-bottom: var(--space-4);
+}

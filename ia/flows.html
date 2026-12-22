@@ -132,7 +132,7 @@
     Dash --> Enough{"Cycle closed, N of 5 met?"}
     Enough -->|still open| Waiting["Loading: cycle open, no live count"]
     Waiting --> Enough
-    Enough -->|under 5 at close| EmptyN["Empty: too few responses, nudge team"]
+    Enough -->|under 5 at close| EmptyN["Empty: too few responses, edit check-in"]
     EmptyN --> Roster["Team roster: resend invite"]
     Roster --> Dash
     Enough -->|team too small| TooSmall["Team below minimum-N: privacy math explained"]

@@ -1,14 +1,19 @@
 /* Bottom tab bar, level 3.
  * Roles read: --bg-surface, --line-hairline, --text-primary, --text-secondary
  * Page: design/kit/tabbar.html
- * Stands on 49 of the 99 screens in the product, 11 of them in colour: dashboard-alert, dashboard-empty, dashboard-error, dashboard-loading, dashboard-noprogram, dashboard-open and 5 more
+ * Stands on 49 of the 99 screens in the product: check-in-setup, check-in-setup-error, check-in-setup-loading, dashboard, dashboard-alert, dashboard-empty and 43 more
  */
 .wf-tabbar {
   display: flex;   /* the narrow shell: the four tabs under the thumb */
+  flex-wrap: wrap;   /* stage 12 step 7: two by two when the text is doubled */
   position: sticky;
   bottom: 0;
   background: var(--bg-surface);
   border-top: var(--line-1) solid var(--line-hairline);
+}
+/* A control reached by Tab stops above the bar, not under it (stage 12, critique). */
+html:has(.wf-tabbar) {
+  scroll-padding-bottom: calc(var(--size-touch) + var(--space-3));
 }
 .wf-tabbar a {
   flex: 1;
@@ -33,5 +38,8 @@
 @media (min-width: 45rem) {
   .wf-tabbar {
     display: none;   /* removed from the accessibility tree too, not only from the eye */
+  }
+  html:has(.wf-tabbar) {
+    scroll-padding-bottom: auto;
   }
 }

@@ -31,7 +31,7 @@ E1 is a core MVP job: make the non-expert operator feel competent. So the pulse 
 ### States
 
 - **Default (score ready, N of 5 or more met):** the pulse card shows score, interpretation, and next action; trend and participation render.
-- **Pre-minimum-N empty (4.3):** score not ready; "Waiting for at least 5 responses," no live count, and a nudge-team CTA to 6.0. A registered state, never a dead-end; this is the D1 privacy math made visible (J3, E2).
+- **Pre-minimum-N empty (4.3):** the cycle closed with fewer than 5 answers; "No score for this cycle" and Edit check-in (to 5.2). Shown only after the cycle has closed; an open cycle always shows the open state, whatever the number of answers, because a change at the fifth answer would be a live count (D-02). A registered state, never a dead-end; this is the D1 privacy math made visible (J3, E2).
 - **Cycle open, no live count (4.4):** "This cycle is open, results appear after it closes," with no running tally, for anyone. A registered state that closes the timing-inference vector (J3, D1).
 - **No program yet (first run):** if no program is running, the card guides to pick one (to 5.0), rather than showing an empty pulse.
 - **Loading:** skeleton pulse card and panels.
@@ -40,7 +40,7 @@ E1 is a core MVP job: make the non-expert operator feel competent. So the pulse 
 
 ### Primary CTA
 
-The suggested next action from the interpretive layer, which varies by state: default may be View full pulse (to 4.1) or Share with your owner (to 7.0) on a positive milestone; in 4.3 it is Nudge the team (to 6.0); on a threshold dip it is See what changed (to 4.2). One clear next step, always.
+The suggested next action from the interpretive layer, which varies by state: default may be View full pulse (to 4.1) or Share with your owner (to 7.0) on a positive milestone; in 4.3 it is Edit check-in (to 5.2); on a threshold dip it is See what changed (to 4.2). One clear next step, always.
 
 ### Adaptive (mobile-first)
 

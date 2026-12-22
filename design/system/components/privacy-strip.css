@@ -1,7 +1,7 @@
 /* Privacy strip, level 2.
  * Roles read: --bg-recessed, --glyph-action, --line-hairline, --text-primary
  * Page: design/kit/privacy-strip.html
- * Stands on 42 of the 99 screens in the product, 16 of them in colour: checkin-already, checkin-complete, checkin-entry, checkin-expired, checkin-questions, checkin-submit-error and 10 more
+ * Stands on 44 of the 99 screens in the product: check-in-setup, check-in-setup-error, checkin-already, checkin-complete, checkin-entry, checkin-expired and 38 more
  */
 .wf-strip2 {
   position: relative;
@@ -11,6 +11,10 @@
   border: var(--line-1) solid var(--line-hairline);
   border-radius: var(--radius-md);
   background: var(--bg-recessed);
+}
+/* Stage 12: the box spans its place, the words keep the measure. */
+.wf-strip2:not(.wf-col, :has(> *:not(a, b, strong))) {   /* wf-col has its own width */
+  padding-inline-end: max(var(--space-4), calc(100% - var(--container-text) - var(--space-icon-inset)));
 }
 .wf-strip2::before {
   content: "";

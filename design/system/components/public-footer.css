@@ -1,7 +1,7 @@
 /* Public footer, level 3.
  * Roles read: --bg-surface, --line-hairline, --text-hover, --text-secondary
  * Page: design/kit/public-footer.html
- * Stands on 16 of the 99 screens in the product, 3 of them in colour: contact-sent, contact, index
+ * Stands on 16 of the 99 screens in the product: about, contact, contact-error, contact-sent, cookie-consent, cookie-consent-manage and 10 more
  */
 .wf-pubfoot {
   border-top: var(--line-1) solid var(--line-hairline);
@@ -22,7 +22,7 @@
 }
 .wf-foot-cols {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(max(8rem, 50% - var(--space-4)), 100%), 1fr));   /* two by two and never three; one under the other when the reader doubles the text */
   gap: var(--space-6) var(--space-4);
 }
 /* Width, stage 10. The public footer is part of the page frame: it runs full
@@ -38,7 +38,7 @@
     gap: var(--space-5);
   }
 }
-.wf-foot-col h3 {
+.wf-foot-col h2 {   /* h2 since stage 12 step 7: under an h1 with no h2 on the page an h3 skipped a level */
   font-size: var(--text-13);
   font-weight: var(--weight-strong);
   text-transform: uppercase;
@@ -46,12 +46,13 @@
   color: var(--text-secondary);
   margin-bottom: var(--space-3);
 }
-.wf-foot-col a {
-  display: block;
+.wf-foot-col a {   /* stage 12, backlog R6: the link is the target, 44px, like the App footer */
+  display: flex;
+  align-items: center;
+  min-height: var(--size-touch);
   font-size: var(--text-14);
   color: var(--text-secondary);
   text-decoration: none;
-  margin-bottom: var(--space-2);
   transition: color var(--dur-fast) var(--ease-standard);   /* answer */
 }
 .wf-foot-col a:hover {

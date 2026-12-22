@@ -1,7 +1,7 @@
 /* Skeleton, level 1.
  * Roles read: --bg-skeleton
  * Page: design/kit/skeleton.html
- * Stands on 9 of the 99 screens in the product, 2 of them in colour: checkin-questions-loading, dashboard-loading
+ * Stands on 9 of the 99 screens in the product: check-in-setup-loading, checkin-questions-loading, dashboard-loading, onboarding-program-loading, program-detail-loading, program-library-loading and 3 more
  */
 .wf-skel {
   background: var(--bg-skeleton);
@@ -25,6 +25,9 @@
 .wf-skel.w70 {
   width: 70%;
 }
+.wf-skel.w60 {   /* stage 12, 3.1 */
+  width: 60%;
+}
 .wf-skel.w50 {
   width: 50%;
 }
@@ -45,4 +48,15 @@
 }
 .wf-narrow .wf-skel + p {
   margin: var(--space-5) 0;
+}
+/* Stage 12: the widths and places of the seven loading pages still grey. */
+.wf-skel.w40 {
+  width: 40%;
+}
+.wf-skel.pill {   /* where a Status pill will stand */
+  width: var(--size-avatar);
+}
+.wf-list-row .wf-skel {
+  display: block;
+  margin: 0;
 }

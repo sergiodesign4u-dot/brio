@@ -10,7 +10,9 @@
   top: var(--size-rail-bar);
   z-index: 40;   /* the shared roadmap bar is fixed above it on mobile */
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;   /* stage 12: one scrolling line, or the strip outgrows the screen it sits on */
+  overflow-x: auto;
+  white-space: nowrap;
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
@@ -23,6 +25,9 @@
   font-weight: var(--weight-strong);
   letter-spacing: -.01em;
   margin-right: var(--space-2);
+}
+.dz-strip > * {
+  flex: none;
 }
 .dz-strip a {
   color: var(--text-secondary);

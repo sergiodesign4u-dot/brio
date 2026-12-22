@@ -34,3 +34,17 @@
 .wf-state .wf-btns {
   justify-content: center;
 }
+/* Stacked and pushed to the end, stage 12: arrangements the grey screens set inline.
+   stack: one full width Button under another, in a rail card, a Dialog, an outcome.
+   end: the quiet way out in the last row of a Dialog. */
+.wf-btns.stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+.wf-btns.end {
+  justify-content: flex-end;
+}
+.wf-narrow:has(> .wf-errcode) .wf-btns,
+.wf-sys .wf-btns {
+  justify-content: center;
+}

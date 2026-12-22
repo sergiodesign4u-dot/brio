@@ -152,7 +152,7 @@
       <li><strong>Cadence</strong>: weekly in the MVP (free tier is weekly, one question); optional send day; heavier cadences deferred <span class="hyp">?</span>.</li>
       <li><strong>Privacy mechanics (D1)</strong>: two fixed statements, not toggles. Minimum-N of 5: no score until at least 5 answer. No live count: no running tally while a cycle is open, for anyone. Closes the small-team timing-inference vector (D1, research/strategy.md Section 5).</li>
       <li><strong>Employee preview</strong>: what the team will see, a short near-anonymous check-in under 30 seconds with the privacy note before Q1 (links to the 10.x surface, 0.3 employee variant). Reinforces J3.</li>
-      <li><strong>Save band</strong>: Save writes the config and activates a draft program, then to 4.1 Team pulse detail; back to 5.1.</li>
+      <li><strong>Save band</strong>: "Save" for an active program, "Save and activate" for a draft or an ended one, then to 4.1 Team pulse detail; back to 5.1.</li>
       <li><strong>App shell footer</strong> (minimal): privacy link (1.1) and help.</li>
     </ol>
     <p><strong>Components used:</strong> 0.1 Navigation, 0.3 Privacy-disclosure (operator variant for D1, employee variant in the preview), 0.6 Canonical lists (answer types, cadence). The question picker and cadence control are thin page-specific form controls, not globals. No new global invented.</p>
@@ -167,7 +167,7 @@
       <table>
         <thead><tr><th>Mechanic</th><th>What it says</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>Minimum-N of 5</td><td>"No score appears until at least 5 people have answered."</td><td>protects against identifying anyone in a small team (MVP default, legal validation deferred)</td></tr>
+          <tr><td>Minimum-N of 5</td><td>"A score appears only after the check-in closes, and only if at least 5 people answered."</td><td>protects against identifying anyone in a small team (MVP default, legal validation deferred)</td></tr>
           <tr><td>No live count</td><td>"While a cycle is open, no one sees a running count of who has answered."</td><td>closes the small-team timing-inference vector (founder decision D1, June 2026)</td></tr>
         </tbody>
       </table>
@@ -186,7 +186,7 @@
           <tr><td>Edit (active program)</td><td>pre-filled current questions, types, cadence</td><td>updates the next cycle, not the open one</td></tr>
           <tr><td>Validation</td><td>at least 1, at most 3; a 4th is blocked with a hint; a type is required per question</td><td>enabled when valid</td></tr>
           <tr><td>Loading</td><td>skeleton form</td><td>-</td></tr>
-          <tr><td>Error</td><td>"Could not save, retry"; form stays filled</td><td>retry (MS4)</td></tr>
+          <tr><td>Error</td><td>"Could not save, retry" beside the retry button; the whole form stays filled</td><td>retry (MS4)</td></tr>
           <tr><td>Guest / Owner</td><td>redirect</td><td>2.1 Log in / 9.0 Owner dashboard</td></tr>
         </tbody>
       </table>

@@ -1,7 +1,7 @@
 /* Hero, level 3.
  * Roles read: none, geometry only
  * Page: design/kit/hero.html
- * Stands on 12 of the 99 screens in the product, 2 of them in colour: contact, index
+ * Stands on 12 of the 99 screens in the product: about, contact, contact-error, cookie-consent, cookie-consent-manage, help and 6 more
  */
 .wf-hero {
   padding: var(--space-3) 0 var(--space-1);

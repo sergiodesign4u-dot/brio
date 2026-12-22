@@ -51,3 +51,5 @@ The 8.3 toggle (wf-switch, wf-swtxt) for the optional categories, the 8.2 lock i
 ## Canonical reuse and next
 
 Cookie consent is the lawful, honest consent surface: a first-visit non-modal banner with Reject as easy as Accept, a modal manage panel with granular per-category toggles (essential locked on, the rest default off, no pre-ticked boxes), a persistent reopen control, and a US opt-out variant with GPC honored, all grounded in current EU and US law. It reuses the 8.3 toggle, the 8.2 lock idea, and the 0.5 dialog shell, links to 1.6, and invents nothing global; the legal copy and final geo logic are [?] pending legal review. Next in cluster 11: 11.4 Toast / inline notification (the transient app-wide confirm), then the 11.5 Global search N/A confirmation, and closing the 2.x password-reset entry [?].
+
+> **Changed at Rollout (stage 12, by the user).** Two categories stay: strictly necessary and analytics. Functional and advertising cookies are gone, and so is the US opt-out line, because Brio neither sells nor shares data. Whether US law still asks for the line is not verified and needs legal advice before launch. The policy at 1.6 has a Cookies section.

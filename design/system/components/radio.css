@@ -1,7 +1,7 @@
 /* Radio option, level 1.
- * Roles read: --bg-action, --bg-control, --color-focus, --line-action, --line-control, --line-hover
+ * Roles read: --bg-action, --bg-control, --color-focus, --line-action, --line-control, --line-hover, --opacity-disabled
  * Page: design/kit/radio.html
- * Stands on 6 of the 99 screens in the product, 1 of them in colour: checkin-questions
+ * Stands on 6 of the 99 screens in the product: check-in-setup, check-in-setup-error, checkin-questions, onboarding-company, onboarding-company-error, onboarding-company-loading
  */
 .wf-radio {
   display: flex;
@@ -29,4 +29,11 @@
 }
 input[type="radio"] {
   accent-color: var(--bg-action);
+}
+.wf-radio:has(input:disabled) {   /* stage 12, batch 2 */
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+.wf-radio:has(input:disabled:not(:checked)):hover {
+  border-color: var(--line-control);
 }

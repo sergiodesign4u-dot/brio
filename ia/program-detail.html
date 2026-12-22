@@ -149,7 +149,7 @@
       <li><strong>Overview / what it runs</strong>: one short paragraph, cadence, duration, category. Plain language.</li>
       <li><strong>Check-in questions it carries</strong>: the 1 to 3 questions read-only, each with its type (emoji or slider); editing is 5.2, via "Edit check-in".</li>
       <li><strong>Privacy reminder</strong> (0.3 operator variant, condensed): "You see aggregate only, never who answered." Reuse, not a new component.</li>
-      <li><strong>Manage actions</strong>: activate (draft to active), end (active to ended, opens the 0.5 confirm dialog), edit check-in (to 5.2).</li>
+      <li><strong>Manage actions</strong>: in the status band only: finish setup (to 5.2, where saving activates a draft), end (active to ended, opens the 0.5 confirm dialog), edit check-in (to 5.2).</li>
       <li><strong>App shell footer</strong> (minimal): privacy link (1.1) and help.</li>
     </ol>
     <p><strong>Components used:</strong> 0.1 Navigation, 0.4 Program card (header-summary, status variants), 0.3 Privacy-disclosure (operator, condensed), 0.5 Dialog (End confirm), 0.6 Canonical lists. No new component; 5.1 becomes a new consumer of 0.5.</p>
@@ -164,8 +164,8 @@
       <table>
         <thead><tr><th>State</th><th>What shows</th><th>Primary action</th></tr></thead>
         <tbody>
-          <tr><td>Draft</td><td>check-in not finished; Activate disabled until configured</td><td>Finish setup (to 5.2)</td></tr>
-          <tr><td>Active (running)</td><td>next cycle date; results read on the dashboard, never per-person here</td><td>Edit check-in (to 5.2); End program (0.5 confirm)</td></tr>
+          <tr><td>Draft</td><td>check-in not finished; no separate Activate, 5.2 starts the program with "Save and activate"</td><td>Finish setup (to 5.2)</td></tr>
+          <tr><td>Active (running)</td><td>the day the next check-in goes out; results read on the dashboard, never per-person here</td><td>Edit check-in (to 5.2); End program (0.5 confirm)</td></tr>
           <tr><td>Ended</td><td>completed</td><td>View results (to 4.1); Reactivate</td></tr>
           <tr><td>Loading</td><td>skeleton header and body</td><td>-</td></tr>
           <tr><td>Error</td><td>"Could not load this program, retry"</td><td>retry or back to 5.0 (MS4)</td></tr>
@@ -180,7 +180,7 @@
   <section id="mockup">
     <div class="section-label">Black and white, wireframe level</div>
     <h2>Wireframe</h2>
-    <p>No color and no brand: structure only, color arrives at Concept (stage 06). The header card spans full width; below it a two-column split on desktop (overview and questions on the left, a manage panel on the right) collapses to one column at the 360px baseline.</p>
+    <p>No color and no brand: structure only, color arrives at Concept (stage 06). The header card spans full width; below it a two-column split on desktop (overview and questions on the left, the privacy reminder on the right) collapses to one column at the 360px baseline.</p>
 
     <div class="wf-row">
       <div style="flex:1;min-width:320px;">
@@ -209,19 +209,11 @@
                 <div class="wf-q"><span class="qt">Workload this week?</span><span class="tag">slider</span></div>
                 <div class="wf-plain">Edit check-in (to 5.2)</div>
               </div>
-              <div class="wf-sec">
-                <div class="lbl">5 &middot; privacy reminder (0.3)</div>
-                <div class="wf-strip2">You see aggregate only, never who answered.</div>
-              </div>
             </div>
             <div>
               <div class="wf-sec">
-                <div class="lbl">2 + 6 &middot; status + manage</div>
-                <div class="wf-stack">
-                  <span class="wf-b solid">Edit check-in</span>
-                  <span class="wf-b">View team pulse</span>
-                  <span class="wf-b danger">End program</span>
-                </div>
+                <div class="lbl">5 &middot; privacy reminder (0.3)</div>
+                <div class="wf-strip2">You see aggregate only, never who answered.</div>
               </div>
             </div>
           </div>
@@ -238,10 +230,9 @@
           <div class="wf-sec"><div class="lbl"><span class="wf-bnum">1</span>header card</div>
             <div class="wf-card"><span class="wf-badge">Active</span><span class="cat">Mental health</span><span class="t">Weekly mood check-in</span><span class="meta">weekly, 4 weeks</span></div>
           </div>
-          <div class="wf-sec"><div class="lbl"><span class="wf-bnum">2</span>primary action</div><span class="wf-b solid">Edit check-in</span></div>
+          <div class="wf-sec"><div class="lbl"><span class="wf-bnum">2</span>status + actions (6)</div><span class="wf-b solid">Edit check-in</span> <span class="wf-b danger">End program</span></div>
           <div class="wf-sec"><div class="lbl"><span class="wf-bnum">4</span>questions</div><div class="wf-q"><span class="qt">Team mood?</span><span class="tag">emoji</span></div></div>
           <div class="wf-sec"><div class="lbl"><span class="wf-bnum">5</span>privacy</div><div class="wf-strip2">Aggregate only, never who answered.</div></div>
-          <div class="wf-sec"><div class="lbl"><span class="wf-bnum">6</span>manage</div><span class="wf-b danger">End program</span></div>
           <div class="wf-foot-mini"><span>Privacy</span><span>Help</span></div>
         </div>
         <div class="wf-note">same blocks, single column, primary action high.</div>

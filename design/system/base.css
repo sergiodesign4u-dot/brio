@@ -31,10 +31,9 @@ img {
   display: block;
   max-width: 100%;
 }
-main {
-  padding: 0;
-}
 .wf-screen {
+  position: relative;   /* the place of the skip link */
+  overflow-wrap: break-word;   /* stage 12 step 7: a word longer than its line, with the text at 200% on a phone */
   width: 100%;
   min-height: calc(100vh - var(--space-icon-inset));
   display: flex;
@@ -62,7 +61,7 @@ main {
   font-weight: var(--weight-bold);
   line-height: var(--leading-heading);
   letter-spacing: -.02em;
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-2);   /* 4px until stage 12: the lead stuck to the heading, ordered by the user */
 }
 .wf-screen h2 {
   font-family: var(--font-display);
@@ -84,8 +83,22 @@ main {
   line-height: var(--leading-lead);
   max-width: var(--container-text);   /* stage 10: small text is running text too */
 }
+/* A small link that stands alone, stage 12, backlog R6: 44px for the finger. A link
+   inside a sentence is not touched: its line is its size. */
+a.wf-micro, .wf-eyebrow a {   /* the breadcrumb joined in batch 2: 17px high before */
+  position: relative;
+}
+a.wf-micro::after, .wf-eyebrow a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-touch);
+  transform: translateY(-50%);
+}
 /* :where() keeps this rule as light as an element inside the column, so a component
-   that colours its own links wins. Without it the Document switch rested in the hover
+   that colours its own links wins. Without it a pill link rested in the hover
    ink and its hover could never be seen (stage 11 step 3). */
 .wf-content a:where(:not(.wf-btn)) {
   color: var(--text-primary);
@@ -130,4 +143,36 @@ a:focus-visible {
   font-size: var(--text-15);
   color: var(--text-secondary);
   max-width: var(--container-text);   /* stage 10: running text keeps its measure on a wide screen */
+}
+/* Stage 12, batch 2: what the browser draws itself follows the theme. Without it an empty
+ * radio in the dark theme was a solid white dot and read as chosen (3.0, 10.2). */
+:root {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+/* Skip to content, stage 12 step 7: the first stop of Tab on every screen whose bar carries links.
+ * Off the screen until it has focus, so a mouse never meets it. It does not move: a focus ring is not animated. */
+.wf-skip {
+  position: absolute;
+  left: var(--space-3);
+  top: -100vh;
+  z-index: 50;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+}
+.wf-skip:focus {
+  top: var(--space-3);
+}
+/* Said, not shown, stage 12: a loading screen tells a screen reader that work is going on. */
+.wf-sr {
+  position: absolute;
+  width: var(--line-1);
+  height: var(--line-1);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

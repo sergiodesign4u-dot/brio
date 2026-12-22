@@ -34,31 +34,34 @@
 
 *Contain no other kit component. 16 components at stage 08, 17 since the Cannot line joined at stage 09 step 5.*
 
-| # | Component | Axes and values | Grey screens | Colour screens | Photo | Motion |
+| # | Component | Axes and values | Grey screens | Colour screens (stage 12) | Photo | Motion |
 |---|---|---|---|---|---|---|
-| 1 | **Button** `.wf-btn` | **emphasis**: solid, outline. **size**: default, `compact` (app bar only). **content**: label, one value only, because no control in this product carries an icon. Width, full against auto, is layout and not an axis | 85 | 21 | no | answer |
-| 2 | **Input** `.wf-input` | **content**: text, email, password, code, and **textarea** (merged in at step 2). **state**: rest, focus, error, disabled | 32 | 7 | no | answer |
-| 3 | **Select** `select.wf-input` | one form. Anatomy differs from Input by one zone, the chevron, so it is a second row and not a variant | 2 | 0 | no | answer |
-| 4 | **Checkbox** `input[type=checkbox]` | one form | 3 | 0 | no |none: the ring is at once, the tick is the browser's |
-| 5 | **Radio option** `.wf-radio` | **state**: rest, checked, focus-within. The checked option takes the action colour and nothing else changes | 6 | 1 | no | answer |
-| 6 | **Chip** `.wf-tag` | **emphasis**: outline, and `on` which fills with the soft accent and takes the action border. **state**, for the pressable chip: rest, hover, focus (both added at stage 11) | 8 | 2 | no | answer |
-| 7 | **Status pill** `.wf-status` | **emphasis**: outline, and `on` for the live one | 16 | 3 | no |none: a label, the switch waits for M1 |
-| 8 | **Outcome badge** `.wf-badge` | **emphasis**: `ok` soft accent fill, `warn` alert outline. **size**: one fluid ramp, 44 to 56px over 360 to 520 (stage 10; until then a smaller step under 520px) | 8 | 4 | no |none: no state |
-| 9 | **Metric** `.wf-metric` | **content**: number plus unit | 17 | 5 | no |none: no state |
-| 10 | **Spark** `.wf-spark` | **content**: five bars, the last two emphasised | 10 | 3 | no |none: no state |
-| 11 | **Skeleton** `.wf-skel` | **size**: line, `tall` block, `act` action-sized. **content**: three widths | 9 | 2 | no | status |
-| 12 | **Icon slot** `.wf-ico` | **size**: default, `sm`. **shape**: square, `round` | 6 | 2 | no, it carries a Solar glyph |none: no state |
-| 13 | **Media slot** `.wf-media` | **size**: default, `shot`. The third value `tall` is deleted, see below | 6 | 2 | **yes**, this is where a photograph lands |none: no state |
-| 14 | **Error text** `.wf-err` | one form. Stands inside a field and also on its own, on five screens, so it is not folded into Field | 7 | 1 | no |none: must be read at once |
-| 15 | **Error code** `.wf-errcode` | one form. **Added at step 2**, see below | 2 | 0 | no |none: no state |
-| 16 | **Document switch** `.wf-switch` | **state**: rest, hover, `on`. **Renamed at step 2**, see below | 1 | 0 | no | answer |
-| 17 | **Cannot line** `.wf-cannot` | none, one form. **Added at stage 09 step 5**: left the holding pen of `oneoff.css` by the user's decision (backlog S12), because 7.0 Share with owner needs the same job; 7.0 wears it from stage 12 | 1 | 1 | no |none: no state |
+| 1 | **Button** `.wf-btn` | **emphasis**: solid, outline. **size**: default, `compact` (app bar only). **content**: label, one value only, because no control in this product carries an icon. Width, full against auto, is layout and not an axis | 85 | 85 | no | answer |
+| 2 | **Input** `.wf-input` | **content**: text, email, password, code, and **textarea** (merged in at step 2). **state**: rest, focus, error, disabled | 32 | 32 | no | answer |
+| 3 | **Select** `select.wf-input` | one form. Anatomy differs from Input by one zone, the chevron, so it is a second row and not a variant | 2 | 2 | no | answer |
+| 4 | **Checkbox** `input[type=checkbox]` | one form | 3 | 3 | no |none: the ring is at once, the tick is the browser's |
+| 5 | **Radio option** `.wf-radio` | **state**: rest, checked, focus-within. The checked option takes the action colour and nothing else changes | 6 | 6 | no | answer |
+| 6 | **Chip** `.wf-tag` | **emphasis**: outline, and `on` which fills with the soft accent and takes the action border. **state**, for the pressable chip: rest, hover, focus (both added at stage 11) | 8 | 10 | no | answer |
+| 7 | **Status pill** `.wf-status` | **emphasis**: outline, and `on` for the live one | 16 | 16 | no |none: a label, the switch waits for M1 |
+| 8 | **Outcome badge** `.wf-badge` | **emphasis**: `ok` soft accent fill, `warn` alert outline. **size**: one fluid ramp, 44 to 56px over 360 to 520 (stage 10; until then a smaller step under 520px) | 8 | 10 | no |none: no state |
+| 9 | **Metric** `.wf-metric` | **content**: number plus unit | 17 | 17 | no |none: no state |
+| 10 | **Spark** `.wf-spark` | **content**: five bars, the last two emphasised | 10 | 10 | no |none: no state |
+| 11 | **Skeleton** `.wf-skel` | **size**: line, `tall` block, `act` action-sized. **content**: three widths | 9 | 9 | no | status |
+| 12 | **Icon slot** `.wf-ico` | **size**: default, `sm`. **shape**: square, `round` | 6 | 9 | no, it carries a Solar glyph |none: no state |
+| 13 | **Media slot** `.wf-media` | **size**: default, `shot`. The third value `tall` is deleted, see below | 6 | 10 | **yes**, this is where a photograph lands |none: no state |
+| 14 | **Error text** `.wf-err` | one form. Stands inside a field and also on its own, on five screens, so it is not folded into Field | 7 | 8 | no |none: must be read at once |
+| 15 | **Error code** `.wf-errcode` | one form. **Added at step 2**, see below | 2 | 2 | no |none: no state |
+| 17 | **Cannot line** `.wf-cannot` | none, one form. **Added at stage 09 step 5**: left the holding pen of `oneoff.css` by the user's decision (backlog S12), because 7.0 Share with owner needs the same job; 7.0 wears it from stage 12 | 1 | 2 | no |none: no state |
+| 18 | **Requirements list** `.wf-req` | **state**, per line: not met, met. **Added at stage 12** | 2 | 2 | no | none: at once |
+| 19 | **See row** `.wf-see-row` | **content**: seen, `no`. **Added at stage 12**, two grey names merged | 3 | 2 | no | none: no state |
+
+**Stage 12, new values on old axes.** Status pill: **role** label or switch (M1). Chip: **role** filter or label (V5). Outcome badge: the grey `.wf-mark` is `ok` and `warn`. Select: `--glyph-select` in both themes.
 
 **Textarea is a variant of Input, not a component.** The markup is `class="wf-input wf-textarea"` on every occurrence: it is the input box with a resting height and vertical resize. Same anatomy, same zones, one added property. It was a separate row at stage 07 because the form-control exception listed it by name, and the exception is about **entering the kit with one appearance**, not about being a component of its own.
 
 **Error code is added.** `.wf-errcode` stands on `not-found.html` and `server-error.html`, two screens, which is the entry rule exactly. Stage 07 put it in the One-off list by a miscount. It carried no rule in the stage 07 kit, only a local declaration on each grey screen, which is precisely the state the One-off list is supposed to make visible. It now has `design/system/components/error-code.css` and a page. Its form is taken from the product, not invented: `clamp(56px, 12vw, 96px)`, from the two grey screens. **One value is not carried across:** the grey prototype sets weight 800, and the coloured language tops out at 600. The error code joins the coloured scale rather than reintroducing a weight the system does not have. Recorded as a decision, and it is free of risk because neither screen exists in colour yet, so there is no "before" for it to differ from.
 
-**Switch is renamed to Document switch, and the exception it entered under does not apply to it.** Stage 07 listed it as a form control with states "on, off". The product has no toggle switch anywhere. `.wf-switch` is the row of pill links on `legal.html` that navigates between the three legal documents, with `.on` marking the current one. It is a real interactive component and it stays, as a segmented navigation. The row is corrected rather than deleted, and the reason is recorded rather than edited away.
+**Switch is renamed to Document switch, and the exception it entered under does not apply to it.** Stage 07 listed it as a form control with states "on, off". The product has no toggle switch anywhere. `.wf-switch` is the row of pill links on `legal.html` that navigates between the three legal documents, with `.on` marking the current one. It is a real interactive component and it stays, as a segmented navigation. The row is corrected rather than deleted, and the reason is recorded rather than edited away. *(That was stage 08. It left at stage 12, step 6: see the end of this file.)*
 
 ## Level 2, molecules
 
@@ -66,15 +69,20 @@
 
 | # | Component | Axes and values | Grey | Colour | Photo | Motion |
 |---|---|---|---|---|---|---|
-| 17 | **Field** `.wf-field` | **content**: label plus control, with hint, with error. **state**: rest, focus, error, disabled, all inherited from the control it holds | 30 | 7 | no |none: its control answers |
-| 18 | **Copy field** `.wf-copy` | **content**: input plus button. **state**: rest, copied | 11 | 2 | no | answer |
-| 19 | **Card** `.wf-card` | **content**: with heading `.wf-card-h`, without | 49 | 12 | no |none: no state |
-| 20 | **Privacy strip** `.wf-strip2` | **content**: sentence, sentence plus link | 42 | 16 | no |none: no state |
-| 21 | **Alert banner** `.wf-alert` | **content**: tag plus sentence plus action | 3 | 1 | no |none: motion would alarm |
-| 22 | **Pulse card** `.wf-pulse` | **state**: ready, loading, dipping. **context**: default, and embedded inside the proof disclosure | 9 | 4 | no |none: its states are documents |
-| 23 | **Program card** `.wf-progcard` | **content**: with badge row, without | 9 | 2 | **yes**, at stage 12 the library gets imagery |none: its Button answers |
-| 24 | **List row** `.wf-list-row` | **content**: name plus status, name plus status plus row link. **state**: default, pending, active | 19 | 3 | no |none: its underline is at once |
-| 25 | **Claims list** `.wf-claims` | **content**: five rows, lead plus body | 2 | 1 | no |none: no state |
+| 17 | **Field** `.wf-field` | **content**: label plus control, with hint, with error. **state**: rest, focus, error, disabled, all inherited from the control it holds | 30 | 33 | no |none: its control answers |
+| 18 | **Copy field** `.wf-copy` | **content**: input plus button. **state**: rest, copied | 11 | 12 | no | answer |
+| 19 | **Card** `.wf-card` | **content**: with heading `.wf-card-h`, without | 49 | 50 | no |none: no state |
+| 20 | **Privacy strip** `.wf-strip2` | **content**: sentence, sentence plus link | 42 | 44 | no |none: no state |
+| 21 | **Alert banner** `.wf-alert` | **content**: tag plus sentence plus action | 3 | 3 | no |none: motion would alarm |
+| 22 | **Pulse card** `.wf-pulse` | **state**: ready, loading, dipping. **context**: default, and embedded inside the proof disclosure | 9 | 9 | no |none: its states are documents |
+| 23 | **Program card** `.wf-progcard` | **content**: with badge row, without | 9 | 9 | **yes**, at stage 12 the library gets imagery |none: its Button answers |
+| 24 | **List row** `.wf-list-row` | **content**: name plus status, name plus status plus row link. **state**: default, pending, active | 19 | 19 | no |none: its underline is at once |
+| 25 | **Claims list** `.wf-claims` | **content**: five rows, lead plus body | 2 | 2 | no |none: no state |
+| 26 | **Plan card** `.wf-plan` | **size**: default, `sm`. **emphasis**: default, `rec`. **Added at stage 12** | 3 | 0 | no | none: its Button answers |
+| 27 | **Question set** `.ci-set` | **role**: choose `.ci-q`, read `.pd-q`. **Added at stage 12** | 6 | 2 | no | none: its controls answer |
+| 28 | **Toast** `.fb-toast` | **outcome**: `ok`, `err`. **state**: open, closed. **Added at stage 12** | 1 | 1 | no | link, answer |
+
+**Stage 12, new values on old axes.** Card: **emphasis** `.wf-danger`. Claims list: the row `.wf-claim`. List row: **content** `qa`. Alert banner: **emphasis** `settled`. Pulse card and List: no frame inside a Card.
 
 The privacy strip on 42 of 99 screens is the most repeated component in the product after the button and the card. That is the mechanism made visible, and it is why it is a component rather than a paragraph.
 
@@ -84,18 +92,18 @@ The privacy strip on 42 of 99 screens is the most repeated component in the prod
 
 | # | Component | Axes and values | Grey | Colour | Photo | Motion |
 |---|---|---|---|---|---|---|
-| 26 | **List** `.wf-list` | **state**: default, empty | 19 | 3 | no |none: no state |
-| 27 | **State block** `.wf-state` | **content**: title, sentence, action. **emphasis**: default, error, which carries a mark | 17 | 6 | no |none: its Button answers |
-| 28 | **System block** `.wf-sys` | one form | 2 | 0 | no |none: no state |
+| 26 | **List** `.wf-list` | **state**: default, empty | 19 | 19 | no |none: no state |
+| 27 | **State block** `.wf-state` | **content**: title, sentence, action. **emphasis**: default, error, which carries a mark | 17 | 17 | no |none: its Button answers |
+| 28 | **System block** `.wf-sys` | one form | 2 | 2 | no |none: no state |
 | 29 | **Proof disclosure** `.wf-see` | **state**: closed, open | 1 (4 until stage 11, which counted a plain panel and two row classes) | 1 | no | answer, link |
-| 30 | **Dialog** `.wf-overlay` plus `.wf-dialog` | **emphasis**: default, danger. **state**: open, closed (stage 11). Merged at stage 07 from six: log in, upgrade, end program, delete account, manage roster, cookie consent | 7 | 1 | no | link |
-| 31 | **Hero** `.wf-hero` | **content**: copy only, copy plus visual `.wf-hero-grid` | 12 | 2 | **yes** |none: no job for an entrance |
-| 32 | **Split auth** `.wf-auth-grid` | one form: the form beside a brand panel with three proof lines. Under 45rem (720px) the panel is not shown, so signing up stays one fast column (stage 10; until then under 760px) | 2 | 1 | **yes** |none: comes with the breakpoint |
-| 33 | **App bar** `.wf-appbar` | **shell**: operator, employee, wizard, auth, public, owner. **state**: current tab | 97 | 24 | no | answer |
-| 34 | **Bottom tab bar** `.wf-tabbar` | one form, mobile only. **state**: current tab | 49 | 11 | no |none: no hover |
-| 35 | **App footer** `.wf-appfoot` | one form | 49 | 11 | no | answer |
-| 36 | **Public footer** `.wf-pubfoot` | **content**: trust line plus four columns | 16 | 3 | no | answer |
-| 37 | **Content grid** `.wf-grid` | **layout**: main plus rail in a place over 42.5rem, one column at or under it (stage 10; until then under a 720px screen). The only organism that holds other organisms, so it loads last | 33 | 10 | no |none: layout is not animated |
+| 30 | **Dialog** `.wf-overlay` plus `.wf-dialog` | **emphasis**: default, danger. **state**: open, closed (stage 11). Merged at stage 07 from six: log in, upgrade, end program, delete account, manage roster, cookie consent | 7 | 6 | no | link |
+| 31 | **Hero** `.wf-hero` | **content**: copy only, copy plus visual `.wf-hero-grid` | 12 | 12 | **yes** |none: no job for an entrance |
+| 32 | **Split auth** `.wf-auth-grid` | one form: the form beside a brand panel with three proof lines. Under 45rem (720px) the panel is not shown, so signing up stays one fast column (stage 10; until then under 760px) | 2 | 6 | **yes** |none: comes with the breakpoint |
+| 33 | **App bar** `.wf-appbar` | **shell**: operator, employee, wizard, auth, public, owner. **state**: current tab | 97 | 97 | no | answer |
+| 34 | **Bottom tab bar** `.wf-tabbar` | one form, mobile only. **state**: current tab | 49 | 49 | no |none: no hover |
+| 35 | **App footer** `.wf-appfoot` | one form | 49 | 49 | no | answer |
+| 36 | **Public footer** `.wf-pubfoot` | **content**: trust line plus four columns | 16 | 16 | no | answer |
+| 37 | **Content grid** `.wf-grid` | **layout**: main plus rail in a place over 42.5rem, one column at or under it (stage 10; until then under a 720px screen). The only organism that holds other organisms, so it loads last | 33 | 34 | no |none: layout is not animated |
 
 **Form is a composition, not a styled component.** It is on 30 screens and it carries no rules of its own: a form in this product is a stack of fields plus one action, and every value in it belongs to the field, the input and the button.
 
@@ -143,6 +151,8 @@ The privacy strip on 42 of 99 screens is the most repeated component in the prod
 ---
 
 ## One-off, not going into the kit
+
+**Updated at stage 12, step 5.** 42 components: 18 atoms, 12 molecules, 12 organisms. Of the list below, `.wf-plan`, `.wf-plans` became a component; `.wf-faq*`, `.wf-flow`, `.wf-team`, `.wf-search`, `.wf-quick`, `.wf-show`, `.wf-rec`, `.wf-hyp` were merged into what exists (map in `rollout.md`); the rest have rules in `oneoff.css`. Layout helpers added: `.wf-col`, `.owner-col`, `.wf-beside`, `.wf-legal`, and the rhythm rules.
 
 Each of these appears on exactly one screen. They stay where they are until stage 12 proves otherwise.
 
@@ -214,44 +224,48 @@ Nothing is deferred to the backlog from this list. The backlog at step 6 collect
 
 | Component | Level | css | Page | Grey | Colour | At width (stage 10) |
 |---|---|---|---|---|---|---|
-| Button | 1 | `components/button.css` | `button.html` | 85 | 21 | does not adapt: the placer sets its width |
-| Checkbox | 1 | `components/checkbox.css` | `checkbox.html` | 3 | 0 | does not adapt |
-| Chip | 1 | `components/chip.css` | `chip.html` | 8 | 2 | does not adapt: the row wraps in `.wf-tags` |
-| Document switch | 1 | `components/switch.css` | `switch.html` | 1 | 0 | fluid: wraps |
-| Error code | 1 | `components/error-code.css` | `error-code.html` | 2 | 0 | does not adapt |
-| Error text | 1 | `components/error-text.css` | `error-text.html` | 7 | 1 | does not adapt |
-| Icon slot | 1 | `components/icon-slot.css` | `icon-slot.html` | 6 | 2 | fluid: 44 to 56px over 360 to 520 |
-| Input | 1 | `components/input.css` | `input.html` | 32 | 7 | fluid: fills its field |
-| Media slot | 1 | `components/media.css` | `media.html` | 6 | 2 | fluid: fills its slot, ratio kept |
-| Metric | 1 | `components/metric.css` | `metric.html` | 17 | 5 | does not adapt |
-| Outcome badge | 1 | `components/badge.css` | `badge.html` | 8 | 4 | fluid: 44 to 56px, glyph 22 to 26, over 360 to 520 |
-| Radio option | 1 | `components/radio.css` | `radio.html` | 6 | 1 | does not adapt |
-| Select | 1 | `components/select.css` | `select.html` | 2 | 0 | fluid: fills its field |
-| Skeleton | 1 | `components/skeleton.css` | `skeleton.html` | 9 | 2 | fluid: fills its slot |
-| Spark | 1 | `components/spark.css` | `spark.html` | 10 | 3 | does not adapt |
-| Status pill | 1 | `components/status.css` | `status.html` | 16 | 3 | does not adapt |
-| Alert banner | 2 | `components/alert.css` | `alert.html` | 3 | 1 | container: stacks at 30rem of place or less |
-| Card | 2 | `components/card.css` | `card.html` | 49 | 12 | does not adapt: fills its slot |
-| Claims list | 2 | `components/claims.css` | `claims.html` | 2 | 1 | does not adapt |
-| Copy field | 2 | `components/copy-field.css` | `copy-field.html` | 11 | 2 | fluid: the link shrinks, the button keeps its size |
-| Field | 2 | `components/field.css` | `field.html` | 30 | 7 | does not adapt: fills the form |
-| List row | 2 | `components/list-row.css` | `list-row.html` | 19 | 3 | fluid: wraps, the name keeps 8rem |
-| Privacy strip | 2 | `components/privacy-strip.css` | `privacy-strip.html` | 42 | 16 | does not adapt: wraps as text |
-| Program card | 2 | `components/program-card.css` | `program-card.html` | 9 | 2 | fluid: fills a cell of the auto-fill grid |
-| Pulse card | 2 | `components/pulse.css` | `pulse.html` | 9 | 4 | fluid: fills its column, the sentence stops at 44ch |
-| App bar | 3 | `components/appbar.css` | `appbar.html` | 97 | 24 | shell: tabs in the bar from 45rem |
-| App footer | 3 | `components/app-footer.css` | `app-footer.html` | 49 | 11 | fluid: wraps |
-| Bottom tab bar | 3 | `components/tabbar.css` | `tabbar.html` | 49 | 11 | shell: shown under 45rem only |
-| Content grid | 3 | `components/content-grid.css` | `content-grid.html` | 33 | 10 | container: main and rail over 42.5rem of place |
-| Dialog | 3 | `components/dialog.css` | `dialog.html` | 7 | 1 | container: 27.5rem at most, full width under it |
-| Hero | 3 | `components/hero.css` | `hero.html` | 12 | 2 | container: copy and visual side by side over 45rem of place |
-| List | 3 | `components/list.css` | `list.html` | 19 | 3 | does not adapt: takes the place |
-| Proof disclosure | 3 | `components/disclosure.css` | `disclosure.html` | 1 | 1 | does not adapt |
-| Public footer | 3 | `components/public-footer.css` | `public-footer.html` | 16 | 3 | shell: four columns from 45rem, two by two under it |
-| Split auth | 3 | `components/auth.css` | `auth.html` | 2 | 1 | shell: proof panel beside the form from 45rem |
-| State block | 3 | `components/state.css` | `state.html` | 17 | 6 | container: the sentence stops at 46ch |
-| System block | 3 | `components/system-block.css` | `system-block.html` | 2 | 0 | does not adapt |
-| Cannot line | 1 | `components/cannot.css` | `cannot.html` | 1 | 1 | does not adapt |
+| Button | 1 | `components/button.css` | `button.html` | 85 | all | does not adapt: the placer sets its width |
+| Checkbox | 1 | `components/checkbox.css` | `checkbox.html` | 3 | all | does not adapt |
+| Chip | 1 | `components/chip.css` | `chip.html` | 10 | all | does not adapt: the row wraps in `.wf-tags` |
+| Error code | 1 | `components/error-code.css` | `error-code.html` | 2 | all | does not adapt |
+| Error text | 1 | `components/error-text.css` | `error-text.html` | 8 | all | does not adapt |
+| Icon slot | 1 | `components/icon-slot.css` | `icon-slot.html` | 9 | all | fluid: 44 to 56px over 360 to 520 |
+| Input | 1 | `components/input.css` | `input.html` | 32 | all | fluid: fills its field |
+| Media slot | 1 | `components/media.css` | `media.html` | 10 | all | fluid: fills its slot, ratio kept |
+| Metric | 1 | `components/metric.css` | `metric.html` | 17 | all | does not adapt |
+| Outcome badge | 1 | `components/badge.css` | `badge.html` | 10 | all | fluid: 44 to 56px, glyph 22 to 26, over 360 to 520 |
+| Radio option | 1 | `components/radio.css` | `radio.html` | 6 | all | does not adapt |
+| Select | 1 | `components/select.css` | `select.html` | 2 | all | fluid: fills its field |
+| Skeleton | 1 | `components/skeleton.css` | `skeleton.html` | 9 | all | fluid: fills its slot |
+| Spark | 1 | `components/spark.css` | `spark.html` | 10 | all | does not adapt |
+| Status pill | 1 | `components/status.css` | `status.html` | 16 | all | does not adapt |
+| Alert banner | 2 | `components/alert.css` | `alert.html` | 3 | all | container: stacks at 30rem of place or less |
+| Card | 2 | `components/card.css` | `card.html` | 50 | all | does not adapt: fills its slot |
+| Claims list | 2 | `components/claims.css` | `claims.html` | 2 | all | does not adapt |
+| Copy field | 2 | `components/copy-field.css` | `copy-field.html` | 12 | all | fluid: the link shrinks, the button keeps its size |
+| Field | 2 | `components/field.css` | `field.html` | 33 | all | does not adapt: fills the form |
+| List row | 2 | `components/list-row.css` | `list-row.html` | 19 | all | fluid: wraps, the name keeps 8rem |
+| Privacy strip | 2 | `components/privacy-strip.css` | `privacy-strip.html` | 44 | all | does not adapt: wraps as text |
+| Program card | 2 | `components/program-card.css` | `program-card.html` | 9 | all | fluid: fills a cell of the auto-fill grid |
+| Pulse card | 2 | `components/pulse.css` | `pulse.html` | 9 | all | fluid: fills its column, the sentence stops at 44ch |
+| App bar | 3 | `components/appbar.css` | `appbar.html` | 97 | all | shell: tabs in the bar from 45rem |
+| App footer | 3 | `components/app-footer.css` | `app-footer.html` | 49 | all | fluid: wraps |
+| Bottom tab bar | 3 | `components/tabbar.css` | `tabbar.html` | 49 | all | shell: shown under 45rem only |
+| Content grid | 3 | `components/content-grid.css` | `content-grid.html` | 34 | all | container: main and rail over 42.5rem of place |
+| Dialog | 3 | `components/dialog.css` | `dialog.html` | 6 | all | container: 27.5rem at most, full width under it |
+| Hero | 3 | `components/hero.css` | `hero.html` | 12 | all | container: copy and visual side by side over 45rem of place |
+| List | 3 | `components/list.css` | `list.html` | 19 | all | does not adapt: takes the place |
+| Proof disclosure | 3 | `components/disclosure.css` | `disclosure.html` | 1 | all | does not adapt |
+| Public footer | 3 | `components/public-footer.css` | `public-footer.html` | 16 | all | shell: four columns from 45rem, two by two under it |
+| Split auth | 3 | `components/auth.css` | `auth.html` | 6 | all | shell: proof panel beside the form from 45rem |
+| State block | 3 | `components/state.css` | `state.html` | 17 | all | container: the sentence stops at 46ch |
+| System block | 3 | `components/system-block.css` | `system-block.html` | 2 | all | does not adapt |
+| Cannot line | 1 | `components/cannot.css` | `cannot.html` | 2 | all | does not adapt |
+| Requirements list | 1 | `components/requirements.css` | `requirements.html` | 2 | all | does not adapt |
+| See row | 1 | `components/see-row.css` | `see-row.html` | 2 | all | does not adapt |
+| Plan card | 2 | `components/plan.css` | `plan.html` | 2 | all | container: three a row over 42.5rem of place |
+| Question set | 2 | `components/question-set.css` | `question-set.html` | 2 | all | fluid |
+| Toast | 2 | `components/toast.css` | `toast.html` | 1 | all | fluid |
 
 **The rename map is executed.** All four rows were carried out at step 6 and are recorded in the third list of `tokens-audit.md`.
 
@@ -264,15 +278,17 @@ Nothing is deferred to the backlog from this list. The backlog at step 6 collect
 
 | Pattern | css | Page | Composed of | Grey screens (IA nodes) | In colour (`design/`): screens are IA nodes, pages are their state pages | At width (stage 10) |
 |---|---|---|---|---|---|---|
-| **Page header** | no file since stage 09 step 6: base type carries it, its rule lives in `base.css` (D-26) | `page-header.html` | `.wf-eyebrow`, `h1`, `.wf-lead` (base type) | 18: 1.6, 4.0, 4.1, 4.2, 5.0, 5.1, 5.2, 6.0, 7.0, 7.1, 7.2, 7.3, 8.0, 8.1, 8.2, 8.3, 8.4, 11.4 | 4 screens (12 pages): dashboard, dashboard-alert, dashboard-empty, dashboard-error, dashboard-loading, dashboard-noprogram, dashboard-open, program-library, program-library-empty, team-roster, team-roster-manage, share-owner | container: the lead keeps 60ch, the H1 ramps with the scale |
-| **Action pair** | `patterns/action-pair.css` | `action-pair.html` | Button, solid and outline, in `.wf-btns` | 21: 0.0, 1.1, 1.2, 1.3, 1.5, 3.1, 3.3, 4.0, 4.1, 4.2, 5.0, 5.1, 5.2, 6.0, 7.0, 7.1, 7.2, 7.3, 11.3, 11.4, server-error | 5 screens (5 pages): contact-sent, dashboard-error, index, team-roster-manage, share-owner | fluid: wraps |
-| **Outcome head** | `patterns/outcome-head.css` | `outcome-head.html` | Outcome badge, `h1`, `.wf-lead`, then Privacy strip or Button | 7: 2.2, 2.3, 2.4, 10.3, 10.4, 10.5, 10.6 | 4 screens (4 pages): checkin-already, checkin-complete, checkin-expired, checkin-submit-error | container: the lead's gap tightens at 30rem of place or less |
-| **Read card** | `patterns/read-card.css` | `read-card.html` | Card, `h2`, Spark (optional), Metric, `.wf-micro` | 5: 4.0, 4.1, 6.0, 9.0, 9.2 | 2 screens (3 pages): dashboard, dashboard-alert, team-roster | does not adapt: the content grid decides |
-| **Privacy card** | `patterns/privacy-card.css` | `privacy-card.html` | Card, Privacy strip, `.wf-micro` link | 5: 4.0, 4.1, 4.2, 5.1, 5.2 | 1 screen (5 pages): dashboard, dashboard-alert, dashboard-empty, dashboard-noprogram, dashboard-open | does not adapt: the content grid decides |
-| **Form stack** | `patterns/form-stack.css` | `form-stack.html` | Field, Button (solid, block), `.wf-micro` after the form | 6: 1.3, 2.0, 2.1, 2.4, 3.0, 10.4 | 3 screens (4 pages): checkin-expired, contact, signup, signup-error | container: the narrow column, 30rem |
-| **Closing CTA** | `patterns/closing-cta.css` | `closing-cta.html` | `h2`, `.wf-body`, Button (solid) | 7: 0.0, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5 | 2 screens (2 pages): contact, index | container: the sentence keeps 60ch, centred |
-| **Feature section** | `patterns/feature-section.css` | `feature-section.html` | `h2`, `.wf-grid3`, Card, Icon slot | 3: 0.0, 1.2, 1.5 | 1 screen (1 page): index | container: three a row over 42.5rem of place, one under |
+| **Page header** | no file since stage 09 step 6: base type carries it, its rule lives in `base.css` (D-26) | `page-header.html` | `.wf-eyebrow`, `h1`, `.wf-lead` (base type) | 18: 1.6, 4.0, 4.1, 4.2, 5.0, 5.1, 5.2, 6.0, 7.0, 7.1, 7.2, 7.3, 8.0, 8.1, 8.2, 8.3, 8.4, 11.4 | all, since stage 12 | container: the lead keeps 60ch, the H1 ramps with the scale |
+| **Action pair** | `patterns/action-pair.css` | `action-pair.html` | Button, solid and outline, in `.wf-btns` | 21: 0.0, 1.1, 1.2, 1.3, 1.5, 3.1, 3.3, 4.0, 4.1, 4.2, 5.0, 5.1, 5.2, 6.0, 7.0, 7.1, 7.2, 7.3, 11.3, 11.4, server-error | all, since stage 12 | fluid: wraps |
+| **Outcome head** | `patterns/outcome-head.css` | `outcome-head.html` | Outcome badge, `h1`, `.wf-lead`, then Privacy strip or Button | 7: 2.2, 2.3, 2.4, 10.3, 10.4, 10.5, 10.6 | all, since stage 12 | container: the lead's gap tightens at 30rem of place or less |
+| **Read card** | `patterns/read-card.css` | `read-card.html` | Card, `h2`, Spark (optional), Metric, `.wf-micro` | 5: 4.0, 4.1, 6.0, 9.0, 9.2 | all, since stage 12 | does not adapt: the content grid decides |
+| **Privacy card** | `patterns/privacy-card.css` | `privacy-card.html` | Card, Privacy strip, `.wf-micro` link | 5: 4.0, 4.1, 4.2, 5.1, 5.2 | all, since stage 12 | does not adapt: the content grid decides |
+| **Form stack** | `patterns/form-stack.css` | `form-stack.html` | Field, Button (solid, block), `.wf-micro` after the form | 6: 1.3, 2.0, 2.1, 2.4, 3.0, 10.4 | all, since stage 12 | container: the narrow column, 30rem |
+| **Closing CTA** | `patterns/closing-cta.css` | `closing-cta.html` | `h2`, `.wf-body`, Button (solid) | 7: 0.0, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5 | all, since stage 12 | container: the sentence keeps 60ch, centred |
+| **Feature section** | `patterns/feature-section.css` | `feature-section.html` | `h2`, `.wf-grid3`, Card, Icon slot | 3: 0.0, 1.2, 1.5 | all, since stage 12 | container: three a row over 42.5rem of place, one under |
 
 **How the count was taken.** Step 1 counted exact sequences of children on every grey page and found 25 compositions on three nodes or more: 11 were the anatomy of an existing component, 3 too generic to be a composition (a heading over text), 2 folded into the Page header, and 9 candidates, of which 8 became patterns and the marketing page was left out by decision. The numbers above are measured again by each pattern's own selector, which is looser than an exact sequence, so several grew: Page header 17 to 18, Action pair 18 to 21, Privacy card 4 to 5, Form stack 4 to 6.
 
-**Candidates**, with no file: settings list page (8.0, 8.3) and icon beside the privacy strip (1.0, 1.4) on two screens; decision card (4.2, 5.1, 7.0) and owner pulse with a metric (9.0, 9.2, 7.0) on three since step 5, held as candidates by the user's decision until stage 12 can prove them in colour (D-26). Shown on `patterns.html`.
+**Candidates**, with no file: settings list page (8.0, 8.3) and icon beside the privacy strip (1.0, 1.4) on two screens; none on three (D-26). Two left the list at stage 12, by the user's decision: the decision card, whose whole composition stands on 7.0 alone, and the owner pulse with a metric, which 9.0 and 9.2 build from a Pulse card and two Read cards and 7.0 in another order. Shown on `patterns.html`.
+
+**Deleted at stage 12, step 6, by the decision of the user.** The Document switch, whose only screen, 1.6, lost its tabs; the logo strip, the testimonial, the avatar and the person card; the pending line of 1.6; five bar heights of the Spark; five rules for neighbours that no longer meet; `--red-600`, `--text-quote`, `--leading-quote`, `--size-switch`, and at step 7 `--size-logo-w`, `--size-logo-h`. Nothing moved on any screen (396 captures). The tables of stages 08 to 11 keep their rows: they record their own time.

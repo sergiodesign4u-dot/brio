@@ -62,7 +62,6 @@
   --slate-200:  #E4E6EC;   /* derived from --slate-600, dark primary text */
   --blue-400:   #8FB2F7;   /* derived from --blue-600, lighter step for the dark theme */
   --blue-900:   #32456B;   /* derived from --blue-600, the soft accent plate on dark */
-  --red-600:    #C93B39;   /* derived from --red-700, the alert fill on dark */
   --red-300:    #F5908E;   /* derived from --red-700, alert ink and line on dark */
 
   /* ---- colour, alpha steps of one slate. An alpha is used where the same line
@@ -148,7 +147,6 @@
   --text-read:    clamp(1.875rem, 1.5234rem + 1.5625vw, 2.5rem);    /* 30 to 40px, 360 to 1000. The score, the one number a screen exists for */
   --text-hero:    clamp(1.875rem, 1.2321rem + 2.8571vw, 2.875rem);  /* 30 to 46px, 360 to 920. The marketing display step. The product interior never uses it */
   --text-section: clamp(1.25rem, 1.0625rem + 0.8333vw, 1.625rem);   /* 20 to 26px, 360 to 1080. A marketing section heading */
-  --text-quote:   clamp(1.125rem, 1.0033rem + 0.5405vw, 1.375rem);  /* 18 to 22px, 360 to 1100. The one testimonial */
   --text-code:    clamp(3.5rem, 1.4545rem + 9.0909vw, 6rem);        /* 56 to 96px, 360 to 800. The error code on 404 and 500 */
   /* The glyph inside the outcome badge. Until stage 10 it was two fixed steps,
      22 under 520px and 26 above, switched by a media query; now one ramp over
@@ -163,7 +161,6 @@
   --weight-bold:    700;      /* the wordmark, the page heading and the score, the three places the product raises its voice */
   --leading-tight:   1;       /* a control label and a number, where the box is the line */
   --leading-heading: 1.12;    /* a page heading */
-  --leading-quote:   1.45;    /* the one testimonial */
   --leading-lead:    1.5;     /* the lead paragraph under a heading */
   --leading-body:    1.55;    /* running text */
   --underline-offset:    3px; /* a link under its own text */
@@ -190,12 +187,11 @@
   --size-media-sm:   140px;   /* the media slot at its resting size, carried from the wireframe */
   --size-media:      260px;   /* the media slot when it holds a product screenshot, the shot modifier */
   --size-dialog:     27.5rem; /* 440px. The dialog panel, geometry carried from the wireframe. In rem since stage 10, a container */
-  --size-switch:      40px;   /* one segment of the document switch, derived from --size-touch */
   --size-textarea:   120px;   /* the resting height of a textarea, needed by the contact form */
-  --size-logo-w:     104px;   /* one logo placeholder in the social proof strip */
-  --size-logo-h:      34px;   /* the same placeholder, its height. Origin recovered at stage 08 step 1: it is the pair of --size-logo-w and had lost its comment */
   --size-avatar:      46px;   /* the one testimonial avatar */
   --size-narrow:     30rem;   /* 480px. The focused single column, employee check-in. In rem since stage 10, a container */
+  --size-col:        35rem;   /* 560px. One column of settings, the owner view, the digest. Origin: the grey 8.4, 9.0 and 9.2 (stage 12) */
+  --size-col-lg:     45rem;   /* 720px. A list of settings or invoices. Origin: the grey 8.1 and 8.3 (stage 12). Not --bp-shell-wide: a measure, not a breakpoint */
   --size-auth:       60rem;   /* 960px. The split auth column pair, carried from the wireframe. In rem since stage 10, a container */
   --size-rail:       220px;   /* the shared roadmap rail on desktop. Prototype chrome, not the product */
   --size-rail-bar:    52px;   /* the shared roadmap bar on mobile. Prototype chrome, not the product */
@@ -322,6 +318,7 @@
   --text-alert:     var(--red-700);    /* the alert tag, the warn badge, the error line: 8 screens. Origin: pixel of plate D. Contrast 6.16 on surface / dark 7.51 */
 
   /* ---- glyph: an icon painted through a mask. Threshold 3:1, WCAG 1.4.11 ---- */
+  --glyph-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6171' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9L12 15L18 9'/%3E%3C/svg%3E");   /* the arrow of a Select. A select takes no mask and an image cannot read var(), so the value of --text-secondary is written into the picture, once per theme (stage 12: the one black glyph vanished in the dark) */
   --glyph-strong: var(--ink-900);    /* the icon inside an icon slot: 6 screens (home, security, about). Origin: pixel of plate A. Contrast 16.86 / dark 13.65 */
   --glyph-action: var(--blue-600);   /* the shield on the privacy strip and the wizard step mark: 42 screens, the most repeated glyph in the product. Origin: pixel of plate A. Contrast 4.27 on page, 4.53 on surface / dark 8.01. Threshold 3:1 as a graphical object, and this blue is deliberately never used as text */
   --glyph-alert:  var(--red-700);    /* the mark on the alert banner and on the error state: 8 screens. Origin: pixel of plate D. Contrast 6.16 / dark 7.51 */
@@ -370,6 +367,7 @@
   --text-alert:     var(--red-300);
 
   /* glyph */
+  --glyph-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A0A7B8' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9L12 15L18 9'/%3E%3C/svg%3E");
   --glyph-strong: var(--slate-200);
   --glyph-action: var(--blue-400);
   --glyph-alert:  var(--red-300);

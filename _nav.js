@@ -61,7 +61,7 @@ window.NAV = [
     ],
   },
 
-  { label: 'Rollout (full product)', page: null, done: false },
+  { label: 'Rollout (full product)', page: 'design/index.html', done: true },
   { label: 'Handoff', page: null, done: false },
 ];
 

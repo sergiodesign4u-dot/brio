@@ -1,13 +1,17 @@
 /* Metric, level 1.
  * Roles read: --text-secondary
  * Page: design/kit/metric.html
- * Stands on 17 of the 99 screens in the product, 5 of them in colour: checkin-privacy, dashboard-alert, dashboard, team-roster-manage, team-roster
+ * Stands on 17 of the 99 screens in the product: checkin-privacy, dashboard, dashboard-alert, owner-dashboard, owner-digest, program-detail and 11 more
  */
 .wf-metric {
   font-family: var(--font-display);
   font-size: var(--text-24);
   font-weight: var(--weight-strong);
   letter-spacing: -.02em;
+  /* stage 12, batch 1 (4.2 at 360): the unit wraps, and at the body leading its second line stood a line away.
+   * The padding gives back what the leading took, so a one line metric keeps its height. */
+  line-height: var(--leading-heading);
+  padding-block: calc((var(--leading-body) - var(--leading-heading)) / 2 * 1em);
 }
 .wf-metric span {
   color: var(--text-secondary);
@@ -16,3 +20,4 @@
   font-size: var(--text-14);
   letter-spacing: 0;
 }
+/* A label beside the number, 8.1: it stays a label (stage 12). */

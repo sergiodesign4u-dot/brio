@@ -1,11 +1,11 @@
 /* Select, level 1.
- * Roles read: none, geometry only
+ * Roles read: --glyph-select
  * Page: design/kit/select.html
- * Stands on 2 of the 99 screens in the product, 0 of them in colour: no coloured screen yet
+ * Stands on 2 of the 99 screens in the product: check-in-setup, check-in-setup-error
  */
 select.wf-input {
   appearance: none;
-  background-image: var(--icon-chevron);
+  background-image: var(--glyph-select);
   background-repeat: no-repeat;
   background-position: right var(--space-3) center;
   background-size: var(--size-icon-sm);

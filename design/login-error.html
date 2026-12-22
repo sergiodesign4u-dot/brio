@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Log in - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <link rel="stylesheet" href="../_nav.css">
+</head>
+<body>
+
+<aside id="sidebar"></aside>
+
+<nav id="dz-strip"></nav>
+
+<div>
+  <div class="wf-screen">
+    <a class="wf-skip" href="#content">Skip to content</a>
+    <nav class="wf-appbar" aria-label="Brio">
+      <div class="wf-appbar-inner">
+        <span class="wf-brand">Brio</span>
+        <span class="sp"></span>
+        <a class="wf-settings" href="signup.html">Sign up</a>
+      </div>
+    </nav>
+
+    <main class="wf-content" id="content">
+      <div class="wf-auth-grid">
+        <aside class="wf-auth-brand" aria-hidden="true">
+          <div class="wf-media"><img src="visuals/team-table.jpg" alt="Four colleagues around a table in a small office"></div>
+          <div class="wf-auth-proof"><span class="wf-ico sm"></span><span>Aggregate only, never who</span></div>
+          <div class="wf-auth-proof"><span class="wf-ico sm"></span><span>No individual answers, ever</span></div>
+          <div class="wf-auth-proof"><span class="wf-ico sm"></span><span>No live count</span></div>
+        </aside>
+        <div class="wf-narrow">
+        <h1>Log in to Brio</h1>
+        <p class="wf-lead">Welcome back. Pick up where you left off with your team.</p>
+
+        <form>
+          <label class="wf-field">
+            <span class="k">Work email</span>
+            <input class="wf-input" type="email" value="priya@acme.co" autocomplete="email" aria-invalid="true">
+          </label>
+          <label class="wf-field">
+            <span class="k">Password</span>
+            <input class="wf-input" type="password" value="incorrect-password" autocomplete="current-password" aria-invalid="true">
+            <span class="wf-err" role="alert">Your email or password is incorrect. Check both and try again.</span>
+          </label>
+          <p><a class="wf-micro" href="reset-password.html">Forgot password?</a></p>
+          <a class="wf-btn solid block" href="dashboard.html">Log in</a>
+        </form>
+
+        <p><a class="wf-micro" href="magic-link-sent.html">Email me a link instead</a></p>
+        <p class="wf-micro">New to Brio? <a href="signup.html">Create an account</a></p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  window.NAV_BASE = '../';
+  window.NAV_ACTIVE = 'design/overview.html';
+  window.NAV_ACTIVE_LABEL = 'Log in 2.1, Error';
+</script>
+<script src="_nav.js"></script>
+<script src="../_nav.js"></script>
+</body>
+</html>

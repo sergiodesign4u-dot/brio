@@ -21,7 +21,7 @@ flowchart TD
     Dash --> Enough{"Cycle closed, N of 5 met?"}
     Enough -->|still open| Waiting["Loading: cycle open, no live count"]
     Waiting --> Enough
-    Enough -->|under 5 at close| EmptyN["Empty: too few responses, nudge team"]
+    Enough -->|under 5 at close| EmptyN["Empty: too few responses, edit check-in"]
     EmptyN --> Roster["Team roster: resend invite"]
     Roster --> Dash
     Enough -->|team too small| TooSmall["Team below minimum-N: privacy math explained"]
@@ -40,7 +40,7 @@ flowchart TD
     linkStyle 0,1,2,3,4,5,6,9,10,20,21 stroke:#3fb56b,stroke-width:2px;
 ```
 
-**Decisions:** invites sent? cycle closed and N of 5 met? can invite more to reach 5? **States:** loading (pre-select program; cycle open with no live count), empty (too few responses at close, nudge), error (invite send failed, retry). **Informed stop (Step 6 DE1):** a team structurally under minimum-N first sees the privacy-math explainer and an offer to invite more; only if it cannot reach 5 is it a dead-end. **Dead-end:** team stays under minimum-N, so an aggregate signal is genuinely not possible (the honest limit of an aggregate-only model; a program-only, no-score mode is a possible future fallback). **Recoverable loop:** under-5-at-close, nudge, resend invite, back to waiting. **Success:** pulse read plus next action.
+**Decisions:** invites sent? cycle closed and N of 5 met? can invite more to reach 5? **States:** loading (pre-select program; cycle open with no live count), empty (too few responses at close, edit check-in), error (invite send failed, retry). **Informed stop (Step 6 DE1):** a team structurally under minimum-N first sees the privacy-math explainer and an offer to invite more; only if it cannot reach 5 is it a dead-end. **Dead-end:** team stays under minimum-N, so an aggregate signal is genuinely not possible (the honest limit of an aggregate-only model; a program-only, no-score mode is a possible future fallback). **Recoverable loop:** under-5-at-close, nudge, resend invite, back to waiting. **Success:** pulse read plus next action.
 
 ---
 

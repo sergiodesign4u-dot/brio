@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question set, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Molecule</p>
+<h1 class="kit-h1">Question set</h1>
+<p class="kit-lede">The questions a check-in asks: chosen on one screen, read on another.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><fieldset class="ci-set"><legend>Questions, pick 1 to 3</legend><p class="ci-count" aria-live="polite">1 of 3 selected</p><div class="ci-q"><input type="checkbox" id="kq1" checked><label class="qt" for="kq1">How has this week felt for you?</label><select class="wf-input ci-type" aria-label="Answer type for question 1"><option>Emoji</option><option>Slider</option></select></div><div class="ci-q"><input type="checkbox" id="kq2"><label class="qt" for="kq2">How manageable was your workload?</label><select class="wf-input ci-type" aria-label="Answer type for question 2"><option>Slider</option><option>Emoji</option></select></div></fieldset></div></div><ul class="kit-legend"><li><code>fieldset.ci-set</code><span>the frame, a real fieldset with its legend</span></li><li><code>.ci-count</code><span>how many are chosen, said aloud</span></li><li><code>.ci-q</code><span>a question to choose: Checkbox, label, Select</span></li><li><code>.pd-q</code><span>a question to read: text and a Status pill</span></li></ul>
+<h3 class="kit-h3">Behaviour at width</h3><p class="kit-p">Fluid: the answer type goes under the question before the question is squeezed.</p>
+<h2 class="kit-h2">Variants and sizes</h2>
+<div class="kit-row stretch"><div class="kit-cell"><div class="kit-scene on-surface"><div class="wf-screen"><fieldset class="ci-set"><legend>Questions, pick 1 to 3</legend><p class="ci-count" aria-live="polite">1 of 3 selected</p><div class="ci-q"><input type="checkbox" id="kq1" checked><label class="qt" for="kq1">How has this week felt for you?</label><select class="wf-input ci-type" aria-label="Answer type for question 1"><option>Emoji</option><option>Slider</option></select></div><div class="ci-q"><input type="checkbox" id="kq2"><label class="qt" for="kq2">How manageable was your workload?</label><select class="wf-input ci-type" aria-label="Answer type for question 2"><option>Slider</option><option>Emoji</option></select></div></fieldset></div></div><p class="kit-mark"><b>choose</b><br>5.2 Check-in setup</p></div><div class="kit-cell"><div class="kit-scene on-surface"><div class="wf-screen"><div class="wf-card"><h2>Check-in questions</h2><div class="pd-q"><span class="qt">How has this week felt for you?</span><span class="wf-status">Emoji</span></div></div></div></div><p class="kit-mark"><b>read</b><br>5.1 Program detail, straight in a Card</p></div></div>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">5.2 Check-in setup, for the questions and for the cadence, and 5.1 Program detail, to show what the program asks.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> Keep the count above the questions and the limit below them. The label is bound to its checkbox.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this.</b> One choice out of several is a <a href="radio.html">Radio option</a>. A list of people or settings is a <a href="list.html">List</a>.</p></div>
+<h2 class="kit-h2">States</h2>
+<p class="kit-p">No states of its own: the <a href="checkbox.html">Checkbox</a> and the <a href="select.html">Select</a> carry theirs.</p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>Level</th><td>2, molecule</td></tr><tr><th>File</th><td><code class="kit-code">design/system/components/question-set.css</code></td></tr><tr><th>Roles it reads</th><td><code class="kit-code">--bg-surface, --line-hairline, --text-primary, --text-secondary</code></td></tr><tr><th>In the product</th><td>2 of 99 screens</td></tr><tr><th>In colour</th><td>all of them: <a href="../check-in-setup.html">check-in-setup</a>, <a href="../check-in-setup-error.html">check-in-setup-error</a></td></tr><tr><th>Where it came from</th><td>the grey <code class="kit-code">.ci-set</code>, <code class="kit-code">.ci-q</code> and <code class="kit-code">.pd-q</code></td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;fieldset class=&quot;ci-set&quot;&gt;&lt;legend&gt;Questions, pick 1 to 3&lt;/legend&gt;&lt;p class=&quot;ci-count&quot; aria-live=&quot;polite&quot;&gt;1 of 3 selected&lt;/p&gt;&lt;div class=&quot;ci-q&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;kq1&quot; checked&gt;&lt;label class=&quot;qt&quot; for=&quot;kq1&quot;&gt;How has this week felt for you?&lt;/label&gt;&lt;select class=&quot;wf-input ci-type&quot; aria-label=&quot;Answer type for question 1&quot;&gt;&lt;option&gt;Emoji&lt;/option&gt;&lt;option&gt;Slider&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;ci-q&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;kq2&quot;&gt;&lt;label class=&quot;qt&quot; for=&quot;kq2&quot;&gt;How manageable was your workload?&lt;/label&gt;&lt;select class=&quot;wf-input ci-type&quot; aria-label=&quot;Answer type for question 2&quot;&gt;&lt;option&gt;Slider&lt;/option&gt;&lt;option&gt;Emoji&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/fieldset&gt;
+
+&lt;!-- read only, in a Card, 5.1 --&gt;
+&lt;div class=&quot;pd-q&quot;&gt;&lt;span class=&quot;qt&quot;&gt;How has this week felt for you?&lt;/span&gt;&lt;span class=&quot;wf-status&quot;&gt;Emoji&lt;/span&gt;&lt;/div&gt;</pre>
+</div>
+</main>
+</body>
+</html>

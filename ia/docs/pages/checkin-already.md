@@ -10,7 +10,7 @@
 
 ### Content blocks (mobile-first priority)
 
-1. **Minimal check-in top bar with the persistent anonymity anchor**: the Brio mark, the company name, and the small "Anonymous" reminder.
+1. **Minimal check-in top bar with the persistent anonymity anchor**: the Brio mark, the company name, and the small "Your name is never shown with your answers" reminder.
 2. **Confirmation**: the same solid check badge as 10.3 (this is success-adjacent, not an error), with "You have already checked in" and "for this cycle". Reads as reassurance, not a block.
 3. **No-duplicate reassurance**: one line that the earlier answer is already in the team's aggregate, that no one is counted twice, and that nothing individual is shown (MS1, no double-count, no individual data).
 4. **Next-cycle note (optional, quiet)**: a light "you will be invited again next cycle", so the employee knows this is expected, not a failure.

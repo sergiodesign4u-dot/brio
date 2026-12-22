@@ -1,7 +1,7 @@
 /* Claims list, level 2.
  * Roles read: --bg-surface, --line-hairline, --text-secondary
  * Page: design/kit/claims.html
- * Stands on 2 of the 99 screens in the product, 1 of them in colour: checkin-privacy
+ * Stands on 2 of the 99 screens in the product: checkin-privacy, security-privacy
  */
 .wf-claims {
   list-style: none;
@@ -29,4 +29,36 @@
 .wf-claims .c-body {
   color: var(--text-secondary);
   font-size: var(--text-13);
+}
+/* One claim as a row of its own, stage 12 (.wf-claim of the grey 1.1 and 8.2). On
+ * 1.1 the row carries a number; on 8.2 the rows stand straight in a Card, which
+ * is already the frame, so they give up the side padding. */
+.wf-claim {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: var(--line-1) solid var(--line-hairline);
+  font-size: var(--text-15);
+  color: var(--text-secondary);
+}
+.wf-claim:last-child {
+  border-bottom: none;
+}
+.wf-claim b,
+.wf-claim strong {
+  color: var(--text-primary);
+}
+.wf-claim .mk {
+  flex: none;
+  min-width: var(--space-5);
+  font-family: var(--font-display);
+  font-weight: var(--weight-strong);
+  color: var(--text-primary);
+}
+.wf-card > .wf-claim {
+  display: block;
+  padding-inline: 0;
+}
+.wf-card > .wf-claim:last-child {
+  padding-bottom: 0;
 }

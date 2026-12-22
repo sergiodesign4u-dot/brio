@@ -1,11 +1,11 @@
 /* Content grid, level 3.
  * Roles read: none, geometry only
  * Page: design/kit/content-grid.html
- * Stands on 33 of the 99 screens in the product, 10 of them in colour: dashboard-alert, dashboard-empty, dashboard-error, dashboard-loading, dashboard-noprogram, dashboard-open and 4 more
+ * Stands on 34 of the 99 screens in the product: check-in-setup, check-in-setup-error, check-in-setup-loading, dashboard, dashboard-alert, dashboard-empty and 28 more
  */
 .wf-grid {
   display: grid;
-  grid-template-columns: 1fr;   /* one column first; two when the place allows, below */
+  grid-template-columns: minmax(0, 1fr);   /* one column first; two when the place allows, below */
   gap: var(--space-4);
   align-items: start;
   margin-top: var(--space-5);

@@ -26,58 +26,232 @@
   border-radius: var(--radius-full);
   padding: var(--space-1) var(--space-3);
 }
-.wf-logos {
+/* ---- Stage 12: the still grey one-offs, each on one screen ---- */
+/* 1.1 the panel that lists what the owner sees; its rows are the See row (M4) */
+.wf-seepanel {
+  border: var(--line-1) solid var(--line-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--bg-surface);
+}
+.wf-seepanel .st {
+  font-size: var(--text-13);
+  font-weight: var(--weight-strong);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.wf-seepanel .wf-see-row + .st {
+  margin-top: var(--space-5);
+}
+/* 1.4 Help: one glyph a group, in the order of the grid of three */
+#setup .wf-ico::before {
+  -webkit-mask-image: var(--icon-grid);
+  mask-image: var(--icon-grid);
+}
+#privacy .wf-beside .wf-ico::before {
+  -webkit-mask-image: var(--icon-lock);
+  mask-image: var(--icon-lock);
+}
+#billing .wf-ico::before {
+  -webkit-mask-image: var(--icon-chart);
+  mask-image: var(--icon-chart);
+}
+/* 1.5 Segment landing */
+.wf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+.wf-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  font-size: var(--text-15);
+}
+/* 1.6 Legal; the two columns are in layout.css */
+.wf-updated {
+  font-size: var(--text-13);
+  color: var(--text-secondary);
+}
+.wf-toc {
+  border: var(--line-1) solid var(--line-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  background: var(--bg-surface);
+}
+.wf-toc a {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  font-size: var(--text-14);
+}
+.wf-doc section {
+  margin-bottom: var(--space-6);
+}
+.wf-doc section > p {
+  font-size: var(--text-15);
+  color: var(--text-secondary);
+  max-width: var(--container-text);
+}
+/* 2.4 Reset password */
+.wf-field > .k.wf-showrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+/* 5.2 Check-in setup, the privacy card */
+.ci-priv p:not(:last-child) {
+  margin-bottom: var(--space-3);
+}
+.ci-priv .wf-tag {
+  margin-right: var(--space-2);
+}
+/* 7.2 Upgrade */
+.pay-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  gap: 0 var(--space-3);
+}
+.price-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  border: var(--line-1) solid var(--line-hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+.price-total .big {
+  font-family: var(--font-display);
+  font-size: var(--text-20);
+  font-weight: var(--weight-strong);
+}
+/* 8.1 Plan */
+.wf-usebar {
+  height: var(--space-2);
+  margin-top: var(--space-2);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--bg-skeleton);
+}
+.wf-usebar > .w36 {
+  display: block;
+  width: 36%;
+  height: 100%;
+  background: var(--bg-action);
+}
+/* 9.2 Monthly owner digest, an email */
+.email-wrap {
+  max-width: var(--size-col);
+  margin: 0 auto;
+  border: var(--line-1) solid var(--line-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+.email-head,
+.email-body,
+.email-foot {
+  padding: var(--space-5);
+}
+.email-head {
+  border-bottom: var(--line-1) solid var(--line-hairline);
+}
+.email-head .from {
+  font-size: var(--text-13);
+  color: var(--text-secondary);
+}
+.email-head h1 {
+  font-size: var(--text-20);
+  margin: var(--space-1) 0 0;
+}
+.email-foot {
+  border-top: var(--line-1) solid var(--line-hairline);
+}
+.email-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  margin-right: var(--space-4);
+}
+/* 11.2 Maintenance */
+.wf-eta {
+  display: inline-block;
+  font-size: var(--text-14);
+  border: var(--line-1) solid var(--line-hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  padding: var(--space-2) var(--space-3);
+}
+/* 11.3 Cookie consent: the banner and its settings */
+.cookie-banner {
+  position: sticky;   /* not fixed: at the end of the page it stands under the footer, and no link stays covered */
+  bottom: 0;
+  z-index: 55;
+  background: var(--bg-surface);
+  border-top: var(--line-1) solid var(--line-control);
+}
+html:has(.cookie-banner) {
+  scroll-padding-bottom: calc(3 * var(--grid-col-min) / 2);   /* a link reached with Tab scrolls clear of the banner, 298px high at 360 */
+}
+.cookie-banner-inner {
+  max-width: var(--container-page);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-5);
 }
-.wf-logo {
+.cookie-banner .say {
+  flex: 1 1 var(--grid-col-min);
+  font-size: var(--text-14);
+}
+.cookie-banner .acts {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--size-logo-w);
-  height: var(--size-logo-h);
-  border: var(--line-1) solid var(--line-hairline);
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  font-size: var(--text-11);
-  font-weight: var(--weight-strong);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
-.wf-quote {
-  border: var(--line-1) solid var(--line-hairline);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  background: var(--bg-surface);
-}
-.wf-quote-t {
-  font-family: var(--font-display);
-  font-size: var(--text-quote);
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-quote);
-  letter-spacing: -.01em;
-  max-width: 54ch;
-}
-.wf-quote-by {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-5);
-  font-size: var(--text-15);
+.cookie-banner a:not(.wf-btn) {
   color: var(--text-primary);
+  text-underline-offset: var(--underline-offset);
 }
-.wf-quote-by small {
-  display: block;
+.cookie-cat {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: var(--line-1) solid var(--line-hairline);
+}
+.cookie-cat .body {
+  flex: 1;
+  min-width: 0;
+}
+.cookie-cat .name {
+  font-size: var(--text-15);
+  font-weight: var(--weight-strong);
+}
+.cookie-cat .desc {
   font-size: var(--text-13);
   color: var(--text-secondary);
 }
-.wf-avatar {
-  width: var(--size-avatar);
-  height: var(--size-avatar);
-  flex: none;
-  border-radius: var(--radius-full);
-  background: var(--bg-accent-soft);
+.cookie-cat .ctrl {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+}
+.cookie-cat .ctrl label {   /* the word is part of the hit area */
+  display: flex;
+  align-items: center;
+  min-height: var(--size-touch);
+}
+/* 11.4 the note under each section title of the reference page */
+.fb-note {
+  font-size: var(--text-14);
+  color: var(--text-secondary);
+  max-width: var(--container-text);
+  margin-bottom: var(--space-4);
 }

@@ -1,15 +1,20 @@
 /* Copy field, level 2.
  * Roles read: --line-action
  * Page: design/kit/copy-field.html
- * Stands on 11 of the 99 screens in the product, 2 of them in colour: team-roster-manage, team-roster
+ * Stands on 12 of the 99 screens in the product: help, invite-send-error, not-found, onboarding-invite, onboarding-invite-loading, settings-account and 6 more
  */
 .wf-copy {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
+/* Stage 12, backlog M3: the value is never cut. The join link needs 209px and the
+   field 26px of its own, so where less than 14.75rem would be left beside the
+   button, the button goes under the value. Fluid, no query. */
 .wf-copy .wf-input {
-  flex: 1;
+  flex: 1 1 14.75rem;
   min-width: 0;
+  width: auto;
 }
 /* Copied, stage 11, ordered by the user. The word changes from Copy to Copied and
  * the border takes the action colour, so colour is never the only sign. No
@@ -18,4 +23,21 @@
 .wf-copy.on .wf-btn {
   padding-inline: calc(var(--space-5) * 2 / 3);   /* the longer word takes its room from the padding: the button stays 80px wide and the row does not shift under the finger */
   border-color: var(--line-action);
+}
+/* Search, 1.4: the same row as a form, its label over the input. */
+.wf-copy {
+  align-items: flex-end;
+}
+.wf-copy > .wf-field {
+  flex: 1 1 14.75rem;
+  margin-bottom: 0;
+}
+.wf-copy > .wf-field .wf-input {
+  width: 100%;
+}
+.wf-copy > .wf-input + .wf-btn {   /* stage 12, batch 2: one height for the pair, 48 and 43px before */
+  align-self: stretch;
+}
+.wf-copy > .wf-field + .wf-btn {   /* the same height beside a labelled field, 1.4 and 11.0: the row stands on the bottom edge */
+  min-height: calc(var(--text-15) * var(--leading-body) + 2 * var(--space-3) + 2 * var(--line-1));
 }

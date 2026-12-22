@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Brio - Team (6.0)</title>
+  <title>Team - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,8 +18,9 @@
 
 <nav id="dz-strip"></nav>
 
-<main>
+<div>
   <div class="wf-screen">
+    <a class="wf-skip" href="#content">Skip to content</a>
     <nav class="wf-appbar" id="wf-appbar" aria-label="Brio app">
       <div class="wf-appbar-inner">
         <span class="wf-brand">Brio</span>
@@ -30,11 +31,11 @@
           <a class="wf-tab" href="share-owner.html">Owner</a>
         </div>
         <span class="sp"></span>
-        <a class="wf-settings" href="../wireframes/settings.html">Settings</a>
+        <a class="wf-settings" href="settings.html">Settings</a>
       </div>
     </nav>
 
-    <div class="wf-content">
+    <main class="wf-content" id="content">
       <header>
         <p class="wf-eyebrow">Team</p>
         <h1>Your team</h1>
@@ -45,17 +46,17 @@
           <div class="wf-card">
             <h2>Invite your team</h2>
             <div class="wf-field">
-              <span class="k">Join link</span>
+              <label class="k" for="join-link">Join link</label>
               <div class="wf-copy">
-                <input class="wf-input" value="brio.app/join/steady-otter" readonly aria-label="Join link">
+                <input class="wf-input" value="brio.app/join/steady-otter" readonly id="join-link">
                 <button class="wf-btn" type="button">Copy</button>
               </div>
             </div>
             <p class="wf-micro">Or share the join code: <strong>STEADY-OTTER</strong></p>
             <div class="wf-field">
-              <span class="k">Invite by email</span>
+              <label class="k" for="invite-email">Invite by email</label>
               <div class="wf-copy">
-                <input class="wf-input" type="email" placeholder="name@company.com" aria-label="Invite by email">
+                <input class="wf-input" type="email" placeholder="name@company.com" id="invite-email">
                 <button class="wf-btn solid" type="button">Send invites</button>
               </div>
             </div>
@@ -73,20 +74,20 @@
       </div>
 
       <h2>Members</h2>
-      <div class="wf-list">
-        <div class="wf-list-row"><span class="who">Yemi O. <small>yemi@company.com</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-manage.html">Manage</a></div>
-        <div class="wf-list-row"><span class="who">Sam K. <small>sam@company.com</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-manage.html">Manage</a></div>
-        <div class="wf-list-row"><span class="who">Ana R. <small>ana@company.com</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-manage.html">Manage</a></div>
-        <div class="wf-list-row"><span class="who">Dev P. <small>dev@company.com</small></span><span class="wf-status">Invited</span><a class="wf-rowlink" href="team-roster-manage.html">Resend</a></div>
-        <div class="wf-list-row"><span class="who">14 more team members</span><span class="wf-status on">Active</span><span class="wf-micro">identity used for the invite only</span></div>
+      <div class="wf-list" role="list">
+        <div class="wf-list-row" role="listitem"><span class="who">Yemi O. <small>yemi@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-manage.html" aria-label="Manage, Yemi O.">Manage</a></div>
+        <div class="wf-list-row" role="listitem"><span class="who">Sam K. <small>sam@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-manage.html" aria-label="Manage, Sam K.">Manage</a></div>
+        <div class="wf-list-row" role="listitem"><span class="who">Ana R. <small>ana@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-manage.html" aria-label="Manage, Ana R.">Manage</a></div>
+        <div class="wf-list-row" role="listitem"><span class="who">Dev P. <small>dev@acme.co</small></span><span class="wf-status">Invited</span><a class="wf-rowlink" href="team-roster-manage.html" aria-label="Resend, Dev P.">Resend</a></div>
+        <div class="wf-list-row" role="listitem"><span class="who">14 more team members</span><span class="wf-status on">Active</span><span class="wf-micro">identity used for the invite only</span></div>
       </div>
     
-    </div>
+    </main>
 
     <footer class="wf-appfoot" id="wf-appfoot">
       <div class="wf-appfoot-inner">
-        <a href="../wireframes/security-privacy.html">Privacy</a>
-        <a href="../wireframes/help.html">Help</a>
+        <a href="security-privacy.html">Privacy</a>
+        <a href="help.html">Help</a>
       </div>
     </footer>
     <nav class="wf-tabbar" id="wf-tabbar" aria-label="Brio app tabs">
@@ -97,7 +98,7 @@
     </nav>
   </div>
 
-</main>
+</div>
 
 <script>
   window.NAV_BASE = '../';

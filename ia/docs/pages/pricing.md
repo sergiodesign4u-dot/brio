@@ -12,7 +12,7 @@
 
 1. **Public nav** (0.1 pre-auth variant): the Brio mark, a few marketing links (Pricing, Security, About), Log in, and a Start free CTA. No job tabs (this is pre-auth).
 2. **Hero**: H1 "Simple pricing for team wellbeing", a one-line subhead, and the primary Start free CTA. The LCP is the heading text, not an image.
-3. **Compare plans**: the three tiers (Free, Starter, Growth) as cards, using the 0.6 tiers and the 7.1 plan cards; Starter is marked recommended; every price carries a hypothesis flag. Each tier has its own CTA.
+3. **Compare plans**: the three tiers (Free, Starter, Growth) as cards, using the 0.6 tiers and the 7.1 plan cards; Starter is marked recommended. Since stage 12 the prices carry no hypothesis flag on the screen; they are still a hypothesis. Each tier has its own CTA.
 4. **Why the owner dashboard is paid**: a short callout that Free gives the operator the aggregate, and the owner dashboard (the proof-of-value surface) is the paid unlock (item 8).
 5. **Your team's answers stay private**: the subscription-as-privacy note, public framing (the subscription pays for the aggregate; individual answers are never shown or sold). This is 0.3 claim 4, made public.
 6. **Pricing questions (FAQ teaser)**: a few common questions with a link to 1.4 Help / FAQ.
@@ -60,7 +60,7 @@ Pricing is indexed. Copy is ready, not "fill later"; final query volumes are def
 - **H2:** Start free in five minutes
 
 **C. Ready SEO text**
-> Brio has simple, transparent pricing for employee wellbeing, with no demo and no sales call. Start free for up to 10 people with one program and a weekly check-in. Upgrade to Starter for the full program library, trends, and the owner dashboard, the honest team-level proof an owner wants. Pricing is per seat, and the subscription pays for aggregate insight: individual answers are never shown or sold, because the privacy boundary is the product.
+> Simple, transparent pricing for employee wellbeing, per seat. Start free for up to 10 people with one program and a weekly check-in. Upgrade for the full program library, trends, and the owner dashboard. No demo and no sales call.
 
 **D. Structured data (schema.org)**
 - `Product` (or `SoftwareApplication`, name Brio) with `Offer` entries: Free (price 0), Starter (price hypothesis, priceCurrency USD), Growth (price hypothesis); `AggregateOffer` lowPrice 0
@@ -70,7 +70,7 @@ Pricing is indexed. Copy is ready, not "fill later"; final query volumes are def
 
 **E. Optimization checklist**
 - exactly one H1; the LCP is the hero heading text, not an image
-- tier prices are real text and in schema, never baked into an image; the hypothesis flag is visible in the UI but not in the meta
+- tier prices are real text and in schema, never baked into an image; the hypothesis is said in the documents, not in the UI and not in the meta
 - nav and footer links are crawlable `<a>`; canonical and hreflang set
 - internal links to 0.0 Landing, 1.1 Security and privacy, 2.0 Sign up, and 1.4 Help
 - Core Web Vitals budget respected; final query volumes deferred to production [?]
@@ -78,3 +78,5 @@ Pricing is indexed. Copy is ready, not "fill later"; final query volumes are def
 ## Canonical reuse and next
 
 Pricing is the first indexed page of the Detail rollout: the public pre-auth chrome (0.1, 0.2), the 0.6 tiers via the 7.1 plan cards, the owner-dashboard-is-paid callout, and the subscription-as-privacy note, with a full A to E SEO block and ready copy. It reuses the public chrome, the tiers, and the plan cards, and invents nothing global; all pricing is a hypothesis, and there is no demo (item 1, self-serve). Next in cluster 1: 1.1 Security and privacy (the public, indexable instance of the 0.3 privacy-disclosure, Brio's differentiator made public), then 1.2 About, 1.3 Contact, 1.4 Help / FAQ, 1.5 Category / segment landing (the SEO template), and 1.6 Legal documents (the shared legal template).
+
+> **Changed at Rollout (stage 12, by the user).** The paid plans have their own buttons, Choose Starter and Choose Growth. Growth starts at 51 people.

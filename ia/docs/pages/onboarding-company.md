@@ -54,3 +54,5 @@ Company setup is a transactional, authenticated wizard step inside the operator 
 ## Canonical reuse and next
 
 Company setup reuses 0.6 and defines the thin wizard shell used across 3.0 to 3.2; it invents nothing global. The size chosen here drives the pre-selection on the next step. Next: 3.1 First program confirm (the recommended 0.4 card pre-selected by size, with confirm or pick another to 5.0), wizard step 2 of 3.
+
+> **Changed at Rollout (stage 12, by the user).** The sizes are: under 10, 10 to 24, 25 to 49, 50 to 99, 100 to 200.

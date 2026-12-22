@@ -1,0 +1,39 @@
+/* Requirements list, level 1.
+ * Roles read: --bg-action, --line-action, --line-control, --text-on-action, --text-primary, --text-secondary
+ * Page: design/kit/requirements.html
+ * Born at stage 12, before its first coloured screen. Stands on 2 of the 99 screens in the product: reset-password, reset-password-loading
+ */
+.wf-req {
+  list-style: none;
+  margin: var(--space-3) 0 var(--space-5);
+}
+.wf-req li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-13);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+}
+.wf-req .mk {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  border: var(--line-1) solid var(--line-control);
+  border-radius: var(--radius-full);
+  font-size: var(--text-11);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+}
+/* Met: the ring fills and a tick appears, so the fill is not alone. */
+.wf-req li.met {
+  color: var(--text-primary);
+}
+.wf-req li.met .mk {
+  background: var(--bg-action);
+  border-color: var(--line-action);
+  color: var(--text-on-action);
+}

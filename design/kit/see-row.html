@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See row, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Atom</p>
+<h1 class="kit-h1">See row</h1>
+<p class="kit-lede">One thing that can be seen, or one that cannot. The two read apart without colour.</p>
+<h2 class="kit-h2">Anatomy</h2>
+<div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-see-row"><span class="mk" aria-hidden="true">+</span><span>The team wellbeing score and its trend</span></div><div class="wf-see-row no"><span class="mk" aria-hidden="true">x</span><span>Any individual response, name, or who answered</span></div></div></div><ul class="kit-legend"><li><code>.wf-see-row</code><span>what is seen: the shield and primary ink</span></li><li><code>.wf-see-row.no</code><span>what is not: the cross and secondary ink</span></li><li><code>.mk</code><span>the typed mark of the wireframe, hidden from sight; the glyph is painted over it by css</span></li></ul>
+<h3 class="kit-h3">Behaviour at width</h3><p class="kit-p">Does not adapt: the sentence wraps beside its glyph.</p>
+<h2 class="kit-h2">Variants and sizes</h2>
+<div class="kit-row stretch"><div class="kit-cell"><div class="kit-scene on-surface"><div class="wf-screen"><div class="wf-see-row"><span class="mk" aria-hidden="true">+</span><span>The team wellbeing score and its trend</span></div></div></div><p class="kit-mark"><b>seen</b><br>the shield</p></div><div class="kit-cell"><div class="kit-scene on-surface"><div class="wf-screen"><div class="wf-see-row no"><span class="mk" aria-hidden="true">x</span><span>Any individual response, name, or who answered</span></div></div></div><p class="kit-mark"><b>not seen</b><br>the cross</p></div></div>
+<h2 class="kit-h2">When to use it</h2>
+<p class="kit-p">Where both sides of the privacy boundary are listed together: 1.1 Security and privacy, 8.2 Privacy center. In the Dialog of 8.4 it lists what is erased and what there was never to erase.</p>
+<h2 class="kit-h2">The rule, and the anti rule</h2>
+<div class="kit-do"><p class="kit-p"><b>Do this.</b> Put the two kinds under their own headings, or let the glyph and the sentence say it. Name the thing concretely.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this.</b> One line of what is withheld, with nothing on the other side, is a <a href="cannot.html">Cannot line</a>. The mechanism itself is a <a href="privacy-strip.html">Privacy strip</a>.</p></div>
+<h2 class="kit-h2">States</h2>
+<p class="kit-p"><b>No states: this component is not interactive.</b></p>
+<h2 class="kit-h2">Technical</h2>
+<table class="kit-table"><tr><th>Level</th><td>1, atom</td></tr><tr><th>File</th><td><code class="kit-code">design/system/components/see-row.css</code></td></tr><tr><th>Roles it reads</th><td><code class="kit-code">--glyph-action, --text-primary, --text-secondary</code></td></tr><tr><th>In the product</th><td>2 of 99 screens</td></tr><tr><th>In colour</th><td>all of them: <a href="../security-privacy.html">security-privacy</a>, <a href="../settings-privacy.html">settings-privacy</a></td></tr><tr><th>Where it came from</th><td>two grey names for one row, <code class="kit-code">.wf-see-row</code> and <code class="kit-code">.wf-seerow</code>, merged. The panel around it on 1.1 is <code class="kit-code">.wf-seepanel</code>, because <code class="kit-code">.wf-see</code> is the <a href="disclosure.html">Proof disclosure</a> (backlog M4)</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;div class=&quot;wf-see-row&quot;&gt;&lt;span class=&quot;mk&quot; aria-hidden=&quot;true&quot;&gt;+&lt;/span&gt;&lt;span&gt;The team wellbeing score and its trend&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;wf-see-row no&quot;&gt;&lt;span class=&quot;mk&quot; aria-hidden=&quot;true&quot;&gt;x&lt;/span&gt;&lt;span&gt;Any individual response, name, or who answered&lt;/span&gt;&lt;/div&gt;</pre>
+</div>
+</main>
+</body>
+</html>

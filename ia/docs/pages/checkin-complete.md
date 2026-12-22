@@ -10,7 +10,7 @@
 
 ### Content blocks (mobile-first priority)
 
-1. **Minimal check-in top bar with the persistent anonymity anchor**: the Brio mark, the company name, and the small "Anonymous" reminder, carried through to the end so the promise is the last thing as well as the first.
+1. **Minimal check-in top bar with the persistent anonymity anchor**: the Brio mark, the company name, and the small "Your name is never shown with your answers" reminder, carried through to the end so the promise is the last thing as well as the first.
 2. **Confirmation**: a check badge and a plain "Thanks, you're done" heading. Closure that the short task is complete (J4).
 3. **Reassurance**: one line that the answer joined the team's aggregate and is not seen on its own (ties directly back to the 10.1 promise). This is where E2 is honored at the end: supported, not monitored.
 4. **No individual score, by design**: the employee is not shown a personal score or result. Results are team-level only, and the employee surface never renders an individual number. (An employee-facing aggregate result, HJ2, is [?] parked; if ever greenlit it would surface here, still aggregate, never individual.)

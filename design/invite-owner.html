@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Invite owner - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <link rel="stylesheet" href="../_nav.css">
+</head>
+<body>
+
+<aside id="sidebar"></aside>
+
+<nav id="dz-strip"></nav>
+
+<div>
+  <div class="wf-screen">
+    <a class="wf-skip" href="#content">Skip to content</a>
+    <nav class="wf-appbar" id="wf-appbar" aria-label="Brio app">
+      <div class="wf-appbar-inner">
+        <span class="wf-brand">Brio</span>
+        <div class="wf-tabs">
+          <a class="wf-tab" href="dashboard.html">Dashboard</a>
+          <a class="wf-tab" href="program-library.html">Programs</a>
+          <a class="wf-tab" href="team-roster.html">Team</a>
+          <a class="wf-tab on" href="share-owner.html" aria-current="page">Owner</a>
+        </div>
+        <span class="sp"></span>
+        <a class="wf-settings" href="settings.html">Settings</a>
+      </div>
+    </nav>
+
+    <main class="wf-content" id="content">
+      <header>
+        <p class="wf-eyebrow">Owner</p>
+        <h1>Invite your owner</h1>
+        <p class="wf-lead">Enter your owner's email. The owner dashboard is a paid feature, so on the Free plan you will turn it on before the invite sends.</p>
+      </header>
+
+      <div class="wf-grid">
+        <section aria-label="Owner email and next step">
+          <div class="wf-card">
+            <form>
+              <div class="wf-field">
+                <label class="k" for="owner-email">Owner email</label>
+                <input class="wf-input" id="owner-email" type="email" placeholder="marcus@acme.co" aria-describedby="email-note">
+                <p class="wf-err" id="email-note" hidden>Enter a valid email so the invite reaches your owner.</p>
+              </div>
+              <div class="wf-field">
+                <label class="k" for="owner-name">Owner name (optional)</label>
+                <input class="wf-input" id="owner-name" type="text" placeholder="Marcus">
+              </div>
+              <div class="wf-strip2">Your owner sees aggregate only, never individual data.</div>
+              <div class="wf-btns">
+                <a class="wf-btn solid" href="upgrade.html">Upgrade and invite</a>
+                <a class="wf-btn" href="share-owner.html">Back</a>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <aside aria-label="Plan comparison">
+          <div class="wf-card">
+            <h2 class="wf-card-h">Owner dashboard = paid</h2>
+            <div class="wf-plans two">
+              <div class="wf-plan sm">
+                <span class="wf-tag">Current</span>
+                <p class="price">Free</p>
+                <ul>
+                  <li>Up to 10 people</li>
+                  <li>Aggregate score for you</li>
+                  <li>No owner dashboard</li>
+                </ul>
+              </div>
+              <div class="wf-plan sm rec">
+                <span class="wf-tag">Your upgrade</span>
+                <p class="price">Starter, $5 / seat / month</p>
+                <ul>
+                  <li>Up to 50 people</li>
+                  <li>Full pulse with trends</li>
+                  <li>Owner dashboard included</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="wf-appfoot" id="wf-appfoot">
+      <div class="wf-appfoot-inner">
+        <a href="security-privacy.html">Privacy</a>
+        <a href="help.html">Help</a>
+      </div>
+    </footer>
+    <nav class="wf-tabbar" id="wf-tabbar" aria-label="Brio app tabs">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="program-library.html">Programs</a>
+      <a href="team-roster.html">Team</a>
+      <a class="on" href="share-owner.html" aria-current="page">Owner</a>
+    </nav>
+  </div>
+</div>
+
+<script>
+  window.NAV_BASE = '../';
+  window.NAV_ACTIVE = 'design/overview.html';
+  window.NAV_ACTIVE_LABEL = 'Invite owner 7.1, Default';
+</script>
+<script src="_nav.js"></script>
+<script src="../_nav.js"></script>
+</body>
+</html>

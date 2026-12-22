@@ -1,7 +1,7 @@
 /* Proof disclosure, level 3.
  * Roles read: --bg-recessed, --bg-surface, --color-focus, --glyph-action, --line-hairline
  * Page: design/kit/disclosure.html
- * Stands on 1 of the 99 screens in the product, in colour: checkin-privacy. A plain panel on security-privacy shares the class (backlog, M4)
+ * Stands on 1 of the 99 screens in the product: checkin-privacy. A plain panel on security-privacy shares the class (backlog, M4)
  */
 .wf-see {
   border: var(--line-1) solid var(--line-hairline);

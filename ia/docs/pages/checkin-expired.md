@@ -10,7 +10,7 @@
 
 ### Content blocks (mobile-first priority)
 
-1. **Minimal check-in top bar with the persistent anonymity anchor**: the Brio mark, the company name if known, and the small "Anonymous" reminder, kept even on the error so trust holds.
+1. **Minimal check-in top bar with the persistent anonymity anchor**: the Brio mark, the company name if known, and the small "Your name is never shown with your answers" reminder, kept even on the error so trust holds.
 2. **Attention mark**: the same treatment as 2.3, a dashed badge with an "!" (not a check), so the error reads as different from success without relying on color.
 3. **Plain, non-blaming explanation**: "This check-in link has expired" or "we could not open this link", with a one-line reason (links are per cycle and expire; used-once). Adaptive copy for expired vs invalid.
 4. **Reassurance**: nothing personal is exposed and nothing was recorded; the privacy promise is unaffected. No personal data appears on this screen.

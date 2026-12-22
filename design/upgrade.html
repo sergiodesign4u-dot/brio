@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Upgrade - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <link rel="stylesheet" href="../_nav.css">
+</head>
+<body>
+
+<aside id="sidebar"></aside>
+
+<nav id="dz-strip"></nav>
+
+<div>
+  <div class="wf-screen" inert>
+    <a class="wf-skip" href="#content">Skip to content</a>
+    <nav class="wf-appbar" id="wf-appbar" aria-label="Brio app">
+      <div class="wf-appbar-inner">
+        <span class="wf-brand">Brio</span>
+        <div class="wf-tabs">
+          <a class="wf-tab" href="dashboard.html">Dashboard</a>
+          <a class="wf-tab" href="program-library.html">Programs</a>
+          <a class="wf-tab" href="team-roster.html">Team</a>
+          <a class="wf-tab on" href="share-owner.html" aria-current="page">Owner</a>
+        </div>
+        <span class="sp"></span>
+        <a class="wf-settings" href="settings.html">Settings</a>
+      </div>
+    </nav>
+
+    <main class="wf-content" id="content" aria-hidden="true">
+      <header>
+        <p class="wf-eyebrow">Owner</p>
+        <h1>Invite your owner</h1>
+        <p class="wf-lead">Enter your owner's email. The owner dashboard is a paid feature, so on the Free plan you will turn it on before the invite sends.</p>
+      </header>
+      <div class="wf-card wf-col">
+        <div class="wf-field">
+          <span class="k">Owner email</span>
+          <input class="wf-input" type="email" value="marcus@acme.co" readonly>
+        </div>
+        <div class="wf-strip2">Your owner sees aggregate only, never individual data.</div>
+      </div>
+    </main>
+
+    <footer class="wf-appfoot" id="wf-appfoot">
+      <div class="wf-appfoot-inner">
+        <a href="security-privacy.html">Privacy</a>
+        <a href="help.html">Help</a>
+      </div>
+    </footer>
+    <nav class="wf-tabbar" id="wf-tabbar" aria-label="Brio app tabs">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="program-library.html">Programs</a>
+      <a href="team-roster.html">Team</a>
+      <a class="on" href="share-owner.html" aria-current="page">Owner</a>
+    </nav>
+  </div>
+  <div class="wf-overlay" role="presentation">
+    <div class="wf-dialog" role="dialog" aria-modal="true" aria-labelledby="up-title">
+      <div class="wf-dialog-h">
+        <h2 id="up-title">Upgrade to Starter</h2>
+        <a class="wf-rowlink" href="share-owner.html" aria-label="Close, stay on Free">Close</a>
+      </div>
+      <p class="wf-micro">Turns on the owner dashboard. You can leave without being charged.</p>
+
+      <div class="wf-plan sm rec">
+        <span class="wf-tag">Starter</span>
+        <p class="price">$5 / seat / month</p>
+        <ul>
+          <li>Owner dashboard included</li>
+          <li>Up to 50 people, full pulse with trends</li>
+        </ul>
+      </div>
+
+      <div class="wf-field">
+        <label class="k" for="seats">Seats (your team size)</label>
+        <input class="wf-input" id="seats" type="number" value="10" min="1">
+      </div>
+
+      <div class="price-total">
+        <span class="wf-micro">10 seats &times; $5, billed monthly</span>
+        <span class="big">$50 / month</span>
+      </div>
+
+      <fieldset>
+        <legend class="wf-card-h">Payment</legend>
+        <div class="wf-field">
+          <label class="k" for="card">Card number</label>
+          <input class="wf-input" id="card" inputmode="numeric" placeholder="1234 1234 1234 1234">
+        </div>
+        <div class="pay-row">
+          <div class="wf-field">
+            <label class="k" for="exp">Expiry</label>
+            <input class="wf-input" id="exp" placeholder="MM / YY">
+          </div>
+          <div class="wf-field">
+            <label class="k" for="cvc">Security code</label>
+            <input class="wf-input" id="cvc" inputmode="numeric" placeholder="CVC">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="wf-btns stack">
+        <a class="wf-btn solid block" href="invite-owner-sent.html">Upgrade now</a>
+        <a class="wf-btn block" href="share-owner.html">Stay on Free</a>
+      </div>
+      <p class="wf-micro">If the <a href="payment-failed.html">card is declined</a>, you will not be charged and can try again.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.NAV_BASE = '../';
+  window.NAV_ACTIVE = 'design/overview.html';
+  window.NAV_ACTIVE_LABEL = 'Upgrade 7.2, Default';
+</script>
+<script src="_nav.js"></script>
+<script src="../_nav.js"></script>
+</body>
+</html>

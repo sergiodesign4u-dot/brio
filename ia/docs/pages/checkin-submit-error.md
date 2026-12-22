@@ -10,7 +10,7 @@
 
 ### Content blocks (mobile-first priority)
 
-1. **Minimal check-in top bar with the persistent anonymity anchor**: the Brio mark, the company name, and the small "Anonymous" reminder, kept even on the failure so trust holds.
+1. **Minimal check-in top bar with the persistent anonymity anchor**: the Brio mark, the company name, and the small "Your name is never shown with your answers" reminder, kept even on the failure so trust holds.
 2. **Attention mark**: the same treatment as 10.4, a dashed badge with an "!" (not a check), so the error reads as different from success without relying on color.
 3. **Plain, non-blaming explanation**: "We could not send your answers", with a one-line, honest reason (a connection problem, or something on our side), never blaming the employee.
 4. **The key reassurance, answers preserved**: a clear line and a small "answers saved" indicator that the entered answers are held on this screen and nothing was lost. This is the whole point of the state.

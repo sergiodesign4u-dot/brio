@@ -27,7 +27,7 @@ Rows are nav zones; columns are the four auth and role contexts. Cells state wha
 | Public links (Pricing) | Pricing (to 1.0) | none | none | none |
 | Settings utility | none | gear, top-right (desktop) or inside the account sheet (mobile), to 8.0 | none | none |
 | Account / session | "Log in" (to 2.1) + "Start free" (to 2.0) | avatar menu, to 8.4 Account + sign out | "Sign out" only | none |
-| Privacy assurance | none | privacy-proof lives on 4.0 Dashboard, not in nav | "what I can and cannot see" is on 9.0, not in nav | persistent "your answers are anonymous" line in the top bar (J3, E2) |
+| Privacy assurance | none | privacy-proof lives on 4.0 Dashboard, not in nav | "what I can and cannot see" is on 9.0, not in nav | persistent "your name is never shown with your answers" line in the top bar (J3, E2) |
 
 **Transient states:** menu open (mobile operator): the bottom tab bar stays visible, account and Settings open as a sheet over content. Scrolled: the top bar condenses to brand plus essentials and stays sticky; the bottom tab bar is always fixed. Search open: N/A for Brio (no global search; the program library uses browse plus facets, node 5.0).
 

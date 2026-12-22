@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, follow">
-  <title>Brio - Sign up (2.0)</title>
+  <title>Sign up - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,17 +18,18 @@
 
 <nav id="dz-strip"></nav>
 
-<main>
+<div>
   <div class="wf-screen">
+    <a class="wf-skip" href="#content">Skip to content</a>
     <nav class="wf-appbar" id="wf-appbar" aria-label="Brio">
       <div class="wf-appbar-inner">
         <span class="wf-brand">Brio</span>
         <span class="sp"></span>
-        <a class="wf-settings" href="../wireframes/login.html">Log in</a>
+        <a class="wf-settings" href="login.html">Log in</a>
       </div>
     </nav>
 
-    <div class="wf-content">
+    <main class="wf-content" id="content">
       <div class="wf-auth-grid">
         <aside class="wf-auth-brand" aria-hidden="true">
           <div class="wf-media"><img src="visuals/team-table.jpg" alt="Four colleagues around a table in a small office"></div>
@@ -49,23 +50,23 @@
             <span class="k">Password</span>
             <input class="wf-input" type="password" placeholder="At least 12 characters" autocomplete="new-password">
           </label>
-          <a class="wf-btn solid block" href="../wireframes/onboarding-company.html">Create account</a>
+          <a class="wf-btn solid block" href="onboarding-company.html">Create account</a>
         </form>
 
-        <p><a class="wf-micro" href="../wireframes/magic-link-sent.html">Email me a link instead</a></p>
-        <p class="wf-micro">By continuing you agree to the <a href="../wireframes/legal.html">Terms</a> and <a href="../wireframes/legal.html">Privacy Policy</a>.</p>
+        <p><a class="wf-micro" href="magic-link-sent.html">Email me a link instead</a></p>
+        <p class="wf-micro">By continuing you agree to the <a href="legal.html">Privacy Policy</a>.</p>
         <p class="wf-strip2">Aggregate only. Brio never shows any individual's answers.</p>
-        <p class="wf-micro">Already have an account? <a href="../wireframes/login.html">Log in</a></p>
+        <p class="wf-micro">Already have an account? <a href="login.html">Log in</a></p>
         </div>
       </div>
     
-    </div>
+    </main>
 
 
 
   </div>
 
-</main>
+</div>
 
 <script>
   window.NAV_BASE = '../';

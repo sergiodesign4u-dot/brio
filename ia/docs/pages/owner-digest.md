@@ -11,7 +11,7 @@
 ### Content blocks (mobile-first priority)
 
 1. **Email header**: the sender and a plain subject ("Your Acme team wellbeing, June"). Email is mobile-first by nature.
-2. **The month's read**: the score and one honest sentence ("Steady this month, no sign anyone is at risk of leaving", or a plainly worded drop). The value, delivered.
+2. **The month's read**: the score and one honest sentence ("The team score is in line with recent cycles", or a plainly worded drop). The value, delivered.
 3. **Trend**: the direction versus recent months (a small trend and a "up from last month" style line), so the owner sees movement at a glance.
 4. **Participation**: as a share of the team, never who. Confirms the signal is real.
 5. **Condensed privacy line**: one 0.3 line ("you only ever see the team aggregate, never individual data"), so the promise travels with the email.

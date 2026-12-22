@@ -11,7 +11,7 @@
 ### Content blocks (mobile-first priority)
 
 1. **Minimal top bar**: the Brio mark and the company name ("for Acme"), no navigation and no account controls.
-2. **Anonymity pre-header**: "Your answers are anonymous", shown first and prominently, before anything is asked. The trust anchor (J3), earned before data (Principle 3).
+2. **Anonymity pre-header**: "Your name is never shown with your answers", shown first and prominently, before anything is asked. The trust anchor (J3), earned before data (Principle 3).
 3. **Invitation context**: one line that sets the expectation ("Acme is running a quick wellbeing check-in, it takes under 30 seconds"), so effort is understood up front (J4).
 4. **Start**: the primary action, to 10.1 Pre-Q1 disclosure.
 5. **Join-code alternative**: for an employee who arrived without a link, a small "have a code?" field and Continue, the same forward path.

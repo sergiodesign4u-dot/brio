@@ -18,7 +18,6 @@ colors:
   slate-200: "#E4E6EC"
   blue-400: "#8FB2F7"
   blue-900: "#32456B"
-  red-600: "#C93B39"
   red-300: "#F5908E"
   # PRIMITIVE, alpha steps of one slate
   slate-a13: "rgba(91, 97, 113, .13)"
@@ -185,7 +184,6 @@ One accent, and it means one thing. `#346FEC` marks what can be acted on and not
 | `--slate-200` | `#E4E6EC` | derived from `--slate-600`, dark primary text |
 | `--blue-400` | `#8FB2F7` | derived from `--blue-600`, the lighter step the dark theme needs |
 | `--blue-900` | `#32456B` | derived from `--blue-600`, the soft accent plate on dark |
-| `--red-600` | `#C93B39` | derived from `--red-700`, the alert fill on dark |
 | `--red-300` | `#F5908E` | derived from `--red-700`, alert ink and line on dark |
 
 ### Primitive, alpha steps
@@ -215,6 +213,7 @@ One accent, and it means one thing. `#346FEC` marks what can be acted on and not
 | `--glyph-strong` | glyph | `#1D1D1D` | `#E4E6EC` | `--bg-accent-soft` | 9.02 | 7.65 | 3.0 |
 | `--glyph-action` | glyph | `#346FEC` | `#8FB2F7` | `--bg-page` | 4.27 | 8.81 | 3.0 |
 | `--glyph-alert` | glyph | `#B92928` | `#F5908E` | `--bg-surface` | 6.16 | 7.51 | 3.0 |
+| `--glyph-select` | glyph | `#5B6171` | `#A0A7B8` | `--bg-surface` | 6.19 | 7.07 | 3.0 |
 | `--bg-surface` | fill | `#FFFFFF` | `#191C24` | `--bg-page` | 1.06 | 1.1 | 3.0 |
 | `--bg-recessed` | fill | `#F7F8FC` | `#21242D` | `--bg-surface` | 1.06 | 1.1 | 3.0 |
 | `--bg-control` | fill | `#FFFFFF` | `#191C24` | `--bg-surface` | 1.0 | 1.0 | 3.0 |
@@ -260,13 +259,12 @@ Two real families, chosen at stage 06 against the character of plate A and appro
 | `--text-read` | clamp 30 to 40 | the pulse read, the word that answers the question | attribute A4, the read is the thing being read |
 | `--text-hero` | clamp 30 to 46 | the marketing display step, never inside the product | technical decision |
 | `--text-section` | clamp 20 to 26 | a marketing section heading | technical decision |
-| `--text-quote` | clamp 18 to 22 | the one testimonial | technical decision |
 | `--text-badge` | clamp 22 to 26, 360 to 520 | the glyph inside an outcome badge (replaced the fixed 22 and 26 at stage 10) | technical decision |
 | `--text-code` | clamp 56 to 96 | the error code on 404 and 500 | carried from the wireframe at stage 08 |
 
 *Stage 10: every step is rem (the pixels above are at the default 16px root), and the six clamp steps ramp linearly from 360px with a rem term in the middle, so they grow with zoom (WCAG 1.4.4) and a 360px screen does not move. Floors and ceilings unchanged; each value is a row in `design/kit/docs/tokens-audit.md`.*
 
-**Weight and rhythm are tokens too.** `--weight-regular` 400, `--weight-medium` 500, `--weight-strong` 600, `--weight-bold` 700, and five leading steps: `--leading-tight` 1, `--leading-heading` 1.12, `--leading-quote` 1.45, `--leading-lead` 1.5, `--leading-body` 1.55. The link carries `--underline-offset` 3px and `--underline-thickness` 2px.
+**Weight and rhythm are tokens too.** `--weight-regular` 400, `--weight-medium` 500, `--weight-strong` 600, `--weight-bold` 700, and four leading steps: `--leading-tight` 1, `--leading-heading` 1.12, `--leading-lead` 1.5, `--leading-body` 1.55. The link carries `--underline-offset` 3px and `--underline-thickness` 2px.
 
 **One weight was not carried across.** The error code is set at 800 on the two grey screens and joins the coloured scale at 700 instead, rather than reintroducing a weight the system does not have. Neither screen exists in colour, so nothing that had a "before" changed.
 
@@ -274,6 +272,7 @@ Two real families, chosen at stage 06 against the character of plate A and appro
 
 - **Content column** `--container-page: 71.25rem` (1140px; named `--size-content` until stage 10), centred, with the app bar and the footer rules running full bleed so the page reads as one surface rather than a stack of boxes. Origin: technical decision.
 - **Focused column** `--size-narrow: 30rem` (480px) for the employee check-in: one question, one action, under thirty seconds. Origin: layout direction 01, kept for the check-in when direction 02 was chosen for the operator (D-15).
+- **Column measures inside a page**, stage 12: `--size-col: 35rem` (560px) for a form, `--size-col-lg: 45rem` (720px) for a list. Origin: the 520, 560 and 720px of the grey originals.
 - **The operator layout is two columns**, `1.6fr` main and `1fr` rail, one column first and both side by side in a place over 42.5rem, a container query on the content column since stage 10 (42.5rem is the content column of a 720px screen; the width story is in `design/kit/docs/responsive.md`). Origin: layout direction 02, the working desk (D-15). The pulse, the participation, the privacy line and the next program are on one screen without scrolling.
 - **Spacing is a 4px scale**, `--space-1` to `--space-7` (4, 8, 12, 16, 20, 28, 40 pixels at the default root; rem since stage 10, so the rhythm follows the reader's font size). Origin: attribute A3, restraint carried by rhythm rather than by decoration. Three named insets are derived from the icon size rather than from the scale: `--space-icon-inset` 42, `--space-icon-inset-sm` 26, `--space-icon-stack` 34. The page inset ramps instead of jumping: `--space-page-top` 16 to 28, `--space-page-x` 16 to 20, `--space-page-bottom` 28 to 40, over 360 to 520 (stage 10).
 - **Touch targets** are at least `--size-touch: 44px`. Origin: technical decision, WCAG 2.5.5, found by audit at stage 06 step 8 when controls stood at 41.

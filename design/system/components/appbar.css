@@ -1,7 +1,7 @@
 /* App bar, level 3.
  * Roles read: --bg-surface, --glyph-action, --line-action, --line-hairline, --text-hover, --text-primary, --text-secondary
  * Page: design/kit/appbar.html
- * Stands on 97 of the 99 screens in the product, 24 of them in colour: checkin-already, checkin-complete, checkin-entry, checkin-expired, checkin-privacy, checkin-questions-loading and 18 more
+ * Stands on 97 of the 99 screens in the product: about, check-in-setup, check-in-setup-error, check-in-setup-loading, checkin-already, checkin-complete and 91 more
  */
 .wf-appbar {
   border-bottom: var(--line-1) solid var(--line-hairline);
@@ -12,7 +12,8 @@
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: var(--space-5);
+  flex-wrap: wrap;   /* stage 12 step 7: text at 200% on a phone goes to a second line, not off the screen */
+  gap: 0 var(--space-5);
   padding: var(--space-4) var(--space-5);
 }
 .wf-brand {
@@ -33,7 +34,7 @@
   font-size: var(--text-14);
   color: var(--text-secondary);
   text-decoration: none;
-  padding: var(--space-3) 0 var(--space-2);
+  padding: var(--space-3) 0;   /* stage 12: 44px, it was 42 */
   transition: color var(--dur-fast) var(--ease-standard);   /* answer */
 }
 a.wf-tab:hover {
@@ -42,6 +43,7 @@ a.wf-tab:hover {
 .wf-tab.on {
   color: var(--text-primary);
   font-weight: var(--weight-strong);
+  padding-bottom: calc(var(--space-3) - var(--line-2));
   border-bottom: var(--line-2) solid var(--line-action);
 }
 .wf-settings {
@@ -53,6 +55,13 @@ a.wf-tab:hover {
 }
 a.wf-settings:hover {
   color: var(--text-hover);
+}
+/* The Settings pages, 8.x, stage 12: IA 8.0 marks the utility the way a tab is marked. */
+.wf-settings[aria-current="page"] {
+  color: var(--text-primary);
+  font-weight: var(--weight-strong);
+  padding-bottom: calc(var(--space-3) - var(--line-2));   /* the bar keeps its height */
+  border-bottom: var(--line-2) solid var(--line-action);
 }
 .wf-appbar-inner .wf-step {
   display: inline-flex;
@@ -71,6 +80,11 @@ a.wf-settings:hover {
   -webkit-mask: var(--icon-lock) center / contain no-repeat;
   mask: var(--icon-lock) center / contain no-repeat;
 }
+/* Stage 12, batch 2: the lock stands beside a privacy line. In the setup wizard the
+ * same place counts steps, and a lock there promises something the words do not say. */
+.wf-appbar[aria-label="Brio setup"] .wf-step::before {
+  content: none;
+}
 .wf-navlinks {
   display: none;   /* the public pages keep every link in the footer at every width */
   gap: var(--space-5);
@@ -84,6 +98,9 @@ a.wf-settings:hover {
 }
 .wf-navlink:hover {
   color: var(--text-hover);
+}
+.wf-navlink[aria-current="page"] {   /* stage 12: the public pages mark where you are, as Settings does */
+  color: var(--text-primary);
 }
 /* THE SHELL, stage 10. Form A, chosen by the user from the navigation model of
    stage 03a: four job tabs plus Settings, no persistent second level, no screen

@@ -20,6 +20,7 @@
 | Shell | Zone | Type | Text | Note |
 |-------|------|------|------|------|
 | all | brand | heading | Brio | wordmark, every shell |
+| all with links in the bar | skip link | link | Skip to content | seen on focus only; stage 12 |
 | operator | app tab | nav-pill | Dashboard | job tab 1 |
 | operator | app tab | nav-pill | Programs | job tab 2 |
 | operator | app tab | nav-pill | Team | job tab 3 |
@@ -43,16 +44,17 @@
 | public | footer col | link | Help and FAQ | |
 | public | footer col | subhead | Legal | column title |
 | public | footer col | link | Privacy Policy | |
-| public | footer col | link | Terms | |
 | public | footer col | link | Cookie settings | |
 | wizard | app bar | eyebrow | Step 1 of 3 | injected per step (also present in body, see cluster 3) |
 | auth | app bar | link | Log in | default auth-bar label |
 | owner | app bar | eyebrow | Owner view, aggregate only | role banner |
-| employee | app bar | eyebrow | Your answers are anonymous | role banner |
+| employee | app bar | eyebrow | Your name is never shown with your answers | role banner |
 
 ---
 
 ## Section B. Full inventory by cluster
+
+*Taken before the rewrite of stage 05. Where a row and the grey screen differ, the grey screen is current. The rows are brought up to date at stage 12, batch by batch: 3.x, 4.1, 4.2 and 7.0 so far.*
 
 ### Cluster 0. Global shell and home
 
@@ -62,10 +64,10 @@
 
 | State (file) | Zone | Type | Text | Note |
 |--------------|------|------|------|------|
-| index.html (guest) | Head | meta-description | Run real employee wellbeing at a small company with no HR. Brio gives the owner honest team-level proof and never shows any individual's answers. | |
+| index.html (guest) | Head | meta-description | Run real employee wellbeing at a small company with no HR. Brio gives the owner an honest read of how the team is doing and never shows any individual's answers. | |
 | index.html | Hero | eyebrow | Employee wellbeing, without surveillance | |
 | index.html | Hero | heading | Employee wellbeing for teams with no HR | H1 |
-| index.html | Hero | body | Brio is employee wellbeing software for small companies that have no HR team. Whoever got handed people work, an office manager, an ops lead, or the founder, gets a guided way to run real wellbeing programs. The owner gets honest proof it is working at the team level. Individual answers are never shown to anyone, because the privacy boundary is the product, not a setting you can switch off. | |
+| index.html | Hero | body | Brio is employee wellbeing software for small companies with no HR team. Whoever got handed people work gets a guided way to run real programs, and the owner gets an honest team read. Individual answers are never shown to anyone. | |
 | index.html | Hero | button | Start free | |
 | index.html | Hero | button | See how privacy works | |
 | index.html | How Brio works | heading | How Brio works | |
@@ -76,7 +78,7 @@
 | index.html | Card 3 | subhead | 3. You read the pulse | |
 | index.html | Card 3 | body | A plain-language score, what it means, and one next step. Aggregate only, never who. | |
 | index.html | Privacy strip | heading | Your team's privacy is the product | |
-| index.html | Privacy strip | body | Aggregate only. Brio never shows any individual's answers, to you or to the owner. No score appears until at least 5 people have answered, and there is no live count. See exactly what the owner can and cannot see. | |
+| index.html | Privacy strip | body | Aggregate only. Brio never shows any individual's answers, to you or to the owner. A score appears only after the check-in closes, and only if at least 5 people answered. There is no live count. See exactly what the owner can and cannot see. | |
 | index.html | Privacy strip | link | See exactly what the owner can and cannot see | |
 | index.html | Programs | heading | Programs for every kind of wellbeing | |
 | index.html | Programs tags | list-item | Mental health | |
@@ -95,17 +97,19 @@
 | index.html | Final CTA | body | No credit card. Free for up to 10 people. | |
 | index.html | Final CTA | button | Start free | |
 | home-operator.html | Hero | eyebrow | Welcome back, Priya | UGC (injected operator name) |
-| home-operator.html | Hero | body | You are signed in. Jump back to your team pulse, or keep reading about how Brio works. Individual answers are never shown to anyone, because the privacy boundary is the product, not a setting you can switch off. | |
+| home-operator.html | Hero | body | You are logged in. Jump back to your team pulse, or keep reading about how Brio works. Individual answers are never shown to anyone, because the privacy boundary is the product, not a setting you can switch off. | |
+| home-operator.html | App bar | button | Dashboard | stage 12: one button in place of Log in and Start free |
+| home-owner.html | App bar | button | Owner dashboard | stage 12, the same |
 | home-operator.html | Hero | button | Go to your dashboard | |
-| home-operator.html | Final CTA | heading | Ready when you are | tone: cutesy candidate |
-| home-operator.html | Final CTA | body | Your team pulse is one tap away. | |
+| home-operator.html | Final CTA | heading | Your dashboard is one tap away. | |
+| home-operator.html | Final CTA | body | See your team pulse and what to do next. | |
 | home-operator.html | Final CTA | button | Go to your dashboard | |
 | home-owner.html | Hero | eyebrow | Welcome back | |
-| home-owner.html | Hero | body | You are signed in as an owner. See your team's aggregate read, or keep reading about how Brio works. You see a team-level signal only, never any individual's answers. | |
+| home-owner.html | Hero | body | You are logged in as an owner. See your team's aggregate read, or keep reading about how Brio works. You see a team-level signal only, never any individual's answers. | |
 | home-owner.html | Hero | button | Go to the owner dashboard | |
 | home-owner.html | Card 1 | body | Brio recommends a first program by team size. Your operator launches it, no building required. | owner variant |
-| home-owner.html | Card 3 | body | One number, a trend, and a plain-language reading. Aggregate only, never who. | owner variant; "reading" vs "pulse" |
-| home-owner.html | Privacy strip | body | Aggregate only. Brio never shows any individual's answers, to you or to your operator. No score appears until at least 5 people have answered. See exactly what you can and cannot see. | owner variant |
+| home-owner.html | Card 3 | body | One number, a trend, and a plain-language read. Aggregate only, never who. | owner variant |
+| home-owner.html | Privacy strip | body | Aggregate only. Brio never shows any individual's answers, to you or to your operator. A score appears only after the check-in closes, and only if at least 5 people answered. See exactly what you can and cannot see. | owner variant |
 | home-owner.html | Privacy strip | link | See exactly what you can and cannot see | owner variant of the operator link |
 | home-owner.html | Final CTA | heading | See where your team stands | |
 | home-owner.html | Final CTA | body | A two-minute read, once a month. | |
@@ -120,14 +124,13 @@
 | Head | meta-description | See Brio's simple per-seat pricing for employee wellbeing at a small company with no HR. Start free, upgrade for the owner dashboard, and individual answers stay private. | |
 | Hero | eyebrow | Pricing | |
 | Hero | heading | Simple pricing for team wellbeing | H1 |
-| Hero | body | Brio has simple, transparent pricing for employee wellbeing, with no demo and no sales call. Start free for up to 10 people with one program and a weekly check-in. Upgrade to Starter for the full program library, trends, and the owner dashboard, the honest team-level proof an owner wants. Pricing is per seat, and the subscription pays for aggregate insight: individual answers are never shown or sold, because the privacy boundary is the product. | |
+| Hero | body | Simple, transparent pricing for employee wellbeing, per seat. Start free for up to 10 people with one program and a weekly check-in. Upgrade for the full program library, trends, and the owner dashboard. No demo and no sales call. | |
 | Hero | button | Start free | |
 | Hero | helper | No demo, no card. | |
 | Compare | heading | Compare plans | |
 | Card Free | subhead | Free | plan-name |
 | Card Free | metric | $0 | |
 | Card Free | metric | / month | |
-| Card Free | eyebrow | Hypothesis | pricing hedge, repeated on every card |
 | Card Free | list-item | ✓ Up to 10 people | |
 | Card Free | list-item | ✓ One program, weekly check-in | |
 | Card Free | list-item | ✓ Aggregate score for the operator | |
@@ -141,18 +144,18 @@
 | Card Starter | list-item | ✓ Full program library and trends | |
 | Card Starter | list-item | ✓ Owner dashboard, aggregate only | |
 | Card Starter | list-item | ✓ Custom nudge scheduling | |
-| Card Starter | button | Start free | |
+| Card Starter | button | Choose Starter | |
 | Card Growth | subhead | Growth | plan-name |
 | Card Growth | metric | $9 | |
 | Card Growth | metric | / seat / month | |
-| Card Growth | list-item | ✓ 50 to 200+ people | |
+| Card Growth | list-item | ✓ 51 to 200+ people | |
 | Card Growth | list-item | ✓ Multi-team aggregation | |
 | Card Growth | list-item | ✓ Advanced trend analytics | |
 | Card Growth | list-item | ✓ Integrations and priority support | |
-| Card Growth | button | Start free | |
-| Compare | helper | All prices are hypotheses, benchmarked against competitor pricing. Pricing is per seat and billed monthly. | |
+| Card Growth | button | Choose Growth | |
+| Compare | helper | Pricing is per seat and billed monthly. | stage 12: the price note is off the screen |
 | Owner-paid | heading | Why the owner dashboard is paid | |
-| Owner-paid | body | Free gives you, the operator, the team aggregate. The owner dashboard, the honest proof of value your owner wants, is the paid unlock. You upgrade to give the owner an aggregate-only read, never a per-person one. | |
+| Owner-paid | body | Free gives you, the operator, the team aggregate. The owner dashboard, the honest read of the team your owner wants, is what a paid plan adds. You upgrade to give the owner an aggregate-only read, never a per-person one. | |
 | Privacy strip | heading | Your team's answers stay private | |
 | Privacy strip | body | The subscription pays for the aggregate. Individual answers are never shown or sold, because the privacy boundary is the product, not a setting. See exactly what the owner can and cannot see. | |
 | Privacy strip | link | See exactly what the owner can and cannot see | |
@@ -171,23 +174,23 @@
 
 | Zone | Type | Text | Note |
 |------|------|------|------|
-| Head | meta-description | How Brio keeps employee wellbeing private: aggregate-only results, no score until 5 people answer, no live count, and never an individual response. See how it works. | |
+| Head | meta-description | How Brio keeps employee wellbeing private: aggregate-only results, no score until the check-in closes with at least 5 answers, no live count, and never an individual response. See how it works. | |
 | Hero | eyebrow | Security and privacy | |
 | Hero | heading | Your team's answers stay private | H1 |
-| Hero | body | Brio is built so that no one, not a manager and not the owner, ever sees an individual employee's answer. Every response joins a team aggregate, and no score is shown until at least five people have answered, so a single reply cannot be picked out. While a check-in is open, no one sees a running count. The owner sees a team wellbeing score, its trend, and how many people took part, never who said what. This is the product, not a setting: the subscription pays for the aggregate, and individual data is never shown or sold. | |
+| Hero | body | No one, not a manager and not the owner, sees an individual answer. A score appears only after the check-in closes, and only if at least 5 people answered. While a check-in is open, no one sees a live count. | |
 | Hero | button | Start free | |
 | Hero | button | Read the Privacy Policy | |
 | How it works | heading | How the aggregate-only model works | |
 | Step 1 | subhead | You answer | |
-| Step 1 | body | Your answer is submitted anonymously and joins a team aggregate. | |
+| Step 1 | body | Your name is never shown with your answer, and the answer joins a team aggregate. | |
 | Step 2 | subhead | It aggregates | |
-| Step 2 | body | No score appears until at least 5 people have answered, so no one stands out. | |
+| Step 2 | body | A score appears only after the check-in closes, and only if at least 5 people answered, so no one stands out. | |
 | Step 3 | subhead | The owner reads | |
 | Step 3 | body | The owner sees a team number and a trend, never an individual. | |
 | How it works | helper | If fewer than 5 people answer, no results are shown at all. On a small team, that is the point: no one can be singled out. | |
 | Five promises | heading | The five things we promise | |
 | Promise 1 | list-item | 1 Aggregate only. No one, not a manager and not the owner, ever sees an individual answer. | |
-| Promise 2 | list-item | 2 A minimum of 5. No score is shown until at least 5 people have answered. | |
+| Promise 2 | list-item | 2 A minimum of 5. A score appears only after the check-in closes, and only if at least 5 people answered. | |
 | Promise 3 | list-item | 3 No live count. While a check-in is open, no one sees a running tally. | |
 | Promise 4 | list-item | 4 Subscription as privacy. The subscription pays for the aggregate; individual data is never shown or sold. | |
 | Promise 5 | list-item | 5 What the owner sees. A team score, a trend, and participation, listed in full below. | |
@@ -200,7 +203,7 @@
 | Cannot list | list-item | × Any group smaller than 5 | |
 | FAQ | heading | Privacy questions | |
 | FAQ row 1 | list-item | Can my manager see my answer? | |
-| FAQ row 1 | body | No. Answers are only ever shown as a team aggregate of at least 5 people. | |
+| FAQ row 1 | body | No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered. | |
 | FAQ row 2 | list-item | What if my team is small? | |
 | FAQ row 2 | body | If fewer than 5 answer, no results are shown at all, so no one can be singled out. | |
 | FAQ row 3 | list-item | Do you sell my data? | |
@@ -216,25 +219,21 @@
 
 | Zone | Type | Text | Note |
 |------|------|------|------|
-| Head | meta-description | Brio helps small companies with no HR run real employee wellbeing without surveillance. Meet the team and the belief behind aggregate-only, privacy-first wellbeing. | |
+| Head | meta-description | Brio helps small companies with no HR run real employee wellbeing without surveillance. The belief behind aggregate-only, privacy-first wellbeing. | |
 | Hero | eyebrow | About Brio | |
 | Hero | heading | Wellbeing without surveillance | H1 |
-| Hero | body | Brio exists because small companies get handed people work with no HR and no playbook, and because wellbeing should never mean watching people. We build employee wellbeing software that is guided enough for a non-expert to run and private by design: individual answers are never shown to anyone, because the privacy boundary is the product, not a setting. We would rather show an owner an honest team signal than a flattering vanity metric. | |
+| Hero | body | Brio exists because small companies get handed people work with no HR and no playbook. We build employee wellbeing software a non-expert can run, and it never shows an individual answer to anyone. Wellbeing should never mean watching people. | |
 | Hero | button | Start free | |
 | Hero | button | Get in touch | |
 | Mission | heading | Our mission | |
-| Mission | body | Small companies get handed people work with no HR and no training. Someone becomes responsible for wellbeing overnight, an office manager, an ops lead, or the founder. Brio gives that person a guided way to run real wellbeing, and gives the business honest proof it is working, without ever watching a single individual. The privacy boundary is not a feature we added; it is the belief the whole product is built on. | |
+| Mission | body | Small companies get handed people work with no HR and no training. Someone becomes responsible for wellbeing overnight, an office manager, an ops lead, or the founder. Brio gives that person a guided way to run real wellbeing, and gives the business an honest read of how the team is doing, without ever watching a single individual. The privacy boundary is not a feature we added; it is the belief the whole product is built on. | |
 | Believe | heading | What we believe | |
 | Believe 1 | subhead | Privacy is the product | |
 | Believe 1 | body | The operator and owner never see named individuals. Aggregation is structural, not a setting you can switch off. | |
 | Believe 2 | subhead | Make the non-expert competent | |
 | Believe 2 | body | Every step says what to do next, confirms it was done right, and shows that it mattered. No HR jargon. | |
 | Believe 3 | subhead | Honest signals over flattering ones | |
-| Believe 3 | body | The owner gets a real team health signal, not a vanity metric. If things trend down, the product says so plainly. | |
-| Team | heading | The team | |
-| Team | subhead | Team member | UGC (placeholder person, x4) |
-| Team | body | Product / Engineering / Design / Support | placeholder roles |
-| Team | helper | Names, roles, and photos are placeholders at this stage; real bios arrive with the brand work. | pending |
+| Believe 3 | body | The owner gets an honest read of how the team is doing, not a vanity metric. If things trend down, the product says so plainly. | |
 | Get in touch | heading | Get in touch | |
 | Get in touch | body | Questions about Brio, or about the privacy model? Get in touch, or read how privacy works. | |
 | Get in touch | link | Get in touch | |
@@ -264,12 +263,12 @@
 | contact.html | Form | button | Send message | |
 | contact.html | Form | helper | Name, a valid email, and a message are required. | |
 | contact.html | Aside 1 | subhead | Email us directly | |
-| contact.html | Aside 1 | body | Prefer email? Reach support at support@brio.example. Exact address pending. | pending (support@brio.example) |
+| contact.html | Aside 1 | body | Prefer email? Reach support at support@brio.example. | pending (support@brio.example) |
 | contact.html | Aside 2 | subhead | When we reply | |
 | contact.html | Aside 2 | body | We reply to your email, usually within about one business day. | |
 | contact.html | Aside 3 | subhead | A note on privacy | |
 | contact.html | Aside 3 | body | Messages here are support requests, not wellbeing data. They are never mixed with the private, aggregate-only check-ins. | |
-| contact.html | Reply | body | We aim to reply within about one business day. Exact response times are being finalized. | pending |
+| contact.html | Reply | body | We aim to reply within about one business day. | |
 | contact.html | Final CTA | heading | Start free in five minutes | |
 | contact.html | Final CTA | button | Start free | |
 | contact-error.html | Error banner | state-message | Could not send. Please try again, or email us directly at support@brio.example. | |
@@ -305,7 +304,9 @@
 | Setting up 3 | body | Under 30 seconds, one to three quick questions, with no account needed the first time. | |
 | Privacy | heading | Privacy and your data | |
 | Privacy 1 | list-item | Can my manager see my answer? | |
-| Privacy 1 | body | No. Answers are only ever shown as a team aggregate of at least 5 people. | |
+| Privacy 1 | body | No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered. | |
+| Privacy, added | list-item | What does the owner actually see? | |
+| Privacy, added | body | The team score, its trend, and how many people answered. Never a name and never an answer. | |
 | Privacy 2 | list-item | What if my team is small? | |
 | Privacy 2 | body | If fewer than 5 answer, no results are shown at all, so no one can be singled out. | |
 | Privacy 3 | list-item | Do you sell my data? | |
@@ -315,13 +316,15 @@
 | Billing | heading | Plans and billing | |
 | Billing 1 | list-item | Is there a free plan? | |
 | Billing 1 | body | Yes. The free plan covers up to 10 people with one active program and a basic weekly check-in. | |
+| Billing, added | list-item | What counts as a seat? | |
+| Billing, added | body | Each person on your team roster is one seat. | |
 | Billing 2 | list-item | What do I get when I upgrade? | |
 | Billing 2 | body | Paid plans add the full program library, trends, and the owner dashboard; pricing is per seat. | |
 | Billing 3 | list-item | Can I change or cancel anytime? | |
-| Billing 3 | body | Yes, from Settings then Plan; changes take effect from the next billing cycle. | |
+| Billing 3 | body | Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. Changes take effect from the next billing cycle. | |
 | Billing | helper | See the full breakdown on pricing. | |
 | Billing | link | pricing | |
-| Still | heading | Still need a hand? | |
+| Still | heading | Still need help? | |
 | Still | body | Did not find your answer? Contact support and we will reply to your email, usually within one business day. | |
 | Still | link | Contact support | |
 | Final CTA | heading | Start free in five minutes | |
@@ -334,24 +337,24 @@
 | Head | meta-description | Mental health wellbeing programs for small teams with no HR. Brio runs guided, aggregate-only check-ins, private by design. Start free in five minutes. | |
 | Hero | eyebrow | Programs / Mental health | breadcrumb |
 | Hero | heading | Mental health programs for small teams | H1 |
-| Hero | body | Mental health programs for small teams with no HR: Brio gives you a guided set of mental-wellbeing check-ins, runs them for you on a light weekly cadence, and shows an honest team signal that is aggregate-only, so no one ever sees an individual answer. Start free and run your first program in about five minutes. | |
+| Hero | body | Mental health programs for small teams with no HR: Brio gives you a weekly mental wellbeing check-in, runs it for you, and shows an honest team signal that is aggregate-only, so no one ever sees an individual answer. Start free and run your first program in about five minutes. | |
 | Hero | button | Start free | |
 | Hero | button | See how privacy works | |
 | Included | heading | What is included | |
 | Included 1 | list-item | Steady Weeks | program-name |
 | Included 1 | helper | Mental health, weekly, one question, under 30 seconds | |
-| Included 1 | status-badge | Starter program | |
+| Included 1 | status-badge | First program | |
 | Included 2 | list-item | Guided check-in cadence | |
 | Included 2 | helper | Brio schedules and runs the weekly check-in for you | |
 | Included 2 | status-badge | Included | |
 | Included 3 | list-item | Aggregate team pulse | |
-| Included 3 | helper | A plain-language score and trend, once at least 5 people answer | |
+| Included 3 | helper | A plain-language score, after the check-in closes, if at least 5 people answered | |
 | Included 3 | status-badge | Included | |
 | Included | helper | The full program library across mental, physical, financial, and social wellbeing arrives on paid plans. See pricing. | |
 | Included | link | See pricing | |
 | Why Brio | heading | Why Brio for mental health programs for small teams | |
 | Why 1 | subhead | Private by design | |
-| Why 1 | body | Individual answers are never shown to anyone, and no score appears until at least 5 people answer. | |
+| Why 1 | body | Individual answers are never shown to anyone. A score appears only after the check-in closes, and only if at least 5 people answered. | |
 | Why 2 | subhead | Guided for a non-expert | |
 | Why 2 | body | Brio tells you what to run and when, so you do not need HR training to run real wellbeing. | |
 | Why 3 | subhead | Low effort for everyone | |
@@ -360,9 +363,6 @@
 | Private strip | body | The subscription pays for the aggregate. Individual answers are never shown or sold, because the privacy boundary is the product. See exactly what the owner can and cannot see. | |
 | Private strip | link | See exactly what the owner can and cannot see | |
 | Explore | heading | Explore more | |
-| Explore | link | Physical wellbeing for small teams | |
-| Explore | link | Financial wellbeing for small teams | |
-| Explore | link | Social wellbeing for small teams | |
 | Explore | link | Pricing | |
 | Explore | link | Security and privacy | |
 | Explore | link | Home | |
@@ -376,10 +376,7 @@
 | Head | meta-description | How Brio handles your data: employee wellbeing answers are aggregate-only, never shown per individual. Read Brio's privacy policy. | |
 | Header | eyebrow | Legal | |
 | Header | heading | Privacy Policy | H1 |
-| Switcher | nav-pill | Privacy Policy | |
-| Switcher | nav-pill | Terms of Service | |
-| Switcher | nav-pill | Cookie Policy | |
-| Header | legal | Last updated: pending legal review | pending |
+| Header | legal | Draft, not legal advice | stage 12: one note for the page; the text is not checked by a lawyer |
 | TOC | subhead | On this page | |
 | TOC | link | What information we collect | |
 | TOC | link | How wellbeing answers are handled | |
@@ -388,20 +385,18 @@
 | TOC | link | Data retention and security | |
 | TOC | link | How to contact us | |
 | Collect | heading | What information we collect | |
-| Collect | legal | This section will describe the account and company information Brio collects to run the service, and the wellbeing check-in responses collected from employees. | pending |
+| Collect | legal | Brio collects what it needs to run the service: the operator's name, email, and login details, the company name and size, the emails of the people the operator invites, the owner's email, and payment details on a paid plan. It also collects the answers people give in check-ins. The questions are about how the week feels. They never ask about medical history, a diagnosis, or genetic information. | draft |
 | Answers | heading | How wellbeing answers are handled | |
-| Answers | legal | Employee wellbeing answers are aggregate only. No score is shown until at least five people have answered, there is no live count while a check-in is open, and individual data is never shown to a manager or the owner, and is never sold. | |
-| Answers | legal | Consistent with the Security and privacy page; final wording is pending legal review. | pending |
+| Answers | legal | Employee wellbeing answers are aggregate only. A score appears only after the check-in closes, and only if at least 5 people answered. There is no live count while a check-in is open. Individual data is never shown to a manager or the owner, and is never sold. | |
 | Use | heading | How we use information | |
-| Use | legal | This section will describe how Brio uses account and aggregate information to provide the service, and the lawful basis for processing. | pending |
+| Use | legal | Account details are used to run your account, send check-ins and invites, and bill a paid plan. Check-in answers are used for the team score, its trend, and how many people answered. The subscription pays for Brio. Individual data is never sold. | draft |
 | Rights | heading | Your rights | |
-| Rights | legal | This section will describe your rights of access and deletion, including erasure of individual responses, and GDPR and UK GDPR provisions for European users. | pending |
+| Rights | legal | You can ask to see, correct, or delete the information Brio holds about you, and that includes your own check-in answers. Taking part in a check-in is voluntary. People in the European Union and the United Kingdom also have rights under the GDPR and the UK GDPR. To use any of them, write to Brio support. | draft |
 | Retention | heading | Data retention and security | |
-| Retention | legal | This section will describe how long data is retained, data residency, and the security measures that protect it. | pending |
+| Retention | legal | Brio keeps your information while the account is open. When the operator deletes the account, the company's programs, its history, and the team's answers are erased too. A score is shown only to the operator and the owner, after they log in or in the monthly email to the owner. Brio never shows an individual answer. | draft |
 | Contact | heading | How to contact us | |
 | Contact | legal | Questions about this policy can be sent to Brio support. See the Contact page for how to reach us. | |
 | Contact | link | Contact page | |
-| Contact | legal | Final contact details are pending. | pending |
 | Cookie card | subhead | Cookie settings | |
 | Cookie card | body | You can change your cookie choices at any time. | |
 | Cookie card | button | Manage cookie settings | |
@@ -424,7 +419,7 @@
 | signup.html | Form | placeholder | At least 8 characters | placeholder-attr; cf reset "At least 12 characters" |
 | signup.html | Form | button | Create account | divergence: signup submit vs "Start free" CTA |
 | signup.html | Below | link | Email me a link instead | |
-| signup.html | Below | legal | By continuing you agree to the Terms and Privacy Policy. | Terms, Privacy Policy inline links |
+| signup.html | Below | legal | By continuing you agree to the Privacy Policy. | Privacy Policy inline link |
 | signup.html | Below | body | Already have an account? Log in | Log in inline link |
 | signup.html | Below | privacy-strip | Aggregate only. Brio never shows any individual's answers. | |
 | signup-error.html | Error | state-message | This email already has an account. | inline field error |
@@ -450,8 +445,8 @@
 | login.html | Below | body | New to Brio? Create an account | Create an account inline link; cf signup "Already have an account? Log in" |
 | login-error.html | Error | state-message | Your email or password is incorrect. Check both and try again. | |
 | login-error.html | Form | body | priya@acme.co / incorrect-password | UGC (prefilled) |
-| login-loading.html | Form | button | Logging in... | busy state; cf "Signing you in" below |
-| login-loading.html | Below | state-message | Signing you in and taking you to your dashboard. | divergence: "Log in" vs "Sign in" for one action |
+| login-loading.html | Form | button | Logging in... | busy state;  |
+| login-loading.html | Below | state-message | Logging you in and taking you to your dashboard. |  |
 
 #### 2.2 Magic-link sent (magic-link-sent.html)
 
@@ -461,7 +456,7 @@
 | Header | subhead | We sent a link to priya@acme.co. Open it to continue. | UGC (email) |
 | Body | helper | Open your email app to continue. | |
 | Body | helper | The link expires in about 15 minutes. | |
-| Body | button | Didn't get it? Resend | contraction "Didn't" |
+| Body | button | Did not get it? Resend |  |
 | Below | link | Use a different email | |
 | Below | body | Opened the link already? Continue to your dashboard. | dashboard inline link |
 
@@ -470,7 +465,7 @@
 | Zone | Type | Text | Note |
 |------|------|------|------|
 | Header | heading | This link has expired | H1 |
-| Header | subhead | For your security, sign-in links expire after about 15 minutes and can be used only once. | |
+| Header | subhead | For your security, login links expire after about 15 minutes and can be used only once. | |
 | Body | body | Your account is fine and nothing was lost. | reassurance pattern, cf error states |
 | Body | button | Request a new link | |
 | Below | body | Still stuck? Contact support | Contact support inline link |
@@ -490,17 +485,17 @@
 | reset-password.html | Requirements | helper | Not a commonly breached password | |
 | reset-password.html | Requirements | helper | Both entries match | |
 | reset-password.html | Form | button | Set new password | |
-| reset-password.html | Below | helper | Setting a new password signs you out on all other devices. | |
+| reset-password.html | Below | helper | Setting a new password logs you out on all other devices. | |
 | reset-password-error.html | Header | heading | This reset link is no longer valid | H1 |
 | reset-password-error.html | Header | subhead | For your security, password-reset links expire after about 15 minutes and can be used only once. | near-dup of 2.3 subhead |
 | reset-password-error.html | Body | body | Your account is fine and nothing was lost. | dup of 2.3 |
 | reset-password-error.html | Body | button | Request a new link | |
-| reset-password-error.html | Below | body | Prefer to sign in another way? Back to log in | Back to log in inline link |
+| reset-password-error.html | Below | body | Prefer to log in another way? Back to log in | Back to log in inline link |
 | reset-password-loading.html | Form | button | Setting new password... | busy state |
 | reset-password-loading.html | Below | state-message | This finishes on its own, then confirms your new password is set. | |
 | reset-password-loading.html | Form | body | correcthorsebatterystaple | illustrative (disabled value) |
 | reset-password-success.html | Header | heading | Password updated | H1 |
-| reset-password-success.html | Header | subhead | Your new password is set. For your security, you have been signed out on all other devices. | |
+| reset-password-success.html | Header | subhead | Your new password is set. For your security, you have been logged out on all other devices. | |
 | reset-password-success.html | Body | button | Log in | |
 | reset-password-success.html | Below | helper | Use your new password to log back in. | |
 
@@ -518,10 +513,10 @@
 | onboarding-company.html | Form | field-label | Company name | |
 | onboarding-company.html | Form | placeholder | Acme Co. | placeholder-attr |
 | onboarding-company.html | Form | field-label | Company size | |
-| onboarding-company.html | Form | field-label | 10 to 24 people | radio; also 25 to 49 / 50 to 99 / 100 to 200 people |
-| onboarding-company.html | Form | button | Continue | |
+| onboarding-company.html | Form | field-label | 10 to 24 people | radio; also Under 10 / 25 to 49 / 50 to 99 / 100 to 200 people |
+| onboarding-company.html | Form | button | Save and continue | |
 | onboarding-company-error.html | Header | body | This takes about a minute. Your company size lets Brio recommend the right first program. | divergence: shorter lead than base |
-| onboarding-company-error.html | Error | state-message | Could not save. Your details are kept, please try again. | |
+| onboarding-company-error.html | Error | state-message | Could not save. Your details are kept. Try again. | |
 | onboarding-company-error.html | Form | button | Try again | divergence: "Try again" vs "Retry" |
 | onboarding-company-error.html | Form | body | Acme Co. | UGC (typed) |
 | onboarding-company-loading.html | Form | button | Saving... | busy state |
@@ -531,9 +526,9 @@
 
 | State | Zone | Type | Text | Note |
 |-------|------|------|------|------|
-| onboarding-program.html | Header | eyebrow | Step 2 of 3 | |
+| onboarding-program.html | Header | eyebrow | Back / Step 2 of 3 | |
 | onboarding-program.html | Header | heading | Your recommended program | H1 |
-| onboarding-program.html | Header | body | Based on a team of 10 to 24, Brio suggests starting here. Confirm it, or pick another from the library. | |
+| onboarding-program.html | Header | body | Based on a team of 10 to 24, Brio suggests starting here. Confirm it, or browse other programs. | |
 | onboarding-program.html | Card | status-badge | Recommended for your size | |
 | onboarding-program.html | Card | program-name | Mental health | category |
 | onboarding-program.html | Card | program-name | Steady Weeks | |
@@ -541,19 +536,19 @@
 | onboarding-program.html | Card | program-desc | A gentle weekly pulse on how the team is really doing. You get a plain-language read; no individual answers are ever shown to anyone. | |
 | onboarding-program.html | Card | helper | What it runs: one short check-in each week. You see an aggregate read, employees answer in under 30 seconds. | |
 | onboarding-program.html | Actions | button | Confirm and continue | |
-| onboarding-program.html | Actions | button | Pick another | cf library "Select" / "Browse the library" |
-| onboarding-program-loading.html | Header | heading | Finding your program | divergence: H1 differs from resolved "Your recommended program" |
+| onboarding-program.html | Actions | button | Browse programs | |
+| onboarding-program-loading.html | Header | heading | Your recommended program | |
 | onboarding-program-loading.html | Header | body | Picking a starting program for a team of 10 to 24. | |
-| onboarding-program-error.html | Header | heading | Choose your first program | divergence: third H1 for one node |
+| onboarding-program-error.html | Header | heading | Pick your first program | |
 | onboarding-program-error.html | State | state-message | Could not pick one automatically | |
-| onboarding-program-error.html | State | body | No problem. Choose your first program from the library. Brio still marks the ones that fit a team of 10 to 24. | tone: "No problem." casual |
-| onboarding-program-error.html | State | button | Browse the library | |
+| onboarding-program-error.html | State | body | Pick your first program. Brio still marks the ones that fit a team of 10 to 24. | |
+| onboarding-program-error.html | State | button | Browse programs | |
 
 #### 3.2 Invite team (onboarding-invite.html, -loading)
 
 | State | Zone | Type | Text | Note |
 |-------|------|------|------|------|
-| onboarding-invite.html | Header | eyebrow | Step 3 of 3 | |
+| onboarding-invite.html | Header | eyebrow | Back / Step 3 of 3 | |
 | onboarding-invite.html | Header | heading | Invite your team | H1 |
 | onboarding-invite.html | Header | body | Share the link or code, or send email invites. You can always invite more later. | |
 | onboarding-invite.html | Join link | field-label | Join link | |
@@ -568,7 +563,7 @@
 | onboarding-invite.html | Footer | link | Invite later | cf home "invite the team" |
 | onboarding-invite-loading.html | Email | button | Sending... | busy state |
 | onboarding-invite-loading.html | Email | helper | Sending your invites. This finishes on its own; you can go to your dashboard now. | |
-| onboarding-invite-loading.html | Email | body | yemi@company.com, sam@company.com | UGC (typed invites, disabled) |
+| onboarding-invite-loading.html | Email | body | yemi@acme.co, sam@acme.co | UGC (typed invites, disabled) |
 
 #### 3.3 Invite-send error (invite-send-error.html)
 
@@ -577,11 +572,11 @@
 | Header | eyebrow | Step 3 of 3 | |
 | Header | heading | Some invites did not send | H1 |
 | Header | body | Two of three email invites failed, usually a mistyped address. Your join link and code still work, so this never blocks you. | |
+| Fields | field-label | Email 1 / Email 2 | stage 12: the address is corrected in place |
 | Rows | body | dev@company,com / ana@compnay.com | UGC (failed typed invites) |
-| Rows | helper | looks mistyped | per-row status |
-| Rows | helper | could not deliver | per-row status |
-| Rows | button | Retry | per row; cf action "Retry failed" |
-| Actions | button | Retry failed | divergence: "Retry" here vs "Try again" elsewhere |
+| Rows | helper | Looks mistyped | per-row status |
+| Rows | helper | Could not deliver | per-row status |
+| Actions | button | Try again on the failed ones | |
 | Actions | button | Skip for now | |
 | Fallback | helper | These always work, no email needed: | |
 | Fallback | body | brio.app/join/steady-otter | illustrative |
@@ -609,9 +604,9 @@
 | dashboard.html | Trend | helper | Holding steady over the last five cycles. Aggregate only, never who. | |
 | dashboard.html | Privacy | privacy-strip | Aggregate only. You never see who answered. | on all states |
 | dashboard.html | Privacy | link | What your owner can and cannot see | on all states |
-| dashboard-empty.html | State | state-message | Waiting for at least 5 responses | |
-| dashboard-empty.html | State | state-message | No score yet, and no live count while the cycle is open. Your team pulse appears once at least 5 people have answered, so no single answer can ever be singled out. | |
-| dashboard-empty.html | State | button | Nudge the team | cf "Invite the team" / "Resend" |
+| dashboard-empty.html | State | state-message | No score for this cycle | stage 12: shown only after the cycle has closed |
+| dashboard-empty.html | State | state-message | This cycle closed with fewer than 5 answers, so there is no score. That way no single answer can be singled out. | |
+| dashboard-empty.html | State | button | Edit check-in | stage 12, was Nudge the team |
 | dashboard-open.html | State | state-message | This cycle is open | |
 | dashboard-open.html | State | state-message | Results appear after it closes. There is no running tally, for anyone, so no one can work out who answered or when. | |
 | dashboard-open.html | State | button | See your programs | divergence: vs "Programs" / "Browse programs" |
@@ -640,23 +635,23 @@
 | team-pulse.html | Pulse | interpretation | The team is holding steady this week, in line with last. Nothing needs your attention right now. | |
 | team-pulse.html | Pulse | act-label | Suggested next step | |
 | team-pulse.html | Pulse | button | Share with your owner | divergence vs dashboard "Share this with your owner" |
-| team-pulse.html | Pulse | button | Adjust check-in | divergence: "Adjust check-in" vs "Edit check-in" |
-| team-pulse.html | Trend | heading | Trend over time | |
+| team-pulse.html | Pulse | button | Edit check-in | |
+| team-pulse.html | Trend | heading | Trend | |
 | team-pulse.html | Trend | helper | Last eight cycles. Aggregate only, never who. | |
 | team-pulse.html | Participation | heading | Participation | |
 | team-pulse.html | Participation | metric | 72% of the team answered | illustrative |
 | team-pulse.html | Participation | helper | Above the minimum of 5, so a score can be shown. You never see who answered. | |
-| team-pulse-empty.html | State | state-message | Waiting for at least 5 responses | dup of dashboard-empty |
-| team-pulse-empty.html | State | state-message | This cycle does not have enough answers to show a score yet, and there is no live count. A score appears once at least 5 people have answered, so no single answer can be singled out. | near-dup, wording differs from dashboard-empty |
-| team-pulse-empty.html | State | button | Nudge the team | |
-| team-pulse-empty.html | Trend | helper | Past cycles that met the minimum still show. The current one does not yet. | |
+| team-pulse-empty.html | State | state-message | No score for this cycle | stage 12: shown only after the cycle has closed |
+| team-pulse-empty.html | State | state-message | This cycle closed with fewer than 5 answers, so there is no score. That way no single answer can be singled out. | |
+| team-pulse-empty.html | State | button | Edit check-in | stage 12, was Nudge the team |
+| team-pulse-empty.html | Trend | helper | Past cycles that met the minimum still show. This one has no score. | |
 | team-pulse-open.html | State | state-message | This cycle is open | |
-| team-pulse-open.html | State | state-message | The current score appears after the cycle closes. There is no running tally, for anyone, so no one can work out who answered or when. | near-dup of dashboard-open |
-| team-pulse-open.html | State | button | Adjust check-in | |
+| team-pulse-open.html | State | state-message | The current score appears after the cycle closes. There is no live count, for anyone, so no one can work out who answered or when. | near-dup of dashboard-open |
+| team-pulse-open.html | State | button | Edit check-in | |
 | team-pulse-open.html | Trend | helper | Closed cycles still show. The open one appears once it closes. | |
 | team-pulse-error.html | State | state-message | Could not load the pulse | cf dashboard "Could not load your pulse" |
 | team-pulse-error.html | State | state-message | Something went wrong on our side. Your team data is safe. Try again, or go back to your dashboard. | |
-| team-pulse-error.html | State | button | Retry | |
+| team-pulse-error.html | State | button | Try again | |
 | team-pulse-error.html | State | button | Back to dashboard | divergence: "Back to dashboard" vs "Go to..." |
 | team-pulse-nodata.html | State | state-message | No pulse yet | |
 | team-pulse-nodata.html | State | state-message | Once a program is running and your team has been invited, the first check-in fills this in. Start with a program, then invite the team. | |
@@ -672,25 +667,28 @@
 | threshold-alert.html | Banner | status-badge | Alert | |
 | threshold-alert.html | Banner | state-message | The team pulse has dropped. Here is what changed and one step to take. | |
 | threshold-alert.html | What dropped | heading | What dropped | |
-| threshold-alert.html | What dropped | metric | Steady to Low over the last two cycles | illustrative |
+| threshold-alert.html | What dropped | metric | Steady to Dipping over the last two cycles | illustrative |
 | threshold-alert.html | What dropped | helper | Aggregate only, never who. A team-level move, not a read on any one person. | |
 | threshold-alert.html | What means | heading | What this means | |
-| threshold-alert.html | What means | interpretation | The team is dipping as a group this fortnight. This is a signal to check in with everyone, not a read on any individual, and it is not a diagnosis of anyone. Acting early is the point: a short, warm message to the whole team usually helps. | |
+| threshold-alert.html | What means | interpretation | The team is dipping as a group this fortnight. This is a prompt to check in with everyone, not a read on any individual, and it is not a diagnosis of anyone. Acting early is the point: a short, warm message to the whole team usually helps. | |
 | threshold-alert.html | Do next | heading | Do this next | |
+| threshold-alert.html | Do next | field-label | A message you can send to the whole team | stage 12 |
+| threshold-alert.html | Do next | body | Hi everyone. The last two weeks look heavier than usual for the team. I am checking in with all of us, not with anyone in particular. If something would make your week easier, tell me. You do not have to explain why. | stage 12, ready to send |
+| threshold-alert.html | Do next | button | Copy message | stage 12, the main action |
 | threshold-alert.html | Do next | button | See the program that feeds this | |
-| threshold-alert.html | Do next | button | Review the full pulse | divergence: "Review the full pulse" vs "View full pulse" |
-| threshold-alert.html | Do next | helper | This signal comes from Steady Weeks, your weekly Mental health check-in. | program-name |
+| threshold-alert.html | Do next | button | View full pulse | |
+| threshold-alert.html | Do next | helper | This alert comes from Steady Weeks, your weekly Mental health check-in. | program-name |
 | threshold-alert.html | Privacy | privacy-strip | This alert never names or points at an individual. It reports a team-level move only. | |
 | threshold-alert.html | Privacy | link | What your owner can and cannot see | |
 | threshold-alert-error.html | State | state-message | Could not load this alert | |
 | threshold-alert-error.html | State | state-message | Something went wrong on our side, or this alert no longer exists. Your team data is safe. Try again, or go back to your dashboard. | |
-| threshold-alert-error.html | State | button | Retry | |
+| threshold-alert-error.html | State | button | Try again | |
 | threshold-alert-error.html | State | button | Back to dashboard | |
 | threshold-alert-recovered.html | Banner | status-badge | Recovered | |
 | threshold-alert-recovered.html | Banner | state-message | This dip has since recovered. The record is kept, not hidden. | |
 | threshold-alert-recovered.html | Card | heading | This has since recovered | |
 | threshold-alert-recovered.html | Card | interpretation | The team pulse that set off this alert has come back up. Nothing needs action now. Brio keeps the alert on record so you can see what happened and when, rather than hiding it. | |
-| threshold-alert-recovered.html | Card | button | See the current pulse | |
+| threshold-alert-recovered.html | Card | button | View full pulse | |
 | threshold-alert-recovered.html | Card | button | Back to dashboard | |
 
 ### Cluster 5. Programs
@@ -742,7 +740,7 @@
 | program-detail.html | Header | program-desc | Weekly check-in, 1 question, runs continuously | |
 | program-detail.html | Status | subhead | Status | |
 | program-detail.html | Status | metric | Active | |
-| program-detail.html | Status | helper | next check-in runs on schedule | |
+| program-detail.html | Status | helper | next check-in goes out Monday | the send day chosen on 5.2 |
 | program-detail.html | Status | button | Edit check-in | divergence: "Edit check-in" vs "Adjust check-in" (4.1) |
 | program-detail.html | Status | button | End program | |
 | program-detail.html | What runs | subhead | What it runs | |
@@ -751,8 +749,7 @@
 | program-detail.html | Questions | body | How has this week felt for you? | question; cf checkin "How has work felt this week?" |
 | program-detail.html | Questions | status-badge | Emoji | answer type |
 | program-detail.html | Questions | helper | This program carries 1 question. Edit check-in to change the questions or type. | |
-| program-detail.html | Manage | subhead | Manage | |
-| program-detail.html | Manage | helper | Ending a program stops future check-ins. Past aggregate results stay available. | |
+| program-detail.html | Status | helper | Ending a program stops future check-ins. Past aggregate results stay available. | |
 | program-detail.html | Privacy | privacy-strip | You see aggregate only, never who answered. | |
 | program-detail.html | Privacy | link | What your owner can and cannot see | |
 | program-detail-draft.html | Header | status-badge | Draft | |
@@ -760,10 +757,8 @@
 | program-detail-draft.html | Status | metric | Draft | |
 | program-detail-draft.html | Status | helper | finish the check-in to activate | |
 | program-detail-draft.html | Status | button | Finish setup | |
-| program-detail-draft.html | Status | button | Activate | disabled |
-| program-detail-draft.html | Status | helper | Activate is available once at least one check-in question is set up. | |
 | program-detail-draft.html | Questions | body | Not set up yet. Choose 1 to 3 questions and how the team answers. | |
-| program-detail-draft.html | Manage | helper | A draft never sends anything to the team until you activate it. | |
+| program-detail-draft.html | Status | helper | A draft never sends anything to the team until you activate it. | |
 | program-detail-end.html | Dialog | heading | End this program? | danger-confirm; cf toast "End this program?" |
 | program-detail-end.html | Dialog | body | Ending Steady Weeks stops all future check-ins. Past aggregate results stay available on the team pulse. This does not change anyone's privacy; no individual answers are ever revealed. | |
 | program-detail-end.html | Dialog | button | Keep running | |
@@ -779,13 +774,13 @@
 | program-detail-ended.html | Questions | helper | Reactivate to run this check-in again from the next cycle. | |
 | program-detail-error.html | State | heading | Could not load this program | H1 |
 | program-detail-error.html | State | state-message | Something went wrong on our side. Your program is safe. Try again, or go back to the library. | |
-| program-detail-error.html | State | button | Retry | |
+| program-detail-error.html | State | button | Try again | |
 | program-detail-error.html | State | button | Back to programs | |
 | program-detail-loading.html | Header | heading | Program | H1 (skeleton) |
 | program-detail-notfound.html | State | heading | Program not found | H1 |
 | program-detail-notfound.html | State | state-message | This program may have ended or the link may be out of date. Head back to the library to pick one. | |
 | program-detail-notfound.html | State | button | Back to programs | |
-| program-detail-notfound.html | State | button | Dashboard | divergence: bare "Dashboard" vs "Back to dashboard" |
+| program-detail-notfound.html | State | button | Back to dashboard | |
 
 #### 5.2 Check-in setup (check-in-setup.html + 2 states)
 
@@ -808,15 +803,17 @@
 | check-in-setup.html | Cadence | field-label | Send day, optional | Monday to Friday options |
 | check-in-setup.html | Privacy aside | subhead | How privacy stays protected | |
 | check-in-setup.html | Privacy aside | status-badge | Always on | x2 |
-| check-in-setup.html | Privacy aside | body | No score appears until at least 5 people have answered. | |
+| check-in-setup.html | Privacy aside | body | A score appears only after the check-in closes, and only if at least 5 people answered. | |
 | check-in-setup.html | Privacy aside | body | While a cycle is open, no one, not you and not the team, sees a running count of who has answered. | |
 | check-in-setup.html | Privacy aside | helper | These are built in, not settings. Privacy is not a switch you can turn off. | |
 | check-in-setup.html | Preview aside | subhead | What the team sees | |
-| check-in-setup.html | Preview aside | body | Your answers are anonymous. 1 question, under 30 seconds, with the privacy note before the first question. | |
+| check-in-setup.html | Preview aside | body | Your name is never shown with your answers. 1 question, under 30 seconds, with the privacy note before the first question. | |
 | check-in-setup.html | Preview aside | link | Preview the employee check-in | |
-| check-in-setup.html | Save bar | button | Save | |
+| check-in-setup.html | Save bar | button | Save | program already active |
+| check-in-setup.html | Save bar | button | Save and activate | opened from a draft or an ended program |
 | check-in-setup.html | Save bar | button | Back to program | |
-| check-in-setup.html | Save bar | helper | Saving activates the program and applies from the next cycle, not the open one. | |
+| check-in-setup.html | Save bar | helper | Your changes apply from the next cycle, not the open one. | program already active |
+| check-in-setup.html | Save bar | helper | This starts the program. The first check-in goes out to your team on the send day you chose. | opened from a draft or an ended program |
 | check-in-setup-error.html | Error | state-message | Could not save. Your setup is kept, please try again. | cf company "Could not save. Your details are kept, please try again." |
 | check-in-setup-error.html | Save bar | button | Try again | divergence: "Try again" vs "Retry" |
 | check-in-setup-error.html | Save bar | helper | Your questions and cadence are kept as you left them. | |
@@ -841,14 +838,14 @@
 | team-roster.html | Invite | helper | Or share the join code: STEADY-OTTER | illustrative |
 | team-roster.html | Invite | field-label | Invite by email | |
 | team-roster.html | Invite | placeholder | name@company.com | placeholder-attr |
-| team-roster.html | Invite | button | Send | divergence: "Send" vs onboarding "Send invites" |
+| team-roster.html | Invite | button | Send invites | |
 | team-roster.html | Invite | helper | The roster is who you invited. It is never linked to who answered what. | reused from onboarding |
 | team-roster.html | Participation | subhead | Participation | |
 | team-roster.html | Participation | metric | 72% | illustrative |
 | team-roster.html | Participation | helper | of 18 answered last cycle | illustrative |
 | team-roster.html | Participation | helper | A share, never who. You never see individual answers. | cf "A share of the team, never who." |
 | team-roster.html | Members | subhead | Members | |
-| team-roster.html | Members | list-item | Yemi O. yemi@company.com | UGC (also Sam K., Ana R., Dev P.) |
+| team-roster.html | Members | list-item | Yemi O. yemi@acme.co | UGC (also Sam K., Ana R., Dev P.) |
 | team-roster.html | Members | status-badge | Active | |
 | team-roster.html | Members | status-badge | Invited | on Dev P. row |
 | team-roster.html | Members | link | Manage | on Active rows |
@@ -856,20 +853,20 @@
 | team-roster.html | Members | list-item | 14 more team members | illustrative truncation |
 | team-roster.html | Members | helper | identity used for the invite only | |
 | team-roster-empty.html | Invite | subhead | Invite your team to get started | divergence: vs "Invite your team" |
-| team-roster-empty.html | Invite | body | No one has joined yet. Share the join link or code, or send email invites. Your team pulse appears once at least 5 people have answered. | |
+| team-roster-empty.html | Invite | body | No one has joined yet. Share the join link or code, or send email invites. Your team pulse appears after a cycle closes with at least 5 answers. | |
 | team-roster-pending.html | Participation | metric | Waiting | |
 | team-roster-pending.html | Participation | helper | for the first answers | |
-| team-roster-pending.html | Participation | helper | Invites are out. A score appears after at least 5 people answer. | |
+| team-roster-pending.html | Participation | helper | Invites are out. A score appears after the cycle closes, if at least 5 people have answered. | |
 | team-roster-pending.html | Members | status-badge | Invited | all rows Invited |
 | team-roster-open.html | Participation | metric | Cycle open | |
-| team-roster-open.html | Participation | helper | The participation share appears after the cycle closes. There is no running tally, for anyone. | |
+| team-roster-open.html | Participation | helper | The participation share appears after the cycle closes. There is no live count, for anyone. | |
 | team-roster-loading.html | Header | heading | Your team | H1 (skeleton) |
 | team-roster-error.html | State | state-message | Could not load your team | |
 | team-roster-error.html | State | state-message | Something went wrong on our side. Your roster is safe. Try again, or go back to your dashboard. | |
-| team-roster-error.html | State | button | Retry | |
+| team-roster-error.html | State | button | Try again | |
 | team-roster-error.html | State | button | Back to dashboard | |
 | team-roster-manage.html | Dialog | heading | Manage invite | |
-| team-roster-manage.html | Dialog | body | Dev P. - dev@company.com - Invited | UGC |
+| team-roster-manage.html | Dialog | body | Dev P. - dev@acme.co - Invited | UGC |
 | team-roster-manage.html | Dialog | button | Resend invite | |
 | team-roster-manage.html | Dialog | button | Copy join link | |
 | team-roster-manage.html | Dialog | button | Regenerate code | |
@@ -885,35 +882,34 @@
 | Zone | Type | Text | Note |
 |------|------|------|------|
 | Header | eyebrow | Owner | |
-| Header | heading | Give your owner the big picture | H1; idiom "big picture" |
-| Header | subhead | Your team's pulse is trending up, a good moment to loop in your owner. | idiom "loop in" |
+| Header | heading | Give your owner the team read | H1 |
+| Header | subhead | Your team's pulse is holding steady, a good moment to share this with your owner. | stage 12: matches the read |
 | Owner-view | subhead | What your owner will see | |
 | Owner-view | body | Steady | pulse-read |
 | Owner-view | metric | 7.4 out of 10, holding steady | illustrative |
-| Owner-view | body | Team wellbeing is steady this month. Your owner sees this reading, the trend, and how much of the team is taking part. | "reading"; "taking part" vs "answered" |
+| Owner-view | body | Team wellbeing is steady this month. Your owner sees this read, the trend, and how much of the team answered. | |
 | Owner-view | metric | 72% of the team answered | illustrative |
 | Owner-view | helper | This is the owner's view. Aggregate only, never who. | |
 | Owner sees | subhead | Your owner sees | |
 | Owner sees | body | The team wellbeing score | |
-| Owner sees | body | The trend over time | |
+| Owner sees | body | The trend | |
 | Owner sees | body | Participation as a share of the team | |
 | Owner never sees | subhead | Your owner never sees | |
 | Owner never sees | body | Any individual's responses | |
 | Owner never sees | body | Names, or who answered | |
 | Owner never sees | body | Any drill-down into a person | |
 | Invite | heading | Invite your owner | |
-| Invite | subhead | The owner dashboard is a paid feature. Invite your owner, and if you are on the free plan you can unlock it in a moment. | |
-| Invite | privacy-strip | You see a team-level signal only, never any individual's answers. | |
+| Invite | subhead | The owner dashboard is a paid feature. You turn it on when you invite your owner. | |
+| Invite | privacy-strip | Your owner sees a team-level signal only, never any individual's answers. | |
 | Invite | button | Invite your owner | |
 | Invite | button | Back to dashboard | |
-| Invite | helper | On a paid plan already? Inviting takes you straight to the owner email, no upgrade needed. | |
 
 #### 7.1 Invite owner + upgrade (invite-owner.html, -sent)
 
 | State | Zone | Type | Text | Note |
 |-------|------|------|------|------|
 | invite-owner.html | Header | heading | Invite your owner | H1 |
-| invite-owner.html | Header | subhead | Enter your owner's email. The owner dashboard is a paid feature, so on the free plan you will unlock it before the invite sends. | |
+| invite-owner.html | Header | subhead | Enter your owner's email. The owner dashboard is a paid feature, so on the Free plan you will turn it on before the invite sends. | |
 | invite-owner.html | Form | field-label | Owner email | |
 | invite-owner.html | Form | placeholder | marcus@acme.co | placeholder-attr |
 | invite-owner.html | Form | state-message | Enter a valid email so the invite reaches your owner. | validation |
@@ -922,18 +918,16 @@
 | invite-owner.html | Form | privacy-strip | Your owner sees aggregate only, never individual data. | |
 | invite-owner.html | Form | button | Upgrade and invite | |
 | invite-owner.html | Form | button | Back | |
-| invite-owner.html | Form | helper | On the Starter plan already? This becomes Send invite, with no upgrade step. | |
 | invite-owner.html | Compare | subhead | Owner dashboard = paid | |
 | invite-owner.html | Compare Free | status-badge | Current | |
 | invite-owner.html | Compare Free | plan-name | Free / Up to 10 people / Aggregate score for you / No owner dashboard | |
-| invite-owner.html | Compare Starter | status-badge | Your unlock | |
+| invite-owner.html | Compare Starter | status-badge | Your upgrade | |
 | invite-owner.html | Compare Starter | plan-name | Starter, $5 / seat / month / Up to 50 people / Full pulse with trends / Owner dashboard included | illustrative price |
-| invite-owner.html | Compare | helper | Pricing is a working figure [?], benchmarked against comparable tools. | pending/hypothesis |
 | invite-owner-sent.html | Header | heading | Invite sent | H1 |
-| invite-owner-sent.html | Header | subhead | Your owner will get a link to their aggregate-only dashboard. They see a team-level signal only, never any individual's answers. | |
+| invite-owner-sent.html | Header | subhead | Starter is on, $50 / month for 10 seats. The invite went to marcus@acme.co. Your owner sees a team-level signal only, never any individual's answers. | |
 | invite-owner-sent.html | Actions | button | Open the owner dashboard | |
 | invite-owner-sent.html | Actions | button | Preview the monthly digest they receive | |
-| invite-owner-sent.html | Actions | button | Back to your dashboard | |
+| invite-owner-sent.html | Actions | button | Back to dashboard | |
 
 #### 7.2 Upgrade / paywall (upgrade.html)
 
@@ -941,12 +935,11 @@
 |------|------|------|------|
 | Dialog | heading | Upgrade to Starter | H1 |
 | Dialog | link | Close | aria-label "Close, stay on Free" |
-| Dialog | helper | Unlocks the owner dashboard. You can leave without being charged. | |
+| Dialog | helper | Turns on the owner dashboard. You can leave without being charged. | |
 | Dialog plan | plan-name | Starter / $5 / seat / month / Owner dashboard included / Up to 50 people, full pulse with trends | illustrative |
 | Dialog | field-label | Seats (your team size) | |
-| Dialog total | metric | 18 seats × $5, billed monthly | illustrative |
-| Dialog total | metric | $90 / month | illustrative |
-| Dialog | helper | Pricing is a working figure [?], benchmarked against comparable tools. | pending/hypothesis |
+| Dialog total | metric | 10 seats × $5, billed monthly | illustrative |
+| Dialog total | metric | $50 / month | illustrative |
 | Payment | subhead | Payment | |
 | Payment | field-label | Card number | |
 | Payment | placeholder | 1234 1234 1234 1234 | placeholder-attr |
@@ -956,7 +949,7 @@
 | Payment | placeholder | CVC | placeholder-attr |
 | Dialog | button | Upgrade now | |
 | Dialog | button | Stay on Free | |
-| Dialog | helper | If the card is declined, you will not be charged and can retry. | |
+| Dialog | helper | If the card is declined, you will not be charged and can try again. | |
 | Backdrop | body | marcus@acme.co | UGC (readonly, dimmed) |
 
 #### 7.3 Payment failed (payment-failed.html)
@@ -964,11 +957,11 @@
 | Zone | Type | Text | Note |
 |------|------|------|------|
 | Dialog | heading | Payment did not go through | H1 |
-| Dialog | link | Close | aria-label "Close, stay on the free tier" |
+| Dialog | link | Close | aria-label "Close, stay on the Free plan" |
 | Dialog | state-message | Your card was declined. | |
-| Dialog | helper | You have not been charged, and your team stays on the free plan. | |
-| Dialog | button | Try again | divergence: "Try again" vs "Retry" |
-| Dialog | button | Stay on the free tier, retry later | divergence: "free tier" vs "Free plan" / "free plan" |
+| Dialog | helper | You have not been charged, and your team stays on the Free plan. | |
+| Dialog | button | Try again | |
+| Dialog | button | Stay on the Free plan and try again later | |
 
 ### Cluster 8. Settings
 
@@ -981,13 +974,13 @@
 | Header | eyebrow | Acme Co. | UGC (company name) |
 | Header | heading | Settings | H1 |
 | Header | subhead | Your account and how Brio runs for your team. | |
-| Header | helper | Signed in as priya@acme.co | UGC (operator email) |
+| Header | helper | Logged in as priya@acme.co | UGC (operator email) |
 | Nav | link | Plan | row; helper "Your tier, seats, and invoices" |
 | Nav | link | Privacy center | row; helper "What the owner can and cannot see" |
 | Nav | link | Notifications | row; helper "Reminders and digests" |
 | Nav | link | Account | row; helper "Name, email, password, sign out" |
 | Nav | link | Open | per-row link |
-| Footer | body | Privacy center is the proof surface. It is where you can check, and show your team, exactly what the owner can and cannot see. | |
+| Footer | body | Privacy center shows exactly what the owner can and cannot see. You can check it here, and show it to your team. | |
 
 #### 8.1 Plan / subscription (settings-plan.html)
 
@@ -997,28 +990,25 @@
 | Header | heading | Plan | H1 |
 | Current | eyebrow | Current plan | |
 | Current | plan-name | Starter | |
-| Current | status-badge | Hypothesis pricing | |
 | Current | plan-name | $5 / seat / month, billed monthly | illustrative |
 | Current | helper | Renews Aug 12, 2026. Includes the owner dashboard. | illustrative |
 | Seats | heading | Seats and usage | |
 | Seats | metric | 18 of 50 | illustrative |
 | Seats | metric | seats used | |
-| Seats | helper | Tied to your team size. You are not blocked at the limit, we prompt you first. | |
+| Seats | helper | Tied to your team size. You are not blocked at the limit, Brio prompts you first. | |
 | Seats | button | Change plan | |
 | Compare | heading | Compare plans | |
 | Compare Free | plan-name | Free | helper "Up to 10 seats. No owner dashboard." |
 | Compare Free | link | Downgrade | |
 | Compare Starter | plan-name | Starter | helper "$5 / seat, up to 50. Owner dashboard, full pulse." |
 | Compare Starter | status-badge | Current | |
-| Compare Growth | plan-name | Growth | helper "$9 / seat, 200+. Multi-team, integrations." |
+| Compare Growth | plan-name | Growth | helper "$9 / seat, 51 to 200+. Multi-team, integrations." |
 | Compare Growth | link | Upgrade | |
-| Compare | helper | All pricing is a hypothesis, benchmarked against competitors. | |
 | Invoices | heading | Invoices | |
 | Invoices | body | Jul 12, 2026 / Jun 12, 2026 | illustrative |
 | Invoices | helper | Starter, 18 seats / Starter, 17 seats | illustrative |
 | Invoices | metric | $90.00 / $85.00 | illustrative |
 | Invoices | button | Download | |
-| Invoices | helper | Amounts are a hypothesis. Download is not wired up in this prototype. | pending |
 
 #### 8.2 Privacy center (settings-privacy.html)
 
@@ -1030,8 +1020,8 @@
 | Header | status-badge | Structural, not a setting | |
 | Claims | heading | How your team's answers stay private | |
 | Claims | body | Aggregate only. You see the team aggregate, never an individual response, and there is no drill-down. | canon: the four privacy pillars |
-| Claims | body | Minimum of 5. No score appears until at least 5 people have answered. | |
-| Claims | body | No live count. While a cycle is open, no one sees a running tally of who has answered. | |
+| Claims | body | Minimum of 5. A score appears only after the check-in closes, and only if at least 5 people answered. | |
+| Claims | body | No live count. While a cycle is open, no one sees a live count of who has answered. | |
 | Claims | body | Subscription as privacy. The subscription pays for the aggregate; the business never exposes an individual. | |
 | Claims | helper | This is the same promise your team sees before they answer (what your team sees) and on the public Security and privacy page. | |
 | Can see | subhead | What you and the owner can see | |
@@ -1049,14 +1039,14 @@
 |------|------|------|------|
 | Header | eyebrow | Settings | breadcrumb |
 | Header | heading | Notifications | H1 |
-| Header | subhead | Decide what Brio sends and how often. | |
-| Header | helper | Channel: email. Slack is a later phase. | |
+| Header | subhead | Decide what Brio sends. | |
+| Header | helper | Channel: email. | |
 | Toggle | toggle-label | Check-in reminders | helper "A gentle nudge so the team completes the check-in. Weekly, sent Mondays." |
 | Toggle | toggle-label | Weekly team digest, to you | helper "Your weekly summary of the team pulse." |
 | Toggle | toggle-label | Monthly owner digest | helper "The monthly email Marcus receives, aggregate only." (Marcus illustrative) |
 | Toggle | toggle-label | Threshold alert | helper "Emails you when the team pulse drops meaningfully." |
 | Toggle | toggle-label | On | switch state, each row |
-| Footer | privacy-strip | Notifications never include individual data, only aggregate signals. | |
+| Footer | privacy-strip | Notifications never include individual data, only aggregate results. | |
 
 #### 8.4 Account settings (settings-account.html, -delete)
 
@@ -1072,10 +1062,10 @@
 | settings-account.html | Form | button | Change | on Email and Password |
 | settings-account.html | Form | helper | A new email must be confirmed before it takes effect, so a typo cannot lock you out. | |
 | settings-account.html | Form | field-label | Password | |
-| settings-account.html | Magic link | toggle-label | Sign in with a magic link | divergence: "Sign in" vs "Log in" |
-| settings-account.html | Magic link | helper | Passwordless email sign-in. | |
+| settings-account.html | Magic link | toggle-label | Log in with a magic link | |
+| settings-account.html | Magic link | helper | Passwordless email log-in. | |
 | settings-account.html | Magic link | toggle-label | On | switch state |
-| settings-account.html | Sign out | button | Sign out | divergence: "Sign out" vs "Log in" naming |
+| settings-account.html | Log out | button | Log out | |
 | settings-account.html | Danger | heading | Delete account | |
 | settings-account.html | Danger | helper | Permanently erase your account and your company's data. This cannot be undone (GDPR erasure). | |
 | settings-account.html | Danger | button | Delete account | |
@@ -1083,7 +1073,7 @@
 | settings-account-delete.html | Dialog | danger-confirm | This permanently erases your account and your company's data. It cannot be undone (GDPR erasure). | |
 | settings-account-delete.html | Dialog | danger-confirm | Your operator account and login | erased item |
 | settings-account-delete.html | Dialog | danger-confirm | Your company's programs and aggregate history | erased item |
-| settings-account-delete.html | Dialog | body | No individual responses to erase, they were never stored by person | privacy reassurance |
+| settings-account-delete.html | Dialog | body | Your team's answers are erased too. They were never shown by person. | privacy reassurance |
 | settings-account-delete.html | Dialog | field-label | Type DELETE to confirm | |
 | settings-account-delete.html | Dialog | placeholder | DELETE | placeholder-attr |
 | settings-account-delete.html | Dialog | button | Cancel | |
@@ -1101,13 +1091,13 @@
 | owner-dashboard.html | Header | heading | Team wellbeing is steady this month | H1 |
 | owner-dashboard.html | Pulse | body | Steady | pulse-read |
 | owner-dashboard.html | Pulse | metric | 7.4 out of 10 | illustrative |
-| owner-dashboard.html | Pulse | body | No sign anyone is at risk of leaving. This is the whole team read, not any one person. | "read" |
+| owner-dashboard.html | Pulse | body | The team score is in line with recent cycles. This is the whole team read, not any one person. | "read" |
 | owner-dashboard.html | Trend | heading | Trend | divergence: "Trend" vs "Trend over time" (4.1) |
 | owner-dashboard.html | Trend | helper | Holding steady over recent cycles. | |
 | owner-dashboard.html | Participation | heading | Participation | |
-| owner-dashboard.html | Participation | metric | 72% of the team took part | illustrative; "took part" vs "answered" |
+| owner-dashboard.html | Participation | metric | 72% of the team answered | illustrative |
 | owner-dashboard.html | Participation | helper | A share of the team, never who. | |
-| owner-dashboard.html | Visibility | subhead | What I can and cannot see | first-person voice (owner) |
+| owner-dashboard.html | Visibility | subhead | What you can and cannot see | |
 | owner-dashboard.html | Visibility | body | Can see | |
 | owner-dashboard.html | Visibility | body | The aggregate score, the trend, participation as a share | |
 | owner-dashboard.html | Visibility | body | Cannot see | |
@@ -1115,8 +1105,8 @@
 | owner-dashboard.html | Footer | helper | Updated this cycle. This read takes under two minutes. See the latest monthly digest. | |
 | owner-dashboard.html | Footer | link | monthly digest | |
 | owner-dashboard-empty.html | Header | heading | A score is not available yet | H1 |
-| owner-dashboard-empty.html | State | state-message | Waiting for the privacy minimum | |
-| owner-dashboard-empty.html | State | state-message | The privacy minimum of 5 responses has not been met, so no score is shown yet. There is no partial number and no individual data. | |
+| owner-dashboard-empty.html | State | state-message | Waiting for a minimum of 5 answers | |
+| owner-dashboard-empty.html | State | state-message | A score appears after a cycle closes with at least 5 answers. There is no partial number and no individual data. | |
 
 #### 9.2 Monthly owner digest (owner-digest.html)
 
@@ -1128,11 +1118,11 @@
 | Head | heading | Your Acme team wellbeing, June | UGC (company); illustrative (month) |
 | Pulse | body | Steady | pulse-read |
 | Pulse | metric | 7.4 out of 10 | illustrative |
-| Pulse | body | Steady this month, no sign anyone is at risk of leaving. | |
+| Pulse | body | The team score is in line with recent cycles. | |
 | Trend | heading | Trend | |
-| Trend | metric | Up from last month | illustrative |
+| Trend | helper | In line with last month | illustrative |
 | Participation | heading | Participation | |
-| Participation | metric | 72% of the team took part | illustrative |
+| Participation | metric | 72% of the team answered | illustrative |
 | Participation | helper | A share of the team, never who. | |
 | Privacy | privacy-disclosure | You only ever see the team aggregate, never individual data. | |
 | CTA | button | Open your dashboard | |
@@ -1143,13 +1133,13 @@
 
 ### Cluster 10. Employee check-in
 
-*Yemi's flow. Employee shell renders "Your answers are anonymous". This is the highest-stakes voice surface: the pre-Q1 disclosure. Company name (Acme Co.) is UGC. Note the boss is called "your manager" here but "your operator" on entry and expired, see divergences.*
+*Yemi's flow. Employee shell renders "Your name is never shown with your answers". This is the highest-stakes voice surface: the pre-Q1 disclosure. Company name (Acme Co.) is UGC. Note the boss is called "your manager" here but "your operator" on entry and expired, see divergences.*
 
 #### 10.0 Check-in entry (checkin-entry.html)
 
 | Zone | Type | Text | Note |
 |------|------|------|------|
-| Privacy strip | privacy-disclosure | Your answers are anonymous. No named responses, no individual timeline. | in-body strip |
+| Privacy strip | privacy-disclosure | Your name is never shown with your answers. No named responses, no individual timeline. | in-body strip |
 | Intro | heading | Acme Co. wellbeing check-in | UGC (company); H1 |
 | Intro | body | Acme Co. is running a quick wellbeing check-in. It takes under 30 seconds, and no account is needed. | UGC (company) |
 | Intro | button | Start | |
@@ -1168,7 +1158,7 @@
 | Claims | privacy-disclosure | No one sees your individual response. | |
 | Claims | privacy-disclosure | Not your manager, not the owner, no one. There is no named list and no individual timeline. | "your manager" vs "your operator" (10.0) |
 | Claims | privacy-disclosure | Your answer joins an aggregate of at least 5. | |
-| Claims | privacy-disclosure | Nothing is shown until at least 5 people have answered, so no single response can be picked out. | |
+| Claims | privacy-disclosure | Nothing is shown until the check-in closes, and only if at least 5 people answered, so no single response can be picked out. | |
 | Claims | privacy-disclosure | No running count while the check-in is open. | |
 | Claims | privacy-disclosure | No one watches answers arrive, so no one can guess who answered when. | |
 | Claims | privacy-disclosure | The owner pays for the team view, never for your answers. | |
@@ -1196,7 +1186,7 @@
 | checkin-questions.html | Answers | scale-label | Okay | |
 | checkin-questions.html | Answers | scale-label | Good | |
 | checkin-questions.html | Submit | button | Submit | |
-| checkin-questions.html | Privacy strip | privacy-disclosure | Your answer joins a team aggregate. A score is shown only after at least 5 people answer, and there is no live count. | |
+| checkin-questions.html | Privacy strip | privacy-disclosure | Your answer joins a team aggregate. A score appears only after the check-in closes, and only if at least 5 people answered. There is no live count. | |
 | checkin-questions-loading.html | Header | heading | Sending your answer | H1 |
 | checkin-questions-loading.html | Header | body | This takes a moment. It finishes on its own, and your answer is only recorded once. | |
 | checkin-questions-loading.html | Submit | button | Sending... | busy state |
@@ -1262,8 +1252,8 @@
 | Search | placeholder | Search help and pages | placeholder-attr |
 | Search | button | Search | |
 | Quick links | button | Home / Help / Pricing / Security and privacy | |
-| Footer | helper | Still cannot find it? Contact us. | |
-| Footer | link | Contact us | divergence: "Contact us" vs "Contact support" |
+| Footer | helper | Still cannot find it? Contact support. | |
+| Footer | link | Contact support | |
 
 #### 11.1 500 Server error (server-error.html)
 
@@ -1273,10 +1263,10 @@
 | Error | body | 500 | code |
 | Error | heading | Something went wrong | H1; cf dashboard "Something went wrong on our side." |
 | Error | body | This is on our side, not you. | |
-| Strip | state-message | Your account and your team's data are safe, nothing was lost. We have been notified and are looking into it. | |
+| Strip | state-message | We have been notified and are looking into it. If you were saving something, check it after you try again. | |
 | Actions | button | Try again | divergence: "Try again" vs "Retry" |
 | Actions | button | Go to homepage | |
-| Footer | helper | Need a hand? Contact support. | cf "Need a hand?" (help.html "Still need a hand?") |
+| Footer | helper | Need help? Contact support. | |
 | Footer | link | Contact support | |
 
 #### 11.2 Maintenance (maintenance.html)
@@ -1285,32 +1275,27 @@
 |------|------|------|------|
 | Head | body | Brio | wordmark |
 | Status | eyebrow | Scheduled maintenance | |
-| Header | heading | Brio is getting an upgrade | H1 |
-| Header | body | We are doing some scheduled maintenance and will be back shortly. | |
+| Header | heading | Brio is down for planned maintenance | H1 |
+| Header | body | There is nothing you need to do. Try again after the time below. | |
 | ETA | state-message | Expected back by about 14:00 UTC | illustrative |
 | Actions | button | Try again | |
-| Footer | helper | Back shortly. Follow live status at status.brio.app. | |
+| Footer | helper | Follow live status at status.brio.app. | |
 
 #### 11.3 Cookie consent (cookie-consent.html, -manage)
 
 | State | Zone | Type | Text | Note |
 |-------|------|------|------|------|
-| cookie-consent.html | Banner | legal | Brio uses essential cookies to run the site. With your consent we also use analytics to improve it. We never sell your data. Read the Cookie Policy. | |
-| cookie-consent.html | Banner | link | Read the Cookie Policy | |
+| cookie-consent.html | Banner | legal | Brio uses essential cookies to run the site. With your consent we also use analytics to improve it. We never sell your data. Read the Privacy Policy. | |
+| cookie-consent.html | Banner | link | Read the Privacy Policy | |
 | cookie-consent.html | Banner | button | Reject all | |
 | cookie-consent.html | Banner | button | Accept all | |
 | cookie-consent.html | Banner | button | Manage | |
-| cookie-consent.html | Banner | legal | US residents: Do Not Sell or Share My Personal Information. We honor Global Privacy Control (GPC) signals. | |
-| cookie-consent.html | Banner | link | Do Not Sell or Share My Personal Information | |
 | cookie-consent-manage.html | Dialog | heading | Manage cookie preferences | |
-| cookie-consent-manage.html | Dialog | legal | Choose which cookies Brio may use. Essential cookies are always on. Read the Cookie Policy. | |
-| cookie-consent-manage.html | Category | field-label | Strictly necessary | body "Required to run the site and keep you signed in. Cannot be switched off." |
+| cookie-consent-manage.html | Dialog | legal | Choose which cookies Brio may use. Essential cookies are always on. Read the Privacy Policy. | |
+| cookie-consent-manage.html | Category | field-label | Strictly necessary | body "Required to run the site and keep you logged in. Cannot be switched off." |
 | cookie-consent-manage.html | Category | state-message | Always on | |
-| cookie-consent-manage.html | Category | field-label | Functional | body "Remembers your preferences, such as language." |
 | cookie-consent-manage.html | Category | field-label | Analytics | body "Helps us understand how the site is used, so we can improve it." |
-| cookie-consent-manage.html | Category | field-label | Advertising | body "Used for ad measurement. Brio does not sell your data." |
-| cookie-consent-manage.html | Category | state-message | Off | on Functional / Analytics / Advertising |
-| cookie-consent-manage.html | Dialog | legal | US residents: Do Not Sell or Share My Personal Information. We honor GPC signals. | note: "GPC" vs "Global Privacy Control (GPC)" on the banner |
+| cookie-consent-manage.html | Category | state-message | Off | on Analytics; "On" when ticked |
 | cookie-consent-manage.html | Actions | button | Reject all / Save choices / Accept all / Cancel | |
 
 *Note: both cookie states render behind the live marketing hero (eyebrow "Employee wellbeing, without surveillance", H1 "Employee wellbeing for teams with no HR"), which duplicates index.html (node 0.0 Home); captured under 0.0.*
@@ -1329,18 +1314,18 @@
 | Toast | button | Dismiss | |
 | Toast error | state-message | Could not send | real example string |
 | Toast error | state-message | Check the address and try again. | |
-| Toast error | button | Retry | divergence: toast uses "Retry" |
+| Toast error | button | Try again | |
 | Toast undo | state-message | Program ended | |
 | Toast undo | button | Undo | |
 | Inline | heading | Inline message | doc |
 | Inline | state-message | Some invites did not send. Your join link and code still work, so this never blocks you. | matches 3.3 body |
 | Dialog | heading | Dialog | doc |
 | Dialog example | heading | End this program? | matches 5.1 dialog |
-| Dialog example | body | The team stops checking in for this program. You can start it again later. | divergence: differs from 5.1 dialog body |
+| Dialog example | body | Ending Steady Weeks stops all future check-ins. Past aggregate results stay available on the team pulse. This does not change anyone's privacy; no individual answers are ever revealed. | as on 5.1 |
 | Dialog example | button | End program | |
 | Dialog example | button | Keep running | |
 | When to use | heading | When to use which | doc |
-| Footer | helper | Back to Dashboard, or see the all screens hub. | prototype nav |
+| Footer | helper | Back to Dashboard. | the prototype link is off since stage 12 |
 
 ---
 
@@ -1373,6 +1358,7 @@
 | Send email invites | Send invites (onboarding) vs Send (roster) vs Send invite (invite-owner helper) | |
 | Share with the owner | Share this with your owner (dashboard) vs Share with your owner (team-pulse) vs Invite your owner (share-owner) | |
 | Prompt the team | Nudge the team (dashboard, team-pulse) vs Invite the team (team-pulse-nodata) vs Resend (roster) | "nudge" vs "invite" are different acts, worth separating deliberately |
+| Prompt the team, stage 12 | No screen says "Nudge the team" now: the state it stood on opens after the cycle has closed |
 | Open the full pulse | View full pulse (dashboard) vs Review the full pulse (threshold) vs See the current pulse (threshold-recovered) | |
 | Reach support | Contact support (help, server-error, link-expired) vs Contact us (not-found) vs Get in touch (about, contact) | |
 | Start an account | Start free (public CTA) vs Create account (signup submit) vs Start with Steady Weeks (library) | the CTA and the button it leads to disagree |
@@ -1395,10 +1381,10 @@
 
 ### C4. Placeholders and stubs (not final copy; flagged, not rewritten)
 
+- **Taken off at stage 12, by the decision of the user.** The hedges and prototype notes below stand in the grey files only. That a price is a hypothesis is said in the documents.
 - **Hypothesis hedges:** "Pricing is a working figure [?]" (invite-owner, upgrade); "Hypothesis" / "Hypothesis pricing" badges (pricing, settings-plan); "All pricing is a hypothesis". The `[?]` marker must not ship.
 - **Pending legal / contact:** "Last updated: pending legal review", "Final wording is pending legal review" (x5, legal), "Exact address pending", "support@brio.example", "Exact response times are being finalized" (contact).
 - **Prototype notes:** "Amounts are a hypothesis. Download is not wired up in this prototype." (settings-plan).
-- **Placeholder people:** "Team member" x4 and "Names, roles, and photos are placeholders at this stage" (about).
 - **Wireframe nav aids (not product copy):** "Continue to confirmation", "If sending fails" (checkin-questions-loading); "Back to Dashboard, or see the all screens hub" and the whole `toast.html` component-reference surface ("Component", "When to use which", "aria-live", "role=dialog").
 
 ### C5. Near-duplicate state messages worded differently
@@ -1418,7 +1404,7 @@ The empty and cycle-open states say the same thing on Dashboard (4.0) and Team p
 | Acme Co., Acme | onboarding-company (typed), settings, owner-dashboard, owner-digest, checkin-entry, checkin-privacy | company name the operator types; injected into headings |
 | Priya, Priya Nair, priya@acme.co | home-operator eyebrow, signup/login prefill, settings, account | operator identity |
 | Marcus, marcus@acme.co | invite-owner placeholder/typed, upgrade/payment-failed backdrop, notifications helper | owner identity |
-| Yemi O. / yemi@company.com, Sam K. / sam@company.com, Ana R. / ana@company.com, Dev P. / dev@company.com | onboarding-invite, team-roster (all states), invite-send-error | invited teammates the operator adds |
+| Yemi O. / yemi@acme.co, Sam K. / sam@acme.co, Ana R. / ana@acme.co, Dev P. / dev@acme.co | onboarding-invite, team-roster (all states), invite-send-error | invited teammates the operator adds |
 | dev@company,com, ana@compnay.com | invite-send-error | deliberately mistyped invites (the error demo) |
 | Contact prefill: Priya / priya@acme.co / "How do I invite my team?" | contact-error | the visitor's own message |
 
@@ -1527,6 +1513,79 @@ Scores and numbers are canonical illustrative data threaded through the prototyp
 *aria-labels are now in voice scope. Two were fixed above; the inventory (Section B) captured visible copy only, so aria-label coverage begins here.*
 
 ---
+
+### Stage 12, lines the grey screens carry and the inventory missed
+
+The grey screen is the source: it passed the voice pass (the user's decision, stage 12 step 2). A line cut by a link is listed up to the link.
+
+| Screen | Text |
+|---|---|
+| check-in-setup.html | While a cycle is open, no one, not you and not the team, sees a live count of who has answered. |
+| contact-error.html | Have a question about Brio? Many answers are in Help. If you still need us, send a message or email support directly, and we will reply to your email, usually within one business day. |
+| cookie-consent-manage.html | Brio gives whoever got handed people work a guided way to run real wellbeing, and gives the owner an honest read of how the team is doing. Individual answers are never shown to anyone. |
+| cookie-consent-manage.html | Required to run the site and keep you logged in. Cannot be switched off. |
+| cookie-consent.html | Brio gives whoever got handed people work a guided way to run real wellbeing, and gives the owner an honest read of how the team is doing. Individual answers are never shown to anyone. |
+| home-operator.html | You are logged in. Jump back to your team pulse, or keep reading about how Brio works. Individual answers are never shown to anyone, because the privacy boundary is the product, not a setting you can switch off. |
+| home-operator.html | See your team pulse and what to do next. |
+| home-owner.html | You are logged in as an owner. See your team's aggregate read, or keep reading about how Brio works. You see a team-level signal only, never any individual's answers. |
+| home-owner.html | One number, a trend, and a plain-language read. Aggregate only, never who. |
+| invite-owner.html | Enter your owner's email. The owner dashboard is a paid feature, so on the Free plan you will turn it on before the invite sends. |
+| link-expired.html | For your security, login links expire after about 15 minutes and can be used only once. |
+| login-loading.html | Logging you in and taking you to your |
+| login.html | No individual answers, ever |
+| magic-link-sent.html | Did not get it? Resend |
+| onboarding-company-error.html | 25 to 49 people |
+| onboarding-company-error.html | 50 to 99 people |
+| onboarding-company-error.html | Could not save. Your details are kept. Try again. |
+| onboarding-company-loading.html | 25 to 49 people |
+| onboarding-company.html | 25 to 49 people |
+| onboarding-company.html | 50 to 99 people |
+| onboarding-program-error.html | Pick your first program. Brio still marks the ones that fit a team of 10 to 24. |
+| onboarding-program.html | Based on a team of 10 to 24, Brio suggests starting here. Confirm it, or browse other programs. |
+| owner-dashboard-empty.html | The aggregate score, the trend, participation as a share, after a cycle closes with at least 5 answers |
+| payment-failed.html | Enter your owner's email. The owner dashboard is a paid feature, so on the Free plan you will turn it on before the invite sends. |
+| pricing.html | Simple, transparent pricing for employee wellbeing, per seat. Start free for up to 10 people with one program and a weekly check-in. Upgrade for the full program library, trends, and the owner dashboard. No demo and no sales call. |
+| pricing.html | Free gives you, the operator, the team aggregate. The owner dashboard, the honest proof of value your owner wants, is what a paid plan adds. You upgrade to give the owner an aggregate-only read, never a per-person one. |
+| reset-password-error.html | Prefer to log in another way? |
+| reset-password-success.html | Your new password is set. For your security, you have been logged out on all other devices. |
+| reset-password.html | Setting a new password logs you out on all other devices. |
+| security-privacy.html | No one, not a manager and not the owner, sees an individual answer. A score appears only after the check-in closes, and only if at least 5 people answered. While a check-in is open, no one sees a live count. |
+| security-privacy.html | No live count. While a check-in is open, no one sees a live count. |
+| security-privacy.html | How many people answered |
+| settings-account-delete.html | Log in with a magic link |
+| settings-account-delete.html | Passwordless email log-in. |
+| settings-account.html | Log in with a magic link |
+| settings-account.html | Passwordless email log-in. |
+| settings-notifications.html | Notifications never include individual data, only aggregate results. |
+| settings-plan.html | Tied to your team size. You are not blocked at the limit, Brio prompts you first. |
+| settings-privacy.html | No live count. While a cycle is open, no one sees a live count of who has answered. |
+| settings.html | Logged in as priya@acme.co |
+| settings.html | Your subscription, seats, and invoices |
+| settings.html | Name, email, password, log out |
+| team-pulse-open.html | The current score appears after the cycle closes. There is no live count, for anyone, so no one can work out who answered or when. |
+| threshold-alert.html | The team is dipping as a group this fortnight. This is a prompt to check in with everyone, not a read on any individual, and it is not a diagnosis of anyone. Acting early is the point: a short, warm message to the whole team usually helps. |
+| toast.html | Non-blocking but persistent, next to the thing that failed, keeping the form filled. For errors the user must act on in place, such as an invite-send or submit failure. |
+| toast.html | Blocking and modal, until dismissed. For decisions and confirmations, such as ending a program, upgrading, or cookie consent. |
+| toast.html | Non-blocking, transient. Sent, saved, copied, and light failures. |
+| toast.html | Persistent, in the flow, next to the failure. Form stays filled. |
+| toast.html | Blocking, modal. Decisions and confirmations. |
+| upgrade.html | Enter your owner's email. The owner dashboard is a paid feature, so on the Free plan you will turn it on before the invite sends. |
+| upgrade.html | Turns on the owner dashboard. You can leave without being charged. |
+| upgrade.html | , you will not be charged and can try again. |
+
+### Stage 12, said to a screen reader on loading screens
+
+| Screen | Text |
+|---|---|
+| checkin-questions-loading.html | Sending your answers. |
+| dashboard-loading.html | Loading your dashboard. |
+| team-pulse-loading.html | Loading the team pulse. |
+| threshold-alert-loading.html | Loading this alert. |
+| onboarding-company-loading.html | Saving your company details. |
+| signup-loading.html | Creating your account. |
+| program-library-loading.html | Loading the programs. |
+| program-detail-loading.html | Loading this program. |
+| team-roster-loading.html | Loading your team. |
 
 ## Status
 

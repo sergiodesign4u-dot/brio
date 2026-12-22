@@ -1,7 +1,7 @@
 /* Program card, level 2.
  * Roles read: --bg-surface, --line-hairline, --text-secondary
  * Page: design/kit/program-card.html
- * Stands on 9 of the 99 screens in the product, 2 of them in colour: program-library-empty, program-library
+ * Stands on 9 of the 99 screens in the product: onboarding-program, onboarding-program-loading, program-detail, program-detail-draft, program-detail-end, program-detail-ended and 3 more
  */
 .wf-progcard {
   border: var(--line-1) solid var(--line-hairline);
@@ -39,4 +39,15 @@
   gap: var(--space-2);
   flex-wrap: wrap;
   margin-bottom: var(--space-3);
+}
+/* Stage 12: 5.1 puts a Status pill over the category, 3.1 a label. On 5.1 the card is
+ * the page header, so its title is the h1 of the page. */
+.wf-progcard .pd-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.wf-progcard > .wf-tag + .cat {
+  margin-top: var(--space-3);
 }

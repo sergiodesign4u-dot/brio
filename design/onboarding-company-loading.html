@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Company setup - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <link rel="stylesheet" href="../_nav.css">
+</head>
+<body>
+
+<aside id="sidebar"></aside>
+
+<nav id="dz-strip"></nav>
+
+<div>
+  <div class="wf-screen">
+    <nav class="wf-appbar" aria-label="Brio setup">
+      <div class="wf-appbar-inner">
+        <span class="wf-brand">Brio</span>
+        <span class="sp"></span>
+        <span class="wf-step">Step 1 of 3</span>
+      </div>
+    </nav>
+
+    <p class="wf-sr" role="status">Saving your company details.</p>
+    <main class="wf-content" id="content">
+      <div class="wf-narrow">
+        <p class="wf-eyebrow">Step 1 of 3</p>
+        <h1>Set up your company</h1>
+        <p class="wf-lead">This takes about a minute. Your company size lets Brio recommend the right first program.</p>
+
+        <form>
+          <label class="wf-field">
+            <span class="k">Company name</span>
+            <input class="wf-input" value="Acme Co." aria-label="Company name" disabled>
+          </label>
+
+          <div class="wf-field" role="radiogroup" aria-label="Company size">
+            <span class="k">Company size</span>
+            <label class="wf-radio"><input type="radio" name="size" disabled> Under 10 people</label>
+            <label class="wf-radio on"><input type="radio" name="size" checked disabled> 10 to 24 people</label>
+            <label class="wf-radio"><input type="radio" name="size" disabled> 25 to 49 people</label>
+          </div>
+
+          <button class="wf-btn solid block" type="button" disabled aria-busy="true">Saving...</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  window.NAV_BASE = '../';
+  window.NAV_ACTIVE = 'design/overview.html';
+  window.NAV_ACTIVE_LABEL = 'Company setup 3.0, Saving';
+</script>
+<script src="_nav.js"></script>
+<script src="../_nav.js"></script>
+</body>
+</html>
