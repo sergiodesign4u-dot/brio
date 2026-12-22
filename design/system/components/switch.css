@@ -18,6 +18,7 @@
   padding: var(--space-2) var(--space-3);
   min-width: var(--size-switch);
   text-align: center;
+  transition: color var(--dur-fast) var(--ease-standard);   /* answer */
 }
 .wf-switch a:hover {
   color: var(--text-hover);

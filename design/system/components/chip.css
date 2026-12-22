@@ -1,5 +1,5 @@
 /* Chip, level 1.
- * Roles read: --bg-accent-soft, --bg-control, --line-action, --line-control, --text-primary, --text-secondary
+ * Roles read: --bg-accent-soft, --bg-control, --color-focus, --line-action, --line-control, --line-hover, --text-primary, --text-secondary
  * Page: design/kit/chip.html
  * Stands on 8 of the 99 screens in the product, 2 of them in colour: program-library-empty, program-library
  */
@@ -25,6 +25,17 @@ button.wf-tag {
   font-family: inherit;
   background: var(--bg-control);
   position: relative;
+  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);   /* answer */
+}
+/* Stage 11, ordered by the user: the two states the pressable chip never had. The
+ * same answers as the Button. The selected chip changes nothing under the pointer,
+ * like the solid button: its border already carries the action colour. */
+button.wf-tag:not(.on):hover {
+  border-color: var(--line-hover);
+}
+button.wf-tag:focus-visible {
+  outline: var(--line-2) solid var(--color-focus);
+  outline-offset: var(--space-hair);
 }
 /* Stage 10, critique C14: a pressable chip is 23px tall, under the 24px of WCAG
  * 2.5.8 and far under --size-touch. The hit area grows to --size-touch without

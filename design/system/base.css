@@ -9,8 +9,14 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+}
+/* The browser sets the speed of this scroll, so no token reaches it. It is asked for
+   only where the person has not asked for less motion (stage 11 step 5). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 body {
   background: var(--bg-page);
@@ -78,7 +84,10 @@ main {
   line-height: var(--leading-lead);
   max-width: var(--container-text);   /* stage 10: small text is running text too */
 }
-.wf-content a:not(.wf-btn) {
+/* :where() keeps this rule as light as an element inside the column, so a component
+   that colours its own links wins. Without it the Document switch rested in the hover
+   ink and its hover could never be seen (stage 11 step 3). */
+.wf-content a:where(:not(.wf-btn)) {
   color: var(--text-primary);
   text-underline-offset: var(--underline-offset);
 }
@@ -86,7 +95,7 @@ a:focus-visible {
   outline: var(--line-2) solid var(--color-focus);
   outline-offset: var(--space-hair);
 }
-.wf-content a:not(.wf-btn):hover {
+.wf-content a:where(:not(.wf-btn)):hover {
   text-decoration-thickness: var(--underline-thickness);
 }
 .wf-narrow {

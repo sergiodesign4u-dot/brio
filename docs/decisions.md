@@ -325,3 +325,27 @@
 ## D-30 - No new behaviour at width
 
 The audit of 47 nodes gave none the verdict "new behaviour": 22 stay the same, 25 get wider (grid 20, air 5). Split view was the only candidate shape, and its threshold (two "list + detail" pairs with a job, or one pair of the main flow) was not met: 5.0 + 5.1 has a job but is not in the main flow, which goes through 3.1 where Brio chooses the program; 8.0 + 8.x is a utility without a job; 4.1 and 6.1 are a view and a dialog, not the detail of a list. So no split view, no "nothing selected" state, no new copy and no new surface. Step 5 ran in its short form.
+
+## D-31 - Four durations and three curves, and where each came from
+
+**Decided.** 150ms for an answer, 220ms for a link inside a component, 320ms for a large element arriving, 1.6s for the loop of the Skeleton and nothing else. 150ms is the one duration the census found; the next two are steps of about one and a half. The fourth is the user's decision of step 1: a rhythm is not a speed, and none of the three could carry it. Three curves, no overshoot: standard, enter, exit. One distance, 12px, for the Dialog. None of them has a theme pair, because a duration is not a colour.
+
+**Rejected.** A second, smaller distance: no moment needed it. A duration read off a reference: the references (live pages of Headspace, Workleap and Typeform, since MotionSites had no free prompts left) gave the direction and the fade only. An animated height for the Proof disclosure: it computed the layout 38 to 41 times where the fade did it twice.
+
+## D-32 - Colour may move, and a focus ring may not
+
+**Decided by the user.** The pack allows `transform` and `opacity` only. Almost every answer in Brio is a change of ink, fill or border, so those three may transition as well: they repaint and do not touch the layout. Measured with the processor slowed six times, they cost no layout and no long frame. A real phone was not measured.
+
+**At once, on purpose.** The focus ring, because a person on a keyboard is looking for it. The underline of a link, because a browser draws it in whole pixels and a transition would only delay it. An error, a success and an empty state, because the sentence is what the person needs.
+
+## D-33 - No motion between documents, and none at the shell switch
+
+**Decided by the user on 22 December 2026.** Every screen is a document of its own, and all the links the inventory found are movements inside one. A view transition declared once in `base.css` and a special case for one flow were looked at and not taken. The switch at 45rem happens while a person drags the edge of the window and looks at the edge.
+
+**A coloured screen and its dialog stay two documents.** The structure and the set of states belong to `wireframes/`, so the dialog stands open on its own page and does not move in the prototype. Opening in place, with the focus and the keys, is live on `design/kit/dialog.html`, and stage 13 hands it over from there. The other way needed a shared script on seven screens.
+
+## D-34 - Less motion through the tokens, with no net over everything
+
+**Decided by the user on 22 December 2026.** `prefers-reduced-motion` redefines the motion tokens, so a component that reads them obeys by itself. The two things a token does not reach are closed by name: the loop is switched off in `skeleton.css`, and the smooth scroll is asked for only where the person has not asked for less motion.
+
+**Rejected.** One rule on `*` that cuts every duration. It would protect a person from a number written by mistake, and it would also make the check green over that mistake. `design/kit/tools/motion.mjs` fails on it instead and names the element.

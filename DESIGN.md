@@ -291,6 +291,27 @@ Two real families, chosen at stage 06 against the character of plate A and appro
 - **Type and inset ramp, never switch.** The six display steps are `clamp()` with a rem term, equal to the stage 08 scale at 360. The outcome badge (44 to 56px) and the page inset (16 to 28 / 20 / 40px) ramp over 360 to 520. No font size inside a query. Origin: WCAG 1.4.4, `tokens-audit.md`.
 - **The screen holds no width.** No `@media` in a screen file, ever: adaptation lives in a token, a component, a pattern or the shell (`architecture.md` Contribution to the system, `design/system/CLAUDE.md` rule 7). Origin: the inline style of stage 04, which this rule prevents from happening again at stage 12.
 
+## Motion
+
+*Stage 11. The census, the inventory of moments, the measurements and the reasons: `design/kit/docs/motion.md`, shown live on `design/kit/motion.html`.*
+
+Motion does one of three jobs, or it is not there: **answer** (the action was taken), **link** (where this came from), **status** (work is still going on). 13 of 38 components move and none of the patterns does.
+
+| Token | Value | Job | Origin |
+|---|---|---|---|
+| `--dur-fast` | 150ms | answer: hover, selected, the chevron | the one duration the product had before the stage |
+| `--dur-base` | 220ms | link inside a component, and the dialog leaving | about one and a half times the answer |
+| `--dur-slow` | 320ms | link, a large element: the dialog arriving | the same step up again |
+| `--dur-loop` | 1600ms | status: the skeleton, nothing else | the user, stage 11 step 1 |
+| `--ease-standard`, `--ease-enter`, `--ease-exit` | three curves, no overshoot | answers and the loop, arriving, leaving | the job; Brio is calm |
+| `--move-md` | .75rem (12px) | the dialog rises | half of the reference |
+| `--opacity-loop` | .6 | the low point of the skeleton | the reference, made quieter |
+
+- **They have no theme pair.** A duration is not a colour.
+- **Cheap properties only:** `transform`, `opacity`, and the colour of ink, fill and border. Never `width`, `height`, `top`, `left`, `margin`, `padding`, and never `transition: all`.
+- **At once, with no motion:** a focus ring, an underline, an error, a success, an empty state, a change of document, the change of the shell at 45rem.
+- **Less motion is a duty.** `prefers-reduced-motion` redefines the tokens in `tokens.css`, so a component that reads them obeys. A loop is stopped and not shortened. The state always arrives.
+
 ## Elevation & Depth
 
 **Flat, on purpose.** There is not one shadow in the system. Depth comes from paper (`#F7F8FC`) against surface (`#FFFFFF`) and from hairline borders, which is the Apple restraint recorded in `references.md`: elevation through tonal contrast rather than through floating. Origin: attribute A3.
@@ -387,6 +408,7 @@ The product language grows in one direction only: **from the system to the scree
 - **A new value** becomes a token at its own level in `design/system/tokens.css`: a colour as a semantic role with its contrast measured, a raw size as a primitive. A state token is declared in both themes at once, or it does not exist.
 - **A new component** arrives as five things together: its css file, its page on the stand with its states in both themes, its row in the stand registry and in the inventory with its level, and its `@import` in the group of its level.
 - **A new composition** becomes a pattern only once it stands on three screens of the product. A pattern arranges components and tokens and adds no colour and no value of its own.
+- **A new movement** joins the css of the component or the pattern it belongs to and reads the motion tokens. A screen carries none, and a new duration is decided by the user.
 - **A new usage rule** is written once, with the place it comes from, and shown on every component page it names.
 
 The full rule, with the address of each kind, is the section "Contribution to the system" in `design/kit/docs/architecture.md`, visible on `design/kit/architecture.html`.

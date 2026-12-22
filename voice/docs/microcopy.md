@@ -837,6 +837,7 @@
 | team-roster.html | Invite | field-label | Join link | |
 | team-roster.html | Invite | body | brio.app/join/steady-otter | illustrative |
 | team-roster.html | Invite | button | Copy | |
+| team-roster.html | Invite | button | Copied | added at stage 11: the same button for two seconds after the press, on every screen with a copy field |
 | team-roster.html | Invite | helper | Or share the join code: STEADY-OTTER | illustrative |
 | team-roster.html | Invite | field-label | Invite by email | |
 | team-roster.html | Invite | placeholder | name@company.com | placeholder-attr |

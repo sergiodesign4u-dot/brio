@@ -180,6 +180,45 @@
 <tr><td>Outside the stage</td><td>3</td><td>impeccable</td><td></td><td>3: stand chrome, the Page header pattern of stage 09, not width (C16 to C18)</td><td></td></tr>
 <tr><td>@media in a screen, breakpoint off the registry, var() in a query, @container without a container, font switched at a query</td><td>0</td><td>Codex, sweep</td><td></td><td></td><td></td></tr>
 </table></div>
+<h2 class="kit-h2" id="stage-11">Stage 11: motion, and one border that should not have moved</h2>
+<p class="kit-p"><b>At rest nothing changed.</b> The computed style of 25 coloured pages in both themes, at 360 and 1280, compared before the stage and after it: one element differs, the open text of the Proof disclosure on the check-in, whose ground now follows the lower corners of its frame. The proof of a movement is its computed style. The pairs below are an illustration of it.</p>
+<h3 class="kit-h3">The numbers</h3>
+<div class="kit-scroll"><table class="kit-table"><tr><th>Measure</th><th>Before the stage</th><th>After</th></tr>
+<tr><td>Durations in the product</td><td>1, a number in one rule</td><td>4 tokens: 150, 220 and 320ms, and 1.6s for the loop only</td></tr>
+<tr><td>Curves</td><td>1, the default of the browser</td><td>3 tokens</td></tr>
+<tr><td>Components that move</td><td>1 of 38</td><td>13 of 38; the other 25 stand still, each with a reason</td></tr>
+<tr><td>Transitions on an expensive property</td><td>0</td><td>0</td></tr>
+<tr><td>Movements that ignored the request for less motion</td><td>1, the smooth scroll on every page</td><td>0</td></tr>
+<tr><td>Motion in a screen file</td><td>0</td><td>0, and forbidden in three places</td></tr>
+</table></div>
+<h3 class="kit-h3">One role, one number</h3>
+<p class="kit-p">Read in the browser from every page of the sample and the stand, then grouped by role.</p>
+<div class="kit-scroll"><table class="kit-table"><tr><th>Role</th><th>Where</th><th>Before</th><th>After</th><th>With less motion</th></tr>
+<tr><td>Answer</td><td>Button, Input, Select, Radio option, Chip, Document switch, Copy field, App bar, both footers</td><td>at once</td><td>150ms, standard</td><td>1ms</td></tr>
+<tr><td>Answer</td><td>the chevron of the Proof disclosure</td><td>150ms, ease</td><td>150ms, standard</td><td>1ms</td></tr>
+<tr><td>Link</td><td>the text of the Proof disclosure</td><td>at once</td><td>220ms, enter</td><td>1ms</td></tr>
+<tr><td>Link</td><td>the Dialog arrives</td><td>no closed state existed</td><td>320ms, enter</td><td>1ms, no distance</td></tr>
+<tr><td>Link</td><td>the Dialog leaves</td><td>no closed state existed</td><td>220ms, exit</td><td>1ms, no distance</td></tr>
+<tr><td>Status</td><td>the Skeleton</td><td>still</td><td>1.6s each way, standard</td><td>still</td></tr>
+</table></div>
+<h3 class="kit-h3">Dialog</h3><p class="kit-p">Link: the panel comes from below, over the screen that asked.</p><div class="kit-shots"><div class="kit-shot"><img src="screens/stage11/dialog-start.png" alt="Dialog, 80ms"><b>80ms</b><span class="why">on its way up, half seen</span></div><div class="kit-shot"><img src="screens/stage11/dialog-end.png" alt="Dialog, at rest"><b>at rest</b><span class="why">320ms</span></div></div>
+<h3 class="kit-h3">Proof disclosure</h3><p class="kit-p">Link: the place opens at once and the text fades in under the row that was pressed.</p><div class="kit-shots"><div class="kit-shot"><img src="screens/stage11/disclosure-start.png" alt="Proof disclosure, 50ms"><b>50ms</b><span class="why">the box is already full size</span></div><div class="kit-shot"><img src="screens/stage11/disclosure-end.png" alt="Proof disclosure, at rest"><b>at rest</b><span class="why">220ms</span></div></div>
+<h3 class="kit-h3">Chip</h3><p class="kit-p">Answer: fill, border and ink travel together.</p><div class="kit-shots"><div class="kit-shot"><img src="screens/stage11/chip-start.png" alt="Chip, 30ms"><b>30ms</b><span class="why">between two states</span></div><div class="kit-shot"><img src="screens/stage11/chip-end.png" alt="Chip, at rest"><b>at rest</b><span class="why">150ms</span></div></div>
+<h3 class="kit-h3">Skeleton</h3><p class="kit-p">Status: one even fade, there and back.</p><div class="kit-shots"><div class="kit-shot"><img src="screens/stage11/skeleton-start.png" alt="Skeleton, high point"><b>high point</b><span class="why">full</span></div><div class="kit-shot"><img src="screens/stage11/skeleton-end.png" alt="Skeleton, low point"><b>low point</b><span class="why">60% of it</span></div></div>
+<h3 class="kit-h3">Solid Button under the pointer</h3><p class="kit-p">Found by the critique (A1). The rule of the outline button won over the solid one and turned its border grey. It was so before the stage; the motion made it visible.</p><div class="kit-shots"><div class="kit-shot"><img src="screens/stage11/button-solid-before.png" alt="Solid Button under the pointer, before"><b>before</b><span class="why">a grey border</span></div><div class="kit-shot"><img src="screens/stage11/button-solid-after.png" alt="Solid Button under the pointer, after"><b>after</b><span class="why">the border stays with the fill</span></div></div>
+<h3 class="kit-h3">The critique, by class</h3>
+<p class="kit-p">Five sets: Codex over the files, Claude in the browser, a reader with a clean context, the computed style, and <code class="kit-code">/impeccable audit</code> (17 of 20 before the fixes). Every row with its proof is in <code class="kit-code">design/kit/docs/critique.md</code>, stage 11.</p>
+<div class="kit-scroll"><table class="kit-table"><tr><th>Class</th><th>Found</th><th>Who found</th><th>Fixed</th><th>Withdrawn at verification</th><th>Deferred</th></tr>
+<tr><td>A state that harms</td><td>1 (A1)</td><td>reader</td><td>1</td><td></td><td></td></tr>
+<tr><td>Focus against motion</td><td>1 (A2)</td><td>Claude, reader</td><td>1</td><td></td><td></td></tr>
+<tr><td>Wrong count</td><td>1 (A3)</td><td>Claude</td><td>1</td><td></td><td>the shared class name, backlog M4</td></tr>
+<tr><td>Could not understand</td><td>3 (A4, A5, W5)</td><td>reader</td><td>2</td><td>1: the answer is in a file outside the set of the reader</td><td></td></tr>
+<tr><td>Contradiction between files</td><td>7 (A6 to A9, A11, W2, W3)</td><td>reader, Codex</td><td>5</td><td>2: each states its own time</td><td></td></tr>
+<tr><td>Documentation names what is not there</td><td>1 (A10)</td><td>Claude</td><td>1</td><td></td><td></td></tr>
+<tr><td>Literal past a token</td><td>1 (W1)</td><td>Codex</td><td></td><td>1: 0s is no duration</td><td></td></tr>
+<tr><td>Copy of the stand</td><td>1 (W4)</td><td>impeccable</td><td></td><td>1: names of variables read as dashes</td><td></td></tr>
+<tr><td>Motion without a job, expensive property, loop left on, motion in a screen, token without a reader, spring</td><td>0</td><td>all</td><td></td><td></td><td></td></tr>
+</table></div>
 </main>
 </body>
 </html>

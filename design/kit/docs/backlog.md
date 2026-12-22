@@ -70,10 +70,10 @@
 | What | Why | Who closes it |
 |---|---|---|
 | **Breakpoints as tokens.** Fourteen media queries read 520, 640, 700, 720, 760 and 900 as plain numbers | Naming a breakpoint means deciding it, and responsive is stage 10. They are counted and listed on `geometry.html` so stage 10 finds them in one place rather than hunting | **Closed at stage 10:** one breakpoint, `--bp-shell-wide: 45rem`, in the shell only; every other query became fluid or a container rule (D-28, `responsive.md`) |
-| **Motion tokens.** No duration, no easing, no `transition` anywhere; the one animation in the product is the disclosure chevron | Motion attaches to a state, and the states were only tokenised at this stage. Building a motion layer before that would have meant collecting states first | Stage 11, Animation |
+| **Motion tokens. Closed at stage 11, 22 December 2026:** `design/kit/docs/motion.md`. Until then no duration and no easing; the one animation was the disclosure chevron | Motion attaches to a state, and the states were only tokenised at this stage. Building a motion layer before that would have meant collecting states first | Stage 11, Animation |
 | **A component token layer.** `--button-bg`, `--card-radius` and the like | Nothing needed one. Every state landed on a semantic role, so the point by point rule produced zero component tokens. An empty third level is a third set of names to rename through, without any flexibility in return | Only when a state fails to land on a role |
 | **Photography inside the product.** The media slot only carries images on the public surfaces and the sign up panel | Attribute A5 was amended at stage 07 with the reason: a photograph of strangers on the screen where a person reports a hard week is decoration, and decoration is what A3 forbids | Not planned |
-| **The remaining 75 screens in colour** | The sample is 24 of 99 by design. A screen is built once, when everything is ready, and everything is ready after stage 11 | Stage 12, Roll-out |
+| **The remaining 74 screens in colour** | The sample is 25 of 99 by design (24 until stage 09 added 7.0). A screen is built once, when everything is ready, and everything is ready after stage 11 | Stage 12, Roll-out |
 
 ---
 
@@ -107,3 +107,14 @@
 | R4 | **The plans of 1.0 Pricing have no component.** `.wf-plans` and `.wf-plan` are a one-off in `inventory.md`, the holding pen of `architecture.md` waits for a plan card, and the grey page switches the row by its own query at 720px | Colouring 1.0 without a media query in the screen file (critique C10) | the plan card component in `components/`, its row on the 42.5rem container threshold, added to `responsive.md` | stage 12 | open |
 | R5 | **The icon beside the privacy strip on 1.0 and 1.4 lays out by inline style.** `display: flex` on the pair and spacing by `style=""`; `inventory.md` keeps the pair as a two-screen candidate that stays markup, and nothing says what replaces the inline style | Colouring 1.0 and 1.4 with no style in the screen file (critique C11) | a layout helper or a variant of the Privacy strip, decided when the two screens are coloured | stage 12 | open |
 | R6 | **Touch targets under 44px.** Row links Manage, Resend and Read are 36px tall, the compact Start free in the public header 33px, the public footer links 22px, a `.wf-micro` link on 4.0 20px (measured at 360). The pressable chip was fixed at stage 10 | `--size-touch` in `DESIGN.md`, WCAG 2.5.5 (critique C14) | the components that own them: List row, App bar, Public footer, and the link style in `base.css`, by the hit-area technique of the Chip where the look must not change | stage 12 | open |
+
+## Found by the inventory of motion (stage 11)
+
+*Two moments have no state to move between, and two defects were met on the way. All four wait for the roll-out, the first two by the user's decision at stage 11 step 1.*
+
+| # | What is missing | What it was needed for | Level that closes it | Priority | Status |
+|---|---|---|---|---|---|
+| M1 | **An On / Off switch.** Settings and the cookie dialog show On and Off as a Status pill, which is a label and does not respond to a press | The answer to turning a setting on or off | a component: the Status pill as a button, or a switch of its own | when the settings screens are coloured | open |
+| M2 | **Toast.** `ia/docs/pages/toast.md` specifies it, the system does not carry it. It lists "Link copied" among its messages, and since stage 11 the Copy field says "Copied" in place, so the Toast must not say it a second time | "Invite sent", "Saved" and their failures: arrive and leave on `--dur-base` | a new component, five parts, and one line of `toast.md` | when 6.0 Team and 3.2 are coloured | open |
+| M3 | **The join link is cut at 360.** In the Copy field on 6.0 Team the value needs 209px and has 196, so its last letters are hidden. It was so before stage 11. The rule of the component is a visible value | Checking or copying the link by hand on a phone | the Copy field: the button under the value in a narrow place | when 3.2 and 6.0 are coloured | open |
+| M4 | **One class, two things.** On 1.1 Security and privacy `.wf-see` is a plain panel with a list, on the check-in it is the Proof disclosure that opens. The css of the disclosure would dress the panel wrongly | Colouring 1.1 | a name of its own for the panel, with `.wf-see-row` (above) and `.wf-seerow` looked at together | when 1.1 is coloured | open |

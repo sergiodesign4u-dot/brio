@@ -70,8 +70,8 @@
 .kit-p { max-width: 62ch; }
 /* a link inside stand prose. Without this the browser default blue arrives, which is
    unreadable in the dark theme: measured 1.99 on the anti rule links. */
-.kit-wrap a:where(:not(.wf-btn)) { color: var(--text-primary); text-decoration: underline; text-underline-offset: var(--underline-offset); }
-.kit-wrap a:where(:not(.wf-btn)):hover { text-decoration-thickness: var(--underline-thickness); }
+:where(.kit-wrap) a:where(:not(.wf-btn)) { color: var(--text-primary); text-decoration: underline; text-underline-offset: var(--underline-offset); }
+:where(.kit-wrap) a:where(:not(.wf-btn)):hover { text-decoration-thickness: var(--underline-thickness); }
 .kit-wrap a:focus-visible { outline: var(--line-2) solid var(--color-focus); outline-offset: var(--space-hair); }
 .kit-card b a { text-decoration: none; }
 .kit-p + .kit-p { margin-top: var(--space-3); }
@@ -219,3 +219,27 @@
    answers inside the kit the way it answers inside .wf-content on a screen */
 .kit-cq { container-type: inline-size; }
 .kit-cq-narrow { max-width: 22rem; }
+/* ---- motion.html, the live examples of stage 11. The components move by themselves;
+   what stands here is the stage they are shown on and the comparisons of tokens. ---- */
+.mo-stage { position: relative; min-height: 22rem; overflow: hidden; }
+.mo-stage .wf-overlay { position: absolute; z-index: 1; }
+.mo-race { margin-top: var(--space-4); display: grid; gap: var(--space-2); }
+.mo-track { container-type: inline-size; background: var(--bg-recessed); border-radius: var(--radius-full); height: var(--size-icon); }
+.mo-dot { display: block; width: var(--size-icon); height: var(--size-icon); border-radius: var(--radius-full); background: var(--bg-action); transition: transform var(--dur-slow) var(--ease-standard); }
+.mo-race.is-run .mo-dot { transform: translateX(calc(100cqi - 100%)); }
+.mo-dot.d-fast { transition-duration: var(--dur-fast); }
+.mo-dot.d-base { transition-duration: var(--dur-base); }
+[class*="mo-dot e-"] { transition-duration: calc(var(--dur-slow) * 4); }
+@media (prefers-reduced-motion: reduce) { [class*="mo-dot e-"] { transition-duration: var(--dur-slow); } }
+.mo-reduce [class*="mo-dot e-"] { transition-duration: var(--dur-slow); }
+.mo-dot.e-enter { transition-timing-function: var(--ease-enter); }
+.mo-dot.e-exit { transition-timing-function: var(--ease-exit); }
+.mo-dist .wf-card { margin: 0; }
+.mo-dist.is-run .mo-rise { animation: mo-rise var(--dur-slow) var(--ease-enter); }
+.mo-dist.is-run .mo-fade { animation: mo-fade var(--dur-slow) var(--ease-enter); }
+@keyframes mo-fade { from { opacity: 0; } }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(var(--move-md)); } }
+.mo-cost-h { overflow: hidden; }
+/* the button on the page: the same redefinition the system setting makes in tokens.css */
+.mo-reduce { --dur-fast: 1ms; --dur-base: 1ms; --dur-slow: 1ms; --move-md: 0rem; }
+.mo-reduce .wf-skel, .mo-still .wf-skel { animation: none; }

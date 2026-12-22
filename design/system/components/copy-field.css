@@ -1,5 +1,5 @@
 /* Copy field, level 2.
- * Roles read: none, geometry only
+ * Roles read: --line-action
  * Page: design/kit/copy-field.html
  * Stands on 11 of the 99 screens in the product, 2 of them in colour: team-roster-manage, team-roster
  */
@@ -10,4 +10,12 @@
 .wf-copy .wf-input {
   flex: 1;
   min-width: 0;
+}
+/* Copied, stage 11, ordered by the user. The word changes from Copy to Copied and
+ * the border takes the action colour, so colour is never the only sign. No
+ * transition here: the border is the button's own and moves with the button. The
+ * class sits on the row while the word is up, and the row then returns to rest. */
+.wf-copy.on .wf-btn {
+  padding-inline: calc(var(--space-5) * 2 / 3);   /* the longer word takes its room from the padding: the button stays 80px wide and the row does not shift under the finger */
+  border-color: var(--line-action);
 }

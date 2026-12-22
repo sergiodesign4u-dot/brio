@@ -138,3 +138,84 @@ Clean in the second pass: state as a value, focus and states overridden from abo
 | `wireframes/` unchanged | Done: `git status` empty for the folder |
 | Closing ritual, README status, README section, `/_nav.js` with System guide done and the group still wip, route from the root in two or three clicks | Done after the user's go-ahead: root `index.html` to `why.html` to a component page is two clicks |
 | The group in the roadmap shows a counter "2/4" | **Skipped on purpose, by the user's decision.** The root renderer has no counters; adding one changes the render of every page for one number, and open stages already carry WIP |
+
+---
+
+# Animation, verification log (stage 11, step 6)
+
+*22 December 2026. Five sets, each taken in full before the merge: Codex (read-only, source), Claude in the browser, the reader with a clean context, the computed style of 25 coloured screens and the stand at 360 and 1280px, and `/impeccable audit`. Codex and the reader did not see the other sets. The first start of Codex failed on a missing shell command and was repeated. Nothing is fixed before the user's decision.*
+
+## First pass, the merged table
+
+| # | Class | Where | What is wrong | Proposed | Found by | Verification |
+|---|---|---|---|---|---|---|
+| A1 | State that harms | `button.css` 23 | The border of a solid Button turns grey under the pointer: `button.wf-btn:hover` outweighs `.wf-btn.solid`. `button.html` and `motion.md` say nothing moves | The border keeps `--line-action` on hover | reader | Confirmed in the browser, both themes: light `rgb(52,111,236)` to `rgb(91,97,113)`. Older than the stage, visible as motion since step 3 |
+| A2 | Focus against motion | `dialog.html`, live example | Tab leaves the open dialog for the page behind it, while the page says the focus is kept inside. `aria-modal` is missing there too | The example makes the page behind `inert`; the rule and the markup to copy say so | Claude, reader | Confirmed: the first Tab after "Keep running" leaves |
+| A3 | Wrong count | `motion.md` "Screen by screen", `security-privacy` | The row promises a Proof disclosure; the grey page uses the same class on a plain panel that does not open | Row corrected; the shared class name goes to the backlog for stage 12 | Claude | Confirmed: `<details class="wf-see">` stands on one page of 99. `inventory.md` and `disclosure.css` say 4, because `.wf-see-row` was counted too |
+| A4 | Could not understand | `motion.md` | Whether a coloured page opens its dialog in place or stays a link to the state page, and where the script lives | Needs the user, see below | reader | Confirmed: no file answers it |
+| A5 | Could not understand | `motion.md` | Whether stage 12 builds "Copied" on 3.2, whose grey page has no such state | One sentence: the state belongs to the component, a screen shows it at rest | reader | Confirmed |
+| A6 | Contradiction | `motion.md` 120 and 373, `motion.html` | 25 components stand still in one place, 22 in another | The second list gets its three missing rows | reader | Confirmed |
+| A7 | Contradiction | `why.html` 63, `backlog.md` 73, `README.md` 65 | Still say that motion tokens do not exist | Closed with the date | reader, Codex | Confirmed |
+| A8 | Contradiction | `switch.html` 30, `status.html` 28 and 30 | "The product has no toggle switch", "not interactive"; settings has four, and `status.css` styles them | Both pages name the case and point to M1 | reader | Confirmed |
+| A9 | Contradiction | `copy-field.html`, `dialog.html`, Markup to copy | The markup omits `aria-live`; the button order of the end dialog differs from the wireframe | Markup and order follow the component and the wireframe | reader | Confirmed |
+| A10 | Documentation lies | Button, Checkbox, Disclosure, Input, Radio, Switch pages | The caption under the snapshots names a script that is not in the repository | Points to `design/kit/tools/states.mjs` | Claude | Confirmed: 6 pages |
+| A11 | Contradiction | `motion.md` 301 and 329 | 59 stand pages and 58 | The second says it was counted before `motion.html` existed | Codex | Confirmed: both are true for their time |
+| W1 | Literal past a token | `dialog.css` 38 | `visibility 0s` | none | Codex | **Withdrawn at verification.** `0s` is no duration; the wait beside it reads the token |
+| W2 | Contradiction | `README.md` 54, `_nav.js` 63 | In progress against `done: true` | none | Codex | **Withdrawn at verification.** The page is finished from step 2 and the stage closes at step 6, by the rule of the pipeline; the close makes them agree |
+| W3 | Contradiction | `inventory.md` 19 and 206 | 37 and 38 components | none | Codex | **Withdrawn at verification.** The table states its own time, withdrawn for the same reason at stage 09 (R1) |
+| W4 | Copy | `motion.html`, three stand pages (detector) | Short rebuttal sentences; "em dashes" | none | impeccable audit | **Withdrawn at verification.** The dashes are the names of css variables, no em dash is on the pages; the sentences are the notes of the stand |
+| W5 | Could not understand | `motion.md` | What M1 and M2 contain | none | reader | **Withdrawn at verification.** They are in `backlog.md`, outside the set the reader was given |
+
+**Clean.** Computed style: every role has one number (all answers 150ms and one curve, the dialog 320ms in and 220ms out, the disclosure text 220ms, the loop 1.6s); nothing over 1ms under reduced motion except the roadmap rail; no horizontal scroll at rest, and none during the motion of Dialog, Disclosure, Copy field and Chip at 360 and 1280. Codex: motion without a job, a done row without code, motion of a state that does not exist, expensive properties, a loop left on, motion in a screen file, a component without a verdict, a token without a reader, a spring, a reference without a job, broken links, `CLAUDE.md`, `wireframes/`.
+
+**`/impeccable audit`, 17 of 20.** Accessibility 3 (A2), performance 4, theming 4, responsive 3 (the Chip is 24px high, already R6 in the backlog), integrity 3 (A1).
+
+**The reader's list 2, against what was meant.** It matches on the jobs, durations, curves, reduced motion and the ban in a screen file. It avoided two traps by itself: `.wf-switch` for the On / Off, and `.on` on the email row of 3.2. Its default for A4, two documents and links, is a guess and not a reading.
+
+## Second pass, over the files the fixes touched
+
+Fixed by the user's decision of 22 December 2026: A1 to A11, and on A4 a coloured screen and its dialog stay two documents. The checks ran again in full: computed style of 25 coloured pages against the capture taken before the stage, the one named difference (the lower corners of the open disclosure); 1475 frames at 59 widths, 0 defects; 0 movements over 1ms under reduced motion; 29 of 29 states arrive the same way with less motion; no stand page scrolls sideways or raises an error.
+
+| # | Class | Where | What is wrong | Found by | Verification |
+|---|---|---|---|---|---|
+| B1 | Contradiction | `motion.md` 158, `motion.html` | "All four links happen inside one document" beside the rule that a dialog is a document of its own | Codex | Confirmed, fixed: the movement is inside one document, the prototype joins two |
+| B2 | A4 not fixed | `team-roster-manage.html` 86 | The overlay stands in the coloured screen | Codex | **Withdrawn at verification.** That page is the second document: its dialog stands open, as in its grey original |
+| B3 | Broken link | `shell.html` | Links of the sample shell do not resolve from `design/kit/` | Claude, link check | **Withdrawn at verification.** It is the markup of a screen shown for copying, with the paths of a screen, unchanged since stage 10 |
+
+## The contract of the stage, row by row
+
+*The third instrument. The sets above read what exists; a step that never happened is in no file.*
+
+| Contract line | Answer |
+|---|---|
+| Entry checked before step 1 | Done: every named file was there |
+| Census before the inventory, from the source and from the browser, with the counts | Done: 1 duration and 1 curve before the stage, 0 expensive properties |
+| "Screen by screen" covers every screen, a still one says why | Done: 99 rows, 8 of them with no motion |
+| Inventory over the whole product, from both corpora, one of three jobs on each row | Done: 26 moments |
+| Every moment has a state; the missing ones ordered or in the backlog | Done: three ordered by the user, two in the backlog (M1, M2) |
+| Three durations, a fourth only by decision | Done: the fourth is the loop, decided at step 1 |
+| Three curves, no spring | Done |
+| References on named moments only, three at most, no duration taken, a visible place | Done with a note: MotionSites had no free prompts left, so by the user's decision the references are live benchmark pages only. Two of the three were read in the css and not seen playing |
+| No theme pair for a motion token, said aloud | Done |
+| No literal in a component or pattern; no `transition: all` | Done, `tools/motion.mjs` and grep |
+| Only `transform` and `opacity` move | **Not as written, by the user's decision:** the colour of ink, fill and border moves too. It does not touch the layout |
+| No motion in `design/*.html` | Done: 0 |
+| One role, one duration, by the grouped table | Done |
+| Both viewports, 360 measured, scroll in the middle of a movement | Done for the four components that change place or size on a press |
+| Reduced motion on every element, loops still, no state lost | Done: 0 over 1ms in the product. The roadmap rail keeps 150ms of colour and is named as outside the product |
+| The net on `*` last, or not at all | Skipped on purpose, by the user's decision: it would hide a mistake from the check |
+| Tone against the microcopy, screen by screen | Done: 10 states, 0 disagree |
+| Patterns move in their own files | Done as a number: 8 patterns, 0 move |
+| Change of document, change of the shell at 45rem | Done: neither is animated, decided by the user |
+| Focus never behind the motion | Done: the ring appears at once. The way out of the open Dialog by Tab was found and closed in the critique (A2) |
+| `motion.html` live, no stub left, registered | Done |
+| "Motion" sub-block only where something moves; the Motion column on every row with a reason | Done; the reasons for "none" were written at step 6, not at step 3 |
+| Roll call before each round, N = M + K | Done: 17 = 7 + 10, 9 = 1 + 8, 12 = 5 + 7 |
+| Idle control from both sides | Done, by Codex and by the roll call |
+| The ban for stage 12 in two places | Done in three: `architecture.md` with its page, `design/system/CLAUDE.md`, `motion.md` |
+| Two instruments, verification before editing, a second pass | Done, see below |
+| Section on `pixel-proof.html` | Done |
+| Checked on a real phone | **Not done.** Smoothness was measured on a laptop with the processor slowed six times |
+| No roll-out, `design/_nav.js` and `wireframes/` untouched | Done |
+| Closing ritual: status, decisions, `CLAUDE.md`, the `wip` mark | Done on 22 December 2026 after the user's go-ahead: D-31 to D-34, `CLAUDE.md` 124 to 128 lines |
+| The group counter "4/4" | Skipped on purpose, decided at stage 09: the root renderer has no counters |

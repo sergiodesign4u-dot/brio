@@ -14,6 +14,7 @@
   background: var(--bg-control);
   font-size: var(--text-15);
   cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard);   /* answer. The inset line of the chosen row is a shadow and is not animated: the answer lands at once, the edge settles */
 }
 .wf-radio:hover {
   border-color: var(--line-hover);

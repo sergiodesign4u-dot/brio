@@ -50,15 +50,14 @@ window.NAV = [
 
   { label: 'UI + Visual', page: 'design/overview.html', done: true },
   /* Stages 08-11 all lead into one stand, design/kit/, so they are one group.
-     wip sits on the GROUP from stage 08 and is lifted only by stage 11. */
+     wip sat on the GROUP from stage 08 and was lifted when stage 11 closed. */
   {
     label: 'Design System',
-    wip: true,
     children: [
       { label: 'Tokens + Components', page: 'design/kit/overview.html', done: true },
       { label: 'System guide', page: 'design/kit/why.html', done: true },
       { label: 'Responsive', page: 'design/kit/responsive.html', done: true },
-      { label: 'Animation', page: 'design/kit/motion.html', done: false },
+      { label: 'Animation', page: 'design/kit/motion.html', done: true },
     ],
   },
 

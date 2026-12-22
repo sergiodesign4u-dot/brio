@@ -52,6 +52,7 @@
   color: var(--text-secondary);
   text-decoration: none;
   margin-bottom: var(--space-2);
+  transition: color var(--dur-fast) var(--ease-standard);   /* answer */
 }
 .wf-foot-col a:hover {
   color: var(--text-hover);

@@ -240,6 +240,50 @@
                                   now shares it */
   --grid-gap: var(--space-4);  /* the gap between cards in a grid, the step the program
                                   library has used since stage 07 */
+
+  /* ---- motion: stage 11. Primitive and read directly, with NO theme pair: a
+         duration and a curve are not a colour, so nothing is missing from the
+         dark block. Three jobs and no fourth: ANSWER (the action was taken),
+         LINK (where this came from), STATUS (work is still going on). The census,
+         the inventory of moments and the references: design/kit/docs/motion.md.
+         A literal duration or curve in a component is a defect. ---- */
+  --dur-fast: 150ms;   /* answer: hover, selected, the chevron; a focus ring waits for nothing. Origin: the one
+                          duration the census found in the product (disclosure.css,
+                          stage 06), carried forward. Past about 150ms a reply stops
+                          reading as a reply, so this is also the ceiling */
+  --dur-base: 220ms;   /* link inside a component: the disclosure text; and the exit of
+                          the dialog, because leaving explains less than arriving.
+                          Origin: inventory, about one and a half times the answer, the
+                          smallest step that reads as another speed beside it */
+  --dur-slow: 320ms;   /* link, a large element: the dialog arrives, the only one in the
+                          product. Origin: inventory, the same step up again */
+  --dur-loop: 1600ms;  /* status: one way of the skeleton pulse, and nothing else. The
+                          fourth duration, decided by the user at step 1, because a loop
+                          is a rhythm and not a speed. A slow breath, not a blink */
+  --ease-standard: cubic-bezier(.4, 0, .2, 1);  /* answers, and the loop, which runs there and back */
+  --ease-enter:    cubic-bezier(0, 0, .2, 1);   /* arrival: quick start, long settle. No overshoot: Brio is calm (voice.md) */
+  --ease-exit:     cubic-bezier(.4, 0, 1, 1);   /* departure: the reverse */
+  --move-md: .75rem;   /* 12px. How far the dialog rises as it arrives. Origin: reference
+                          C2, half of its 24px, because the register is quiet. There is no
+                          --move-sm: no moment in the inventory reads one */
+  --opacity-loop: .6;  /* the low point of the skeleton pulse. Origin: reference C3, raised
+                          from its .5, because the plate is already pale, 1.2 to its ground */
+}
+
+/* LESS MOTION is a duty, not an option, and it has one mechanism: the tokens above are
+   redefined, so every component that reads var() obeys without knowing it. This works
+   where var() inside @media (min-width: ...) did not at stage 10: there a query ASKED
+   for the value of a variable, here the variable is SET inside the query.
+   1ms and not 0, so transitionend still fires. The state itself always arrives: only
+   the way there goes. --dur-loop is left out on purpose: a loop at 1ms is a flicker,
+   worse than the pulse, so the component that loops switches its animation off. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+    --move-md: 0rem;
+  }
 }
 
 
@@ -308,8 +352,8 @@
          hover language is a link that darkens its ink and a bordered control that
          darkens its line. Naming a fill role nobody reads is the empty role trap. ---- */
   --text-hover:       var(--ink-900);    /* ink. A link under the pointer: tabs, settings, nav links, both footers, the document switch. 6 components, 24 screens. Origin: pixel of plate A. Same value as --text-primary today, different role: a link may want its own hover ink the day the body text moves */
-  --line-hover:       var(--slate-600);  /* line. The border of a bordered control under the pointer: button and radio option, 2 components, 22 screens. Origin: pixel of plate A. Contrast 6.19 on surface / dark 13.65. It has to stay darker than --line-control, which is why it is not the same token */
-  --color-focus:      var(--blue-600);   /* line. The keyboard ring on every focusable thing: 8 components, 24 screens. Origin: pixel of plate A. Contrast 4.53 on surface, 4.27 on page / dark 8.01, 8.81. Threshold 3:1, WCAG 1.4.11. Separate from --line-action because a focus ring may need a hue the product does not otherwise use */
+  --line-hover:       var(--slate-600);  /* line. The border of a bordered control under the pointer: button, radio option and, since stage 11, the pressable chip, 3 components, 22 screens. Origin: pixel of plate A. Contrast 6.19 on surface / dark 13.65. It has to stay darker than --line-control, which is why it is not the same token */
+  --color-focus:      var(--blue-600);   /* line. The keyboard ring on every focusable thing: 9 components, the pressable chip since stage 11, 24 screens. Origin: pixel of plate A. Contrast 4.53 on surface, 4.27 on page / dark 8.01, 8.81. Threshold 3:1, WCAG 1.4.11. Separate from --line-action because a focus ring may need a hue the product does not otherwise use */
   --opacity-disabled: .45;               /* a control that cannot be pressed: button, input, checkbox, 3 components, 12 screens in the grey product. Origin: technical decision, muting by opacity so a disabled control keeps its own colours and needs no second palette */
 }
 

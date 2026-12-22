@@ -34,25 +34,25 @@
 
 *Contain no other kit component. 16 components at stage 08, 17 since the Cannot line joined at stage 09 step 5.*
 
-| # | Component | Axes and values | Grey screens | Colour screens | Photo |
-|---|---|---|---|---|---|
-| 1 | **Button** `.wf-btn` | **emphasis**: solid, outline. **size**: default, `compact` (app bar only). **content**: label, one value only, because no control in this product carries an icon. Width, full against auto, is layout and not an axis | 85 | 21 | no |
-| 2 | **Input** `.wf-input` | **content**: text, email, password, code, and **textarea** (merged in at step 2). **state**: rest, focus, error, disabled | 32 | 7 | no |
-| 3 | **Select** `select.wf-input` | one form. Anatomy differs from Input by one zone, the chevron, so it is a second row and not a variant | 2 | 0 | no |
-| 4 | **Checkbox** `input[type=checkbox]` | one form | 3 | 0 | no |
-| 5 | **Radio option** `.wf-radio` | **state**: rest, checked, focus-within. The checked option takes the action colour and nothing else changes | 6 | 1 | no |
-| 6 | **Chip** `.wf-tag` | **emphasis**: outline, and `on` which fills with the soft accent and drops its border to transparent | 8 | 2 | no |
-| 7 | **Status pill** `.wf-status` | **emphasis**: outline, and `on` for the live one | 16 | 3 | no |
-| 8 | **Outcome badge** `.wf-badge` | **emphasis**: `ok` soft accent fill, `warn` alert outline. **size**: one fluid ramp, 44 to 56px over 360 to 520 (stage 10; until then a smaller step under 520px) | 8 | 4 | no |
-| 9 | **Metric** `.wf-metric` | **content**: number plus unit | 17 | 5 | no |
-| 10 | **Spark** `.wf-spark` | **content**: five bars, the last two emphasised | 10 | 3 | no |
-| 11 | **Skeleton** `.wf-skel` | **size**: line, `tall` block, `act` action-sized. **content**: three widths | 9 | 2 | no |
-| 12 | **Icon slot** `.wf-ico` | **size**: default, `sm`. **shape**: square, `round` | 6 | 2 | no, it carries a Solar glyph |
-| 13 | **Media slot** `.wf-media` | **size**: default, `shot`. The third value `tall` is deleted, see below | 6 | 2 | **yes**, this is where a photograph lands |
-| 14 | **Error text** `.wf-err` | one form. Stands inside a field and also on its own, on five screens, so it is not folded into Field | 7 | 1 | no |
-| 15 | **Error code** `.wf-errcode` | one form. **Added at step 2**, see below | 2 | 0 | no |
-| 16 | **Document switch** `.wf-switch` | **state**: rest, hover, `on`. **Renamed at step 2**, see below | 1 | 0 | no |
-| 17 | **Cannot line** `.wf-cannot` | none, one form. **Added at stage 09 step 5**: left the holding pen of `oneoff.css` by the user's decision (backlog S12), because 7.0 Share with owner needs the same job; 7.0 wears it from stage 12 | 1 | 1 | no |
+| # | Component | Axes and values | Grey screens | Colour screens | Photo | Motion |
+|---|---|---|---|---|---|---|
+| 1 | **Button** `.wf-btn` | **emphasis**: solid, outline. **size**: default, `compact` (app bar only). **content**: label, one value only, because no control in this product carries an icon. Width, full against auto, is layout and not an axis | 85 | 21 | no | answer |
+| 2 | **Input** `.wf-input` | **content**: text, email, password, code, and **textarea** (merged in at step 2). **state**: rest, focus, error, disabled | 32 | 7 | no | answer |
+| 3 | **Select** `select.wf-input` | one form. Anatomy differs from Input by one zone, the chevron, so it is a second row and not a variant | 2 | 0 | no | answer |
+| 4 | **Checkbox** `input[type=checkbox]` | one form | 3 | 0 | no |none: the ring is at once, the tick is the browser's |
+| 5 | **Radio option** `.wf-radio` | **state**: rest, checked, focus-within. The checked option takes the action colour and nothing else changes | 6 | 1 | no | answer |
+| 6 | **Chip** `.wf-tag` | **emphasis**: outline, and `on` which fills with the soft accent and takes the action border. **state**, for the pressable chip: rest, hover, focus (both added at stage 11) | 8 | 2 | no | answer |
+| 7 | **Status pill** `.wf-status` | **emphasis**: outline, and `on` for the live one | 16 | 3 | no |none: a label, the switch waits for M1 |
+| 8 | **Outcome badge** `.wf-badge` | **emphasis**: `ok` soft accent fill, `warn` alert outline. **size**: one fluid ramp, 44 to 56px over 360 to 520 (stage 10; until then a smaller step under 520px) | 8 | 4 | no |none: no state |
+| 9 | **Metric** `.wf-metric` | **content**: number plus unit | 17 | 5 | no |none: no state |
+| 10 | **Spark** `.wf-spark` | **content**: five bars, the last two emphasised | 10 | 3 | no |none: no state |
+| 11 | **Skeleton** `.wf-skel` | **size**: line, `tall` block, `act` action-sized. **content**: three widths | 9 | 2 | no | status |
+| 12 | **Icon slot** `.wf-ico` | **size**: default, `sm`. **shape**: square, `round` | 6 | 2 | no, it carries a Solar glyph |none: no state |
+| 13 | **Media slot** `.wf-media` | **size**: default, `shot`. The third value `tall` is deleted, see below | 6 | 2 | **yes**, this is where a photograph lands |none: no state |
+| 14 | **Error text** `.wf-err` | one form. Stands inside a field and also on its own, on five screens, so it is not folded into Field | 7 | 1 | no |none: must be read at once |
+| 15 | **Error code** `.wf-errcode` | one form. **Added at step 2**, see below | 2 | 0 | no |none: no state |
+| 16 | **Document switch** `.wf-switch` | **state**: rest, hover, `on`. **Renamed at step 2**, see below | 1 | 0 | no | answer |
+| 17 | **Cannot line** `.wf-cannot` | none, one form. **Added at stage 09 step 5**: left the holding pen of `oneoff.css` by the user's decision (backlog S12), because 7.0 Share with owner needs the same job; 7.0 wears it from stage 12 | 1 | 1 | no |none: no state |
 
 **Textarea is a variant of Input, not a component.** The markup is `class="wf-input wf-textarea"` on every occurrence: it is the input box with a resting height and vertical resize. Same anatomy, same zones, one added property. It was a separate row at stage 07 because the form-control exception listed it by name, and the exception is about **entering the kit with one appearance**, not about being a component of its own.
 
@@ -64,17 +64,17 @@
 
 *Contain atoms and no molecules. 9 components.*
 
-| # | Component | Axes and values | Grey | Colour | Photo |
-|---|---|---|---|---|---|
-| 17 | **Field** `.wf-field` | **content**: label plus control, with hint, with error. **state**: rest, focus, error, disabled, all inherited from the control it holds | 30 | 7 | no |
-| 18 | **Copy field** `.wf-copy` | **content**: input plus button. **state**: rest, copied | 11 | 2 | no |
-| 19 | **Card** `.wf-card` | **content**: with heading `.wf-card-h`, without | 49 | 12 | no |
-| 20 | **Privacy strip** `.wf-strip2` | **content**: sentence, sentence plus link | 42 | 16 | no |
-| 21 | **Alert banner** `.wf-alert` | **content**: tag plus sentence plus action | 3 | 1 | no |
-| 22 | **Pulse card** `.wf-pulse` | **state**: ready, loading, dipping. **context**: default, and embedded inside the proof disclosure | 9 | 4 | no |
-| 23 | **Program card** `.wf-progcard` | **content**: with badge row, without | 9 | 2 | **yes**, at stage 12 the library gets imagery |
-| 24 | **List row** `.wf-list-row` | **content**: name plus status, name plus status plus row link. **state**: default, pending, active | 19 | 3 | no |
-| 25 | **Claims list** `.wf-claims` | **content**: five rows, lead plus body | 2 | 1 | no |
+| # | Component | Axes and values | Grey | Colour | Photo | Motion |
+|---|---|---|---|---|---|---|
+| 17 | **Field** `.wf-field` | **content**: label plus control, with hint, with error. **state**: rest, focus, error, disabled, all inherited from the control it holds | 30 | 7 | no |none: its control answers |
+| 18 | **Copy field** `.wf-copy` | **content**: input plus button. **state**: rest, copied | 11 | 2 | no | answer |
+| 19 | **Card** `.wf-card` | **content**: with heading `.wf-card-h`, without | 49 | 12 | no |none: no state |
+| 20 | **Privacy strip** `.wf-strip2` | **content**: sentence, sentence plus link | 42 | 16 | no |none: no state |
+| 21 | **Alert banner** `.wf-alert` | **content**: tag plus sentence plus action | 3 | 1 | no |none: motion would alarm |
+| 22 | **Pulse card** `.wf-pulse` | **state**: ready, loading, dipping. **context**: default, and embedded inside the proof disclosure | 9 | 4 | no |none: its states are documents |
+| 23 | **Program card** `.wf-progcard` | **content**: with badge row, without | 9 | 2 | **yes**, at stage 12 the library gets imagery |none: its Button answers |
+| 24 | **List row** `.wf-list-row` | **content**: name plus status, name plus status plus row link. **state**: default, pending, active | 19 | 3 | no |none: its underline is at once |
+| 25 | **Claims list** `.wf-claims` | **content**: five rows, lead plus body | 2 | 1 | no |none: no state |
 
 The privacy strip on 42 of 99 screens is the most repeated component in the product after the button and the card. That is the mechanism made visible, and it is why it is a component rather than a paragraph.
 
@@ -82,20 +82,20 @@ The privacy strip on 42 of 99 screens is the most repeated component in the prod
 
 *Contain molecules, or are the frame a screen stands in. Inside the level, the ones that contain no other organism come first. 12 components.*
 
-| # | Component | Axes and values | Grey | Colour | Photo |
-|---|---|---|---|---|---|
-| 26 | **List** `.wf-list` | **state**: default, empty | 19 | 3 | no |
-| 27 | **State block** `.wf-state` | **content**: title, sentence, action. **emphasis**: default, error, which carries a mark | 17 | 6 | no |
-| 28 | **System block** `.wf-sys` | one form | 2 | 0 | no |
-| 29 | **Proof disclosure** `.wf-see` | **state**: closed, open | 4 | 1 | no |
-| 30 | **Dialog** `.wf-overlay` plus `.wf-dialog` | **emphasis**: default, danger. Merged at stage 07 from six: log in, upgrade, end program, delete account, manage roster, cookie consent | 7 | 1 | no |
-| 31 | **Hero** `.wf-hero` | **content**: copy only, copy plus visual `.wf-hero-grid` | 12 | 2 | **yes** |
-| 32 | **Split auth** `.wf-auth-grid` | one form: the form beside a brand panel with three proof lines. Under 45rem (720px) the panel is not shown, so signing up stays one fast column (stage 10; until then under 760px) | 2 | 1 | **yes** |
-| 33 | **App bar** `.wf-appbar` | **shell**: operator, employee, wizard, auth, public, owner. **state**: current tab | 97 | 24 | no |
-| 34 | **Bottom tab bar** `.wf-tabbar` | one form, mobile only. **state**: current tab | 49 | 11 | no |
-| 35 | **App footer** `.wf-appfoot` | one form | 49 | 11 | no |
-| 36 | **Public footer** `.wf-pubfoot` | **content**: trust line plus four columns | 16 | 3 | no |
-| 37 | **Content grid** `.wf-grid` | **layout**: main plus rail in a place over 42.5rem, one column at or under it (stage 10; until then under a 720px screen). The only organism that holds other organisms, so it loads last | 33 | 10 | no |
+| # | Component | Axes and values | Grey | Colour | Photo | Motion |
+|---|---|---|---|---|---|---|
+| 26 | **List** `.wf-list` | **state**: default, empty | 19 | 3 | no |none: no state |
+| 27 | **State block** `.wf-state` | **content**: title, sentence, action. **emphasis**: default, error, which carries a mark | 17 | 6 | no |none: its Button answers |
+| 28 | **System block** `.wf-sys` | one form | 2 | 0 | no |none: no state |
+| 29 | **Proof disclosure** `.wf-see` | **state**: closed, open | 1 (4 until stage 11, which counted a plain panel and two row classes) | 1 | no | answer, link |
+| 30 | **Dialog** `.wf-overlay` plus `.wf-dialog` | **emphasis**: default, danger. **state**: open, closed (stage 11). Merged at stage 07 from six: log in, upgrade, end program, delete account, manage roster, cookie consent | 7 | 1 | no | link |
+| 31 | **Hero** `.wf-hero` | **content**: copy only, copy plus visual `.wf-hero-grid` | 12 | 2 | **yes** |none: no job for an entrance |
+| 32 | **Split auth** `.wf-auth-grid` | one form: the form beside a brand panel with three proof lines. Under 45rem (720px) the panel is not shown, so signing up stays one fast column (stage 10; until then under 760px) | 2 | 1 | **yes** |none: comes with the breakpoint |
+| 33 | **App bar** `.wf-appbar` | **shell**: operator, employee, wizard, auth, public, owner. **state**: current tab | 97 | 24 | no | answer |
+| 34 | **Bottom tab bar** `.wf-tabbar` | one form, mobile only. **state**: current tab | 49 | 11 | no |none: no hover |
+| 35 | **App footer** `.wf-appfoot` | one form | 49 | 11 | no | answer |
+| 36 | **Public footer** `.wf-pubfoot` | **content**: trust line plus four columns | 16 | 3 | no | answer |
+| 37 | **Content grid** `.wf-grid` | **layout**: main plus rail in a place over 42.5rem, one column at or under it (stage 10; until then under a 720px screen). The only organism that holds other organisms, so it loads last | 33 | 10 | no |none: layout is not animated |
 
 **Form is a composition, not a styled component.** It is on 30 screens and it carries no rules of its own: a form in this product is a stack of fields plus one action, and every value in it belongs to the field, the input and the button.
 
@@ -246,7 +246,7 @@ Nothing is deferred to the backlog from this list. The backlog at step 6 collect
 | Dialog | 3 | `components/dialog.css` | `dialog.html` | 7 | 1 | container: 27.5rem at most, full width under it |
 | Hero | 3 | `components/hero.css` | `hero.html` | 12 | 2 | container: copy and visual side by side over 45rem of place |
 | List | 3 | `components/list.css` | `list.html` | 19 | 3 | does not adapt: takes the place |
-| Proof disclosure | 3 | `components/disclosure.css` | `disclosure.html` | 4 | 1 | does not adapt |
+| Proof disclosure | 3 | `components/disclosure.css` | `disclosure.html` | 1 | 1 | does not adapt |
 | Public footer | 3 | `components/public-footer.css` | `public-footer.html` | 16 | 3 | shell: four columns from 45rem, two by two under it |
 | Split auth | 3 | `components/auth.css` | `auth.html` | 2 | 1 | shell: proof panel beside the form from 45rem |
 | State block | 3 | `components/state.css` | `state.html` | 17 | 6 | container: the sentence stops at 46ch |

@@ -19,6 +19,7 @@
   cursor: pointer;
   text-decoration: none;
   font-family: inherit;
+  transition: border-color var(--dur-fast) var(--ease-standard);   /* answer. The focus ring is not listed: it appears at once */
 }
 a.wf-btn:hover, button.wf-btn:hover {
   border-color: var(--line-hover);
@@ -29,8 +30,9 @@ a.wf-btn:hover, button.wf-btn:hover {
   border-color: var(--line-action);
   font-weight: var(--weight-medium);
 }
-.wf-btn.solid:hover {
+a.wf-btn.solid:hover, button.wf-btn.solid:hover {   /* the boundary is part of the fill: under the pointer it stays, it does not take --line-hover */
   color: var(--text-on-action);
+  border-color: var(--line-action);
 }
 .wf-btn:focus-visible {
   outline: var(--line-2) solid var(--color-focus);

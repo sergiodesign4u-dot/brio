@@ -8,6 +8,19 @@
   border-radius: var(--radius-sm);
   height: var(--size-skel-line);
   margin: var(--space-2) 0;
+  animation: wf-skel-pulse var(--dur-loop) var(--ease-standard) infinite alternate;   /* status: still loading */
+}
+@keyframes wf-skel-pulse {
+  to {
+    opacity: var(--opacity-loop);
+  }
+}
+/* A loop is stopped, not shortened: the token override cannot help here, because a
+ * pulse of 1ms is a flicker. The plate stays, so the state stays. */
+@media (prefers-reduced-motion: reduce) {
+  .wf-skel {
+    animation: none;
+  }
 }
 .wf-skel.w70 {
   width: 70%;

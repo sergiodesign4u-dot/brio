@@ -34,6 +34,7 @@
   color: var(--text-secondary);
   text-decoration: none;
   padding: var(--space-3) 0 var(--space-2);
+  transition: color var(--dur-fast) var(--ease-standard);   /* answer */
 }
 a.wf-tab:hover {
   color: var(--text-hover);
@@ -48,6 +49,7 @@ a.wf-tab:hover {
   color: var(--text-secondary);
   text-decoration: none;
   padding: var(--space-3) 0;
+  transition: color var(--dur-fast) var(--ease-standard);
 }
 a.wf-settings:hover {
   color: var(--text-hover);
@@ -78,6 +80,7 @@ a.wf-settings:hover {
   color: var(--text-secondary);
   text-decoration: none;
   padding: var(--space-3) 0;
+  transition: color var(--dur-fast) var(--ease-standard);
 }
 .wf-navlink:hover {
   color: var(--text-hover);

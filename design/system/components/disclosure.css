@@ -1,7 +1,7 @@
 /* Proof disclosure, level 3.
  * Roles read: --bg-recessed, --bg-surface, --color-focus, --glyph-action, --line-hairline
  * Page: design/kit/disclosure.html
- * Stands on 4 of the 99 screens in the product, 1 of them in colour: checkin-privacy
+ * Stands on 1 of the 99 screens in the product, in colour: checkin-privacy. A plain panel on security-privacy shares the class (backlog, M4)
  */
 .wf-see {
   border: var(--line-1) solid var(--line-hairline);
@@ -29,15 +29,10 @@
   -webkit-mask: var(--icon-chevron) center / contain no-repeat;
   mask: var(--icon-chevron) center / contain no-repeat;
   transform: rotate(0deg);
-  transition: transform .15s ease;
+  transition: transform var(--dur-fast) var(--ease-standard);   /* answer. Obeys reduced motion through the token, so it needs no query of its own */
 }
 .wf-see[open] > summary::before {
   transform: rotate(90deg);
-}
-@media (prefers-reduced-motion: reduce) {
-  .wf-see > summary::before {
-    transition: none;
-  }
 }
 .wf-see > summary::-webkit-details-marker {
   display: none;
@@ -53,6 +48,18 @@
 .wf-see .see-body {
   padding: var(--space-4);
   background: var(--bg-recessed);
+  border-radius: 0 0 calc(var(--radius-lg) - var(--line-1)) calc(var(--radius-lg) - var(--line-1));   /* stage 11: the ground follows the frame, it used to paint over its lower corners */
+}
+/* Link: the box opens at once and the text fades in under the row that was
+ * pressed. The height is not animated: it would move everything below on every
+ * frame. Closing is at once, the browser takes the text away. */
+.wf-see[open] > .see-body {
+  animation: wf-see-in var(--dur-base) var(--ease-enter);
+}
+@keyframes wf-see-in {
+  from {
+    opacity: 0;
+  }
 }
 .wf-see .see-body .wf-card {
   margin-bottom: 0;

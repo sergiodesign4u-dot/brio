@@ -12,6 +12,7 @@
   justify-content: center;
   padding: var(--space-5);
   z-index: 60;
+  transition: opacity var(--dur-slow) var(--ease-enter);   /* link: arriving */
 }
 .wf-dialog {
   background: var(--bg-surface);
@@ -20,7 +21,23 @@
   max-width: var(--size-dialog);
   width: 100%;
   padding: var(--space-6);
+  transition: transform var(--dur-slow) var(--ease-enter);
 }
 .wf-dialog h2 {
   margin-bottom: var(--space-2);
+}
+/* Closed, stage 11, ordered by the user. A closed dialog carries the attribute
+ * inert, which already takes it away from the keyboard and the screen reader, so
+ * the state needs no class of its own. No attribute, and it is open, as on every
+ * screen that shows one today. It arrives from 12px below and leaves the same way,
+ * sooner. visibility is not in the arriving list on purpose: the panel can take
+ * the focus in the same moment it is opened. */
+.wf-overlay[inert] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-exit), visibility 0s var(--dur-base);
+}
+.wf-overlay[inert] > .wf-dialog {
+  transform: translateY(var(--move-md));
+  transition: transform var(--dur-base) var(--ease-exit);
 }
