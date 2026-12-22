@@ -4,18 +4,18 @@
 
 ## Purpose and jobs
 
-Several nodes open a dialog: 6.1 Resend or manage invite, 7.2 Upgrade or paywall, 11.3 Cookie consent, and destructive confirmations (end a program, revoke a code, delete an account). Rather than re-specify a modal each time, the shell defines the chrome and the accessibility contract once; each instance is a variant that fills the body and the actions. It closes no job of its own and carries no H1.
+Several nodes open a dialog: 6.1 Resend or manage invite, 7.2 Upgrade or paywall, 8.1 Change of plan, 11.3 Cookie consent, and destructive confirmations (end a program, revoke a code, delete an account). Rather than re-specify a modal each time, the shell defines the chrome and the accessibility contract once; each instance is a variant that fills the body and the actions. It closes no job of its own and carries no H1.
 
 ## Anatomy (the shell)
 
 | Part | Behavior |
 |------|----------|
 | Overlay / backdrop | dims the page and makes the background inert (no interaction behind it) |
-| Container | `role="dialog"`, `aria-modal="true"`, centered on desktop, bottom sheet on mobile |
-| Header | title (the accessible name via `aria-labelledby`) plus a close (X) control |
+| Container | `role="dialog"`, `aria-modal="true"`, a centered panel at every width; taller than the screen, it scrolls inside itself |
+| Header | title (the accessible name via `aria-labelledby`); no X. The way out is a word: the second action, or "Close" beside the title when the body is a form (7.2, 7.3) |
 | Body | the variant's content slot (form fields, options, a confirm message) |
 | Footer | actions: one primary and one secondary or cancel |
-| Dismiss paths | close (X), Escape, and a backdrop click (except where a variant blocks it) |
+| Dismiss paths | the action that leaves, Escape, and a backdrop click (except where a variant blocks it) |
 
 ## Variants (over the same shell)
 
@@ -51,7 +51,7 @@ Dialogs open on interaction and are not indexable content; the shell is an acces
 
 ## Adaptive (mobile-first)
 
-- Mobile, base 360px: the dialog becomes a bottom sheet, full width, sliding from the bottom, dismissible by the close control, Escape, or a downward drag. Actions stack, primary on top; a destructive primary stands last, under the safe way out (5.1 End program).
+- Mobile, base 360px: the same centered panel with a margin around it, not a bottom sheet, and no drag. A plain question keeps its two actions in a row while they fit; a dialog with fields, a list or a price stacks them at full width, the main one first; a destructive primary stands last, under the safe way out (5.1 End program). Amended at the hand-off to what the product ships (D-40).
 - Desktop, 900px and up: a centered modal over the dimmed page, actions in a row.
 
 ## Canonical reuse

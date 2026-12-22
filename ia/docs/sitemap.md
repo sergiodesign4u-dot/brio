@@ -118,7 +118,7 @@ INCLUDES: email + password · magic-link option · privacy and terms links · CT
 
 **2.1 Log in** (email + magic link) · page · supporting (return access, gates Main / J1 / J2 / E1)
 INCLUDES: email + password · magic-link option · forgot-password
-→ 4.0 Dashboard · 2.2 Magic-link sent · 2.3 Invalid or expired link
+→ 4.0 Dashboard · 2.2 Magic-link sent · 2.3 Invalid or expired link · 2.4 Reset password (forgot password, the request)
 
 **2.2 Magic-link sent** · state · supporting
 INCLUDES: "check your email" confirmation · resend · open-mail hint
@@ -128,9 +128,9 @@ INCLUDES: "check your email" confirmation · resend · open-mail hint
 INCLUDES: explanation · "request a new link" CTA
 → 2.1 Log in
 
-**2.4 Reset password** · page · supporting (return access; the screen reached from the reset email)
-INCLUDES: new + confirm password · length-first requirements hint (shape + text) · Set new password · signs out other devices · tokened, noindex nofollow
-→ 2.1 Log in (on success) · 2.3 Invalid or expired link (on a stale token)
+**2.4 Reset password** · page · supporting (return access; the request is reached from 2.1, the new password from the reset email)
+INCLUDES: request for the reset link (email, link sent) · new + confirm password · length-first requirements hint (shape + text) · Set new password · signs out other devices · tokened, noindex nofollow
+→ 2.1 Log in (on success, or back from the request) · 2.3 Invalid or expired link (on a stale token)
 
 ### Cluster 3 - Onboarding, guided first-run wizard  [P]
 

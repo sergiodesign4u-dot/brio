@@ -405,7 +405,7 @@ Corpus: all 99 grey pages, grouped by the 47 nodes of `screens.md`. States live 
 | 2.1 Log in | login, -error, -loading | Logs in | wider: grid | as 2.0 | |
 | 2.2 Magic link sent | magic-link-sent | Goes to the mail | same | narrow column | |
 | 2.3 Invalid link | link-expired | Asks for a new link | same | narrow column | |
-| 2.4 Reset password | reset-password, -error, -loading, -success | Sets a password | same | narrow column | |
+| 2.4 Reset password | reset-password, -error, -loading, -success, -request x4 | Asks for a link, sets a password | same | narrow column | |
 | 3.0 Company setup | onboarding-company x3 | Wizard step 1 | same | narrow column | J6: a linear 5-minute wizard, width gives nothing |
 | 3.1 First program confirm | onboarding-program x3 | Accepts the program | same | narrow column | J6 |
 | 3.2 Invite team | onboarding-invite x2 | Invites the team | same | narrow column | J6 |
@@ -422,7 +422,7 @@ Corpus: all 99 grey pages, grouped by the 47 nodes of `screens.md`. States live 
 | 7.2 Upgrade | upgrade | Decides about payment | same | dialog of fixed width; the plan grid inside measures the dialog (@container) | |
 | 7.3 Payment failed | payment-failed | Fixes the payment | same | dialog | |
 | 8.0 Settings | settings | Chooses a section | wider: air | list in a container (inline 640 in grey) | split-view 8.0 + 8.x is rejected, see below |
-| 8.1 Plan | settings-plan | Looks at the plan and invoices | wider: grid | content grid | |
+| 8.1 Plan | settings-plan, and six states of a change | Looks at the plan and invoices | wider: grid | content grid | |
 | 8.2 Privacy center | settings-privacy | Checks what the owner sees | wider: grid | content grid | J3 |
 | 8.3 Notifications | settings-notifications | Turns on emails | wider: air | list in a container (inline 720 in grey) | |
 | 8.4 Account | settings-account, -delete | Edits the account | wider: air | form in a container (560 in grey); deletion is a dialog | |

@@ -9,7 +9,8 @@
  * strip is prototype chrome: it sits outside .wf-screen, so the markup of the
  * screen itself stays comparable to its grey original, class for class.
  *
- * The only manual edit is a row below. Adding a coloured screen means one row.
+ * The only manual edit is a row below. Adding a coloured screen means one row; with no
+ * grey file behind it, the row says grey: false and the link to the original is not built.
  *
  * Stage 08 added one thing: the theme switch. It sits in this strip, which means it
  * sits on every coloured screen, and it is here rather than in the root navigator
@@ -41,6 +42,10 @@ window.DESIGN_NAV = {
       { f: 'login-loading.html',         s: 'Log in, submitting' },
       { f: 'magic-link-sent.html',       s: 'Link sent 2.2' },
       { f: 'link-expired.html',          s: 'Link expired 2.3' },
+      { f: 'reset-password-request.html', s: 'Reset request 2.4', grey: false },
+      { f: 'reset-password-request-error.html', s: 'Reset request, email not valid', grey: false },
+      { f: 'reset-password-request-loading.html', s: 'Reset request, sending', grey: false },
+      { f: 'reset-password-request-sent.html', s: 'Reset request, link sent', grey: false },
       { f: 'reset-password.html',        s: 'Reset password 2.4' },
       { f: 'reset-password-error.html',  s: 'Reset, link expired' },
       { f: 'reset-password-loading.html', s: 'Reset, saving' },
@@ -110,6 +115,12 @@ window.DESIGN_NAV = {
       { f: 'payment-failed.html',        s: 'Payment failed 7.3' },
       { f: 'settings.html',              s: 'Settings 8.0' },
       { f: 'settings-plan.html',         s: 'Plan 8.1' },
+      { f: 'settings-plan-confirm.html', s: 'Plan, confirm the change', grey: false },
+      { f: 'settings-plan-loading.html', s: 'Plan, changing', grey: false },
+      { f: 'settings-plan-error.html', s: 'Plan, change failed', grey: false },
+      { f: 'settings-plan-downgrade.html', s: 'Plan, down to Free', grey: false },
+      { f: 'settings-plan-scheduled.html', s: 'Plan, change scheduled', grey: false },
+      { f: 'settings-plan-scheduled-free.html', s: 'Plan, Free scheduled', grey: false },
       { f: 'settings-privacy.html',      s: 'Privacy center 8.2' },
       { f: 'settings-notifications.html', s: 'Notifications 8.3' },
       { f: 'settings-account.html',      s: 'Account 8.4' },
@@ -208,7 +219,7 @@ window.DESIGN_NAV = {
   mount.appendChild(themeBtn);
 
   /* one way only: the grey prototype is frozen and never links forward to colour */
-  if (current) {
+  if (current && current.s.grey !== false) {
     var grey = el('a', 'dz-out', 'Grey original');
     grey.href = base + '../wireframes/' + current.s.f;
     mount.appendChild(grey);

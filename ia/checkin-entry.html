@@ -80,7 +80,7 @@
     .wf-plain { color: #9a9a9a; font-size: 11px; }
     .wf-link { color: #cfcfcf; text-decoration: underline; font-size: 11px; }
 
-    /* employee check-in surface (mobile, no nav, near-anonymous) */
+    /* employee check-in surface (mobile, no nav, no account) */
     .wf-checkbar { padding: 11px 12px; border-bottom: 1px solid #2c2c2c; text-align: center; }
     .wf-checkbar .co { color: #8a8a8a; font-size: 9px; font-family: ui-monospace, monospace; }
     .wf-checkbody { padding: 16px 12px; }
@@ -112,11 +112,11 @@
       <span class="badge accent">IA - Detail Layer</span>
       <span class="badge">Node 10.0</span>
       <span class="badge">Employee flow (mobile)</span>
-      <span class="badge privacy">Anonymous &middot; opens flow F2</span>
+      <span class="badge privacy">Private &middot; opens flow F2</span>
     </div>
     <div class="crumb">IA / Detail Layer / Pages / Check-in entry (10.0) &middot; URL: /c/{invite-token}</div>
     <h1>Check-in entry</h1>
-    <p class="hero-intro">The employee's first screen: open the check-in from an invite link or a join code, and earn trust before asking for anything. The first thing shown is that answers are anonymous; the link is validated and the flow routes onward. Deliberately tiny and calm: no account, no navigation. For Yemi the employee (a third-party persona). This is the trust-critical surface where the riskiest assumption (H2, honest participation) is won. Serves J3 and J4; opens flow F2. Private token-gated surface, so noindex. Source of truth: ia/docs/pages/checkin-entry.md.</p>
+    <p class="hero-intro">The employee's first screen: open the check-in from an invite link or a join code, and earn trust before asking for anything. The first thing shown is that a name is never shown with the answers; the link is validated and the flow routes onward. Deliberately tiny and calm: no account, no navigation. For Yemi the employee (a third-party persona). This is the trust-critical surface where the riskiest assumption (H2, honest participation) is won. Serves J3 and J4; opens flow F2. Private token-gated surface, so noindex. Source of truth: ia/docs/pages/checkin-entry.md.</p>
   </section>
 
   <!-- Blocks -->
@@ -126,7 +126,7 @@
     <p>Block 1 is the first screen on a phone, the expected device. Order reasoned from the 360px baseline up. Trust is earned before anything is asked (Principle 3).</p>
     <ol>
       <li><strong>Minimal top bar</strong>: the Brio mark and the company name ("for Acme"), no navigation and no account controls.</li>
-      <li><strong>Anonymity pre-header</strong>: "Your name is never shown with your answers", shown first and prominently, before anything is asked. The trust anchor (J3).</li>
+      <li><strong>Privacy pre-header</strong>: "Your name is never shown with your answers", shown first and prominently, before anything is asked. The trust anchor (J3).</li>
       <li><strong>Invitation context</strong>: one line ("a quick wellbeing check-in, under 30 seconds"), so effort is understood up front (J4).</li>
       <li><strong>Start</strong>: the primary action, to 10.1 Pre-Q1 disclosure.</li>
       <li><strong>Join-code alternative</strong>: for an employee without a link, a small "have a code?" field and Continue, the same forward path.</li>
@@ -138,12 +138,12 @@
   <section id="states">
     <div class="section-label">Validity check and routing</div>
     <h2>States and primary CTA</h2>
-    <p>The link or the code is the access; there is no login, by design, so the first check-in stays under 30 seconds and near-anonymous.</p>
+    <p>The link or the code is the access; there is no login, by design, so the first check-in stays under 30 seconds and asks for no name.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>State</th><th>What shows</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td>Valid link</td><td>the anonymity pre-header, the invitation context</td><td>Start (to 10.1)</td></tr>
+          <tr><td>Valid link</td><td>the privacy pre-header, the invitation context</td><td>Start (to 10.1)</td></tr>
           <tr><td>Join-code entry</td><td>the code field and Continue</td><td>valid to 10.1; invalid shows an inline message</td></tr>
           <tr><td>Loading (validity check)</td><td>a brief checking state while the token is validated</td><td>route on result</td></tr>
           <tr><td>Expired or invalid link</td><td>-</td><td>to 10.4 Invite link expired (never a dead-end, F2)</td></tr>
@@ -157,7 +157,7 @@
   <section id="mockup">
     <div class="section-label">Black and white, wireframe level</div>
     <h2>Wireframe</h2>
-    <p>No color and no brand: structure only, color arrives at Concept (stage 06). A phone-first surface with no navigation; the anonymity statement is the first thing, before any question. Two entry paths: an invite link and a join code. The desktop version centers the same narrow card and never becomes an app.</p>
+    <p>No color and no brand: structure only, color arrives at Concept (stage 06). A phone-first surface with no navigation; the privacy statement is the first thing, before any question. Two entry paths: an invite link and a join code. The desktop version centers the same narrow card and never becomes an app.</p>
 
     <div class="wf-row">
       <div>
@@ -173,7 +173,7 @@
             </div>
           </div>
         </div>
-        <div class="wf-note">no nav, no account &middot; anonymity is the FIRST thing shown (J3) &middot; effort set up front (under 30s) &middot; Start to 10.1.</div>
+        <div class="wf-note">no nav, no account &middot; privacy is the FIRST thing shown (J3) &middot; effort set up front (under 30s) &middot; Start to 10.1.</div>
       </div>
 
       <div>
@@ -192,7 +192,7 @@
             </div>
           </div>
         </div>
-        <div class="wf-note">alternative entry &middot; same anonymity anchor &middot; valid code to 10.1, invalid shows inline &middot; expired to 10.4, already-in to 10.5.</div>
+        <div class="wf-note">alternative entry &middot; same privacy anchor &middot; valid code to 10.1, invalid shows inline &middot; expired to 10.4, already-in to 10.5.</div>
       </div>
     </div>
   </section>
@@ -211,16 +211,16 @@
     <h3>In-app findability (not SEO, still specified)</h3>
     <ul>
       <li>exactly one H1 (the invitation heading) for the accessible document outline</li>
-      <li>the anonymity statement is text, not an image, and is not carried by color alone</li>
+      <li>the privacy statement is text, not an image, and is not carried by color alone</li>
       <li>the join-code field is a labelled input; Start and Continue are labelled controls</li>
       <li>tap targets at least 44px; the flow works without an account</li>
     </ul>
-    <div class="callout ok"><strong>Trust first.</strong> Check-in entry opens the employee flow F2 and puts the anonymity promise first, before any question, which is the concrete expression of Principle 3 (earn trust before asking for data). It invents nothing global; the full disclosure is the next screen. This cluster is the trust-critical surface where H2 (honest participation at or above 65%) is won. Next: <strong>10.1 Pre-Q1 privacy disclosure</strong> (the persistent employee-variant 0.3 disclosure with the "see exactly what your manager sees" recovery).</div>
+    <div class="callout ok"><strong>Trust first.</strong> Check-in entry opens the employee flow F2 and puts the privacy promise first, before any question, which is the concrete expression of Principle 3 (earn trust before asking for data). It invents nothing global; the full disclosure is the next screen. This cluster is the trust-critical surface where H2 (honest participation at or above 65%) is won. Next: <strong>10.1 Pre-Q1 privacy disclosure</strong> (the persistent employee-variant 0.3 disclosure with the "see exactly what your manager sees" recovery).</div>
   </section>
 
   <footer>
     <p>Brio - Information Architecture, Detail Layer - Node 10.0 Check-in entry - July 2026</p>
-    <p style="margin-top:4px;">The employee's first screen: an invite-link or join-code entry with the anonymity promise shown first, no account and no navigation, then Start into the pre-Q1 disclosure (10.1). Expired links route to 10.4 and already-submitted to 10.5, never a dead-end. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/checkin-entry.md.</p>
+    <p style="margin-top:4px;">The employee's first screen: an invite-link or join-code entry with the privacy promise shown first, no account and no navigation, then Start into the pre-Q1 disclosure (10.1). Expired links route to 10.4 and already-submitted to 10.5, never a dead-end. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/checkin-entry.md.</p>
     <p style="margin-top:8px;"><a href="https://github.com/sergiodesign4u-dot/brio">github.com/sergiodesign4u-dot/brio</a></p>
   </footer>
 

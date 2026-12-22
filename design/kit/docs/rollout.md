@@ -28,6 +28,10 @@
 | 2.1 Log in | `login-loading.html` | Loading | `ia/docs/pages/login.md` | 3 |
 | 2.2 Magic-link sent | `magic-link-sent.html` | Link sent | `ia/docs/pages/magic-link-sent.md` | 3 |
 | 2.3 Invalid or expired link | `link-expired.html` | Expired | `ia/docs/pages/link-expired.md` | 3 |
+| 2.4 Reset password | `reset-password-request.html` | Request | `ia/docs/pages/reset-password.md` | after |
+| 2.4 Reset password | `reset-password-request-error.html` | Request, email not valid | `ia/docs/pages/reset-password.md` | after |
+| 2.4 Reset password | `reset-password-request-loading.html` | Request, sending | `ia/docs/pages/reset-password.md` | after |
+| 2.4 Reset password | `reset-password-request-sent.html` | Request, link sent | `ia/docs/pages/reset-password.md` | after |
 | 2.4 Reset password | `reset-password.html` | Default | `ia/docs/pages/reset-password.md` | 3 |
 | 2.4 Reset password | `reset-password-error.html` | Error | `ia/docs/pages/reset-password.md` | 3 |
 | 2.4 Reset password | `reset-password-loading.html` | Loading | `ia/docs/pages/reset-password.md` | 3 |
@@ -86,6 +90,12 @@
 | 7.3 Payment failed | `payment-failed.html` | Payment failed | `ia/docs/pages/payment-failed.md` | 6 |
 | 8.0 Settings shell | `settings.html` | Default | `ia/docs/pages/settings.md` | 5 |
 | 8.1 Plan / subscription | `settings-plan.html` | Default | `ia/docs/pages/settings-plan.md` | 5 |
+| 8.1 Plan / subscription | `settings-plan-confirm.html` | Confirm | `ia/docs/pages/settings-plan.md` | after |
+| 8.1 Plan / subscription | `settings-plan-loading.html` | Changing | `ia/docs/pages/settings-plan.md` | after |
+| 8.1 Plan / subscription | `settings-plan-error.html` | Change failed | `ia/docs/pages/settings-plan.md` | after |
+| 8.1 Plan / subscription | `settings-plan-downgrade.html` | Confirm, down to Free | `ia/docs/pages/settings-plan.md` | after |
+| 8.1 Plan / subscription | `settings-plan-scheduled.html` | Change scheduled | `ia/docs/pages/settings-plan.md` | after |
+| 8.1 Plan / subscription | `settings-plan-scheduled-free.html` | Change to Free scheduled | `ia/docs/pages/settings-plan.md` | after |
 | 8.2 Privacy center | `settings-privacy.html` | Default | `ia/docs/pages/settings-privacy.md` | 5 |
 | 8.3 Notifications | `settings-notifications.html` | Default | `ia/docs/pages/settings-notifications.md` | 5 |
 | 8.4 Account settings | `settings-account.html` | Default | `ia/docs/pages/settings-account.md` | 5 |
@@ -134,13 +144,14 @@ One set for the whole stage. An agent copies it, never invents a second one. Whe
 | Owner | Marcus, marcus@acme.co |
 | Employees (corrected) | Yemi O. yemi@acme.co, Sam K. sam@acme.co, Ana R. ana@acme.co, Dev P. dev@acme.co. `company.com` stands only in a placeholder; a typed value in an input is corrected too |
 | Mistyped invites on 3.3 | `ana@compnay.com` and `dev@company,com`. They are the error being shown: keep them |
+| Mistyped address on 2.4, the request | `priya@acme,co`: the address of the operator with a comma for the dot, as in `dev@company,com` on 3.3. It is the error being shown: keep it |
 | Read | Steady, Dipping, Low; 7.4 out of 10; 72% of the team answered |
 | 7.0 (corrected) | "holding steady" in the lead; "Your owner sees a team-level signal only" |
 | Seats | 18 of 50; four people by name and 14 more |
 | Seats at the upgrade, 7.1 to 7.3 | 10 seats, $50 a month: an earlier moment, when the team still fitted Free |
 | Trend | one weekly series, oldest first: 44, 52, 48, 60, 55, 58, 56, 57. A screen takes as many from the end as it has bars. The alert of 4.0 and 4.2 has its own |
 | Company size | 10 to 24 people |
-| Plans | Free $0, Starter $5, Growth $9 per seat a month; the bill is $90 a month; the earlier invoice is $85 for 17 seats |
+| Plans | Free $0, Starter $5, Growth $9 per seat a month; the bill is $90 a month, on Growth $162 (18 seats); the next billing cycle starts on Aug 12 2026; the earlier invoice is $85 for 17 seats |
 | Programs | Steady Weeks, Move More, Money Calm, Team Ties |
 | Join link and code | brio.app/join/steady-otter, STEADY-OTTER |
 | Dates | Jul 12 2026, Aug 12 2026, June |
@@ -172,7 +183,7 @@ Handed over word for word. The parent fills the five values in angle brackets be
 >
 > **Links.** Every `href` inside the screen leads to a `design/` page by its bare name. None leads to `wireframes/`. A page of a later batch does not exist yet: link to it anyway and list it.
 >
-> **The body.** Structure, order and set of blocks from the grey screen. Rename the classes by the Rename map and drop every inline style by the same map. A composition that is a pattern is attached as that pattern, not rebuilt. Card titles are headings: a plain `h2` in the app stays plain, a grey `div.wf-card-h` becomes `h2.wf-card-h` in the app and `h3.wf-card-h` under a section title on a public page. A group of Radio options carries `role="radiogroup"` and its question as `aria-label`. Keep every other `aria-label` word for word: the State block takes its error icon from a label that starts with "Could not load". A `.wf-list` that is not a `ul` carries `role="list"` and its rows `role="listitem"`, except a `nav.wf-list` of links, which stays as it is. A switch carries the name of its row as `aria-label`: "On" alone names nothing. An action repeated down a page is told apart the same way, the visible word first: `aria-label="Resend, Dev P."`, `aria-label="Change email"`. A grey `span.k` over a field becomes `label.k` with `for`, and the duplicate `aria-label` of the field goes. On 8.x the Settings link carries `aria-current="page"` and no tab is on. A grey `p.wf-card-h` becomes `h2.wf-card-h`. Text comes from the grey screen, word for word: it passed the voice pass. If `microcopy.md` or the IA node says it differently, or asks for a block the grey screen does not have, the grey screen wins and you report the line.
+> **The body.** Structure, order and set of blocks from the grey screen. Rename the classes by the Rename map and drop every inline style by the same map. A composition that is a pattern is attached as that pattern, not rebuilt. Card titles are headings: a plain `h2` in the app stays plain, a grey `div.wf-card-h` becomes `h2.wf-card-h` in the app and `h3.wf-card-h` under a section title on a public page. A group of Radio options carries `role="radiogroup"` and its question as `aria-label`. Keep every other `aria-label` word for word: the State block takes its error icon from a label that starts with "Could not load". A `.wf-list` that is not a `ul` carries `role="list"` and its rows `role="listitem"`, except a `nav.wf-list` of links, which stays as it is. A switch carries the name of its row as `aria-label`: "On" alone names nothing. An action repeated down a page is told apart the same way, the visible word first: `aria-label="Resend, Dev P."`, `aria-label="Change email"`. A grey `span.k` over a field becomes `label.k` with `for`, and the duplicate `aria-label` of the field goes. On 8.x the Settings link carries `aria-current="page"` and no tab is on. A grey `p.wf-card-h` becomes `h2.wf-card-h`. Text comes from the grey screen, word for word: it passed the voice pass. If `microcopy.md` or the IA node says it differently, or asks for a block the grey screen does not have, the grey screen wins and you report the line. (Only while the roll-out ran. Since it closed, `microcopy.md` owns the text and the IA node the set of blocks: D-36, D-40.)
 >
 > **One solid button.** When the grey screen repeats its main action in solid (5.1 Draft, 5.1 Ended), the first one stays solid and every repeat becomes a plain `.wf-btn`. The words stay. A dialog has its own solid button. On a public page it is rule U2: every solid leads to the same place, so the closing band and the recommended plan keep their solid "Start free".
 >

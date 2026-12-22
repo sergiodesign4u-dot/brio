@@ -204,6 +204,10 @@ The inventory below is sorted by moment; this cut is sorted by screen, for whoev
 | 2.3 | link-expired.html | App bar |  |  |
 | 2.4 | reset-password-error.html | App bar |  |  |
 | 2.4 | reset-password-loading.html | Input, App bar |  |  |
+| 2.4 | reset-password-request-error.html | Input, App bar |  |  |
+| 2.4 | reset-password-request-loading.html | Input, App bar |  |  |
+| 2.4 | reset-password-request-sent.html | Button, App bar |  |  |
+| 2.4 | reset-password-request.html | Input, App bar |  |  |
 | 2.4 | reset-password-success.html | App bar |  |  |
 | 2.4 | reset-password.html | Input, App bar |  |  |
 | 3.0 | onboarding-company-error.html | Input, Radio option |  |  |
@@ -260,6 +264,12 @@ The inventory below is sorted by moment; this cut is sorted by screen, for whoev
 | 7.3 | payment-failed.html | Button, Input, App bar, App footer | Dialog, already open here |  |
 | 8.0 | settings.html | App bar, App footer |  |  |
 | 8.1 | settings-plan.html | App bar, App footer |  |  |
+| 8.1 | settings-plan-confirm.html | Button, App bar, App footer | Dialog, already open here |  |
+| 8.1 | settings-plan-loading.html | Button, App bar, App footer | Dialog, already open here |  |
+| 8.1 | settings-plan-error.html | Button, App bar, App footer | Dialog, already open here |  |
+| 8.1 | settings-plan-downgrade.html | Button, App bar, App footer | Dialog, already open here |  |
+| 8.1 | settings-plan-scheduled.html | Button, App bar, App footer |  |  |
+| 8.1 | settings-plan-scheduled-free.html | Button, App bar, App footer |  |  |
 | 8.2 | settings-privacy.html | App bar, App footer |  |  |
 | 8.3 | settings-notifications.html | App bar, App footer (On / Off waits for M1) |  |  |
 | 8.4 | settings-account-delete.html | Button, Input, App bar, App footer (On / Off waits for M1) | Dialog, already open here |  |

@@ -37,7 +37,7 @@ So the members list and the participation rate sit on the same page but are neve
 - **Pending invites:** members show an invited status with a resend action (to 6.1).
 - **Open cycle (D1, no live count):** while a cycle is open, the participation area shows "results appear after the cycle closes" with no running tally, consistent with 4.4. The share appears only after the cycle closes at minimum-N.
 - **Loading:** skeleton invite block and list.
-- **Error:** "Could not load your team, retry" plus a link to 4.0, never a dead-end (MS4).
+- **Error:** "Could not load your team" with "Try again", plus a link to 4.0, never a dead-end (MS4).
 - **Guest / Owner:** redirect to 2.1 Log in / 9.0 Owner dashboard (owners do not manage the roster).
 
 ### Primary CTA

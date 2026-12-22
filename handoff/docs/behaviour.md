@@ -1,0 +1,256 @@
+# Behaviour: what happens, when, and where it leads
+
+*Stage 13, step 2. The look is already readable in the code; this file holds what is not: conditions, states, edge cases, validation. Shown on `handoff/handoff.html`, section Behaviour, from step 5. Readers: a new developer, and Claude in a new session.*
+
+## How to read it
+
+- **It points, it does not copy.** Words live in `voice/docs/microcopy.md`; its key is the file name plus the Zone and Type columns, written here as `mc: signup.html / Error`. Looks live in `design/kit/<component>.html`.
+- **Every row names its source:** a screen in `design/` (the state stands in the markup), `ia/docs/flows.md` (the transition), a node in `ia/docs/pages/` (a requirement), or D-39 in `docs/decisions.md` (what the files did not say and the user decided at the hand-off).
+- **"No screen"** in the State column: the node requires the state and nobody has drawn it. Build it by the node, from the system.
+- **A row with no source is not here.** It stands in "Not decided" at the end.
+- In the prototype every state is a separate file, and a link stands in for the action. In the application the state changes in place.
+
+## Rules for every flow
+
+| Situation | Behaviour | Source |
+|---|---|---|
+| A guest opens an operator page | to 2.1 Log in; 5.0 and 5.1 return them to the page after it | the States of each operator node; `program-library.md`, `program-detail.md` |
+| An owner opens an operator page | to 9.0 Owner dashboard | `dashboard.md`, `program-library.md`, `team-roster.md`, `settings.md` |
+| A finished operator opens the wizard or an auth page | to 4.0 Dashboard | `onboarding-company.md`, `signup.md`, `login.md` |
+| An operator with an unfinished wizard logs in | back into the wizard, at 3.0 | `login.md` |
+| A page loads | skeleton in the shape of the page (component skeleton), one sentence for a screen reader | `design/dashboard-loading.html` and every other `-loading` page |
+| A page fails to load | component state with a retry and a second way out | `design/dashboard-error.html`, `design/team-pulse-error.html`, `design/team-roster-error.html` |
+| An action runs | the pressed button is disabled and says what is going on, fields lock, no second submit | `design/signup-loading.html`, `design/onboarding-company-loading.html`; `signup.md` |
+| An action fails | what was typed stays; the message stands beside the retry | `design/onboarding-company-error.html`, `design/check-in-setup-error.html` |
+| An action runs or fails in a dialog | the dialog stays open with its content. Once the request is sent every way out is locked, until then leaving is free. The message stands inside, above the retry. Only a payment that was refused replaces the content, since the reason is all there is to say | `dialog.md`; `design/settings-plan-loading.html`, `design/settings-plan-error.html`, `design/payment-failed.html` |
+| How states are linked in the prototype | the action leads to the running state or straight to the result, whichever the neighbouring screens do; an error state is reached through the strip above the screen | `design/_nav.js` |
+| A field is wrong | component error-text under the field, input marked invalid; never colour alone | `design/signup-error.html`; `signup.md`, `login.md`, `contact.md` |
+| A page takes longer than ten seconds, or there is no connection | the error state of that page; there is no offline mode | D-39 |
+| A form is sent with a wrong field | fields are checked on submit, the focus goes to the first wrong one, and it is checked again while it is corrected; the buttons that wait (3.0, 5.2, 8.4) wait | D-39 |
+| A cycle runs | it opens on the send day and closes at the end of the fifth day, in the time zone of the company; the score follows the close | D-39 |
+| How many programs run | one at a time, on every plan, so the Dashboard has one source | D-39 |
+| Something succeeded | said in place, on the screen itself; no toast and no undo in the MVP | D-39; `design/reset-password-success.html`, `design/invite-owner-sent.html` |
+| A cycle is open | no score and no count of answers, for anyone, whatever the number of answers | `design/dashboard-open.html`, `design/team-pulse-open.html`, `design/team-roster-open.html`; `dashboard.md` |
+| A cycle closed below the minimum | no score for that cycle, no partial number, no alert | `design/dashboard-empty.html`, `design/team-pulse-empty.html`; `threshold-alert.md` |
+
+## Flow 1. Run wellbeing without HR training (Priya)
+
+`index` → `signup` → `onboarding-company` → `onboarding-program` → `onboarding-invite` → `dashboard-open` → `dashboard` → `team-pulse`
+
+### Steps
+
+| # | Screen | Action | Leads to | Source |
+|---|---|---|---|---|
+| 1 | 0.0 `index.html` | main button | 2.0 | `design/index.html`; `flows.md` |
+| 2 | 2.0 `signup.html` | create the account with a password | 3.0 | `design/signup.html`; `signup.md` |
+| 2a | 2.0 | ask for a link instead | 2.2 `magic-link-sent.html`; the link opens 3.0 while the wizard is unfinished | `design/signup.html`; `magic-link-sent.md` |
+| 3 | 3.0 `onboarding-company.html` | name and size, save | 3.1; the size drives the recommendation, and until there is content for others every size gets the program the prototype shows | `design/onboarding-company.html`; `onboarding-company.md`; D-39 |
+| 4 | 3.1 `onboarding-program.html` | confirm the program | 3.2 | `design/onboarding-program.html`; `flows.md` |
+| 4a | 3.1 | browse instead | 5.0; the choice made there returns to 3.1 | `design/onboarding-program.html`; `onboarding-program.md` |
+| 5 | 3.2 `onboarding-invite.html` | send invites, or copy the link or the code | stays on 3.2 | `design/onboarding-invite.html`; `onboarding-invite.md` |
+| 6 | 3.2 | finish, with or without invites | 4.0; the wizard closes for good | `design/onboarding-invite.html`; `onboarding-invite.md` |
+| 7 | 4.0 `dashboard-open.html` | wait | the cycle closes by itself | `design/dashboard-open.html`; `flows.md`; D-39 |
+| 8 | 4.0 `dashboard.html` | view the pulse | 4.1 `team-pulse.html`: score, reading, next step | `design/dashboard.html`; `flows.md` |
+
+### States
+
+| Node | State | When | What is there | Source |
+|---|---|---|---|---|
+| 2.0 | submitting | the form is sent | `signup-loading.html` | `design/signup-loading.html` |
+| 2.0 | error | the email has an account; the password is short | `signup-error.html`; the main button becomes the way to log in | `design/signup-error.html`; `signup.md` |
+| 3.0 | default | nothing is chosen | the button is disabled until there are a name and a size | `design/onboarding-company.html`; `onboarding-company.md` |
+| 3.0 | saving, error | the save runs, fails | `onboarding-company-loading.html`, `-error.html`; values are kept | the same files |
+| 3.1 | loading | the recommendation resolves | `onboarding-program-loading.html` | `design/onboarding-program-loading.html`; `flows.md` |
+| 3.1 | error | no recommendation | `onboarding-program-error.html`; the way on is the library | `design/onboarding-program-error.html`; `onboarding-program.md` |
+| 3.2 | sending | invites go out | `onboarding-invite-loading.html`; finishing stays possible | `design/onboarding-invite-loading.html`; `onboarding-invite.md` |
+| 3.3 | partly failed | one address or more failed | `invite-send-error.html`; the address is corrected in its field, one button retries the failed ones | `design/invite-send-error.html`; `invite-send-error.md` |
+| 4.0 | no program | none is running | `dashboard-noprogram.html`, to 5.0 | `design/dashboard-noprogram.html`; `dashboard.md` |
+| 4.0 | open | the cycle runs | `dashboard-open.html` | `design/dashboard-open.html` |
+| 4.0 | no score | closed with fewer answers than the minimum | `dashboard-empty.html`, to 5.2 | `design/dashboard-empty.html`; `dashboard.md` |
+| 4.0 | alert | the score dropped, see flow 4 | `dashboard-alert.html`, to 4.2 | `design/dashboard-alert.html` |
+| 4.1 | open, no score, no data yet | as on 4.0; past closed cycles stay in the trend | `team-pulse-open.html`, `-empty.html`, `-nodata.html` | the same files; `team-pulse.md` |
+| 6.0 | empty, pending, open | no members; invites not accepted; the cycle runs | `team-roster-empty.html`, `-pending.html`, `-open.html` | the same files; `team-roster.md` |
+
+### Edge cases
+
+| Case | Behaviour | Source |
+|---|---|---|
+| The same address fails twice | the row stays with its reason; skipping is always possible | `invite-send-error.md` |
+| Invites failed and the operator skips | back to 3.2; the link and the code still work | `design/invite-send-error.html`; `invite-send-error.md` |
+| Nobody was invited | onboarding still ends at 4.0 | `onboarding-invite.md` |
+| A cycle closed with too few answers | the screen leads to 5.2; from 6.0 the invite can be sent again (`team-roster-manage.html`) | `design/dashboard-empty.html`, `design/team-roster-pending.html`; `flows.md` |
+| The team cannot reach the minimum at all | **no screen.** The flow explains the limit, offers to invite more, and ends honestly if that is impossible | `flows.md` |
+
+### Validation
+
+| Form | Field | Rule | Message | Source |
+|---|---|---|---|---|
+| 2.0 | email | a valid address; **no screen** for a malformed one | mc: none yet, order it from Voice | `signup.md` |
+| 2.0 | email | no account yet | mc: signup-error.html / Error | `design/signup-error.html`; `signup.md` |
+| 2.0 | password | at least the length named in the helper text of the field | mc: signup-error.html / Error | `design/signup-error.html` |
+| 3.0 | name, size | both required | none: the button waits | `onboarding-company.md` |
+| 3.2, 6.0 | email | deliverable; the reason stands under the address | mc: invite-send-error.html | `design/invite-send-error.html` |
+
+## Flow 2. The private check-in (Yemi)
+
+`checkin-entry` → `checkin-privacy` → `checkin-questions` → `checkin-questions-loading` → `checkin-complete`
+
+No account, no navigation: the token in the link is the access. The whole path is meant to take less than half a minute.
+
+### Steps
+
+| # | Screen | Action | Leads to | Source |
+|---|---|---|---|---|
+| 1 | 10.0 `checkin-entry.html` | open the link and start, or enter the join code | 10.1 | `design/checkin-entry.html`; `checkin-entry.md` |
+| 2 | 10.1 `checkin-privacy.html` | read how the answer is protected; open what the manager sees (component disclosure) | stays, then 10.2 | `design/checkin-privacy.html`; `flows.md` |
+| 2a | 10.1 | leave without answering | nothing is recorded | `design/checkin-privacy.html` |
+| 3 | 10.2 `checkin-questions.html` | answer one to three questions, send | `checkin-questions-loading.html` | `design/checkin-questions.html`; `checkin-questions.md` |
+| 4 | 10.2 sending | none | 10.3, or 10.6 when it fails | `design/checkin-questions-loading.html`; `flows.md` |
+| 5 | 10.3 `checkin-complete.html` | none, the tab can be closed | the end; the employee is never shown a score | `design/checkin-complete.html`; `checkin-complete.md` |
+
+### States
+
+| Node | State | When | What is there | Source |
+|---|---|---|---|---|
+| 10.0 | checking the link | the token is validated | **no screen**; a short wait before routing | `checkin-entry.md` |
+| 10.2 | several questions | the operator chose two or three | progress moves, going back keeps the answer; **no screen**, the prototype shows one question | `checkin-questions.md` |
+| 10.2 | slider | the operator chose that answer type | **no screen** and no component: order it for the system first | `checkin-questions.md` |
+| 10.2 | sending | the answers are sent | `checkin-questions-loading.html`; no second submit | `design/checkin-questions-loading.html`; `checkin-questions.md` |
+| 10.4 | expired or invalid | the cycle closed, or the link is broken | `checkin-expired.html`; a fresh code is accepted there | `design/checkin-expired.html`; `checkin-expired.md` |
+| 10.5 | already answered | the same link again in the same cycle | `checkin-already.html`; nothing is counted twice, the earlier answer is not shown | `design/checkin-already.html`; `checkin-already.md` |
+| 10.6 | sending failed | network or server | `checkin-submit-error.html`; the retry sends the kept answers | `design/checkin-submit-error.html`; `checkin-submit-error.md` |
+
+### Edge cases
+
+| Case | Behaviour | Source |
+|---|---|---|
+| Sending keeps failing | the answers wait in the browser of that device only, until they are sent or the cycle closes, and are then erased; the same link brings the person back to them | `checkin-submit-error.md`; D-39 |
+| The program ended while the cycle is open | the link works to the end of the cycle and the cycle is scored | D-39 |
+| The person does not believe the promise | they can open what the manager sees and return; leaving is allowed, nothing is recorded | `flows.md`; `design/checkin-privacy.html` |
+
+### Validation
+
+| Form | Field | Rule | Message | Source |
+|---|---|---|---|---|
+| 10.0, 10.4 | join code | a valid code of an open cycle; **no screen** for a wrong one | mc: none yet, order it from Voice | `checkin-entry.md` |
+
+## Flow 3. Showing the owner that it works (Priya to Marcus)
+
+`dashboard` → `share-owner` → `invite-owner` → `upgrade` → `invite-owner-sent` → `owner-digest` → `owner-dashboard`
+
+### Steps
+
+| # | Screen | Action | Leads to | Source |
+|---|---|---|---|---|
+| 1 | 4.0 `dashboard.html` | share with the owner | 7.0 | `design/dashboard.html`; `flows.md` |
+| 2 | 7.0 `share-owner.html` | see exactly what the owner will see, go on | 7.1 | `design/share-owner.html`; `share-owner.md` |
+| 3 | 7.1 `invite-owner.html` | the email of the owner; on Free, upgrade and invite | 7.2 | `design/invite-owner.html`; `invite-owner.md` |
+| 3a | 7.1 on a paid plan | send the invite | straight to the confirmation; **no screen** for this form of 7.1 | `invite-owner.md`; `flows.md` |
+| 4 | 7.2 `upgrade.html`, dialog | seats and card, pay | the confirmation, or 7.3 | `design/upgrade.html`; `upgrade.md` |
+| 4a | 7.2 | stay on Free, close, Esc, the ground behind | 7.0, nothing is charged | `design/upgrade.html`; `upgrade.md` |
+| 5 | 7.1 `invite-owner-sent.html` | back to the dashboard | 4.0 | `design/invite-owner-sent.html` |
+| 6 | 9.2 `owner-digest.html`, email | open the dashboard | 9.0 | `design/owner-digest.html`; `owner-digest.md` |
+| 7 | 9.0 `owner-dashboard.html` | read: score, trend, share who answered, what is never shown | the end | `design/owner-dashboard.html`; `flows.md` |
+
+### States
+
+| Node | State | When | What is there | Source |
+|---|---|---|---|---|
+| 7.0 | owner already has access | invited before | **no screen**: status, a way to 9.0, a way to revoke | `share-owner.md` |
+| 7.0 | no score yet | no closed cycle with enough answers | **no screen**; sharing is allowed, the owner sees the waiting state | `share-owner.md` |
+| 7.1 | sending | the invite goes out | **no screen**; by the common rule for a running action | `invite-owner.md` |
+| 7.2 | seats changed | the number is edited | the total is counted again | `upgrade.md` |
+| 7.2 | paying | the charge runs | **no screen**; inputs lock, leaving is possible until the charge is submitted | `upgrade.md` |
+| 7.3 | declined | the card fails, once or again | `payment-failed.html`; retry to 7.2, or stay on Free to 4.0 | `design/payment-failed.html`; `payment-failed.md` |
+| 9.0 | no score yet | no closed cycle with enough answers | `owner-dashboard-empty.html`; the privacy part stays | `design/owner-dashboard-empty.html`; `owner-dashboard.md` |
+| 9.0 | falling | the score dropped | the same page, the drop said plainly; **no screen** | `owner-dashboard.md` |
+| 9.0 | access ended | revoked, or the plan went down | **no screen**; a plain sentence, no data | `owner-dashboard.md` |
+| 9.2 | no score this month | too few answers | **no screen**; the email says so, without a partial number | `owner-digest.md` |
+
+### Edge cases
+
+| Case | Behaviour | Source |
+|---|---|---|
+| The owner has not opened anything | **no screen.** The flow asks for a state with a way to send the digest again | `flows.md` |
+| The company moves to a plan smaller than its team | never refused. The current plan runs to the end of the cycle; after that no new check-in starts until the roster fits the plan; one already open runs to its end; nobody is removed automatically | D-41; `design/settings-plan-downgrade.html` |
+| Usage is near the limit of seats | a gentle prompt, never a block; **no screen** | `settings-plan.md` |
+| Does the owner take a seat | no: a seat is a person on the roster | D-39; mc: help.html |
+
+### Validation
+
+| Form | Field | Rule | Message | Source |
+|---|---|---|---|---|
+| 7.1 | email of the owner | a valid address; **no screen** for a wrong one | mc: none yet, order it from Voice | `invite-owner.md` |
+| 7.2 | card | checked by the payment provider; a refusal is 7.3 | mc: payment-failed.html | `design/payment-failed.html`; `payment-failed.md` |
+
+## Flow 4. The early warning (Priya)
+
+`dashboard-alert` → `threshold-alert` → `program-detail` or `team-pulse`
+
+### Steps
+
+| # | Screen | Action | Leads to | Source |
+|---|---|---|---|---|
+| 1 | none | a cycle closes, the aggregate is computed | too few answers: no score and no alert; otherwise step 2 | `flows.md`; `threshold-alert.md` |
+| 2 | none | compare with the cycles before | the alert is on when two closed cycles in a row are each lower than the one before, one point or more in all. A hypothesis, to be tuned on the first teams | D-39 |
+| 3 | 4.0 `dashboard.html` | no alert | nothing is asked of the operator | `flows.md` |
+| 4 | 4.0 `dashboard-alert.html` | see what changed | 4.2 | `design/dashboard-alert.html` |
+| 5 | 4.2 `threshold-alert.html` | copy the ready message to the team | stays; the message is sent outside Brio | `design/threshold-alert.html` |
+| 5a | 4.2 | open the program, or the full pulse | 5.1, or 4.1 | `design/threshold-alert.html`; `threshold-alert.md` |
+
+### States
+
+| Node | State | When | What is there | Source |
+|---|---|---|---|---|
+| 4.0, 4.1 | the word beside the score | always with a score | the word of a drop only while the alert is on, otherwise the word of a steady team. The bands themselves are set by the product owner before launch | D-39; `design/dashboard-alert.html`, `design/dashboard.html` |
+| 4.2 | recovered | the score came back | `threshold-alert-recovered.html`; the record is kept | `design/threshold-alert-recovered.html`; `threshold-alert.md` |
+| 4.2 | loading, error or unknown id | the page resolves, fails | `threshold-alert-loading.html`, `threshold-alert-error.html` | the same files; `threshold-alert.md` |
+
+### Edge cases
+
+| Case | Behaviour | Source |
+|---|---|---|
+| The operator ignores the alert once | a weekly digest to the operator brings it up again; the email has **no screen** | `flows.md` |
+| The operator keeps ignoring it | the flow ends here, as a dead end; no further reminder is specified | `flows.md` |
+
+There is nothing to validate in this flow.
+
+## Outside the four flows
+
+Nodes no flow passes through, and whose behaviour cannot be read from the look.
+
+| Node | Behaviour | Source |
+|---|---|---|
+| 2.1 Log in | one message for a wrong pair, both fields marked, never which of the two is wrong; success to 4.0 | `design/login-error.html`; `login.md` |
+| 2.2 Link sent | sending again waits one minute, then says it was sent; **no screen** for either | `magic-link-sent.md`; D-39 |
+| 2.3 Link expired | the stale magic link; a new one is asked for at 2.1. A stale reset link has a state of its own on 2.4 and leads to the reset request | `design/link-expired.html`, `design/reset-password-error.html` |
+| 2.4 Reset, the request | "Forgot password?" on 2.1 opens it, and so does "Request a new link" on a stale reset link; an email already typed on 2.1 is filled in, can be edited and never stands in the URL; it is checked on submit; sent, the same sentence is said for every address, with or without an account; the way forward is the link in the email. A new link cancels the older one. A sending that fails keeps the form, **no screen**, mc: reset-password-request.html, "Sending failed". Sending again follows the row of 2.2, **no screen** for the wait | `design/reset-password-request.html`, `design/reset-password-request-error.html`, `design/reset-password-request-loading.html`, `design/reset-password-request-sent.html`; `reset-password.md`, `login.md`, `magic-link-sent.md`; D-39, D-42 |
+| 2.4 Reset | the requirements are ticked while typing; success logs other devices out and leads to 2.1 | `design/reset-password.html`, `design/reset-password-success.html`; `reset-password.md` |
+| 5.1 Program | draft: finish the setup; active: edit or end; ended: results, or start again through 5.2 | `design/program-detail-draft.html`, `design/program-detail.html`, `design/program-detail-ended.html`; `program-detail.md` |
+| 5.1 End program | asked in a dialog; future cycles stop, the open one runs to its end and is scored; no undo | `design/program-detail-end.html`; D-39 |
+| 5.2 Check-in setup | one to three questions, the fourth cannot be chosen; from a draft or an ended program saving also starts it; from an active one the change applies from the next cycle | `design/check-in-setup.html`; `check-in-setup.md` |
+| 6.1 Manage invite | send again, copy, revoke; revoking and removing are confirmed inside the same dialog, **no screen** for the confirmation | `design/team-roster-manage.html`; `manage-invite.md` |
+| 8.1 Change of plan | asked in a dialog. "Change plan" opens the next plan up, the list beside it opens any other; the size of a plan is who it is made for, not a minimum. The change starts with the next billing cycle and nothing is charged before; from Free to Starter the way is 7.2, charged at once. While it runs both buttons are disabled; when it fails the current plan is kept; accepted, it is said on 8.1 with its date and can be taken back. Running and failed are drawn on the move to Growth and hold for every plan | `design/settings-plan-confirm.html`, `design/settings-plan-downgrade.html`, `design/settings-plan-loading.html`, `design/settings-plan-error.html`, `design/settings-plan-scheduled.html`, `design/settings-plan-scheduled-free.html`; `settings-plan.md`; D-41 |
+| 8.1 A second change before the date | the last choice counts and replaces the one that waits; the dialog adds one sentence about it | mc: settings-plan-confirm.html, "Dialog, replaced"; D-42 |
+| 8.1 After the move to Free | past trends and the owner dashboard are kept and hidden; a paid plan shows them again. How long they are kept belongs to question 2 below | `design/settings-plan-downgrade.html`; D-42 |
+| 8.3 Notifications | every change saves in place; the owner digest is disabled with a reason while there is no owner, **no screen** for that | `settings-notifications.md` |
+| 8.4 Delete account | the button waits for the word asked for; success leads to 2.1 | `design/settings-account-delete.html`; `settings-account.md` |
+| 1.3 Contact | name, valid email and message are required; after an error the form stays filled | `design/contact-error.html`; `contact.md` |
+| 11.3 Cookies | nothing optional loads before a choice; the choice can be reopened from the footer | `design/cookie-consent.html`; `cookie-consent.md` |
+
+**Four of these run in the prototype from `design/_nav.js`,** the strip above the screen, because a coloured file carries no script: the waiting button of 3.0, the setup of 5.2, the word of 8.4, the consent words of 11.3. In the application they belong to their screens. The strip itself is not part of the product.
+
+## Not decided
+
+Two questions stay open on purpose. They need facts that do not exist yet, and a person with the right to answer.
+
+| # | Question | Who answers | Before |
+|---|---|---|---|
+| 1 | How is a second answer recognised, and an answer found when a person asks to delete it, without tying a name to an answer? The two promises pull in opposite directions | engineering and a lawyer together | any answer is collected |
+| 2 | Where data is stored, how long it and its backups live, the hidden history of a company on Free included, encryption, who has access | the product owner, a lawyer, engineering | launch; 1.1 and 1.6 stay silent about it until then |
+
+**Handed over as a list, not drawn:** every row above marked "no screen". The same screens are gathered in `design/kit/docs/rollout.md`, "Questions of the subagents"; the rows there marked fixed are history.
+
+## Roll call
+
+Flows in `flows.md`: 4. Described: 4. Deliberately not: 0.

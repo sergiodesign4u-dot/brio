@@ -224,7 +224,7 @@ Asked before any rule was written: is there a brand platform, a tone-of-voice gu
 **Form field.** The label says what to enter; the placeholder shows the format; the validation error says the one thing to fix.
 - Label: "Work email," "Company name," "Owner email."
 - Placeholder (a format hint, never a repeat of the label): "you@company.com."
-- Validation: "Use at least 8 characters." / "Enter a valid email so the invite reaches your owner." Never "Invalid input" or "This field is required."
+- Validation: "Use at least 12 characters." / "Enter a valid email so the invite reaches your owner." Never "Invalid input" or "This field is required."
 
 **Link.** Describes the destination, never "click here" or "learn more." "What your owner can and cannot see," "how privacy works," "Preview the employee check-in."
 

@@ -373,3 +373,55 @@ Five components entered: Requirements list, See row, Plan card, Question set, To
 ## D-38 - The content column is `main`
 
 **At the final critique.** The whole prototype page stood inside `<main>`, as in the grey files, so a screen reader had no way past the bar. The column became `<main class="wf-content" id="content">` on every screen, with a skip link where the bar carries links. It is the one place where the coloured markup differs from the grey on purpose. At rest nothing moved (396 captures).
+
+## D-39 - What the files did not say about behaviour
+
+**Accepted by the user on 22 December 2026, at the hand-off,** as recommendations of Claude for questions a new developer could not answer from the repository. They describe the MVP, not a promise to a customer. No screen changed.
+
+1. A cycle opens on the send day and closes at the end of the fifth day, in the time zone of the company. The score follows the close.
+2. A program ended during an open cycle lets that cycle run out and be scored. No new one starts.
+3. The alert is on when two closed cycles in a row are each lower than the one before, one point or more in all. **A hypothesis,** to be tuned on the first teams.
+4. The bands of the score belong to the product owner and are set before launch. Until then "Dipping" stands only together with the alert.
+5. Ten seconds of loading become the error state. No connection is the same state. There is no offline mode.
+6. Fields are checked on submit, with the focus on the first wrong one, which is then checked while it is corrected.
+7. One program runs at a time, on every plan. A full library is a choice, not parallel runs.
+8. Every company size starts with Steady Weeks until there is content for others.
+9. No toast and no undo after ending a program: the dialog has already asked. The Toast component waits in the system.
+10. Answers that could not be sent wait in the browser of that device only, until they are sent or the cycle closes.
+11. ~~A plan smaller than the team is refused, with the reason and a link to the roster.~~ Replaced by D-41 on the same day: it blocked cancelling.
+12. An email link can be asked for again after one minute.
+13. The owner is not a seat. A seat is a person on the team roster.
+
+**Left open on purpose:** recognising and deleting an answer without tying it to a name, and everything about storage, backups, encryption and access. Both need engineering and a lawyer, and an invented answer would become a promise.
+
+## D-40 - What a newcomer has to know and no file said
+
+**Written on 22 December 2026, at the hand-off, step 5.** Practice that was followed and never recorded, and the answers to the questions of the agent who read the repository with a clean context.
+
+1. **A new state or screen is drawn from its IA node straight into `design/`.** No grey file is made for it: `wireframes/` is frozen.
+2. **A new composition is counted on the coloured product.** Three screens still make a pattern. The grey count of D-24 holds for the eight patterns that came from it. Confirmed by the user on 22 December 2026.
+3. **This repository is a prototype and a reference, not an application.** No data, no API, no router. The stack is not chosen, and neither is the place where the application will live.
+4. **Light is the main theme.** Dark is complete and has no switch in the product; the switch in the strip belongs to the prototype.
+5. **The author of the project decides after the hand-off,** through GitHub Issues. While there is no answer: the decisions, then the flows, then the node, then the choice that shows less about a person. What is stored about an employee, and what a lawyer must confirm, always wait.
+6. **A dialog is one centered panel at every width, with no X.** IA asked for a bottom sheet with an X; the product was built without them, accepted without them, and the node now says what ships.
+7. **`microcopy.md` owns the text and the IA node the set of blocks.** "The grey screen wins" was a rule of the roll-out and ended with it.
+
+## D-41 - Changing the plan
+
+**Decided by the user on 22 December 2026,** on the findings of the first exam of the hand-off: an agent built the change of plan from the documents alone, and the documents did not say these things.
+
+1. **A move to a smaller plan is never refused.** Help promises that a person can cancel at any time by moving to Free, and a refusal would break it for every team above 10. The paid plan runs to the end of its cycle; then no new check-in starts until the roster fits. Nobody is removed automatically.
+2. **"51 to 200+" is who Growth is made for,** not a minimum.
+3. **A change between plans starts with the next billing cycle and charges nothing before.** Free to Starter is charged at once, on 7.2.
+4. **"Change plan" opens the next plan up.** The others stand in the list beside it.
+5. **The screens of the exam stay in the product:** six states of 8.1, drawn straight in `design/`.
+
+## D-42 - What the second exam left open
+
+**Decided by the user on 22 December 2026.**
+
+1. **The password reset request stays in the product,** four states of 2.4. Before it, "Forgot password?" opened the form for a new password with nobody asked for an email.
+2. **The answer to a reset request is the same for every address.** A different one would tell a stranger who has an account.
+3. **A company that moves to Free keeps its history, hidden,** and sees it again on a paid plan. How long it is kept stays open with the other questions of data.
+4. **The last choice of a plan counts.** It replaces a change that waits for its date, and the dialog says so.
+5. **A new reset link cancels the older one,** and the page of a stale link says to open the newest email.

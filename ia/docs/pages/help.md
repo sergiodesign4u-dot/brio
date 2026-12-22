@@ -87,7 +87,7 @@ Help is indexed and is a key SEO surface (the FAQPage schema is primary here). C
 **Plans and billing**
 - *Is there a free plan?* Yes. The free plan covers up to 10 people with one active program and a basic weekly check-in. [?]
 - *What do I get when I upgrade?* Paid plans add the full program library, trends, and the owner dashboard; pricing is per seat. [?]
-- *Can I change or cancel anytime?* Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. Changes take effect from the next billing cycle. [?]
+- *Can I change or cancel anytime?* Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. With a larger team, new check-ins stop until it fits. Changes take effect from the next billing cycle. [?]
 
 ## Canonical reuse and next
 

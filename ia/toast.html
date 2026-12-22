@@ -111,7 +111,7 @@
     </div>
     <div class="crumb">IA / Detail Layer / System / Toast / inline notification (11.4) &middot; transient feedback</div>
     <h1>Toast / inline notification</h1>
-    <p class="hero-intro">The single transient-feedback component, formalized so the "it worked" and light "it failed" messages already implied across the app (invite sent, saved, copied, and their failures) are consistent and accessible. A short message with an icon by shape (a solid check for success, a dashed "!" for error, a neutral i for info, never color alone), an optional action (Undo, Retry), a manual close, and an auto-dismiss timer, placed in a desktop corner stack or a mobile top or bottom slot, with aria-live and no focus trap. It is cleanly separated from the persistent inline panels (3.3, 10.6) and the modal dialog (0.5). No SEO impact. Source of truth: ia/docs/pages/toast.md.</p>
+    <p class="hero-intro">The single transient-feedback component, formalized so the "it worked" and light "it failed" messages already implied across the app (invite sent, saved, copied, and their failures) are consistent and accessible. A short message with an icon by shape (a solid check for success, a dashed "!" for error, a neutral i for info, never color alone), an optional action (Try again), a manual close, and an auto-dismiss timer, placed in a desktop corner stack or a mobile top or bottom slot, with aria-live and no focus trap. It is cleanly separated from the persistent inline panels (3.3, 10.6) and the modal dialog (0.5). No SEO impact. <strong>Status:</strong> The MVP shows no toast and offers no undo: a dialog asks before a program ends (D-39.9). The component waits in the system, on 11.4 only. Source of truth: ia/docs/pages/toast.md.</p>
   </section>
 
   <!-- Anatomy + variants -->
@@ -136,16 +136,11 @@
           </div>
           <div class="wf-toast">
             <span class="ti err">!</span>
-            <div class="tbody"><div class="tmsg">Could not send</div><div class="tsub">Check your connection and try again.</div><a class="taction">Retry</a></div>
-            <span class="tx">&#215;</span>
-          </div>
-          <div class="wf-toast">
-            <span class="ti ok">&#10003;</span>
-            <div class="tbody"><div class="tmsg">Program ended</div><a class="taction">Undo</a><div class="wf-ttimer"></div></div>
+            <div class="tbody"><div class="tmsg">Could not send</div><div class="tsub">Check your connection and try again.</div><a class="taction">Try again</a></div>
             <span class="tx">&#215;</span>
           </div>
         </div>
-        <div class="wf-note">success = solid check (auto-dismiss, polite) &middot; info = neutral i &middot; error = dashed "!" (persists, assertive) + Retry &middot; with-undo for a reversible action &middot; close (x) always present.</div>
+        <div class="wf-note">success = solid check (auto-dismiss, polite) &middot; info = neutral i &middot; error = dashed "!" (persists, assertive) + Try again &middot; close (x) always present.</div>
       </div>
 
       <div style="flex:1; min-width:260px;">
@@ -202,17 +197,17 @@
     <p>No SEO impact: a toast is transient UI, not content and not a URL. What matters is that it is announced and never traps the user.</p>
     <ul>
       <li><strong>aria-live:</strong> success and info use <code>aria-live="polite"</code> (announced without interrupting); errors use <code>aria-live="assertive"</code> or <code>role="alert"</code> so they are announced promptly</li>
-      <li><strong>No focus trap:</strong> a toast never steals focus or blocks the page; if it carries an action (Undo, Retry), that control is keyboard reachable while the toast is present</li>
+      <li><strong>No focus trap:</strong> a toast never steals focus or blocks the page; if it carries an action (Try again), that control is keyboard reachable while the toast is present</li>
       <li><strong>Dismissable:</strong> the close control is always present; auto-dismiss is paused on hover or focus so the message can be read and acted on; errors persist longer or until dismissed</li>
       <li><strong>Reduced motion:</strong> the enter and exit is a simple fade when <code>prefers-reduced-motion</code> is set, no slide</li>
       <li><strong>State by shape and text:</strong> the success, info, and error marks differ by shape and fill and are paired with text, never distinguished by color alone</li>
     </ul>
-    <div class="callout ok"><strong>One transient-feedback component, not one per screen.</strong> Toast is a short message with an icon by shape (solid check for success, dashed "!" for error, neutral i for info), an optional action (Undo, Retry), a manual close, and an auto-dismiss timer, placed in a desktop corner stack or a mobile top or bottom slot, with aria-live and no focus trap. It reuses the 10.3 success check and the 2.3 attention mark, invents nothing new, and is cleanly separated from the persistent inline panels (3.3, 10.6) and the modal dialog (0.5). Next: confirm <strong>11.5 Global search is not applicable</strong>, and close the 2.x password-reset entry, which finishes Step 6.</div>
+    <div class="callout ok"><strong>One transient-feedback component, not one per screen.</strong> Toast is a short message with an icon by shape (solid check for success, dashed "!" for error, neutral i for info), an optional action (Try again), a manual close, and an auto-dismiss timer, placed in a desktop corner stack or a mobile top or bottom slot, with aria-live and no focus trap. It reuses the 10.3 success check and the 2.3 attention mark, invents nothing new, and is cleanly separated from the persistent inline panels (3.3, 10.6) and the modal dialog (0.5). Next: confirm <strong>11.5 Global search is not applicable</strong>, and close the 2.x password-reset entry, which finishes Step 6.</div>
   </section>
 
   <footer>
     <p>Brio - Information Architecture, Detail Layer - Node 11.4 Toast / inline notification - July 2026</p>
-    <p style="margin-top:4px;">The single transient-feedback component: a short message with an icon by shape (solid check for success, dashed "!" for error, neutral i for info), an optional action (Undo, Retry), a manual close, and an auto-dismiss timer, in a desktop corner stack or a mobile top or bottom slot, with aria-live (polite for success and info, assertive for errors) and no focus trap. It reuses the 10.3 success check and the 2.3 attention mark, invents nothing new, and is separated cleanly from the persistent inline panels (3.3, 10.6) and the modal dialog (0.5). No SEO impact. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/toast.md.</p>
+    <p style="margin-top:4px;">The single transient-feedback component: a short message with an icon by shape (solid check for success, dashed "!" for error, neutral i for info), an optional action (Try again), a manual close, and an auto-dismiss timer, in a desktop corner stack or a mobile top or bottom slot, with aria-live (polite for success and info, assertive for errors) and no focus trap. It reuses the 10.3 success check and the 2.3 attention mark, invents nothing new, and is separated cleanly from the persistent inline panels (3.3, 10.6) and the modal dialog (0.5). No SEO impact. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/toast.md.</p>
     <p style="margin-top:8px;"><a href="https://github.com/sergiodesign4u-dot/brio">github.com/sergiodesign4u-dot/brio</a></p>
   </footer>
 

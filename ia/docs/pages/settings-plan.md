@@ -6,19 +6,19 @@
 
 **Purpose:** give the operator a plain read of what they are on and what it costs, how many seats are used, a way to change plan, and a record of past charges. It is the billing home for the paying customer. **Jobs:** item 1 (business model, the tiers and pricing) and item 8 (the owner dashboard is the paid unlock, so the upgrade path lives here too). Persona: Priya (operator, the buyer). Design Principle 2 (make the operator feel in control, no billing jargon).
 
-**URL / slug:** `/app/settings/plan`, operator app, rendered as the active section of the 8.0 shell. **Breadcrumbs:** `Settings / Plan`. **Reached from:** 8.0 Settings (the Plan row, the default section on desktop). **Forward:** a change of plan needs its own dialog, since 7.2 only sells Starter to a Free account; it has no wireframe and stands on the hand-off list (stage 12). Until then the actions stay on this page. Back to 8.0.
+**URL / slug:** `/app/settings/plan`, operator app, rendered as the active section of the 8.0 shell. **Breadcrumbs:** `Settings / Plan`. **Reached from:** 8.0 Settings (the Plan row, the default section on desktop). **Forward:** a change between plans opens its own dialog on this page (a 0.5 Dialog, drawn after the roll-out straight in `design/`), since 7.2 only sells Starter to a Free account, and a move to Free names 6.0 Team roster. Back to 8.0.
 
 ### Content blocks (mobile-first priority)
 
 1. **Section context**: inside the app chrome, "Settings / Plan"; on mobile a back to the Settings index.
 2. **Current tier card**: which plan the account is on (Free, Starter, or Growth), the per-seat price (flagged a hypothesis), the billing cadence, and the next renewal date. The plain answer to "what am I paying and when".
 3. **Seats and usage**: how many seats are used of the plan's limit (for example, 8 of 50), tied to team size, with a simple usage bar. This is the honest read that drives an upgrade before the limit is hit.
-4. **Change plan**: the primary action, which opens 7.2 Upgrade or paywall (the same 0.5 modal) to upgrade, or to downgrade. Below it, the tier comparison (the 0.6 tiers via the 7.1 plan cards) with the current plan marked and a per-tier action.
+4. **Change plan**: the primary action. From Free it opens 7.2 Upgrade or paywall; from a paid plan it opens the change of plan dialog (the same 0.5 modal) to upgrade, or to downgrade. Below it, the tier comparison (the 0.6 tiers via the 7.1 plan cards) with the current plan marked and a per-tier action.
 5. **Invoices**: a list of past charges (date, amount as a hypothesis, download), so the operator has a billing record. Download is a stub at wireframe level.
 
 ### Components used
 
-0.6 Canonical lists (the plan tiers Free, Starter, Growth, and their limits), the 7.1 plan cards (wf-plans and wf-plan, reused here as a vertical comparison), 7.2 Upgrade or paywall as the change-plan action (the same 0.5 modal), and the 8.0 Settings shell chrome (app chrome and the section pane). The current-tier card, the seats usage bar, and the invoices list are section-specific layout, thin, not globals. No new global component is invented; all pricing is flagged as a hypothesis, benchmarked in research/docs/competitors.md.
+0.6 Canonical lists (the plan tiers Free, Starter, Growth, and their limits), the 7.1 plan cards (wf-plans and wf-plan, reused here as a vertical comparison), 7.2 Upgrade or paywall as the change-plan action from Free and the change of plan dialog from a paid plan (both the 0.5 modal), and the 8.0 Settings shell chrome (app chrome and the section pane). The current-tier card, the seats usage bar, and the invoices list are section-specific layout, thin, not globals. No new global component is invented; all pricing is flagged as a hypothesis, benchmarked in research/docs/competitors.md.
 
 ### States
 
@@ -26,12 +26,17 @@
 - **Paid plan (Starter or Growth):** current tier shown with renewal date and seats used; invoices present; change plan can upgrade or downgrade.
 - **Near the seat limit:** the usage bar is close to full; a gentle prompt to upgrade before the limit is hit (never a hard block in this MVP).
 - **Past-due / payment failed:** a banner links to fix billing, tying to 7.3 Payment failed; the plan stays active per the recovery rule.
+- **Change of plan, confirm:** `design/settings-plan-confirm.html`. The plan now and the plan next, each with its seats and monthly bill, and the date the change starts: the next billing cycle. Nothing changes before the answer.
+- **Change of plan, running:** `design/settings-plan-loading.html`. The dialog stays open, both actions are disabled, the pressed one says what is going on.
+- **Change of plan, failed:** `design/settings-plan-error.html`. The dialog and its numbers stay; the message stands beside Try again; the current plan is kept.
+- **Change of plan, down to Free:** `design/settings-plan-downgrade.html`. The same dialog, never a refusal: it is also the way to cancel. When the team is larger than the plan it says what stops, when, and what brings it back, with a way to 6.0. Nobody is removed automatically (D-41).
+- **Change of plan, scheduled:** `design/settings-plan-scheduled.html`, and `design/settings-plan-scheduled-free.html` for a move to Free. The accepted change is said in place: the date it starts, the current plan until then, and one action that takes it back.
 - **Loading:** skeleton for the tier card, usage, and invoices while billing resolves.
 - **Guest / Owner:** redirect to 2.1 Log in / 9.0 Owner dashboard (the owner does not manage the plan).
 
 ### Primary CTA
 
-Change plan, which opens 7.2 Upgrade or paywall (the same 0.5 modal) to upgrade or downgrade. Managing invoices is secondary. The upgrade path is deliberately close, because the owner dashboard is the paid unlock (item 8) and the operator is the buyer.
+Change plan, which opens 7.2 Upgrade or paywall from Free, and the change of plan dialog (the same 0.5 modal) from a paid plan, to upgrade or downgrade. Managing invoices is secondary. The upgrade path is deliberately close, because the owner dashboard is the paid unlock (item 8) and the operator is the buyer.
 
 ### Adaptive (mobile-first)
 
@@ -47,4 +52,4 @@ Plan is inside the operator app, an authenticated per-account billing view. It i
 
 ## Canonical reuse and next
 
-Plan is the billing home: the current tier and price, seats and usage, a close upgrade path to 7.2, and an invoices record, all inside the 8.0 shell. It reuses 0.6 tiers, the 7.1 plan cards, 7.2 as the change action, and the shell chrome, and invents nothing global; all pricing is flagged a hypothesis. Next in cluster 8: 8.2 Privacy center (the operator-facing proof surface, the 0.3 privacy-disclosure operator variant), then 8.3 Notifications and 8.4 Account settings.
+Plan is the billing home: the current tier and price, seats and usage, a close upgrade path to 7.2, and an invoices record, all inside the 8.0 shell. It reuses 0.6 tiers, the 7.1 plan cards, 7.2 as the change action from Free, the 0.5 dialog for a change between plans, and the shell chrome, and invents nothing global; all pricing is flagged a hypothesis. Next in cluster 8: 8.2 Privacy center (the operator-facing proof surface, the 0.3 privacy-disclosure operator variant), then 8.3 Notifications and 8.4 Account settings.

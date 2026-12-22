@@ -6,7 +6,7 @@ The rules of this repository live in **`CLAUDE.md`** at the root. Read it as you
 
 Not an application: a **product design pipeline**, built stage by stage. Markdown files under `*/docs/` are the sources of truth; the html pages beside them are how a person sees the same material in a browser. Nothing here executes. The material is text, and it is checked as text.
 
-Stage order: Foundation Research, User Research (Personas + JTBD), CJM (As-Is + To-Be), Information Architecture (Base + Detail), Wireframes, Voice, Concept, UI + Visual, Tokens + Components, Design System, Responsive, Animation, Handoff. Status lives in `README.md` and in the `done` flags of `/_nav.js`, nowhere else.
+Stage order: Foundation Research, User Research (Personas + JTBD), CJM (As-Is + To-Be), Information Architecture (Base + Detail), Wireframes, Voice, Concept, UI + Visual, Tokens + Components, Design System, Responsive, Animation, Rollout, Handoff. The way in for a newcomer is `handoff/handoff.html`. Status lives in `README.md` and in the `done` flags of `/_nav.js`, nowhere else.
 
 ## Hard rules for a review pass
 

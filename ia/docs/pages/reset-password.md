@@ -6,7 +6,7 @@
 
 **Purpose:** let a user who forgot their password set a new one, safely and without a dead-end, after proving control of their email by clicking the reset link. Reset is a supporting page, not an acquisition surface, but it gates every recurring job (Main, read the pulse, catch a decline early, feel competent), so it must be fast, forgiving, and secure. **Jobs:** supporting (return access; gates Main, J1, J2, E1). Persona: Priya (operator) primarily; any returning user secondarily. Design Principle 2 (make the operator feel competent, no dead-ends) and Principle 3 (earn trust: a reset invalidates other sessions and says so plainly).
 
-**Reached from:** the reset-password email link, which is the only entry. The request half of the loop lives on 2.1 Log in (the "Forgot password?" control enters an email and sends the reset email, its confirmation reusing the 2.2 pattern); 2.4 is the screen after the click. **Forward:** 2.1 Log in on success (sign in with the new password); 2.3 Invalid or expired link when the token is stale or already used.
+**Reached from:** the reset-password email link, which is the only entry. That holds for the form that sets the password. The request half of the loop is drawn as four states of this node since stage 13: "Forgot password?" on 2.1 Log in opens the request form, which takes an email and sends the reset email, and its confirmation reuses the 2.2 pattern. **Forward:** 2.1 Log in on success (sign in with the new password); 2.3 Invalid or expired link when the token is stale or already used.
 
 ### URL and token
 
@@ -29,13 +29,17 @@ Block 1 is the first screen on mobile. Order reasoned from the 360px baseline up
 
 Forgiveness and security are the theme: a weak or mismatched password is corrected in place with the form still filled, and a stale link routes to the existing twin rather than dead-ending.
 
+- **Request:** `design/reset-password-request.html`. Reached from "Forgot password?" on 2.1 and from "Request a new link" on a stale reset link. One email field, Send reset link, and a way back to 2.1. CTA: Send reset link.
+- **Request, email not valid:** `design/reset-password-request-error.html`. Inline text under the field, the field marked, what was typed stays. CTA: correct in place.
+- **Request, sending:** `design/reset-password-request-loading.html`. The button is disabled and says what is going on; the field locks.
+- **Request, link sent:** `design/reset-password-request-sent.html`. The 2.2 confirmation with the reset wording: one sentence that is the same with and without an account (D-42), the expiry, Resend, and Use a different email, back to the request form. The way forward is the link in the email.
 - **Default (valid token):** two empty password fields, the requirements hint, and Set new password. CTA: Set new password.
 - **Typing, requirements met:** the checklist marks fill by shape and text as each requirement is satisfied (length reached, passwords match).
 - **Mismatch:** inline text "passwords do not match" by the confirm field; the form stays filled. CTA: correct in place.
 - **Too weak or breached:** inline text ("choose a longer password" or "this password has appeared in a data breach, pick another"); the form stays filled. CTA: correct in place.
 - **Submitting:** Set new password shows in-progress; fields lock to prevent a double submit.
 - **Success:** a brief confirmation (the solid 2.2 check) "Password updated", with the note that other devices were signed out, and a primary "Log in". CTA: Log in (to 2.1) with the new password. *Alternative, deferred as a product decision:* auto-sign-in straight to 4.0 Dashboard; the confirm-then-log-in path is chosen here because a reset should invalidate other sessions and exercising the new password aids recall.
-- **Invalid, expired, or already-used link:** the token fails validation before the form is shown; route to 2.3 Invalid or expired link (the twin), whose "Request a new link" returns to the reset request. Never a dead-end.
+- **Invalid, expired, or already-used link:** the token fails validation before the form is shown; a state of this node, `design/reset-password-error.html`, whose "Request a new link" opens the reset request. 2.3, the twin, serves the magic link. Never a dead-end.
 
 **Primary CTA:** Set new password, then Log in (to 2.1).
 
@@ -49,6 +53,7 @@ Reset password is a tokened, transactional page with no acquisition value and a 
 
 - **robots:** `noindex, nofollow` (the URL carries a single-use secret token; nothing to index, no equity to pass).
 - **referrer-policy:** `no-referrer` so the token is never leaked to any outbound resource.
+- **The request states** carry no token, so they need no referrer policy; they are `noindex, nofollow` like the rest of the node.
 - **schema.org:** none.
 - **hreflang / OG:** none.
 - **In-app findability (still specified):** exactly one H1 (the heading) for the accessible document outline; New password and Confirm password are labelled inputs with visible labels; the requirements, mismatch, and weak-password messages are conveyed in text, not by color alone; Show or Hide, Set new password, and Log in are labelled controls with tap targets at least 44px.

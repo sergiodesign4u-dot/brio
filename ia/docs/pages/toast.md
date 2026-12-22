@@ -8,11 +8,13 @@
 
 **Reached from:** it is not a destination; it is emitted by an action. Used by, at least, 6.0 and 3.2 (invite sent), 5.2 and 8.1 to 8.4 (saved), 6.1 (link copied), 7.x (invite sent), and the recoverable failures that are not full inline panels.
 
+**Status:** The MVP shows no toast and offers no undo: a dialog asks before a program ends (D-39.9). The component waits in the system, on 11.4 only.
+
 ### Content blocks (anatomy)
 
 1. **Icon (by shape, not color)**: success is a solid check (the 10.3 wf-donecheck), an error is a dashed "!" (the 2.3 and 10.4 wf-check.attn), info is a neutral "i". The meaning is carried by shape and fill, never by color alone.
 2. **Message**: a short line ("Invite sent"), with an optional second line for detail ("3 teammates invited").
-3. **Action (optional)**: one inline action, such as "Undo" (for a reversible action like ending a program) or "Retry" (for a recoverable failure).
+3. **Action (optional)**: one inline action, such as "Try again" (for a recoverable failure).
 4. **Close**: a manual close control (x), always present, so the user is never forced to wait it out.
 5. **Auto-dismiss timer**: success and info auto-dismiss after a few seconds (shown as a thin progress line); errors persist longer or until dismissed, because a failure should not vanish before it is read.
 
@@ -20,8 +22,7 @@
 
 - **Success** (solid check): "Invite sent", "Saved". Polite, auto-dismiss.
 - **Info** (neutral i): a neutral status ("Draft saved"). Polite, auto-dismiss.
-- **Error** (dashed "!"): "Could not send", with an optional "Retry". Assertive, does not auto-dismiss quickly.
-- **With action** (solid check + Undo): "Program ended" with "Undo", for a reversible action.
+- **Error** (dashed "!"): "Could not send", with an optional "Try again". Assertive, does not auto-dismiss quickly.
 
 ### Placement and stacking
 
@@ -39,7 +40,7 @@ This is the reason to formalize the pattern: three feedback surfaces exist and m
 ### Accessibility and behavior
 
 - **aria-live:** success and info use `aria-live="polite"` (announced without interrupting); errors use `aria-live="assertive"` or `role="alert"` so they are announced promptly.
-- **No focus trap:** a toast never steals focus or blocks the page; it is not a dialog. If it carries an action (Undo, Retry), that control is keyboard reachable while the toast is present.
+- **No focus trap:** a toast never steals focus or blocks the page; it is not a dialog. If it carries an action (Try again), that control is keyboard reachable while the toast is present.
 - **Dismissable:** the close control is always present; auto-dismiss is paused on hover or focus so it can be read and acted on.
 - **Reduced motion:** the enter and exit animation is a simple fade when `prefers-reduced-motion` is set, no slide.
 - **State by shape and text:** the success, info, and error marks differ by shape and fill and are paired with text, never distinguished by color alone.
@@ -50,4 +51,4 @@ No SEO impact: a toast is transient UI, not content and not a URL, so there is n
 
 ## Canonical reuse and next
 
-Toast is the single transient-feedback component: a short message with an icon by shape (solid check for success, dashed "!" for error, neutral i for info), an optional action (Undo, Retry), a manual close, and an auto-dismiss timer, placed in a desktop corner stack or a mobile top or bottom slot, with aria-live and no focus trap. It reuses the 10.3 success check and the 2.3 attention mark, invents nothing new, and is separated cleanly from the persistent inline panels (3.3, 10.6) and the modal dialog (0.5). Cluster 11 is complete (11.0-11.4; 11.5 Global search confirmed not applicable). The 2.x password-reset entry was closed as node 2.4 Reset password, which finished Step 6.
+Toast is the single transient-feedback component: a short message with an icon by shape (solid check for success, dashed "!" for error, neutral i for info), an optional action (Try again), a manual close, and an auto-dismiss timer, placed in a desktop corner stack or a mobile top or bottom slot, with aria-live and no focus trap. It reuses the 10.3 success check and the 2.3 attention mark, invents nothing new, and is separated cleanly from the persistent inline panels (3.3, 10.6) and the modal dialog (0.5). Cluster 11 is complete (11.0-11.4; 11.5 Global search confirmed not applicable). The 2.x password-reset entry was closed as node 2.4 Reset password, which finished Step 6.

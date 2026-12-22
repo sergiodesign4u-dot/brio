@@ -19,7 +19,7 @@
 7. **Log-in link**: "Already have an account? Log in", to 2.1. Keeps a returning operator from dead-ending on the wrong page.
 8. **Footer**: the 0.2 footer, public variant (condensed to legal and trust links).
 
-**Note on SSO:** SSO (Google, Microsoft) is a paid feature per the tech-stack hypothesis, so it is deliberately absent from the self-serve sign-up. MVP sign-up is email + password or magic link only.
+**Note on SSO:** SSO (Google, Microsoft) is thought of as a paid feature, a hypothesis (the stack itself is not chosen, D-40), so it is deliberately absent from the self-serve sign-up. MVP sign-up is email + password or magic link only.
 
 ### Components used
 

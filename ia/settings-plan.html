@@ -173,10 +173,10 @@
       <li><strong>Section context</strong>: inside the app chrome, "Settings / Plan"; on mobile a back to the Settings index.</li>
       <li><strong>Current tier card</strong>: the plan (Free, Starter, or Growth), the per-seat price (hypothesis), the cadence, and the next renewal date.</li>
       <li><strong>Seats and usage</strong>: how many seats are used of the limit (for example, 8 of 50), tied to team size, with a usage bar.</li>
-      <li><strong>Change plan</strong>: the primary action, opening 7.2 Upgrade or paywall (the same 0.5 modal); below it, the tier comparison (0.6 tiers, 7.1 cards) with the current plan marked.</li>
+      <li><strong>Change plan</strong>: the primary action. From Free it opens 7.2 Upgrade or paywall; from a paid plan it opens the change of plan dialog (the same 0.5 modal). Below it, the tier comparison (0.6 tiers, 7.1 cards) with the current plan marked.</li>
       <li><strong>Invoices</strong>: past charges (date, amount as a hypothesis, download stub), so the operator has a record.</li>
     </ol>
-    <p><strong>Components used:</strong> 0.6 tiers, the 7.1 plan cards (reused as a vertical comparison), 7.2 as the change-plan action, and the 8.0 shell chrome. The tier card, usage bar, and invoices list are section-specific, thin. No new global is invented; all pricing is a hypothesis.</p>
+    <p><strong>Components used:</strong> 0.6 tiers, the 7.1 plan cards (reused as a vertical comparison), 7.2 as the change-plan action from Free, the change of plan dialog from a paid plan, and the 8.0 shell chrome. The tier card, usage bar, and invoices list are section-specific, thin. No new global is invented; all pricing is a hypothesis.</p>
   </section>
 
   <!-- Wireframe -->
@@ -280,14 +280,19 @@
         <thead><tr><th>State</th><th>What shows</th><th>Action</th></tr></thead>
         <tbody>
           <tr><td>Free plan</td><td>current tier Free; the upgrade path is emphasized (Starter unlocks the owner dashboard); no invoices</td><td>Change plan (to 7.2)</td></tr>
-          <tr><td>Paid (Starter / Growth)</td><td>tier, renewal, seats used; invoices present</td><td>upgrade or downgrade (to 7.2)</td></tr>
+          <tr><td>Paid (Starter / Growth)</td><td>tier, renewal, seats used; invoices present</td><td>upgrade or downgrade (the change of plan dialog)</td></tr>
           <tr><td>Near the seat limit</td><td>the usage bar close to full; a gentle upgrade prompt (no hard block in the MVP)</td><td>Change plan</td></tr>
           <tr><td>Past-due / payment failed</td><td>a banner links to fix billing (ties 7.3); plan stays active per the recovery rule</td><td>fix billing</td></tr>
+          <tr><td>Change of plan, confirm</td><td>the plan now and the plan next, each with seats and monthly bill, and the start date, the next billing cycle: <a href="../design/settings-plan-confirm.html"><code>design/settings-plan-confirm.html</code></a></td><td>change, or stay on the current plan</td></tr>
+          <tr><td>Change of plan, running</td><td>the dialog stays open, both actions are disabled, the pressed one says what is going on: <a href="../design/settings-plan-loading.html"><code>design/settings-plan-loading.html</code></a></td><td>-</td></tr>
+          <tr><td>Change of plan, failed</td><td>the dialog and its numbers stay, the message stands beside the retry, the current plan is kept: <a href="../design/settings-plan-error.html"><code>design/settings-plan-error.html</code></a></td><td>Try again, or stay</td></tr>
+          <tr><td>Change of plan, down to Free</td><td>the same dialog, never a refusal, since it is also the way to cancel; for a larger team it says what stops, when, and what brings it back (D-41): <a href="../design/settings-plan-downgrade.html"><code>design/settings-plan-downgrade.html</code></a></td><td>change, or stay; to 6.0 Team roster</td></tr>
+          <tr><td>Change of plan, scheduled</td><td>the date the new plan starts and the current plan until then: <a href="../design/settings-plan-scheduled.html"><code>design/settings-plan-scheduled.html</code></a>; for a move to Free: <a href="../design/settings-plan-scheduled-free.html"><code>design/settings-plan-scheduled-free.html</code></a></td><td>cancel the change</td></tr>
           <tr><td>Loading</td><td>skeleton for the tier card, usage, and invoices</td><td>-</td></tr>
         </tbody>
       </table>
     </div>
-    <p><strong>Primary CTA:</strong> Change plan, opening 7.2 Upgrade or paywall (the same 0.5 modal) to upgrade or downgrade. The upgrade path is deliberately close, because the owner dashboard is the paid unlock (item 8) and the operator is the buyer.</p>
+    <p><strong>Primary CTA:</strong> Change plan, opening 7.2 Upgrade or paywall from Free, and the change of plan dialog (the same 0.5 modal) from a paid plan, to upgrade or downgrade. The upgrade path is deliberately close, because the owner dashboard is the paid unlock (item 8) and the operator is the buyer.</p>
   </section>
 
   <!-- SEO (noindex) -->
@@ -308,7 +313,7 @@
       <li>Change plan and Download are labelled controls; the hypothesis flag on pricing is text</li>
       <li>tap targets at least 44px</li>
     </ul>
-    <div class="callout ok"><strong>The billing home, with a close upgrade path.</strong> Plan shows the current tier and price, seats and usage, an invoices record, and a change-plan action that opens 7.2, all inside the 8.0 shell. It reuses 0.6 tiers, the 7.1 plan cards, 7.2 as the change action, and the shell chrome, and invents nothing global; all pricing is a hypothesis. Next in cluster 8: <strong>8.2 Privacy center</strong> (the operator-facing proof surface, the 0.3 privacy-disclosure operator variant), then 8.3 Notifications and 8.4 Account settings.</div>
+    <div class="callout ok"><strong>The billing home, with a close upgrade path.</strong> Plan shows the current tier and price, seats and usage, an invoices record, and a change-plan action that opens 7.2 from Free and the change of plan dialog from a paid plan, all inside the 8.0 shell. It reuses 0.6 tiers, the 7.1 plan cards, 7.2 as the change action, and the shell chrome, and invents nothing global; all pricing is a hypothesis. Next in cluster 8: <strong>8.2 Privacy center</strong> (the operator-facing proof surface, the 0.3 privacy-disclosure operator variant), then 8.3 Notifications and 8.4 Account settings.</div>
   </section>
 
   <footer>

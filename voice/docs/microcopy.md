@@ -54,7 +54,7 @@
 
 ## Section B. Full inventory by cluster
 
-*Taken before the rewrite of stage 05. Where a row and the grey screen differ, the grey screen is current. The rows are brought up to date at stage 12, batch by batch: 3.x, 4.1, 4.2 and 7.0 so far.*
+*Taken before the rewrite of stage 05. Brought up to date at stage 12. Since then this file owns every string: where a row and a grey screen differ, the row is current, because `wireframes/` is frozen (D-36).*
 
 ### Cluster 0. Global shell and home
 
@@ -321,7 +321,7 @@
 | Billing 2 | list-item | What do I get when I upgrade? | |
 | Billing 2 | body | Paid plans add the full program library, trends, and the owner dashboard; pricing is per seat. | |
 | Billing 3 | list-item | Can I change or cancel anytime? | |
-| Billing 3 | body | Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. Changes take effect from the next billing cycle. | |
+| Billing 3 | body | Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. With a larger team, new check-ins stop until it fits. Changes take effect from the next billing cycle. | |
 | Billing | helper | See the full breakdown on pricing. | |
 | Billing | link | pricing | |
 | Still | heading | Still need help? | |
@@ -416,14 +416,14 @@
 | signup.html | Form | field-label | Work email | |
 | signup.html | Form | placeholder | you@company.com | placeholder-attr |
 | signup.html | Form | field-label | Password | |
-| signup.html | Form | placeholder | At least 8 characters | placeholder-attr; cf reset "At least 12 characters" |
+| signup.html | Form | placeholder | At least 12 characters | placeholder-attr |
 | signup.html | Form | button | Create account | divergence: signup submit vs "Start free" CTA |
 | signup.html | Below | link | Email me a link instead | |
 | signup.html | Below | legal | By continuing you agree to the Privacy Policy. | Privacy Policy inline link |
 | signup.html | Below | body | Already have an account? Log in | Log in inline link |
 | signup.html | Below | privacy-strip | Aggregate only. Brio never shows any individual's answers. | |
 | signup-error.html | Error | state-message | This email already has an account. | inline field error |
-| signup-error.html | Error | state-message | Use at least 8 characters. | inline field error |
+| signup-error.html | Error | state-message | Use at least 12 characters. | inline field error |
 | signup-error.html | Form | button | Log in instead | CTA swaps from "Create account" |
 | signup-error.html | Form | body | priya@acme.co | UGC (prefilled) |
 | signup-loading.html | Form | button | Creating account... | busy state |
@@ -470,15 +470,33 @@
 | Body | button | Request a new link | |
 | Below | body | Still stuck? Contact support | Contact support inline link |
 
-#### 2.4 Reset password (reset-password.html, -error, -loading, -success)
+#### 2.4 Reset password (reset-password.html, -error, -loading, -success, -request, -request-error, -request-loading, -request-sent)
 
 | State | Zone | Type | Text | Note |
 |-------|------|------|------|------|
+| reset-password-request.html | Header | heading | Reset your password | H1 |
+| reset-password-request.html | Header | subhead | Enter your work email, and Brio sends you a link to set a new password. | |
+| reset-password-request.html | Form | field-label | Work email | as on login.html |
+| reset-password-request.html | Form | placeholder | you@company.com | placeholder-attr |
+| reset-password-request.html | Form | button | Send reset link | |
+| reset-password-request.html | Below | body | You can also log in with a link, no password needed. Back to log in | Back to log in inline link; as on reset-password-error.html |
+| reset-password-request-error.html | Error | state-message | Check the email for a typo. It should look like you@company.com. | inline field error |
+| reset-password-request.html | Sending failed | state-message | The reset link was not sent. Your email is still here. Try again. | not drawn: stands first in the form, the button says Try again; built like contact-error.html |
+| reset-password-request-error.html | Form | body | priya@acme,co | UGC (prefilled, the mistyped address) |
+| reset-password-request-loading.html | Form | button | Sending reset link... | busy state |
+| reset-password-request-loading.html | Form | body | priya@acme.co | UGC (prefilled, disabled) |
+| reset-password-request-loading.html | Below | state-message | This finishes on its own, then tells you what to do next. | "what to do next" is the link of the prototype |
+| reset-password-request-sent.html | Header | heading | Check your email | H1; as on 2.2 |
+| reset-password-request-sent.html | Header | subhead | If priya@acme.co has a Brio account, a link to reset your password is on its way. | UGC (email); the same for every address, so the screen never says who has an account (D-42); "reset your password" is a link of the prototype, it stands for the link in the email |
+| reset-password-request-sent.html | Body | helper | The link expires in about 15 minutes. | as on 2.2 |
+| reset-password-request-sent.html | Body | helper | Not in your inbox? Look in spam, or try the email you use for Brio. | true for every address, D-42 |
+| reset-password-request-sent.html | Body | button | Did not get it? Resend | as on 2.2 |
+| reset-password-request-sent.html | Below | link | Use a different email | as on 2.2; back to the request form |
 | reset-password.html | Header | heading | Set a new password | H1 |
-| reset-password.html | Header | subhead | Choose a new password to finish getting back into Brio. | |
+| reset-password.html | Header | subhead | Choose a new password for priya@acme.co. | UGC (email); the same on -loading |
 | reset-password.html | Form | field-label | New password | |
 | reset-password.html | Form | button | Show | reveal toggle |
-| reset-password.html | Form | placeholder | At least 12 characters | placeholder-attr; cf signup "At least 8 characters" |
+| reset-password.html | Form | placeholder | At least 12 characters | placeholder-attr |
 | reset-password.html | Form | field-label | Confirm password | |
 | reset-password.html | Form | placeholder | Re-enter your new password | placeholder-attr |
 | reset-password.html | Requirements | helper | At least 12 characters | |
@@ -488,9 +506,9 @@
 | reset-password.html | Below | helper | Setting a new password logs you out on all other devices. | |
 | reset-password-error.html | Header | heading | This reset link is no longer valid | H1 |
 | reset-password-error.html | Header | subhead | For your security, password-reset links expire after about 15 minutes and can be used only once. | near-dup of 2.3 subhead |
-| reset-password-error.html | Body | body | Your account is fine and nothing was lost. | dup of 2.3 |
+| reset-password-error.html | Body | body | If you asked more than once, open the newest email. Your account is fine and nothing was lost. | the second half as on 2.3 |
 | reset-password-error.html | Body | button | Request a new link | |
-| reset-password-error.html | Below | body | Prefer to log in another way? Back to log in | Back to log in inline link |
+| reset-password-error.html | Below | body | You can also log in with a link, no password needed. Back to log in | Back to log in inline link |
 | reset-password-loading.html | Form | button | Setting new password... | busy state |
 | reset-password-loading.html | Below | state-message | This finishes on its own, then confirms your new password is set. | |
 | reset-password-loading.html | Form | body | correcthorsebatterystaple | illustrative (disabled value) |
@@ -982,33 +1000,77 @@
 | Nav | link | Open | per-row link |
 | Footer | body | Privacy center shows exactly what the owner can and cannot see. You can check it here, and show it to your team. | |
 
-#### 8.1 Plan / subscription (settings-plan.html)
+#### 8.1 Plan / subscription (settings-plan.html, -confirm, -loading, -error, -downgrade, -scheduled, -scheduled-free)
 
-| Zone | Type | Text | Note |
-|------|------|------|------|
-| Header | eyebrow | Settings | breadcrumb |
-| Header | heading | Plan | H1 |
-| Current | eyebrow | Current plan | |
-| Current | plan-name | Starter | |
-| Current | plan-name | $5 / seat / month, billed monthly | illustrative |
-| Current | helper | Renews Aug 12, 2026. Includes the owner dashboard. | illustrative |
-| Seats | heading | Seats and usage | |
-| Seats | metric | 18 of 50 | illustrative |
-| Seats | metric | seats used | |
-| Seats | helper | Tied to your team size. You are not blocked at the limit, Brio prompts you first. | |
-| Seats | button | Change plan | |
-| Compare | heading | Compare plans | |
-| Compare Free | plan-name | Free | helper "Up to 10 seats. No owner dashboard." |
-| Compare Free | link | Downgrade | |
-| Compare Starter | plan-name | Starter | helper "$5 / seat, up to 50. Owner dashboard, full pulse." |
-| Compare Starter | status-badge | Current | |
-| Compare Growth | plan-name | Growth | helper "$9 / seat, 51 to 200+. Multi-team, integrations." |
-| Compare Growth | link | Upgrade | |
-| Invoices | heading | Invoices | |
-| Invoices | body | Jul 12, 2026 / Jun 12, 2026 | illustrative |
-| Invoices | helper | Starter, 18 seats / Starter, 17 seats | illustrative |
-| Invoices | metric | $90.00 / $85.00 | illustrative |
-| Invoices | button | Download | |
+| State | Zone | Type | Text | Note |
+|-------|------|------|------|------|
+| settings-plan.html | Header | eyebrow | Settings | breadcrumb |
+| settings-plan.html | Header | heading | Plan | H1 |
+| settings-plan.html | Current | eyebrow | Current plan | |
+| settings-plan.html | Current | plan-name | Starter | |
+| settings-plan.html | Current | plan-name | $5 / seat / month, billed monthly | illustrative |
+| settings-plan.html | Current | helper | Renews Aug 12, 2026. Includes the owner dashboard. | illustrative |
+| settings-plan.html | Seats | heading | Seats and usage | |
+| settings-plan.html | Seats | metric | 18 of 50 | illustrative |
+| settings-plan.html | Seats | metric | seats used | |
+| settings-plan.html | Seats | helper | Tied to your team size. If you reach 50, Brio prompts you to change plan and your check-ins keep running. | |
+| settings-plan.html | Seats | button | Change plan | |
+| settings-plan.html | Compare | heading | Compare plans | |
+| settings-plan.html | Compare Free | plan-name | Free | helper "Up to 10 seats. No owner dashboard." |
+| settings-plan.html | Compare Free | link | Change | said to a screen reader as "Change to Free" |
+| settings-plan.html | Compare Starter | plan-name | Starter | helper "$5 / seat, up to 50. Owner dashboard, full pulse." |
+| settings-plan.html | Compare Starter | status-badge | Current | |
+| settings-plan.html | Compare Growth | plan-name | Growth | helper "$9 / seat, made for 51 to 200+, open to any team size. Multi-team, integrations." |
+| settings-plan.html | Compare Growth | link | Change | said to a screen reader as "Change to Growth" |
+| settings-plan.html | Compare | helper | To cancel your paid plan, change to Free. You can do this at any time. | not on -scheduled-free |
+| settings-plan.html | Invoices | heading | Invoices | |
+| settings-plan.html | Invoices | body | Jul 12, 2026 / Jun 12, 2026 | illustrative |
+| settings-plan.html | Invoices | helper | Starter, 18 seats / Starter, 17 seats | illustrative |
+| settings-plan.html | Invoices | metric | $90.00 / $85.00 | illustrative |
+| settings-plan.html | Invoices | button | Download | |
+| settings-plan-confirm.html | Dialog | heading | Change to Growth? | the list is named "What changes" for a screen reader |
+| settings-plan-confirm.html | Dialog | body | Growth starts on Aug 12, 2026, with the next billing cycle. Until then your team stays on Starter. | illustrative date |
+| settings-plan-confirm.html | Dialog | list-item | Starter, now | helper "18 seats × $5, billed monthly"; illustrative |
+| settings-plan-confirm.html | Dialog | metric | $90 / month | illustrative |
+| settings-plan-confirm.html | Dialog | list-item | Growth, from Aug 12, 2026 | helper "18 seats × $9, billed monthly"; illustrative |
+| settings-plan-confirm.html | Dialog | metric | $162 / month | illustrative, 18 seats × $9 |
+| settings-plan-confirm.html | Dialog | helper | You are not charged today. The first Growth charge is on Aug 12, 2026: $162 for 18 seats. To cancel or pay less, change to Free. | illustrative; "change to Free" is a link |
+| settings-plan-confirm.html | Dialog, replaced | helper | This replaces your change to Free. | only when another change waits for its date; the name of that plan; the same on -downgrade; not drawn, D-42 |
+| settings-plan-confirm.html | Dialog | button | Change to Growth | |
+| settings-plan-confirm.html | Dialog | button | Stay on Starter | |
+| settings-plan-loading.html | Dialog | heading | Change to Growth? | the same dialog |
+| settings-plan-loading.html | Dialog | body | Growth starts on Aug 12, 2026, with the next billing cycle. Until then your team stays on Starter. | illustrative date |
+| settings-plan-loading.html | Dialog | list-item | Starter, now | helper "18 seats × $5, billed monthly"; illustrative |
+| settings-plan-loading.html | Dialog | metric | $90 / month | illustrative |
+| settings-plan-loading.html | Dialog | list-item | Growth, from Aug 12, 2026 | helper "18 seats × $9, billed monthly"; illustrative |
+| settings-plan-loading.html | Dialog | metric | $162 / month | illustrative, 18 seats × $9 |
+| settings-plan-loading.html | Dialog | state-message | Changing your plan. This finishes on its own. | said to a screen reader as well |
+| settings-plan-loading.html | Dialog | button | Changing plan... | disabled |
+| settings-plan-loading.html | Dialog | button | Stay on Starter | disabled |
+| settings-plan-error.html | Dialog | heading | Change to Growth? | the same dialog |
+| settings-plan-error.html | Dialog | body | Growth starts on Aug 12, 2026, with the next billing cycle. Until then your team stays on Starter. | illustrative date |
+| settings-plan-error.html | Dialog | list-item | Starter, now | helper "18 seats × $5, billed monthly"; illustrative |
+| settings-plan-error.html | Dialog | metric | $90 / month | illustrative |
+| settings-plan-error.html | Dialog | list-item | Growth, from Aug 12, 2026 | helper "18 seats × $9, billed monthly"; illustrative |
+| settings-plan-error.html | Dialog | metric | $162 / month | illustrative, 18 seats × $9 |
+| settings-plan-error.html | Dialog | state-message | Could not change your plan. You have not been charged, and your team stays on the Starter plan. Try again. | cf payment-failed.html |
+| settings-plan-error.html | Dialog | button | Try again | |
+| settings-plan-error.html | Dialog | button | Stay on Starter | |
+| settings-plan-downgrade.html | Dialog | heading | Change to Free? | the list is named "What changes" for a screen reader |
+| settings-plan-downgrade.html | Dialog | body | Free starts on Aug 12, 2026. Until then your team stays on Starter. You are not charged again. | illustrative date |
+| settings-plan-downgrade.html | Dialog | list-item | Starter, now | helper "18 seats × $5, billed monthly"; illustrative |
+| settings-plan-downgrade.html | Dialog | metric | $90 / month | illustrative |
+| settings-plan-downgrade.html | Dialog | list-item | Free, from Aug 12, 2026 | helper "One program, up to 10 seats. Trends and the owner dashboard are hidden until you are on a paid plan again." |
+| settings-plan-downgrade.html | Dialog | metric | $0 / month | |
+| settings-plan-downgrade.html | Dialog | list-item | New check-ins stop on Aug 12, 2026 | helper "Your team has 18 people and Free covers up to 10. They start again when your team roster has 10 people or fewer. Nobody is removed automatically."; only when the team is larger than the plan; "team roster" is a link; D-41 |
+| settings-plan-downgrade.html | Dialog | button | Change to Free | |
+| settings-plan-downgrade.html | Dialog | button | Stay on Starter | |
+| settings-plan-scheduled.html | Current | state-message | Growth starts on Aug 12, 2026: $162 / month for 18 seats. Until then your team stays on Starter. | illustrative date; the rest of the page as on settings-plan.html |
+| settings-plan-scheduled.html | Seats | button | Cancel the change to Growth | |
+| settings-plan-scheduled.html | Compare Growth | status-badge | From Aug 12 | illustrative date |
+| settings-plan-scheduled-free.html | Current | state-message | Free starts on Aug 12, 2026. Until then your team stays on Starter. You are not charged again. New check-ins stop on that date until your team roster has 10 people or fewer. | illustrative date; "team roster" is a link; the second half only for a larger team |
+| settings-plan-scheduled-free.html | Seats | button | Cancel the change to Free | |
+| settings-plan-scheduled-free.html | Compare Free | status-badge | From Aug 12 | illustrative date |
 
 #### 8.2 Privacy center (settings-privacy.html)
 
@@ -1557,7 +1619,7 @@ The grey screen is the source: it passed the voice pass (the user's decision, st
 | settings-account.html | Log in with a magic link |
 | settings-account.html | Passwordless email log-in. |
 | settings-notifications.html | Notifications never include individual data, only aggregate results. |
-| settings-plan.html | Tied to your team size. You are not blocked at the limit, Brio prompts you first. |
+| settings-plan.html | Tied to your team size. If you reach 50, Brio prompts you to change plan and your check-ins keep running. |
 | settings-privacy.html | No live count. While a cycle is open, no one sees a live count of who has answered. |
 | settings.html | Logged in as priya@acme.co |
 | settings.html | Your subscription, seats, and invoices |

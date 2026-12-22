@@ -27,9 +27,11 @@ Source: CLAUDE.md business model. All prices are hypotheses [?], benchmarked in 
 |------|-------|-------------|-----------|
 | Free | up to 10 | 1 active program, weekly 1-question pulse, aggregate to operator only, 3 to 5 programs | 0 |
 | Starter | up to 50 | full library, full pulse with trends, owner dashboard, custom nudge scheduling | ~4 to 6 per seat / month [?] |
-| Growth | 50 to 200+ | multi-team aggregation, advanced trend analytics, integrations, priority support | ~8 to 10 per seat / month [?] |
+| Growth | 51 to 200+ | multi-team aggregation, advanced trend analytics, integrations, priority support | ~8 to 10 per seat / month [?] |
 
 Consumed by: 1.0 Pricing, 7.2 Upgrade, 8.1 Plan and subscription. The owner dashboard being a paid unlock is a fixed product rule.
+
+**Growth.** "51 to 200+" is who the plan is made for, not a minimum: a smaller team may choose Growth (D-41).
 
 ## L3 - Company-size buckets
 
@@ -37,6 +39,7 @@ Used to pre-select the first program at onboarding (3.0, J6) and to power the "r
 
 | Bucket [?] | Notes |
 |------------|-------|
+| Under 10 | the Free plan covers up to 10 people; the minimum of 5 is reached only when most of the team answers |
 | 10 to 24 | smallest teams; minimum-N of 5 is a real constraint here (ties to F1 sub-N path) |
 | 25 to 49 | |
 | 50 to 99 | |

@@ -44,14 +44,14 @@
         <form>
           <label class="wf-field">
             <span class="k">Work email</span>
-            <input class="wf-input" type="email" value="priya@acme.co" autocomplete="email" aria-invalid="true">
+            <input class="wf-input" type="email" value="priya@acme.co" autocomplete="email" aria-invalid="true" aria-describedby="login-error">
           </label>
-          <label class="wf-field">
-            <span class="k">Password</span>
-            <input class="wf-input" type="password" value="incorrect-password" autocomplete="current-password" aria-invalid="true">
-            <span class="wf-err" role="alert">Your email or password is incorrect. Check both and try again.</span>
-          </label>
-          <p><a class="wf-micro" href="reset-password.html">Forgot password?</a></p>
+          <div class="wf-field">
+            <label class="k" for="login-password">Password</label>
+            <input class="wf-input" id="login-password" type="password" value="incorrect-password" autocomplete="current-password" aria-invalid="true" aria-describedby="login-error">
+            <span class="wf-err" id="login-error" role="alert">Your email or password is incorrect. Check both and try again.</span>
+          </div>
+          <p><a class="wf-micro" href="reset-password-request.html">Forgot password?</a></p>
           <a class="wf-btn solid block" href="dashboard.html">Log in</a>
         </form>
 

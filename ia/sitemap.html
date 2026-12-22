@@ -287,7 +287,7 @@
         <div><span class="node-num">2.1</span><span class="node-type">page</span></div>
         <div class="node-name">Log in (email + magic link)</div>
         <div class="node-inc"><strong>Includes:</strong> email + password, magic-link option, forgot-password. Return access; gates Main / J1 / J2 / E1.</div>
-        <div class="node-trans">&rarr; 4.0 Dashboard, 2.2 Magic-link sent, 2.3 Invalid or expired link</div>
+        <div class="node-trans">&rarr; 4.0 Dashboard, 2.2 Magic-link sent, 2.3 Invalid or expired link, 2.4 Reset password (forgot password, the request)</div>
       </div>
       <div class="node-card">
         <div><span class="node-num">2.2</span><span class="node-type">state</span></div>
@@ -304,8 +304,8 @@
       <div class="node-card">
         <div><span class="node-num">2.4</span><span class="node-type">page</span></div>
         <div class="node-name">Reset password</div>
-        <div class="node-inc"><strong>Includes:</strong> new + confirm password, length-first requirements hint (shape + text), Set new password, signs out other devices. Tokened, noindex nofollow. Reached from the reset email.</div>
-        <div class="node-trans">&rarr; 2.1 Log in (on success), 2.3 Invalid or expired link (stale token)</div>
+        <div class="node-inc"><strong>Includes:</strong> request for the reset link (email, link sent), new + confirm password, length-first requirements hint (shape + text), Set new password, signs out other devices. Tokened, noindex nofollow. The request is reached from 2.1, the new password from the reset email.</div>
+        <div class="node-trans">&rarr; 2.1 Log in (on success, or back from the request), 2.3 Invalid or expired link (stale token)</div>
       </div>
     </div>
   </section>

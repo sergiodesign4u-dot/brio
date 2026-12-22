@@ -16,7 +16,7 @@
 4. **Primary action**: "Request a new link", to 2.1 Log in, where a fresh link can be requested. One tap out of the error.
 5. **Secondary help**: a quiet line for the rare case ("Still stuck? Contact support"), so even the edge case has somewhere to go.
 
-**Adaptive copy:** the same structure serves the reset path; only the noun changes ("sign-in link" versus "password-reset link"). The layout, mark, and primary action are identical.
+**Adaptive copy:** the same structure serves the reset path; only the noun changes ("sign-in link" versus "password-reset link"). The layout and the mark are identical. In colour the reset path is a state of 2.4, `design/reset-password-error.html`, and its action opens the reset request.
 
 ### Components used
 

@@ -78,7 +78,7 @@
 | 23 | **Program card** `.wf-progcard` | **content**: with badge row, without | 9 | 9 | **yes**, at stage 12 the library gets imagery |none: its Button answers |
 | 24 | **List row** `.wf-list-row` | **content**: name plus status, name plus status plus row link. **state**: default, pending, active | 19 | 19 | no |none: its underline is at once |
 | 25 | **Claims list** `.wf-claims` | **content**: five rows, lead plus body | 2 | 2 | no |none: no state |
-| 26 | **Plan card** `.wf-plan` | **size**: default, `sm`. **emphasis**: default, `rec`. **Added at stage 12** | 3 | 0 | no | none: its Button answers |
+| 26 | **Plan card** `.wf-plan` | **size**: default, `sm`. **emphasis**: default, `rec`. **Added at stage 12** | 3 | 3 | no | none: its Button answers |
 | 27 | **Question set** `.ci-set` | **role**: choose `.ci-q`, read `.pd-q`. **Added at stage 12** | 6 | 2 | no | none: its controls answer |
 | 28 | **Toast** `.fb-toast` | **outcome**: `ok`, `err`. **state**: open, closed. **Added at stage 12** | 1 | 1 | no | link, answer |
 

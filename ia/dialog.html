@@ -113,11 +113,11 @@
         <thead><tr><th>Part</th><th>Behavior</th></tr></thead>
         <tbody>
           <tr><td>Overlay / backdrop</td><td>dims the page and makes the background inert (no interaction behind it)</td></tr>
-          <tr><td>Container</td><td><code>role="dialog"</code>, <code>aria-modal="true"</code>; centered on desktop, bottom sheet on mobile</td></tr>
-          <tr><td>Header</td><td>title (the accessible name via <code>aria-labelledby</code>) plus a close (X) control</td></tr>
+          <tr><td>Container</td><td><code>role="dialog"</code>, <code>aria-modal="true"</code>; a centered panel at every width; taller than the screen, it scrolls inside itself</td></tr>
+          <tr><td>Header</td><td>title (the accessible name via <code>aria-labelledby</code>); no X. The way out is a word: the second action, or "Close" beside the title when the body is a form (7.2, 7.3)</td></tr>
           <tr><td>Body</td><td>the variant's content slot (form fields, options, a confirm message)</td></tr>
           <tr><td>Footer</td><td>actions: one primary and one secondary or cancel</td></tr>
-          <tr><td>Dismiss paths</td><td>close (X), Escape, and a backdrop click (except where a variant blocks it)</td></tr>
+          <tr><td>Dismiss paths</td><td>the action that leaves, Escape, and a backdrop click (except where a variant blocks it)</td></tr>
         </tbody>
       </table>
     </div>
@@ -156,7 +156,8 @@
   <section id="mockup">
     <div class="section-label">Black and white, wireframe level</div>
     <h2>Wireframe</h2>
-    <p>No color and no brand: structure only, color arrives at Concept (stage 06). Desktop is a centered modal over the dimmed, inert page; mobile is a bottom sheet.</p>
+    <p>A plain question keeps its two actions in a row while they fit; a dialog with fields, a list or a price stacks them at full width, the main one first. 8.1 Change of plan uses this shell too.</p>
+    <p>No color and no brand: structure only, color arrives at Concept (stage 06). Desktop is a centered modal over the dimmed, inert page; mobile was drawn as a bottom sheet. <strong>Updated after publication:</strong> the product ships one centered panel at every width, with no X and no drag; the table above is current, the drawing below is the first version (D-40).</p>
 
     <div class="wf-row">
       <div style="flex:1;min-width:300px;">
