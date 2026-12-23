@@ -48,11 +48,10 @@ The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [A
 
 ## Status
 
-**The new look, Horizon, is on the branch `horizon` (23 December 2026). The live site stays on v1.0.** The look and its reasons: `design/concept/redesign.html`, D-43 to D-50.
+**The new look, Horizon, is live (published on 23 December 2026).** The look and its reasons: `design/concept/redesign.html`, D-43 to D-51. The version before it is the tag `v1.0`.
 
-- **Done:** the design system carries it, and all 126 pages stand on it. The user accepted all of them, with the fixes of audit round 3 (D-49) and the switch of day and night (D-50).
-- **Next:** the screens left from the audit, R21 to R30, R100, R101 (`design/kit/audit-rounds.html`).
-- **Needs a yes:** moving `horizon` to `main`, which publishes it.
+- **Done:** the design system carries it, and all 133 pages stand on it. The user accepted all of them (D-49, D-50, D-51).
+- **Next:** the screens left from the audit, R24 to R30 (`design/kit/audit-rounds.html`).
 - **Known:** on an iPhone the bar of Safari is white at the start of the week story on 0.0.
 
 *This table and the flags in `/_nav.js` are the only places that hold status. How each stage went is on its page.*

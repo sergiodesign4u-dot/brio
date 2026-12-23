@@ -520,3 +520,21 @@ Rejected: a link for the status address of 11.2, because the domain is not ours.
 1. **On, the sun stands on the right. Off, the moon stands on the left, with stars.** Both are full colour and wear the same edge, so neither looks switched off for good. A press moves the disc behind the hill, and the moon becomes the sun on the way.
 2. **Under the pointer it lives:** the stars twinkle, the rays turn, for as long as the pointer is there. This is the second loop of the product, after the skeleton. It reads `--dur-loop` and a new curve, `--ease-even`.
 3. **At rest nothing moves,** because four switches that move for ever beside a text make it hard to read. A touch screen has no pointer, so there only the press moves. Less motion stops the loop.
+
+## D-51 - The team list, the way in and out of the owner, the library inside setup
+
+**Ordered by the user on 23 December 2026** (audit R21, R22, R23, R100, R101). The choices below were made while building, and the user accepted them the same day.
+
+1. **Manage opens the person it stands beside.** Someone invited: resend, copy the join link, revoke. Someone active: copy the join link, remove from the team. Revoking and removing ask first, in the same dialog, and the list says what was done.
+2. **The list names all 18 people,** and the share who took part stands above it, as the specification of 6.0 asks. "Regenerate code" moved from the dialog of one person to the join code, because it changes the code of everyone.
+3. **"Active" means that a person has opened the invite, not that they answered.** It changes on Mondays, for everyone at once. A status that turned at the moment of opening would point at the person who had just answered. The list says so in two sentences.
+4. **Removing a person keeps past answers in the team score.** They were never kept by name.
+5. **The owner has no password.** The invite email opens one page of welcome, then 9.0. "Log out" stands in the bar of 9.0 and leads to a log in that asks for an email and sends a link. The bar says "Aggregate only" there, because "Owner view" stands in the line under it and the two did not fit at 360.
+6. **"Browse programs" in setup opens a library of its own,** in the bar of the wizard, with "Back". A choice returns to 3.1, which confirms it.
+7. **1.3 says under each field what is missing** and takes the focus to the first wrong one, the rule of D-39. Before, the browser said it in its own bubble.
+
+Seven new pages. The product is 133 pages.
+
+8. **A removed person leaves the number of paid seats from the next invoice.**
+
+Open, for a lawyer before launch: a removed person cannot ask for their own past answers to be erased, because Brio cannot tell which are theirs, while the rules of the project say that an individual response must stay deletable (GDPR).

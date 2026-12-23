@@ -28,7 +28,7 @@ This is the make-or-break boundary of the page. Two kinds of "who" exist, and on
 - **Roster identity (visible):** who is on the team. The operator invited these people, so their names or emails appear here, with an invited or joined status. This is normal team administration.
 - **Answer identity (never visible):** who answered a check-in, and what they said. This is never shown, never linked to the roster, and cannot be derived from it. Participation is only ever a share of the whole team, never a list of respondents.
 
-So the members list and the participation rate sit on the same page but are never joined. The operator can see that Yemi is on the team and that 72% of the team answered, but never that Yemi answered, or what Yemi said.
+So the members list and the participation rate sit on the same page but are never joined. "Active" means that the invite was opened, not that a check-in was answered, and the list changes on Mondays only, for everyone at once (D-51). The operator can see that Yemi is on the team and that 72% of the team answered, but never that Yemi answered, or what Yemi said.
 
 ### States
 

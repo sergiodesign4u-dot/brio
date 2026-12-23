@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Log in - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <script src="_theme.js"></script>
+</head>
+<body>
+
+<aside class="ds-panel" id="ds-panel"></aside>
+
+<div>
+  <div class="wf-screen">
+    <a class="wf-skip" href="#content">Skip to content</a>
+    <nav class="wf-appbar" aria-label="Brio">
+      <div class="wf-appbar-inner">
+        <span><a class="wf-navlink" href="index.html"><span class="wf-brand">Brio</span></a></span>
+        <span class="sp"></span>
+        <a class="wf-settings" href="signup.html">Sign up</a>
+      </div>
+    </nav>
+
+    <main class="wf-content full" id="content">
+      <div class="wf-split">
+        <div class="wf-stage" data-sky="steady" data-night>
+          <canvas class="wf-sky" data-mode="split" data-seed="6" aria-hidden="true"></canvas>
+          <p class="giant">You see the team. Never a person.</p>
+        </div>
+        <div class="wf-narrow">
+        <h1>Log in to Brio</h1>
+        <p class="wf-lead" role="status">You are logged out. To come back, ask for a link.</p>
+
+        <form>
+          <label class="wf-field">
+            <span class="k">Work email</span>
+            <input class="wf-input" type="email" value="marcus@acme.co" autocomplete="email">
+          </label>
+          <a class="wf-btn solid block" href="magic-link-sent.html?owner">Email me a link</a>
+        </form>
+
+        <p><a class="wf-micro" href="login.html">Log in with a password instead</a></p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="system/sky.js"></script>
+<script src="_nav.js"></script>
+</body>
+</html>

@@ -30,6 +30,7 @@ window.DESIGN_NAV = {
       { f: 'login-error.html',           s: 'Log in, error' },
       { f: 'login-loading.html',         s: 'Log in, submitting' },
       { f: 'login-deleted.html',         s: 'Log in, account deleted', grey: false },
+      { f: 'login-owner.html', s: 'Log in, the owner logged out', grey: false },
       { f: 'magic-link-sent.html',       s: 'Link sent 2.2' },
       { f: 'link-expired.html',          s: 'Link expired 2.3' },
       { f: 'reset-password-request.html', s: 'Reset request 2.4', grey: false },
@@ -55,6 +56,7 @@ window.DESIGN_NAV = {
       { f: 'onboarding-program.html',         s: 'Program 3.1' },
       { f: 'onboarding-program-loading.html', s: 'Program, pre-select' },
       { f: 'onboarding-program-error.html',   s: 'Program, pre-select failed' },
+      { f: 'onboarding-library.html', s: 'Program, choose another', grey: false },
       { f: 'onboarding-invite.html',          s: 'Invite 3.2' },
       { f: 'onboarding-invite-loading.html',  s: 'Invite, sending' },
       { f: 'invite-send-error.html',          s: 'Invites not sent 3.3' },
@@ -106,6 +108,9 @@ window.DESIGN_NAV = {
       { f: 'team-roster-loading.html',   s: 'Team, loading' },
       { f: 'team-roster-error.html',     s: 'Team, error' },
       { f: 'team-roster-manage.html',    s: 'Team, manage' },
+      { f: 'team-roster-revoke.html', s: 'Team, revoke an invite', grey: false },
+      { f: 'team-roster-member.html', s: 'Team, manage a member', grey: false },
+      { f: 'team-roster-remove.html', s: 'Team, remove a member', grey: false },
       { f: 'share-owner.html',           s: 'Owner 7.0' },
       { f: 'share-owner-dip.html', s: 'Owner, dipping team', grey: false },
       { f: 'share-owner-access.html', s: 'Owner, has access', grey: false },
@@ -133,6 +138,8 @@ window.DESIGN_NAV = {
       { f: 'owner-dashboard-empty.html', s: 'No score yet' },
       { f: 'owner-dashboard-preview.html', s: 'Preview for the operator', grey: false },
       { f: 'owner-dashboard-dip.html', s: 'Owner, dipping team', grey: false },
+      { f: 'owner-invite.html', s: 'Owner, invite email', grey: false },
+      { f: 'owner-welcome.html', s: 'Owner, first entry', grey: false },
       { f: 'owner-digest.html',          s: 'Monthly digest 9.2' },
       { f: 'owner-digest-dip.html', s: 'Digest, dipping team', grey: false },
       { f: 'owner-digest-preview.html', s: 'Digest, preview for the operator', grey: false },
@@ -418,11 +425,61 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
     look();
   }
 
-  /* 1.3: Send message waits for the three fields. */
+  /* 1.3: checked on submit, the focus goes to the first wrong field, and it is checked again while it
+   * is corrected (D-39). The address is checked by its shape only. */
   var letter = document.querySelector('.wf-content form textarea[required]');
   if (letter && current && current.s.f === 'contact.html') {
+    var words13 = { name: 'Enter your name.', email: 'Enter an email we can reply to, like you@company.com.', message: 'Write your message.' };
+    var needs = [].slice.call(letter.form.querySelectorAll('[required]'));
+    var check = function (x) {
+      var bad = !x.value.trim() || !x.validity.valid, id = x.id + '-err', msg = document.getElementById(id);
+      if (bad && !msg) { msg = el('span', 'wf-err', words13[x.name]); msg.id = id; x.after(msg); }
+      if (!bad && msg) msg.remove();
+      if (bad) { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', id); }
+      else { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); }
+      return bad;
+    };
+    needs.forEach(function (x) { x.addEventListener('input', function () { if (x.getAttribute('aria-invalid')) check(x); }); });
     var post = letter.form.querySelector('.wf-btn.solid');
-    post.addEventListener('click', function (e) { if (!letter.form.reportValidity()) e.preventDefault(); });
+    post.addEventListener('click', function (e) {
+      var wrong = needs.filter(check);
+      if (wrong.length) { e.preventDefault(); wrong[0].focus(); }
+    });
+    letter.form.addEventListener('submit', function (e) { e.preventDefault(); post.click(); });
+  }
+
+  /* 6.0 and 6.1: Manage opens the person it stands beside, and the list says what was done (audit R100, R22). */
+  var people = [].slice.call(document.querySelectorAll('.wf-list-row a[href*="?who="]'));
+  if (people.length) {
+    try {   /* the dialog goes back to the list it was opened from: 6.0, the open week or the pending invites */
+      if (/^team-roster(-open|-pending)?\.html$/.test(here)) sessionStorage.setItem('brio-team', here);
+      var list6 = sessionStorage.getItem('brio-team');
+      if (list6) document.querySelectorAll('.wf-dialog a[href^="team-roster.html"]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace('team-roster.html', list6)); });
+    } catch (e) {}
+    var ask6 = /[?&](who|removed|revoked|resent)=([a-z]+)/.exec(location.search);
+    var link = ask6 && people.filter(function (a) { return a.search === '?who=' + ask6[2]; })[0];
+    if (link) {
+      var line = link.closest('.wf-list-row'), name = line.querySelector('.who').firstChild.data.trim(), mail = line.querySelector('small').textContent;
+      if (ask6[1] === 'who') {
+        document.querySelectorAll('.wf-dialog [data-who]').forEach(function (x) { x.textContent = name; });
+        document.querySelectorAll('.wf-dialog [data-mail]').forEach(function (x) { x.textContent = mail; });
+        document.querySelectorAll('.wf-dialog a[href*="?"]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace(/=[a-z]+$/, '=' + ask6[2])); });
+      } else {
+        var count6 = document.querySelector('[aria-label="Members"] h2');
+        if (ask6[1] !== 'resent') { line.remove(); count6.textContent = (people.length - 1) + count6.textContent.replace(/^\d+/, ''); }
+        var done = el('p', 'wf-body', { removed: name + ' is no longer on the team.', revoked: 'The invite for ' + name + ' is revoked.', resent: 'The invite went to ' + mail + ' again.' }[ask6[1]]);
+        done.setAttribute('role', 'status');
+        count6.after(done);
+        count6.scrollIntoView({ block: 'center' });
+      }
+    }
+  }
+
+  /* 2.2 asked for by an owner: the address and the way on are theirs (audit R101). */
+  if (current && current.s.f === 'magic-link-sent.html' && /[?&]owner\b/.test(location.search)) {
+    document.querySelector('.wf-lead strong').textContent = 'marcus@acme.co';
+    document.querySelector('.wf-narrow a[href="dashboard.html"]').setAttribute('href', 'owner-dashboard.html');
+    document.querySelector('.wf-narrow a[href="login.html"]').setAttribute('href', 'login-owner.html');
   }
 
   /* 0.0 to 3.1: the program chosen on the home page is the one that setup confirms. */
@@ -477,7 +534,7 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
   if (current) {
     var f = current.s.f, who = null;
     try { who = sessionStorage.getItem('brio-who'); } catch (e) {}
-    if (f === 'home-owner.html' || /^owner-dashboard(-empty|-dip)?\.html$/.test(f)) who = 'owner';
+    if (f === 'home-owner.html' || f === 'owner-welcome.html' || /^owner-dashboard(-empty|-dip)?\.html$/.test(f)) who = 'owner';
     else if (f === 'home-operator.html' || document.querySelector('.wf-tabs')) who = 'operator';
     else if (f === 'index.html' || node.cluster === 2 || node.cluster === 10) who = null;
     try { if (who) sessionStorage.setItem('brio-who', who); else sessionStorage.removeItem('brio-who'); } catch (e) {}

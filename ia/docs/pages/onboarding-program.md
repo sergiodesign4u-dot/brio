@@ -28,7 +28,7 @@
 
 - **Loading (F1 Load1):** the size-based pre-select resolves; a 0.4 skeleton card holds the space.
 - **Resolved (default):** the recommended card, what it runs, the interpretive line, and the two actions.
-- **Pick another:** goes to 5.0 Program library; choosing there returns to the wizard with the new pick, then Confirm continues to 3.2.
+- **Pick another:** goes to `design/onboarding-library.html`, the library inside the wizard (D-51); choosing there returns to the wizard with the new pick, then Confirm continues to 3.2.
 - **Pre-select error:** if no recommendation resolves, fall back to browsing the library ("Could not pick automatically, choose from the library," to 5.0), never a dead-end (MS4).
 - **Back:** to 3.0 Company setup (step 1).
 - **Already onboarded:** redirect to 4.0 Dashboard. **Guest:** redirect to 2.1 Log in.

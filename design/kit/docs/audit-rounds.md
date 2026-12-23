@@ -45,7 +45,7 @@ Of R31 to R42, which Horizon was to close: solved R31, R34, R36, R38, R40; partl
 | R92 | medium | 0.0, 2.0, 3.1 | "Start with Money Calm" ends at "Recommended: Steady Weeks". Close to R29 | Carry the choice to 3.1 | UX | yes | Built, D-49 |
 | R93 | medium | 5.0, 11.3, 3.0 | Checkbox, radio and filter chip are still of the browser or small | Draw them in the system | Design | reader only | Built for the checkbox and the radio; the filter chip left with R88 |
 | R94 | medium | 0.0, 9.0, 4.1 | The story has positions with sky and no words; rows of 9.0 are mostly empty; 4.0 and 4.1 open with the same first screen | A shorter story, a compact part, a head of its own for 4.1 | Design, UX | reader only | Built, D-49 |
-| R95 | low | 4.3, 9.0, 1.x, forms | Recovered has no dates; 9.0 says "this month" beside a weekly score; seven pages end with the same night; empty forms succeed | Decide one by one | UX, Design | reader only | Built in part: 4.3 has its weeks, 9.0 says "this week", Help lost its night, Contact waits for its fields. The other last stages stay |
+| R95 | low | 4.3, 9.0, 1.x, forms | Recovered has no dates; 9.0 says "this month" beside a weekly score; seven pages end with the same night; empty forms succeed | Decide one by one | UX, Design | reader only | Built in part: 4.3 has its weeks, 9.0 says "this week", Help lost its night, Contact checks its fields. The other last stages stay |
 
 ### Needs a new screen
 
@@ -55,8 +55,8 @@ Of R31 to R42, which Horizon was to close: solved R31, R34, R36, R38, R40; partl
 | R97 | high | 7.0, 4.0 | She has paid and invited the owner, and is asked to do it again | A page "Your owner has access" | UX | yes | Built, D-49 |
 | R98 | high | 8.1 | A declined card leaves the team "on the Free plan", and Settings shows Starter with paid invoices | The Plan page on Free | UX | yes | Built, D-49 |
 | R99 | medium | 4.0, 6.0 | "Invite later" opens a running week, and Team shows 18 people and 72% | A first week with "Invite the team" | UX | yes | Built, D-49 |
-| R100 | medium | 6.0 | "Manage" beside any person opens the invite of Dev P. Part of R22 | Drawn together with R22 | UX | yes | Next batch |
-| R101 | medium | 9.0, 2.1 | The owner cannot log out, and log in always opens the dashboard of the operator | "Log out" on 9.0 and the first entry of the owner | UX | yes | Next batch |
+| R100 | medium | 6.0 | "Manage" beside any person opens the invite of Dev P. Part of R22 | Drawn together with R22 | UX | yes | Built, D-51 |
+| R101 | medium | 9.0, 2.1 | The owner cannot log out, and log in always opens the dashboard of the operator | "Log out" on 9.0 and the first entry of the owner | UX | yes | Built, D-51 |
 
 ### Withdrawn in round 3
 
@@ -125,9 +125,9 @@ Of R31 to R42, which Horizon was to close: solved R31, R34, R36, R38, R40; partl
 | # | Weight | Screen | Found by | What is wrong | Proposal |
 |---|---|---|---|---|---|
 | R20 | high | 4.1 | UX | The alert says the team has dropped, then "View full pulse" shows "Steady 7.4" | Built in round 3: `team-pulse-dip.html` |
-| R21 | high | 3.1 | UX | "Browse programs" leaves onboarding and nothing leads back | A library inside onboarding |
-| R22 | high | 6.0 | UX | "Remove from team" does not exist, although the move to Free asks for a smaller team | A dialog for an active person and the full list |
-| R23 | high | 6.0 | UX, partly a guess | Nothing says what turns "Invited" into "Active". If answering does, the list shows who answered | The status changes only between weeks |
+| R21 | high | 3.1 | UX | "Browse programs" leaves onboarding and nothing leads back | Built, D-51: a library inside setup |
+| R22 | high | 6.0 | UX | "Remove from team" does not exist, although the move to Free asks for a smaller team | Built, D-51: manage and remove, the full list |
+| R23 | high | 6.0 | UX, partly a guess | Nothing says what turns "Invited" into "Active". If answering does, the list shows who answered | Built, D-51: the status changes on Mondays and does not depend on an answer |
 | R24 | medium | 5.2 | UX | The preview of a check-in looks like a real one and can be sent | A labelled preview that sends nothing |
 | R25 | medium | 2.2 | UX | Signing up by link skips onboarding | A version of the screen for sign-up |
 | R26 | medium | 3.2, 6.0 | UX | Invites are sent with no confirmation | A "sent" state |

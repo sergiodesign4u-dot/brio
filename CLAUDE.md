@@ -10,7 +10,7 @@ A responsive web SaaS that gives a small business with no HR team a simple way t
 
 **Core differentiator:** the product is the privacy boundary. In an SMB there is no HR layer between the boss and personal data, so aggregation is structural, not a setting. This is the make-or-break constraint (`docs/decisions.md` D-01).
 
-**Scope boundary, answered once:** English only, no second language. No existing brand and no existing design system. 47 screens, 126 pages with their states, well above the floor where the later stages stop paying for themselves. (D-11.)
+**Scope boundary, answered once:** English only, no second language. No existing brand and no existing design system. 47 screens, 133 pages with their states, well above the floor where the later stages stop paying for themselves. (D-11.)
 
 ## People and jobs
 

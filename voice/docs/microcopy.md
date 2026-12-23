@@ -2139,3 +2139,21 @@ Gone with the old look: "Employee wellbeing, without surveillance" and its parag
 | check-in-setup.html, Move More | Did you find time to move this week? / How easy was it to step away from your desk? / Did the shared goal feel within reach? |
 | check-in-setup.html, Money Calm | How settled did you feel about money this week? / How clear is your pay and what comes with it? / Do you know who to ask about pay? |
 | check-in-setup.html, Team Ties | How connected did you feel to the team? / Did you feel supported this week? / Did you talk with someone outside your usual work? |
+
+### The team list, the owner and the setup library
+
+*D-51, 23 December 2026. Strings that are new or reworded.*
+
+| File | String |
+|---|---|
+| team-roster.html | Active means that a person has opened the invite, not that they answered. It changes on Mondays, for everyone at once. |
+| team-roster.html, after an action | {name} is no longer on the team. / The invite for {name} is revoked. / The invite went to {email} again. |
+| team-roster-member.html | Manage {name} / Copy join link / Remove from team |
+| team-roster-remove.html | Remove {name} from the team? They get no more check-ins. Past answers stay in the team score: they were never kept by name, so Brio cannot tell which are theirs. On a paid plan, your next invoice has one seat less. You can invite them again at any time. / Keep on the team |
+| team-roster-revoke.html | Revoke the invite for {name}? The invite sent to {email} stops working. You can invite them again at any time. / Keep invite |
+| onboarding-library.html | Choose your first program. Four programs, and one runs at a time. You can change it later. / Choose |
+| owner-invite.html | Priya gave you access to the Acme team read. You can now see how the team is: one score, its trend, and what it means. It takes under two minutes. / See the team read / The link works for 7 days. No password is needed. If you do not know Priya, ignore this email. |
+| owner-welcome.html | Welcome, Marcus. Priya opened the Acme Co. team read for you. It is one page, and it takes under two minutes. / Open the dashboard / There is no password to set. Next time, enter marcus@acme.co on the log in page, and Brio emails you a link. |
+| login-owner.html | You are logged out. To come back, ask for a link. / Email me a link / Log in with a password instead |
+| owner-dashboard.html, -empty, -dip | Aggregate only / Log out |
+| contact.html | Enter your name. / Enter an email we can reply to, like you@company.com. / Write your message. |

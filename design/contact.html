@@ -60,19 +60,19 @@
         <h2>Send us a message</h2>
         <div>
           <div class="wf-col">
-          <form>
-            <label class="wf-field">
-              <span class="k">Your name</span>
-              <input class="wf-input" type="text" name="name" placeholder="Jane Doe" autocomplete="name" required>
-            </label>
-            <label class="wf-field">
-              <span class="k">Email</span>
-              <input class="wf-input" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
-            </label>
-            <label class="wf-field">
-              <span class="k">Message</span>
-              <textarea class="wf-input wf-textarea" name="message" placeholder="How can we help?" required></textarea>
-            </label>
+          <form novalidate>
+            <div class="wf-field">
+              <label class="k" for="ct-name">Your name</label>
+              <input class="wf-input" id="ct-name" type="text" name="name" placeholder="Jane Doe" autocomplete="name" required>
+            </div>
+            <div class="wf-field">
+              <label class="k" for="ct-email">Email</label>
+              <input class="wf-input" id="ct-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+            </div>
+            <div class="wf-field">
+              <label class="k" for="ct-message">Message</label>
+              <textarea class="wf-input wf-textarea" id="ct-message" name="message" placeholder="How can we help?" required></textarea>
+            </div>
             <div class="wf-btns"><a class="wf-btn solid" href="contact-sent.html">Send message</a></div>
             <p class="wf-micro">Name, a valid email, and a message are required.</p>
           </form>

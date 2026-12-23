@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Manage a team member - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <script src="_theme.js"></script>
+</head>
+<body>
+
+<aside class="ds-panel" id="ds-panel"></aside>
+
+<div>
+  <div class="wf-screen" inert>
+    <a class="wf-skip" href="#content">Skip to content</a>
+    <nav class="wf-appbar" id="wf-appbar" aria-label="Brio app">
+      <div class="wf-appbar-inner">
+        <span class="wf-brand">Brio</span>
+        <div class="wf-tabs">
+          <a class="wf-tab" href="dashboard.html">Dashboard</a>
+          <a class="wf-tab" href="program-library.html">Programs</a>
+          <a class="wf-tab on" href="team-roster.html" aria-current="page">Team</a>
+          <a class="wf-tab" href="share-owner.html">Owner</a>
+        </div>
+        <span class="sp"></span>
+        <a class="wf-settings" href="settings.html">Settings</a>
+      </div>
+    </nav>
+
+    <main class="wf-content full" id="content">
+      <header class="wf-stage band" data-sky="steady">
+        <canvas class="wf-sky" data-mode="band" data-seed="11" aria-hidden="true"></canvas>
+        <h1>Your team</h1>
+      </header>
+      <section class="wf-part two" aria-label="Invite your team">
+        <h2>Invite your team</h2>
+        <div>
+          <div class="wf-field">
+            <label class="k" for="join-link">Join link</label>
+            <div class="wf-copy">
+              <input class="wf-input" value="brio.app/join/steady-otter" readonly id="join-link">
+              <button class="wf-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <p class="wf-body">Or share the join code: <strong>STEADY-OTTER</strong> <button class="wf-rowlink" type="button">Regenerate code</button></p>
+          <div class="wf-field">
+            <label class="k" for="invite-email">Invite by email</label>
+            <div class="wf-copy">
+              <input class="wf-input" type="email" placeholder="name@company.com" id="invite-email">
+              <button class="wf-btn solid" type="button">Send invites</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Participation">
+        <h2>Took part</h2>
+        <div>
+          <p class="huge">72%</p>
+          <p class="wf-lead">of 18 answered last cycle. A share, never who. You never see individual answers.</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Members">
+        <div>
+          <h2>18 people</h2>
+          <p class="wf-body">The roster is who you invited. It is never linked to who answered what.</p>
+          <p class="wf-micro">Active means that a person has opened the invite, not that they answered. It changes on Mondays, for everyone at once.</p>
+        </div>
+        <div class="wf-list" role="list">
+            <div class="wf-list-row" role="listitem"><span class="who">Dev P. <small>dev@acme.co</small></span><span class="wf-status">Invited</span><a class="wf-rowlink" href="team-roster-manage.html?who=dev" aria-label="Manage invite, Dev P.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Yemi O. <small>yemi@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=yemi" aria-label="Manage, Yemi O.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Sam K. <small>sam@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=sam" aria-label="Manage, Sam K.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Ana R. <small>ana@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=ana" aria-label="Manage, Ana R.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Noor H. <small>noor@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=noor" aria-label="Manage, Noor H.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Ben T. <small>ben@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=ben" aria-label="Manage, Ben T.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Mia L. <small>mia@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=mia" aria-label="Manage, Mia L.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Omar S. <small>omar@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=omar" aria-label="Manage, Omar S.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Lucy W. <small>lucy@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=lucy" aria-label="Manage, Lucy W.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Jan V. <small>jan@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=jan" aria-label="Manage, Jan V.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Ines C. <small>ines@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=ines" aria-label="Manage, Ines C.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Raj D. <small>raj@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=raj" aria-label="Manage, Raj D.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Ella F. <small>ella@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=ella" aria-label="Manage, Ella F.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Leo G. <small>leo@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=leo" aria-label="Manage, Leo G.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Zoe N. <small>zoe@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=zoe" aria-label="Manage, Zoe N.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Max E. <small>max@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=max" aria-label="Manage, Max E.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Tara J. <small>tara@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=tara" aria-label="Manage, Tara J.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Finn A. <small>finn@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-member.html?who=finn" aria-label="Manage, Finn A.">Manage</a></div>
+          </div>
+      </section>
+    </main>
+
+    <footer class="wf-appfoot" id="wf-appfoot">
+      <div class="wf-appfoot-inner">
+        <a href="security-privacy.html">Privacy</a>
+        <a href="help.html">Help</a>
+      </div>
+    </footer>
+    <nav class="wf-tabbar" id="wf-tabbar" aria-label="Brio app tabs">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="program-library.html">Programs</a>
+      <a class="on" href="team-roster.html" aria-current="page">Team</a>
+      <a href="share-owner.html">Owner</a>
+    </nav>
+  </div>
+  <div class="wf-overlay" role="presentation">
+  <div class="wf-dialog" role="dialog" aria-modal="true" aria-labelledby="manage-title">
+    <div class="wf-dialog-h">
+      <h2 id="manage-title">Manage <span data-who>Yemi O.</span></h2>
+      <a class="wf-rowlink" href="team-roster.html">Close</a>
+    </div>
+    <p class="wf-micro"><span data-mail>yemi@acme.co</span> - Active</p>
+    <div class="wf-btns">
+      <button class="wf-btn solid block" type="button">Copy join link</button>
+      <a class="wf-btn block" href="team-roster-remove.html?who=yemi">Remove from team</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="system/sky.js"></script>
+<script src="_nav.js"></script>
+
+</body>
+</html>

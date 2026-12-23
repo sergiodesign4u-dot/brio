@@ -246,6 +246,6 @@ html:has(.cookie-banner) .wf-stage.tall {   /* the first screen ends where the b
 }
 /* 9.2 the share of answers under the picture, and the promise under the share */
 .email-body > .wf-stage + .wf-metric,
-.email-body > .wf-micro + .wf-strip2 {
+.email-body > p + .wf-strip2 {
   margin-top: var(--space-5);
 }

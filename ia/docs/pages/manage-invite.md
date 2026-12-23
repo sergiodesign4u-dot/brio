@@ -20,7 +20,7 @@
 ### Variants
 
 - **Pending invite (status invited):** actions are Resend, Copy invite link, and Revoke invite (destructive). Revoke uses an inline confirm step inside the same dialog, not a second stacked modal.
-- **Joined member (status joined):** action is Remove from team (destructive, inline confirm). Copy and resend do not apply.
+- **Active member:** Copy join link, and Remove from team (destructive, confirmed in the same dialog). Resend does not apply (D-51).
 
 ### Components used
 

@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, open, pool, load, screens } from './_lib.mjs';
-const asked = process.argv.slice(2), addr = new Set(['design/check-in-setup.html?ended', 'design/help.html?q=owner']);
+const asked = process.argv.slice(2), addr = new Set(['design/check-in-setup.html?ended', 'design/help.html?q=owner', 'design/team-roster.html?resent=dev']);
 for (const f of screens()) for (const [, h] of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/href="([\w-]+\.html\?[^"#]+)/g)) addr.add('design/' + h.replace(/&amp;/g, '&'));
 const files = [...(asked.length ? asked : screens()), ...[...addr].filter(a => !asked.length || asked.includes(a.split('?')[0]))];
 const b = await open(), jobs = files.flatMap(f => [360, 1280].map(w => ({ f, w })));

@@ -111,6 +111,10 @@
 :where(.wf-list, .wf-card, .wf-btns) + :where(.wf-list, .wf-card, .wf-strip2, .wf-btns):where(:not(.wf-grid4 > *, .pg-grid > *)) {   /* the cells of a grid keep the gap of the grid */
   margin-top: var(--space-4);
 }
+/* two paragraphs under the heading of a part, 6.0 */
+:where(.wf-part.two > div:first-child:has(> h2)) > :where(p) + :where(p) {
+  margin-top: var(--space-3);
+}
 /* a word beside a button, 1.0 */
 :where(.wf-btns) > :where(span.wf-micro) {
   align-self: center;
