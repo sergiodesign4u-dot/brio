@@ -560,3 +560,13 @@ Seven new pages. The product is 140 pages, and no row of the audit waits for a s
 Tried and dropped: thin strips at the edges, a cover layer, steps that do not catch a tap, a ground on `html`. None held in every swipe.
 
 Seen in the same pass, nothing to fix: twelve main screens at the top, the keyboard over the form of 2.1, the open list of 5.2. Not seen: a real iPhone, the dark theme.
+
+## D-54 - The home page moves
+
+**24 December 2026.** The user asked for GSAP on 0.0, for the words and the blocks, chose from four ideas, saw a trial and accepted it.
+
+1. **What moves.** The letters of "not who said it." fall behind the hills. The fog takes "Only fog." and gives back "The fog lifts."; the wind brings "You see the weather turn." The example of a read, the programs and the plans come up from behind a hill line. At the end the letters of "Look up on Friday." and the sun come up from behind the hills, a star falls about every six seconds while the end is on the screen, and a letter lifts under the pointer.
+2. **An exception to the three jobs of `motion.md`, for 0.0 only.** This motion tells the promise of the product. It follows the scroll, so it has no duration of its own to match a token. Every other screen keeps the three jobs, and loads no GSAP.
+3. **Less motion: nothing runs,** and no letter is split. The two headings keep their whole text for a screen reader.
+4. **GSAP 3.15.1 lies in `design/system/vendor/`,** with ScrollTrigger and SplitText, 126 KB. Its licence costs nothing, commercial use included (https://gsap.com/standard-license).
+5. **The stars of every night sky stand at random.** The noise in `sky.js` repeated on whole numbers and put them in rows.

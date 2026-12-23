@@ -48,7 +48,7 @@ The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [A
 
 ## Status
 
-**The new look, Horizon, is live (published on 23 December 2026).** The look and its reasons: `design/concept/redesign.html`, D-43 to D-52. The version before it is the tag `v1.0`.
+**The new look, Horizon, is live (published on 23 December 2026).** The look and its reasons: `design/concept/redesign.html`, D-43 to D-54. The version before it is the tag `v1.0`.
 
 - **Done:** the design system carries it, and all 140 pages stand on it. The user accepted all of them (D-49 to D-52).
 - **Next:** a check on a real iPhone (the simulator passed, D-53) and with a screen reader, and a lawyer for the texts (`handoff/docs/behaviour.md`, D-51).

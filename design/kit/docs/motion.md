@@ -14,6 +14,8 @@ A movement for which none of the three can be named does not enter the product.
 | Link | Where did this come from? | a panel opens, a text unfolds | base or slow | the movement points at the source |
 | Status | Is it still working? | loading | loop | the wait is clear without a word |
 
+**One exception, the home page 0.0 (D-54, 24 December 2026).** Its motion tells the promise of the product and is none of the three. It lives in `design/system/home.js`, follows the scroll, runs only without `prefers-reduced-motion`, and no other screen loads it. The check of `motion.mjs` reads css and does not see it: it is proved by a walk down and back up the page.
+
 ## Registry of durations and curves
 
 | Token | Value | Job | Moments | Origin |

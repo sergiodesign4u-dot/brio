@@ -4,6 +4,7 @@
  * Two parts of the home page, 0.0. The week: the picture stays, the steps pass over it, and each
  * step sets the weather. The horizon: what is seen stands in the sky, what no one sees is under
  * the ground.
+ * wf-front, wf-sink, wf-rise and wf-star are the parts home.js moves, on 0.0 only (D-54).
  */
 .wf-story.wf-stage {
   display: block;
@@ -109,4 +110,32 @@
 }
 .wf-part + .wf-story {
   margin-top: var(--space-8);
+}
+/* The motion of 0.0. The hills lie over the falling letters, the rest of the words over the hills. */
+.wf-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wf-stage > .wf-front ~ :is(.low, p, .wf-btns) {
+  position: relative;
+  z-index: 1;
+}
+.wf-letter,
+.wf-sink .wf-letter,
+.wf-rise .wf-letter {
+  display: inline-block;
+}
+.wf-star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11rem;
+  height: var(--line-2);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 100% 50%;
+  background: linear-gradient(90deg, transparent, var(--text-primary));
 }

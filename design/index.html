@@ -47,7 +47,8 @@
       <section class="wf-stage tall" data-sky="steady" aria-label="Introduction">
         <canvas class="wf-sky" data-mode="hero" aria-hidden="true"></canvas>
         <p class="wf-eyebrow">Employee wellbeing for teams with no HR</p>
-        <h1 class="giant">See how the team is, not who said it.</h1>
+        <h1 class="giant" aria-label="See how the team is, not who said it.">See how the team is, <span class="wf-sink">not who said it.</span></h1>
+        <canvas class="wf-front" data-hill="3" aria-hidden="true"></canvas>
         <div class="low row">
           <p>Brio runs a weekly check-in for small companies with no HR team. Every answer sinks into one landscape, and that is all anyone can see.</p>
           <div class="wf-btns">
@@ -200,7 +201,9 @@
 
       <section class="wf-stage wf-last" data-sky="steady" data-night aria-label="Get started">
         <canvas class="wf-sky" data-mode="own" data-seed="7" aria-hidden="true"></canvas>
-        <h2 class="giant">Look up on Friday.</h2>
+        <h2 class="giant" aria-label="Look up on Friday."><span class="wf-rise">Look up on Friday.</span></h2>
+        <i class="wf-star" aria-hidden="true"></i>
+        <canvas class="wf-front" data-hill="1" aria-hidden="true"></canvas>
         <p>No credit card. Free for up to 10 people.</p>
         <div class="wf-btns"><a class="wf-btn solid" href="signup.html">Start free</a></div>
       </section>
@@ -239,6 +242,10 @@
 
 <script src="system/sky.js"></script>
 <script src="_nav.js"></script>
+<script src="system/vendor/gsap.min.js"></script>
+<script src="system/vendor/ScrollTrigger.min.js"></script>
+<script src="system/vendor/SplitText.min.js"></script>
+<script src="system/home.js"></script>
 
 </body>
 </html>

@@ -26,7 +26,9 @@ export async function open() {
   });
   await new Promise(ok => server.listen(0, '127.0.0.1', ok));
   const require = createRequire(path.join(execSync('npm root -g').toString().trim(), 'x.js'));
-  const browser = await require('playwright').chromium.launch();
+  /* The skies are WebGL. On the graphics chip a page takes no processor; drawn by software, 114 of them overload the computer and time out. */
+  const { chromium } = require('playwright'), gpu = process.platform === 'darwin' ? ['--use-angle=metal', '--ignore-gpu-blocklist'] : [];
+  const browser = await chromium.launch({ channel: 'chrome', args: gpu }).catch(() => chromium.launch());
   return { browser, url: p => `http://127.0.0.1:${server.address().port}/${p}`,
     close: async () => { await browser.close(); server.close(); } };
 }

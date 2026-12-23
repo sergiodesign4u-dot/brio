@@ -11,32 +11,33 @@
  */
 (function () {
 'use strict';
-var FRAG = `precision highp float;uniform vec2 R;uniform float T,PX,W[5];uniform vec3 top,hor,sun,far,nea,hz,gr;uniform vec4 A,B,C,D;
+var FRAG = `precision highp float;uniform vec2 R;uniform float T,PX,W[5];uniform vec3 top,hor,sun,far,nea,hz,gr;uniform vec4 A,B,C,D;uniform float F;
 /* A rain fog stars water; B sun x, y, r, chart; C freq amp back front; D ground seed cloud lastweek */
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float h2(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.03+7.1;a*=.5;}return s;}
 float wk(float x){float u=clamp((x-.1)/.8*4.,-.6,4.6),r=0.,k=0.;for(int i=0;i<5;i++){float d=u-float(i),g=exp(-d*d*2.6);r+=g*W[i];k+=g;}return r/k;}
 vec3 sky(vec2 p,float as){vec2 q=vec2(p.x*as,p.y);vec3 c=mix(hor,top,smoothstep(C.z-.16,1.02,p.y+.05*fb(q*1.4+T*.01)));
- float st=step(.9972,h1(floor(q*R.y/2.2)))*smoothstep(.45,.9,p.y)*A.z;c+=st*(.5+.5*sin(T*1.5+q.x*90.))*vec3(.9,.9,1.);
+ float st=step(.9978,h2(floor(q*R.y/2.2)))*smoothstep(.45,.9,p.y)*A.z;c+=st*(.5+.5*sin(T*1.5+q.x*90.))*vec3(.9,.9,1.);
  float d=length(q-vec2(B.x*as+PX*.02,B.y));c=mix(c,sun,exp(-d*d*(.32/(B.z*B.z+.001)))*.5*(1.-A.y*.5));c=mix(c,sun,smoothstep(B.z+.002,B.z-.002,d)*(1.-A.y)*(1.-A.x*.4));
  float cl=smoothstep(.48,.78,fb(vec2(q.x*1.3+T*.018+D.y,p.y*7.)));return mix(c,mix(hor,nea*1.6,A.x),cl*D.z*smoothstep(.38,.7,p.y));}
 void main(){vec2 p=gl_FragCoord.xy/R;float as=R.x/R.y;vec2 q=vec2(p.x*as,p.y);vec3 c=sky(p,as);
  float wl=.36;if(A.w>.5&&p.y<wl){float e=wl-p.y;vec2 r=vec2(p.x+.012*sin(p.y*150.+T)*e*4./as,wl+e*1.15+.01*sin(p.y*90.-T*1.3));c=sky(r,as)*mix(.92,.62,e/wl);c=mix(c,nea,smoothstep(.0,wl*.7,e)*.86);float g=exp(-pow((q.x-B.x*as)/(.06+e*.5),2.))*smoothstep(.55,.8,n2(vec2(q.x*9.,p.y*120.+T*.9)));c=mix(c,sun,g*.75*smoothstep(.34,.1,e));}
  float base=.12+(wk(p.x)-5.)*.105;
- for(int i=0;i<7;i++){float z=float(i)/6.;if(A.w>.5&&i>1)break;float x=q.x+PX*z*.05,f=mix(C.x,C.x*.5,z);
+ float al=0.;for(int i=0;i<7;i++){float z=float(i)/6.;if(A.w>.5&&i>1)break;float x=q.x+PX*z*.05,f=mix(C.x,C.x*.5,z);
   float h=mix(C.z,C.w,z)+C.y*mix(.5,1.,z)*(fb(vec2(x*f+float(i)*13.7+D.y,float(i)))*2.-1.)*1.6;h-=.07*A.x*(1.-z);if(A.w>.5)h=max(h-.10,wl);
   if(i==4)h=mix(h,base+.012*fb(vec2(x*9.,3.)),B.w);if(i>4)h=mix(h,min(h,base-.13*float(i-3)),B.w);
   float e=h-p.y,a=smoothstep(-.6/R.y,.6/R.y,e);if(A.w>.5)a*=step(wl,p.y);
   float s=(n2(vec2((x+.06)*f+float(i)*13.7+D.y,float(i)))-n2(vec2((x-.06)*f+float(i)*13.7+D.y,float(i))))*5.;
   vec3 k=mix(far,nea,pow(z,mix(.8,.35,A.y*B.w)));k+=sun*.2*(1.-A.y)*(1.-A.x*.5)*exp(-e*26.)*(1.-z*.4)*clamp(.6+s*clamp((B.x*as-q.x)*2.5,-1.,1.),0.,1.4);k*=.94+.12*fb(vec2(x*22.,p.y*60.));
-  float fo=smoothstep(0.,.26,e)*(1.-z)*(.55+.6*fb(vec2(x*2.2-T*.03*(1.+z),p.y*5.+float(i))));k=mix(k,hz,clamp(fo*(1.-.65*A.y*B.w*step(3.5,float(i))),0.,1.));c=mix(c,k,a);
+  float fo=smoothstep(0.,.26,e)*(1.-z)*(.55+.6*fb(vec2(x*2.2-T*.03*(1.+z),p.y*5.+float(i))));k=mix(k,hz,clamp(fo*(1.-.65*A.y*B.w*step(3.5,float(i))),0.,1.));c=mix(c,k,a);if(float(i)>F-.5)al=max(al,a);
   float fg=smoothstep(.40,.72,fb(vec2(x*1.5-T*.035*(1.+z),p.y*4.+float(i)*3.)))*A.y*.55*(1.-B.w*smoothstep(.96,.6,p.x));c=mix(c,hz,fg*smoothstep(.75,.2,p.y));}
  c=mix(c,hz,smoothstep(.76,.88,p.x+.08*(fb(q*3.+T*.05)-.5))*D.w*.97*smoothstep(.95,.5,p.y));
  c+=pow(n2(vec2(q.x*150.+p.y*26.,p.y*5.+T*9.)),16.)*A.x*.3*vec3(.7,.8,1.);
  c+=(h1(gl_FragCoord.xy+fract(T))-.5)*.05;
  float gh=D.x+D.x*.55*sin(p.x*3.4+D.y+.6)*.7+D.x*.12*sin(p.x*9.+D.y);if(D.x>0.)c=mix(c,gr,smoothstep(-.7/R.y,.7/R.y,gh-p.y));
- gl_FragColor=vec4(c,1.);}`;
+ gl_FragColor=F<8.?vec4(clamp(c,0.,1.)*al,al):vec4(c,1.);}`;
 /* C: frequency, height of the hills, back line, front line. g: the ground at the bottom. r, x, y: the sun. b: 1 draws the chart */
 var MODES = {hero:{C:[2.6,.1,.5,.2],g:.045,r:.19,x:.77,y:.1,b:0},own:{C:[2.6,.1,.34,.14],g:.045,r:.19,x:.78,y:.2,b:0},low:{C:[2.6,.1,.56,.34],g:0,r:.2,x:.66,y:.12,b:0},split:{C:[2.2,.1,.3,.1],g:.03,r:.15,x:.78,y:.13,b:0},chart:{C:[2.6,.09,.38,.12],g:.05,r:.17,x:.79,y:.1,b:1},band:{C:[1.5,.12,.5,.3],g:.13,r:.27,x:.82,y:.12,b:0},prog:{C:[1.8,.1,.5,.24],g:.09,r:.24,x:.62,y:.13,b:0},card:{C:[1.8,.1,.46,.18],g:0,r:.17,x:.66,y:.09,b:0},story:{C:[2.6,.1,.36,.12],g:0,r:.17,x:.66,y:.02,b:0},side:{C:[2.6,.1,.44,.16],g:0,r:.17,x:.62,y:.1,b:0}};
 var PROGRAMS = {
@@ -67,7 +68,7 @@ function boot() {
   var a = gl.getAttribLocation(p, 'a');
   gl.enableVertexAttribArray(a);
   gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-  'R T PX W top hor sun far nea hz gr A B C D'.split(' ').forEach(function (u) { at[u] = gl.getUniformLocation(p, u); });
+  'R T PX W top hor sun far nea hz gr A B C D F'.split(' ').forEach(function (u) { at[u] = gl.getUniformLocation(p, u); });
 }
 
 function rgb(style, name) {
@@ -117,8 +118,17 @@ function paint(s) {
   gl.uniform2f(at.R, w, h); gl.uniform1f(at.T, time); gl.uniform1f(at.PX, lean); gl.uniform1fv(at.W, c.W);
   ['top', 'hor', 'sun', 'far', 'nea', 'hz', 'gr'].forEach(function (k) { gl.uniform3fv(at[k], c[k]); });
   ['A', 'B', 'C', 'D'].forEach(function (k) { gl.uniform4fv(at[k], c[k]); });
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  /* wf-front, 0.0 only: the hills once more, alone, over the words, so a letter can go behind them. home.js moves the land and the sun */
+  var front = s.el.parentNode.querySelector('.wf-front'), hm = front && front.scene || {}, up = (hm.lift || 0) * .045;
+  if (up) gl.uniform4fv(at.C, [c.C[0], c.C[1] + up * .4, c.C[2] + up, c.C[3] + up]);
+  if (hm.sun) gl.uniform4fv(at.B, [c.B[0], c.B[1] - hm.sun * .5, c.B[2], c.B[3]]);
+  gl.uniform1f(at.F, 9); gl.drawArrays(gl.TRIANGLES, 0, 3);
   s.pen.drawImage(buffer, 0, buffer.height - h, w, h, 0, 0, w, h);
+  if (!front || !hm.on) return;
+  if (front.width !== w || front.height !== h) { front.width = w; front.height = h; }
+  gl.uniform1f(at.F, +front.dataset.hill); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  var pen = front.getContext('2d');
+  pen.clearRect(0, 0, w, h); pen.drawImage(buffer, 0, buffer.height - h, w, h, 0, 0, w, h);
 }
 function copy(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k].slice(); }); return r; }
 function size(s) {
