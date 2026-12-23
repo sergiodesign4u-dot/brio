@@ -42,6 +42,10 @@
 .wf-story > .wf-sky.on {
   background: var(--sky-near);
 }
+/* Until Safari has coloured that strip, the stage itself shows through it: it has the same ground, not the white of the page. */
+.wf-story.wf-stage:has(> .wf-sky.on) {
+  background: var(--sky-near);
+}
 /* With the script a step is seen only while it is told, so its words never cross the dark ridge. */
 .wf-story.on li {   /* a told step waits under the bar until the next one takes its place, so words are always on screen */
   position: sticky;

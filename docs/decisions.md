@@ -552,3 +552,11 @@ Open, for a lawyer before launch: a removed person cannot ask for their own past
 7. **Leaving 10.1 opens "You can close this tab".** Nothing is recorded, no one is told, and there is a way back while the check-in is open.
 
 Seven new pages. The product is 140 pages, and no row of the audit waits for a screen.
+
+## D-53 - The story of the week in iPhone Safari
+
+**24 December 2026**, seen in the iPhone simulator (iOS 27.2, Mobile Safari). The strip under the floating bar was white at random while the picture of the story was pinned. The stage had no ground of its own, so the white of the page showed through. The stage now has the ground of its nearest hill, `--sky-near`, and the strip was dark in 6 swipes out of 6.
+
+Tried and dropped: thin strips at the edges, a cover layer, steps that do not catch a tap, a ground on `html`. None held in every swipe.
+
+Seen in the same pass, nothing to fix: twelve main screens at the top, the keyboard over the form of 2.1, the open list of 5.2. Not seen: a real iPhone, the dark theme.
