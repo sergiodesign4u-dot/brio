@@ -1,5 +1,7 @@
 # Node 0.0 - Home (marketing home)
 
+> **Since Horizon, 23 December 2026:** where this file names the Pulse card or the 0.4 Program card, the coloured screen has a Stage with a Ridge, or a Program ground (`docs/decisions.md` D-48). The category filter of 5.0 is not in the product (D-49).
+
 *Page node, and the exemplar for the per-page IA template. Source of truth for ia/home.html. Cluster 0, type: page, surface [pub]. Language: English (US). Mockups are black and white, wireframe level (color arrives at Concept, stage 06).*
 
 ## Per-page IA template (applies to every page node)

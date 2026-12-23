@@ -41,19 +41,19 @@ This is a clickable product, not an application: no data, no API, no router. Eve
 The checks are in `design/kit/tools/` and `handoff/tools/`. They need Node and a global Playwright.
 
 - **A change to the system:** `capture.mjs` before and after, then `diff.mjs`. Whatever moved and was not meant to is a defect.
-- **A change to a screen:** `contract.mjs`, `sweep.mjs` and `motion.mjs`, then your own eyes at phone and desktop width.
+- **A change to a screen:** `contract.mjs`, `errors.mjs`, `sweep.mjs` and `motion.mjs`, then your own eyes at phone and desktop width.
 - **After either:** `node handoff/tools/map.mjs`, `node handoff/tools/a11y.mjs contrast` (also `focus`, `zoom`, `structure`), then `node handoff/tools/page.mjs`.
 
 The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [AGENTS.md](AGENTS.md).
 
 ## Status
 
-**The new look, Horizon, is on the branch `horizon` (23 December 2026). The live site stays on v1.0.** The look and its reasons: `design/concept/redesign.html`, D-43 to D-48.
+**The new look, Horizon, is on the branch `horizon` (23 December 2026). The live site stays on v1.0.** The look and its reasons: `design/concept/redesign.html`, D-43 to D-49.
 
-- **Done:** the design system carries it, and all 115 pages stand on it. The user accepted all four batches and the new switch and select.
-- **Next:** audit round 3 and the new screens of round 2 (`design/kit/audit-rounds.html`).
+- **Done:** the design system carries it, and all 126 pages stand on it. The user accepted the first 115 pages and the new switch and select. The fixes of audit round 3 and 11 new pages are built and wait for the user on screen (D-49).
+- **Next:** the screens left from the audit, R21 to R30, R100, R101 (`design/kit/audit-rounds.html`).
 - **Needs a yes:** moving `horizon` to `main`, which publishes it.
-- **Known:** on an iPhone the bar of Safari is white at the start of the week story on 0.0; the category filter of 5.0 does nothing.
+- **Known:** on an iPhone the bar of Safari is white at the start of the week story on 0.0.
 
 *This table and the flags in `/_nav.js` are the only places that hold status. How each stage went is on its page.*
 

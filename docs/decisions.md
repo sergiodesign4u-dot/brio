@@ -493,3 +493,22 @@ Rejected: a list drawn in script, because it would have to rebuild the keyboard 
 4. **The records of stages 07 to 12 keep their rows,** because they say what was true then.
 
 Rejected: keeping the parts "for later", because git keeps them.
+
+## D-49 - Audit round 3: what was fixed, and the first screens of a hard week
+
+**The user accepted the recommendations of round 3 on 23 December 2026.** The findings are R67 to R103 in `design/kit/docs/audit-rounds.md`; the choices below were made while building and wait for the user on screen.
+
+1. **The ridge has a floor.** The lowest number and its date always stand above the ground, and on a phone above the tab bar. A wide range is pressed, never cut.
+2. **An open week keeps its past weeks** on 4.0, as on 4.1. Plain fog is left for "nothing here yet": the first week, no program, an error.
+3. **4.0 opens with the word, 4.1 with the number.** The word stands beside the number on both.
+4. **10.2 starts in fog** and takes the sky of the answer. 10.1 says the promise in two sentences with "Continue" under them; the five promises are one press below.
+5. **Pages about no team stand at night:** log in, sign up, a new password, pricing, contact, help. A sunset there would say "steady" to a person whose team dips.
+6. **One rule for a dialog:** the action named in the title is solid and stands first, the way out is an outline beside it, and "Close" stands in the head. A form keeps its actions in view.
+7. **Deleting the account ends everything at once:** the plan, with no further charges, the access of the owner, and an open check-in.
+8. **Reminders go on Thursday, to everyone.** A reminder only to those who have not answered would show who has.
+9. **Each program asks its own questions** on 5.2. None asks about health or for a figure of money.
+10. **The category filter is gone** while there are four programs. The pressable chip is worn by no screen now.
+11. **On a phone the public bar has a Menu.** This replaces the choice of stage 10 to keep the links in the footer only.
+12. **New pages, 11:** a dipping team on 4.1, 7.0, 9.0 and 9.2; the owner with access on 4.0 and 7.0, and revoking it; the first week, with and without invites; the plan on Free; the digest as a preview. The product is 126 pages.
+
+Rejected: a link for the status address of 11.2, because the domain is not ours.

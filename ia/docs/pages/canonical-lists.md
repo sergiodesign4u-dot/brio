@@ -1,5 +1,7 @@
 # Node 0.6 - Canonical lists
 
+> **Since Horizon, 23 December 2026:** where this file names the Pulse card or the 0.4 Program card, the coloured screen has a Stage with a Ridge, or a Program ground (`docs/decisions.md` D-48). The category filter of 5.0 is not in the product (D-49).
+
 *Global component (reference node). Source of truth for ia/canonical-lists.html. Cluster 0, type: section (global reference). The single source for value lists that several pages consume, so a change is made once and propagates. This is a reference, not a visual surface; it renders as tables. Language: English (US).*
 
 ## Purpose

@@ -1,13 +1,33 @@
 /* Checkbox, level 1.
- * Roles read: --bg-action, --color-focus, --opacity-disabled
+ * Roles read: --bg-action, --bg-control, --color-focus, --line-control, --opacity-disabled, --text-on-action
  * Page: design/kit/checkbox.html
  * Stands on 3 of the 99 screens in the product: check-in-setup, check-in-setup-error, cookie-consent-manage
  */
 input[type="checkbox"] {
-  accent-color: var(--bg-action);
-  width: var(--size-icon-sm);
-  height: var(--size-icon-sm);
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: var(--space-5);
+  height: var(--space-5);
+  border: var(--line-2) solid var(--line-control);
+  border-radius: var(--radius-sm);
+  background: var(--bg-control);
   cursor: pointer;
+}
+input[type="checkbox"]:checked {
+  border-color: var(--bg-action);
+  background: var(--bg-action);
+}
+input[type="checkbox"]:checked::before {   /* the tick, drawn */
+  content: "";
+  width: .8rem;
+  height: .8rem;
+  background: var(--text-on-action);
+  clip-path: polygon(14% 47%, 4% 58%, 38% 92%, 97% 22%, 86% 12%, 37% 70%);
+}
+@media (forced-colors: active) {
+  input[type="checkbox"]:checked::before { background: Highlight; }
 }
 input[type="checkbox"]:focus-visible {
   outline: var(--line-2) solid var(--color-focus);

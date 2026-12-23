@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Owner dashboard - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <script src="_theme.js"></script>
+</head>
+<body>
+
+<aside class="ds-panel" id="ds-panel"></aside>
+
+<div>
+  <div class="wf-screen">
+    <nav class="wf-appbar" aria-label="Brio">
+      <div class="wf-appbar-inner">
+        <span class="wf-brand">Brio</span>
+        <span class="sp"></span>
+        <span class="wf-step">Owner view, aggregate only</span>
+      </div>
+    </nav>
+
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="dip" aria-label="Team wellbeing this week">
+        <canvas class="wf-sky" data-mode="chart" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <h1 class="wk">Acme Co. - Owner view, week of Aug 3</h1>
+          <p class="word">Dipping</p>
+          <div class="means">
+            <p class="wf-metric">5.9 <span>out of 10, down 0.8 from last week</span></p>
+            <p>The team has dropped for two weeks in a row. Your operator has the same read and a message for everyone. This is the whole team, not any one person.</p>
+          </div>
+        </div>
+        <ol class="wf-ridge" aria-label="Last five check-ins">
+          <li><b>7.5</b> Jul 6</li>
+          <li><b>7.2</b> Jul 13</li>
+          <li><b>7.3</b> Jul 20</li>
+          <li><b>6.7</b> Jul 27</li>
+          <li><b>5.9</b> Aug 3</li>
+        </ol>
+      </section>
+      <section class="wf-part two" aria-label="Participation">
+        <h2>Took part</h2>
+        <div>
+          <p class="huge">72%</p>
+          <p class="wf-lead">of the team answered. A share of the team, never who.</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="What you see and what you do not">
+        <h2>What you see</h2>
+        <div>
+          <p class="wf-lead">The aggregate score, the trend, participation as a share.</p>
+          <p class="wf-cannot">Never individual responses, names, or who answered</p>
+          <p class="wf-cannot">Never any drill-down, or any sub-group below 5</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Monthly digest">
+        <h2>Every month</h2>
+        <div>
+          <p class="wf-lead">A short read of the month by email. It takes under two minutes.</p>
+          <p><a href="owner-digest-dip.html">See the latest monthly digest</a></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</div>
+
+<script src="system/sky.js"></script>
+<script src="_nav.js"></script>
+</body>
+</html>

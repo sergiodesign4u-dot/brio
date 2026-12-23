@@ -1,5 +1,7 @@
 # Node 5.1 - Program detail / manage
 
+> **Since Horizon, 23 December 2026:** where this file names the Pulse card or the 0.4 Program card, the coloured screen has a Stage with a Ridge, or a Program ground (`docs/decisions.md` D-48). The category filter of 5.0 is not in the product (D-49).
+
 *Page node. Source of truth for ia/program-detail.html. Cluster 5 Programs, type: page, surface [op] operator app. Language: English (US). Mockups are black and white, wireframe level (color arrives at Concept, stage 06).*
 
 ## Page: Program detail / manage (5.1)

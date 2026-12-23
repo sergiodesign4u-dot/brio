@@ -229,6 +229,9 @@ html:has(.cookie-banner) .wf-stage.tall {   /* the first screen ends where the b
   gap: var(--space-2);
   min-height: var(--size-touch);
 }
+.cookie-cat .wf-status::before {   /* the box is the mark, one is enough */
+  content: none;
+}
 .cookie-cat .ctrl label {   /* the word is part of the hit area */
   display: flex;
   align-items: center;

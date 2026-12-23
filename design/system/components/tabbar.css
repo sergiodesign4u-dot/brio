@@ -59,5 +59,6 @@ html:has(.wf-tabbar) {
   }
 }
 @media (forced-colors: active) {
-  .wf-tabbar a::before { background: LinkText; }
+  .wf-tabbar a::before,
+  .wf-tabbar a.on::before { background: LinkText; }
 }

@@ -79,8 +79,12 @@ function weeks(el) {   /* the numbers of the list, and an open week keeps the he
   if (list) list.querySelectorAll('b').forEach(function (b) { var n = parseFloat(b.textContent); out.push(isNaN(n) ? out[out.length - 1] || 7.4 : n); });
   while (out.length < 5) out.unshift(out[0] || 7.4);
   out = out.slice(-5);
-  /* the ridge keeps its shape and stays under the words: a high month is moved down, a wide one is pressed */
-  var hi = Math.max.apply(0, out), lo = Math.min.apply(0, out), k = Math.min(1, 3.4 / (hi - lo || 1)), top = Math.max(Math.min(hi, 7.9), 4.5 + (hi - lo) * k);
+  /* the ridge keeps its shape and stays under the words: a high month is moved down, a wide one is pressed.
+   * It has a floor too: the lowest number and its date stand above the ground, and on a phone above the tab bar. */
+  var bar = document.querySelector('.wf-tabbar'), under = bar && bar.offsetHeight && !el.closest('.framed') ? Math.max(bar.offsetHeight, el.clientHeight + bar.offsetHeight - innerHeight) : 0;
+  var foot = list ? 60 + under : 0;
+  var hi = Math.max.apply(0, out), lo = Math.min.apply(0, out), floor = Math.min(6.6, 5 + (.075 + foot / (el.clientHeight || 900) - .12) / .105);
+  var k = Math.min(1, (7.9 - floor) / (hi - lo || 1)), top = Math.max(Math.min(hi, 7.9), floor + (hi - lo) * k);
   return out.map(function (n) { return top - (hi - n) * k; });
 }
 function place(list, w) {
@@ -122,7 +126,7 @@ function size(s) {
   s.el.width = Math.round(s.el.clientWidth * d); s.el.height = Math.round(s.el.clientHeight * d);
 }
 function refresh(jump) {
-  skies.forEach(function (s) { s.to = want(s.el); if (jump || still.matches || !s.live) { s.now = copy(s.to); paint(s); } });
+  skies.forEach(function (s) { s.to = want(s.el); if (jump && s.list) place(s.list, s.to.W); if (jump || still.matches || !s.live) { s.now = copy(s.to); paint(s); } });
 }
 function frame(t) {
   var dt = Math.min((t - last) / 1000 || .016, .1), k = 1 - Math.exp(-dt * 2.6);
@@ -158,7 +162,7 @@ function start() {
     size(s); s.to = want(el); s.now = copy(s.to); skies.push(s); paint(s);
     if (gl) el.classList.add('on');
     var list = el.parentNode.querySelector('.wf-ridge');
-    if (list && gl) place(list, s.to.W);
+    if (list && gl) { s.list = list; place(list, s.to.W); }
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { s.seen = e[0].isIntersecting; }).observe(el);
   });
   if (!skies.length) return;

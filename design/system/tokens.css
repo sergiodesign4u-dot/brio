@@ -521,7 +521,8 @@
 [data-theme="dark"] .wf-screen:has(> main > .wf-stage[data-sky="dip"]) > .wf-appbar,
 [data-theme="dark"] .wf-stage[data-sky="steady"],
 [data-theme="dark"] .wf-screen:has(> main > .wf-stage[data-sky="steady"]) > .wf-appbar,
-.wf-stage[data-night] {
+.wf-stage[data-night],
+.wf-screen:has(> main > .wf-stage[data-night]:first-child) > .wf-appbar {
   --text-primary: var(--cream-50);
   --text-secondary: var(--cream-50);
   --text-hover: var(--cream-50);

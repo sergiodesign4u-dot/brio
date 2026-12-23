@@ -1,5 +1,5 @@
 /* Accessibility, measured in the browser on every coloured screen. It backs the rows of handoff/docs/a11y.md.
- *   node handoff/tools/a11y.mjs contrast|focus|zoom|structure [out.json]      exit 1 on a finding
+ *   node handoff/tools/a11y.mjs contrast|focus|zoom|structure [design/file.html ...] [out.json]      no file reads every screen; exit 1 on a finding
  * contrast  ink against its ground (4.5, large ink 3), icons and field borders (3), both themes, WCAG formula
  * focus     Tab through the page: every control is reached, shows a ring of 3 to 1, is not hidden by the tab bar
  * zoom      200% browser zoom of a 1280 window, 320 wide, 200% text at 360, text spacing of WCAG 1.4.12
@@ -7,7 +7,7 @@
  * The strip and the rail of the prototype are taken out first: they are not the product. */
 import fs from 'node:fs';
 import { open, screens, load, pool } from '../../design/kit/tools/_lib.mjs';
-const [mode, out] = process.argv.slice(2), b = await open();
+const [mode, ...rest] = process.argv.slice(2), only = rest.filter(x => x.endsWith('.html')), out = rest.find(x => x.endsWith('.json')), b = await open();
 if (!['contrast', 'focus', 'zoom', 'structure'].includes(mode)) { console.error('usage: a11y.mjs contrast|focus|zoom|structure [out.json]'); process.exit(2); }
 const lib = () => {
   document.querySelector('#ds-panel')?.remove();
@@ -30,7 +30,7 @@ const lib = () => {
   Object.assign(window, { A: { mask, under, n, over, ground, ratio, dim, name, seen } });
 };
 const found = [], stat = {}, add = (k, v = 1) => (stat[k] = (stat[k] || 0) + v), low = (k, v) => (stat[k] = Math.min(stat[k] ?? 99, v));
-const S = screens(), prep = async (p, s, w, t = 'light') => { await load(p, b.url(s), w, t); await p.evaluate(lib); };
+const S = only.length ? only : screens(), prep = async (p, s, w, t = 'light') => { await load(p, b.url(s), w, t); await p.evaluate(lib); };
 
 if (mode === 'contrast') {
   const r = await pool(b, S.flatMap((s, i) => [[s, i % 2 ? 360 : 1280, 'light'], [s, i % 2 ? 1280 : 360, 'dark']]), async (p, [s, w, t]) => { await prep(p, s, w, t); return [s, w, t, await p.evaluate(() => {

@@ -141,6 +141,55 @@ a.wf-settings:hover {
 .wf-navlink[aria-current="page"] {   /* stage 12: the public pages mark where you are, as Settings does */
   color: var(--text-primary);
 }
+/* The menu of the public pages on a phone. A details element: it opens without a script. The panel is
+ * the dark ground in both themes, so it is read over any sky. Log in moves into it. */
+.wf-menu {
+  margin-right: auto;
+}
+.wf-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--text-15);
+  font-weight: var(--weight-strong);
+  color: var(--text-primary);
+  padding: var(--space-3) 0;
+  min-width: var(--size-touch);
+}
+.wf-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.wf-menu > summary:focus-visible {
+  outline: var(--line-2) solid var(--color-focus);
+  outline-offset: var(--space-hair);
+}
+.wf-menu > div {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  display: grid;
+  padding: var(--space-3) var(--space-5);
+  background: var(--bg-deep);
+  --text-secondary: var(--text-deep);
+  --text-primary: var(--text-deep);
+  --text-hover: var(--text-deep);
+  --color-focus: var(--text-deep);
+}
+.wf-appbar:has(.wf-menu) {
+  position: relative;
+}
+.wf-menu .wf-navlink {
+  font-size: var(--text-20);
+}
+.wf-menu .wf-navlink[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+.wf-appbar-inner:has(.wf-menu) > .sp {
+  margin-left: 0;
+}
+.wf-appbar-inner:has(.wf-menu) > .sp + .wf-navlink {
+  display: none;
+}
 /* THE SHELL, stage 10. Form A, chosen by the user from the navigation model of
    stage 03a: four job tabs plus Settings, no persistent second level, no screen
    taking side space. One carrier of top-level navigation at any width: below
@@ -152,5 +201,14 @@ a.wf-settings:hover {
   .wf-tabs,
   .wf-navlinks {
     display: flex;
+  }
+  .wf-menu {
+    display: none;
+  }
+  .wf-appbar-inner:has(.wf-menu) > .sp {
+    margin-left: auto;
+  }
+  .wf-appbar-inner:has(.wf-menu) > .sp + .wf-navlink {
+    display: inline;
   }
 }

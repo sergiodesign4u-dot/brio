@@ -78,6 +78,16 @@
   text-align: center;
   margin-inline: auto;
 }
+/* A form in a dialog, 7.2: its actions stay in view while the fields pass under them. */
+.wf-dialog:has(> fieldset) > .wf-btns:last-child {
+  position: sticky;
+  bottom: calc(-1 * var(--space-6));
+  z-index: 1;
+  margin: var(--space-4) calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  background: var(--bg-surface);
+  border-top: var(--line-1) solid var(--line-hairline);
+}
 /* Batch 4, 5.1 End: two buttons need 284px in a row. Where the panel gives less, they
    stand one under the other at one width. */
 .wf-dialog {

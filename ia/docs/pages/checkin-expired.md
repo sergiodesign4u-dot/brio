@@ -14,7 +14,7 @@
 2. **Attention mark**: the same treatment as 2.3, a dashed badge with an "!" (not a check), so the error reads as different from success without relying on color.
 3. **Plain, non-blaming explanation**: "This check-in link has expired" or "we could not open this link", with a one-line reason (links are per cycle and expire; used-once). Adaptive copy for expired vs invalid.
 4. **Reassurance**: nothing personal is exposed and nothing was recorded; the privacy promise is unaffected. No personal data appears on this screen.
-5. **Recovery (never a dead-end)**: "Ask your operator to resend the check-in link" is the primary path, since the employee cannot mint a new token. An optional "have a fresh code?" join-code field lets an employee who was given a new code continue straight to 10.1. A quiet "who is my operator?" hint helps the employee know who to ask.
+5. **Recovery (never a dead-end)**: "The next check-in brings a new link" is the primary path, since the employee cannot mint a new token. An optional "have a fresh code?" join-code field lets an employee who was given a new code continue straight to 10.1. A quiet "who is my operator?" hint helps the employee know who to ask.
 
 ### Components used
 

@@ -59,7 +59,7 @@ fieldset.ci-set > legend {
 .ci-q label.qt::after {
   content: "";
   position: absolute;
-  left: calc(-1 * (var(--space-3) + 1rem));
+  left: calc(-1 * (var(--space-3) + var(--space-5)));
   right: 0;
   top: 50%;
   height: max(100%, var(--size-touch));

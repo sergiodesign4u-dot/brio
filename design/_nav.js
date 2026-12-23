@@ -65,6 +65,9 @@ window.DESIGN_NAV = {
       { f: 'dashboard-empty.html',       s: 'Pre-minimum-N' },
       { f: 'dashboard-noprogram.html',   s: 'No program' },
       { f: 'dashboard-alert.html',       s: 'Threshold alert' },
+      { f: 'dashboard-first.html', s: 'First week', grey: false },
+      { f: 'dashboard-first-noinvite.html', s: 'First week, nobody invited', grey: false },
+      { f: 'dashboard-shared.html', s: 'Owner has access', grey: false },
       { f: 'dashboard-loading.html',     s: 'Loading' },
       { f: 'dashboard-error.html',       s: 'Error' },
       { f: 'team-pulse.html',            s: 'Team pulse 4.1' },
@@ -73,6 +76,7 @@ window.DESIGN_NAV = {
       { f: 'team-pulse-loading.html',    s: 'Pulse, loading' },
       { f: 'team-pulse-error.html',      s: 'Pulse, error' },
       { f: 'team-pulse-nodata.html',     s: 'Pulse, first run' },
+      { f: 'team-pulse-dip.html', s: 'Pulse, dipping', grey: false },
       { f: 'threshold-alert.html',       s: 'Alert 4.2' },
       { f: 'threshold-alert-error.html', s: 'Alert, error' },
       { f: 'threshold-alert-loading.html', s: 'Alert, loading' },
@@ -103,12 +107,16 @@ window.DESIGN_NAV = {
       { f: 'team-roster-error.html',     s: 'Team, error' },
       { f: 'team-roster-manage.html',    s: 'Team, manage' },
       { f: 'share-owner.html',           s: 'Owner 7.0' },
+      { f: 'share-owner-dip.html', s: 'Owner, dipping team', grey: false },
+      { f: 'share-owner-access.html', s: 'Owner, has access', grey: false },
+      { f: 'share-owner-revoke.html', s: 'Owner, revoke dialog', grey: false },
       { f: 'invite-owner.html',          s: 'Invite owner 7.1' },
       { f: 'invite-owner-sent.html',     s: 'Invite owner, sent' },
       { f: 'upgrade.html',               s: 'Upgrade 7.2' },
       { f: 'payment-failed.html',        s: 'Payment failed 7.3' },
       { f: 'settings.html',              s: 'Settings 8.0' },
       { f: 'settings-plan.html',         s: 'Plan 8.1' },
+      { f: 'settings-plan-free.html', s: 'Plan, on Free', grey: false },
       { f: 'settings-plan-confirm.html', s: 'Plan, confirm the change', grey: false },
       { f: 'settings-plan-loading.html', s: 'Plan, changing', grey: false },
       { f: 'settings-plan-error.html', s: 'Plan, change failed', grey: false },
@@ -124,7 +132,10 @@ window.DESIGN_NAV = {
       { f: 'owner-dashboard.html',       s: 'Owner dashboard 9.0' },
       { f: 'owner-dashboard-empty.html', s: 'No score yet' },
       { f: 'owner-dashboard-preview.html', s: 'Preview for the operator', grey: false },
+      { f: 'owner-dashboard-dip.html', s: 'Owner, dipping team', grey: false },
       { f: 'owner-digest.html',          s: 'Monthly digest 9.2' },
+      { f: 'owner-digest-dip.html', s: 'Digest, dipping team', grey: false },
+      { f: 'owner-digest-preview.html', s: 'Digest, preview for the operator', grey: false },
     ] },
     { label: 'System', screens: [
       { f: 'not-found.html',             s: 'Not found 11.0' },
@@ -340,41 +351,107 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
     count();
   }
 
-  /* 5.2 opened from a draft or an ended program: saving also starts it, and the button says so.
-   * A draft has nothing chosen yet, and the button waits for the first question (IA 5.2). */
-  var from = /[?&](draft|ended)\b(?:=(\w+))?/.exec(location.search);
-  if (from && current && current.s.f === 'check-in-setup.html') {
-    var setup = document.querySelector('.wf-content form');
-    var save = setup.querySelector('.wf-btn.solid');
-    var start = document.createElement('button');
-    start.type = 'button';
-    start.className = save.className;
-    start.textContent = 'Save and activate';
-    start.addEventListener('click', function () { location.href = from[1] === 'draft' ? 'dashboard-open.html' : 'team-pulse-open.html'; });
-    save.replaceWith(start);
-    start.closest('.wf-card').querySelector('.wf-micro').textContent =
-      'This starts the program. The first check-in goes out now, or on Monday if you start on a Friday or at the weekend.';
-    var title = { move: 'Move More', money: 'Money Calm', ties: 'Team Ties' }[from[2]];
-    var home = 'program-detail-' + from[1] + (title ? '-' + from[2] : '') + '.html';
-    document.querySelectorAll('.wf-content a[href="program-detail.html"]').forEach(function (a) { a.setAttribute('href', home); });
-    if (title) {
-      var crumb = document.querySelector('.wf-content .wf-eyebrow a[href="' + home + '"]'), lead = document.querySelector('.wf-content .wf-lead');
-      crumb.textContent = title;
-      lead.textContent = lead.textContent.replace('Steady Weeks', title);
+  /* 5.2: one to three questions, and a fourth cannot be chosen, on every way in. Opened from a draft or
+   * an ended program, saving also starts it, and the button says so. A draft has nothing chosen yet, and
+   * a program asks its own questions (audit R67, R84). */
+  var setup = document.querySelector('.wf-content form .ci-q') && document.querySelector('.wf-content form');
+  if (setup && setup.querySelector('.ci-count')) {
+    var from = /[?&](draft|ended)\b(?:=(\w+))?/.exec(location.search), save = setup.querySelector('.wf-btn.solid');
+    if (from) {
+      var start = el('button', save.className, 'Save and activate');
+      start.type = 'button';
+      start.addEventListener('click', function () { location.href = from[1] === 'draft' ? 'dashboard-first.html' : 'team-pulse-open.html'; });
+      setup.querySelector('.wf-btns + .wf-micro').textContent =
+        'This starts the program. The first check-in goes out now, or on Monday if you start on a Friday or at the weekend.';
+      save.replaceWith(start); save = start;
+      var own = {
+        move:  ['Move More', 'Did you find time to move this week?', 'How easy was it to step away from your desk?', 'Did the shared goal feel within reach?', 'How has work felt this week?'],
+        money: ['Money Calm', 'How settled did you feel about money this week?', 'How clear is your pay and what comes with it?', 'Do you know who to ask about pay?', 'How has work felt this week?'],
+        ties:  ['Team Ties', 'How connected did you feel to the team?', 'Did you feel supported this week?', 'Did you talk with someone outside your usual work?', 'How has work felt this week?']
+      }[from[2]];
+      var home = 'program-detail-' + from[1] + (own ? '-' + from[2] : '') + '.html';
+      document.querySelectorAll('.wf-content a[href="program-detail.html"]').forEach(function (a) { a.setAttribute('href', home); });
+      if (own) {
+        var lead = document.querySelector('.wf-content .wf-lead');
+        document.querySelector('.wf-content .wf-eyebrow a[href="' + home + '"]').textContent = own[0];
+        lead.textContent = lead.textContent.replace('Steady Weeks', own[0]);
+        setup.querySelectorAll('.ci-q .qt').forEach(function (q, i) { q.textContent = own[i + 1]; });
+      }
     }
-    if (from[1] === 'draft') {
-      var boxes = setup.querySelectorAll('.ci-q input[type="checkbox"]');
-      var count = function () {
-        var n = setup.querySelectorAll('.ci-q input[type="checkbox"]:checked').length;
-        setup.querySelector('.ci-count').textContent = n + ' of 3 selected';
-        boxes.forEach(function (b) { b.disabled = n >= 3 && !b.checked; });
-        start.disabled = n === 0;
-      };
-      boxes.forEach(function (b) { b.checked = false; });
-      setup.addEventListener('change', count);
-      count();
-    }
+    var boxes = setup.querySelectorAll('.ci-q input[type="checkbox"]');
+    var tally = function () {
+      var n = setup.querySelectorAll('.ci-q input[type="checkbox"]:checked').length;
+      setup.querySelector('.ci-count').textContent = n + ' of 3 selected';
+      boxes.forEach(function (b) { b.disabled = n >= 3 && !b.checked; });
+      if (save.tagName === 'BUTTON') save.disabled = n === 0;
+      else if (n) save.removeAttribute('aria-disabled'); else save.setAttribute('aria-disabled', 'true');
+    };
+    if (from && from[1] === 'draft') boxes.forEach(function (b) { b.checked = false; });
+    save.addEventListener('click', function (e) { if (save.getAttribute('aria-disabled')) e.preventDefault(); });
+    setup.addEventListener('change', tally);
+    tally();
   }
+
+  /* 7.2: the total follows the seats. */
+  var paid = document.getElementById('seats'), total = document.querySelector('.price-total');
+  if (paid && total) paid.addEventListener('input', function () {
+    var n = Math.max(1, Math.min(50, Math.round(+paid.value) || 1));
+    total.querySelector('.wf-micro').textContent = n + (n === 1 ? ' seat' : ' seats') + ' \u00D7 $5, billed monthly';
+    total.querySelector('.big').textContent = '$' + n * 5 + ' / month';
+  });
+
+  /* 1.4: the search filters the answers on the page; 11.0 sends its words here. */
+  var find = document.querySelector('.wf-content form[role="search"] input[name="q"]'), rows = document.querySelectorAll('.wf-list-row.qa');
+  if (find && rows.length) {
+    var none = el('p', 'wf-body', 'No answer matches. Try another word, or contact support below.');
+    none.setAttribute('role', 'status'); none.hidden = true;
+    find.form.after(none);
+    var look = function () {
+      var words = find.value.trim().toLowerCase(), found = 0;
+      rows.forEach(function (r) { r.hidden = r.textContent.toLowerCase().indexOf(words) < 0; if (!r.hidden) found++; });
+      document.querySelectorAll('.wf-part').forEach(function (p) { if (p.querySelector('.qa')) p.hidden = !p.querySelector('.qa:not([hidden])'); });
+      none.hidden = found > 0;
+    };
+    find.value = new URLSearchParams(location.search).get('q') || '';
+    find.addEventListener('input', look);
+    find.form.addEventListener('submit', function (e) { e.preventDefault(); look(); });
+    look();
+  }
+
+  /* 1.3: Send message waits for the three fields. */
+  var letter = document.querySelector('.wf-content form textarea[required]');
+  if (letter && current && current.s.f === 'contact.html') {
+    var post = letter.form.querySelector('.wf-btn.solid');
+    post.addEventListener('click', function (e) { if (!letter.form.reportValidity()) e.preventDefault(); });
+  }
+
+  /* 0.0 to 3.1: the program chosen on the home page is the one that setup confirms. */
+  var picked = null;
+  try {
+    var ask = /[?&]program=(move|money|ties|steady)\b/.exec(location.search);
+    if (ask) sessionStorage.setItem('brio-program', ask[1]);
+    picked = sessionStorage.getItem('brio-program');
+  } catch (e) {}
+  if (current && current.s.f === 'onboarding-program.html' && { move: 1, money: 1, ties: 1 }[picked]) {
+    var mine = { move: ['move-more', 'Move More', 'Physical. Small movement goals the team shares in aggregate. Encouragement, never a leaderboard.'],
+      money: ['money-calm', 'Money Calm', 'Financial. A low-pressure read on how settled the team feels about money stress this week.'],
+      ties: ['team-ties', 'Team Ties', 'Social. A sense of how connected people feel to the team, reported as a share, never as who.'] }[picked];
+    var land = document.querySelector('.wf-ground');
+    land.setAttribute('data-sky', mine[0]);
+    land.querySelector('h2').textContent = mine[1];
+    land.querySelector('p').textContent = mine[2];
+    land.querySelector('.badges').remove();
+    document.querySelector('.wf-content h1').textContent = 'The program you chose';
+    document.querySelector('.wf-content .wf-lead').textContent = 'You picked ' + mine[1] + '. Confirm it, or browse other programs.';
+  }
+
+  /* 11.3: a choice about cookies returns to the page it was opened from. */
+  try {
+    if (/^cookie-consent/.test(here)) {
+      var back = sessionStorage.getItem('brio-back');
+      if (back) document.querySelectorAll('.wf-dialog a[href="index.html"], .wf-dialog a[href="cookie-consent.html"], .cookie-banner a[href="index.html"]').forEach(function (a) { a.setAttribute('href', back); });
+    } else sessionStorage.setItem('brio-back', here);
+  } catch (e) {}
 
   /* 10.2: Send answers waits for a choice (audit R57). */
   var send102 = document.getElementById('send-answers');
@@ -400,10 +477,15 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
   if (current) {
     var f = current.s.f, who = null;
     try { who = sessionStorage.getItem('brio-who'); } catch (e) {}
-    if (f === 'home-owner.html' || /^owner-dashboard(-empty)?\.html$/.test(f)) who = 'owner';
+    if (f === 'home-owner.html' || /^owner-dashboard(-empty|-dip)?\.html$/.test(f)) who = 'owner';
     else if (f === 'home-operator.html' || document.querySelector('.wf-tabs')) who = 'operator';
     else if (f === 'index.html' || node.cluster === 2 || node.cluster === 10) who = null;
     try { if (who) sessionStorage.setItem('brio-who', who); else sessionStorage.removeItem('brio-who'); } catch (e) {}
+    if (who) {   /* the bar of a public page offers the way back in, not a second log in (audit R91) */
+      var into = who === 'owner' ? 'owner-dashboard.html' : 'dashboard.html';
+      document.querySelectorAll('.wf-appbar a[href="login.html"]').forEach(function (a) { a.remove(); });
+      document.querySelectorAll('.wf-appbar a[href="signup.html"]').forEach(function (a) { a.textContent = 'Dashboard'; a.setAttribute('href', into); });
+    }
     if (who) document.querySelectorAll('.wf-appbar a[href="index.html"]').forEach(function (a) { a.setAttribute('href', 'home-' + who + '.html'); });
   }
 

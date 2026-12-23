@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <script src="_theme.js"></script>
+</head>
+<body>
+
+<aside class="ds-panel" id="ds-panel"></aside>
+
+<div>
+  <div class="wf-screen">
+    <a class="wf-skip" href="#content">Skip to content</a>
+    <nav class="wf-appbar" id="wf-appbar" aria-label="Brio app">
+      <div class="wf-appbar-inner">
+        <span class="wf-brand">Brio</span>
+        <div class="wf-tabs">
+          <a class="wf-tab on" href="dashboard-shared.html" aria-current="page">Dashboard</a>
+          <a class="wf-tab" href="program-library.html">Programs</a>
+          <a class="wf-tab" href="team-roster.html">Team</a>
+          <a class="wf-tab" href="share-owner-access.html">Owner</a>
+        </div>
+        <span class="sp"></span>
+        <a class="wf-settings" href="settings.html">Settings</a>
+      </div>
+    </nav>
+
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="steady" aria-label="Team pulse and next step">
+        <canvas class="wf-sky" data-mode="chart" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <h1 class="wk">Your team pulse, week of Aug 3</h1>
+          <p class="word">Steady</p>
+          <div class="means">
+            <p class="wf-metric">7.4 <span>out of 10, up 0.1 from last week</span></p>
+            <p>The team is holding steady this week, in line with last. Nothing needs fixing, and your owner sees the same read.</p>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="team-pulse.html">View full pulse</a>
+            </div>
+          </div>
+        </div>
+        <ol class="wf-ridge" aria-label="Last five check-ins">
+          <li><b>7.7</b> Jul 6</li>
+          <li><b>7.2</b> Jul 13</li>
+          <li><b>7.5</b> Jul 20</li>
+          <li><b>7.3</b> Jul 27</li>
+          <li><b>7.4</b> Aug 3</li>
+        </ol>
+      </section>
+
+      <section class="wf-part two" aria-label="Participation">
+        <h2>Took part</h2>
+        <div>
+          <p class="huge">72%</p>
+          <p class="wf-lead">of the team answered. Holding steady over the last five cycles. Aggregate only, never who.</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Program">
+        <h2>Running now</h2>
+        <div class="wf-list">
+          <div class="wf-list-row"><span class="who">Steady Weeks <small>One question, sent on Monday, closed at the end of Friday</small></span><a class="wf-rowlink" href="program-detail.html" aria-label="Manage, Steady Weeks">Manage</a></div>
+          <div class="wf-list-row"><span class="who">Program library</span><a class="wf-rowlink" href="program-library.html">Browse programs</a></div>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Privacy">
+        <h2>What your owner sees</h2>
+        <div>
+          <p class="wf-lead">Aggregate only. You never see who answered, and neither does your owner.</p>
+          <p><a href="settings-privacy.html">What your owner can and cannot see</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wf-appfoot" id="wf-appfoot">
+      <div class="wf-appfoot-inner">
+        <a href="security-privacy.html">Privacy</a>
+        <a href="help.html">Help</a>
+      </div>
+    </footer>
+    <nav class="wf-tabbar" id="wf-tabbar" aria-label="Brio app tabs">
+      <a class="on" href="dashboard-shared.html" aria-current="page">Dashboard</a>
+      <a href="program-library.html">Programs</a>
+      <a href="team-roster.html">Team</a>
+      <a href="share-owner-access.html">Owner</a>
+    </nav>
+  </div>
+</div>
+
+<script src="system/sky.js"></script>
+<script src="_nav.js"></script>
+
+</body>
+</html>

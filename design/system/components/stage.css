@@ -105,7 +105,9 @@
   .wf-say .means .wf-btns {
     grid-column: 1 / -1;
   }
-  .wf-say .means > p:not(.wf-metric) {
+}
+@container (width > 60rem) {
+  .wf-stage[data-sky="open"] .means > p:not(.wf-metric) {   /* fog has no sun to cross, so the line is longer and the action stays off the dark hills */
     max-width: 34em;
   }
 }
@@ -152,11 +154,9 @@
   max-width: 27em;
 }
 .wf-stage .low.row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5) var(--space-7);
+  display: grid;   /* the action stands under its sentence, on the left edge (D-44) */
+  justify-items: start;
+  gap: var(--space-5);
   padding-bottom: var(--space-6);
 }
 /* The last stage of a public page: the night, one line and one action. */

@@ -279,7 +279,7 @@ A primitive says what the value is; a role says why the colour is here; a sky sa
 
 *Stage 11. The census, the inventory of moments, the measurements and the reasons: `design/kit/docs/motion.md`, shown live on `design/kit/motion.html`.*
 
-Motion does one of three jobs, or it is not there: **answer** (the action was taken), **link** (where this came from), **status** (work is still going on). 13 of 38 components move and none of the patterns does.
+Motion does one of three jobs, or it is not there: **answer** (the action was taken), **link** (where this came from), **status** (work is still going on). 13 of 40 components move and none of the patterns does.
 
 | Token | Value | Job | Origin |
 |---|---|---|---|

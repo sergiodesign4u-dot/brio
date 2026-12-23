@@ -1,5 +1,7 @@
 # Node 1.5 - Category / segment landing (SEO template)
 
+> **Since Horizon, 23 December 2026:** where this file names the Pulse card or the 0.4 Program card, the coloured screen has a Stage with a Ridge, or a Program ground (`docs/decisions.md` D-48). The category filter of 5.0 is not in the product (D-49).
+
 *Page node, public marketing. Source of truth for ia/segment-landing.html. Cluster 1 Public marketing and acquisition, type: page (listing / landing template), surface [pub] public (pre-auth, indexed). Language: English (US). Mockups are black and white, wireframe level (color arrives at Concept, stage 06). This is NOT a single hand-built page: it is ONE canonical landing template that stamps out N target pages, one per program category and one per company-size segment. The SEO block structure is fixed; the per-target content (slug, H1, title, description, intro, programs) is a token slot. The exact list of targets is [?] pending keyword research. Indexed, with a full A to E SEO block framed as a template. Serves the existing Main job (acquisition); it is an IA mechanism, not a new job.*
 
 ## Page: Category / segment landing (1.5)

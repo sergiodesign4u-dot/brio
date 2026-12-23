@@ -25,12 +25,6 @@
   gap: var(--space-2);
   flex-wrap: wrap;
 }
-.pg-facets {
-  display: flex;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-  margin: var(--space-5) 0 var(--space-4);
-}
 .pg-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-col-min), 100%), 1fr));
@@ -218,9 +212,6 @@
 .wf-part figure > figcaption {
   margin-top: var(--space-4);
 }
-.wf-part > .pg-facets {
-  margin-bottom: var(--space-5);
-}
 .wf-grounds > .wf-card {   /* a row of cards that wait, 5.0 */
   margin: 0;
 }
@@ -244,4 +235,7 @@
 .wf-part form + .wf-micro {   /* the line under a form keeps the left edge of its part, 10.0 */
   text-align: start;
   margin-inline: 0;
+}
+[hidden] {   /* a row that a search leaves out, 1.4 */
+  display: none !important;
 }

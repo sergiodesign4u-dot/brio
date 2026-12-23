@@ -1,5 +1,7 @@
 # Node 0.4 - Program card
 
+> **Since Horizon, 23 December 2026:** where this file names the Pulse card or the 0.4 Program card, the coloured screen has a Stage with a Ridge, or a Program ground (`docs/decisions.md` D-48). The category filter of 5.0 is not in the product (D-49).
+
 *Global component (canonical element card). Source of truth for ia/program-card.html. Cluster 0, type: section (global component). The repeated program element across the library, onboarding, and detail. Defined once here and propagated to every listing that shows a program, so a change lands everywhere at once. Language: English (US). Mockups are black and white, wireframe level (color arrives at Concept, stage 06).*
 
 ## Purpose and jobs

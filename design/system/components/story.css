@@ -23,7 +23,7 @@
   margin-top: -100lvh;
 }
 .wf-story li {
-  min-height: 100svh;
+  min-height: 74svh;   /* the next words come as these leave, so the picture never stands alone */
   padding: 12svh var(--space-stage-x) 0;
 }
 .wf-story li > p:first-child {
@@ -43,6 +43,10 @@
   background: var(--sky-near);
 }
 /* With the script a step is seen only while it is told, so its words never cross the dark ridge. */
+.wf-story.on li {   /* a told step waits under the bar until the next one takes its place, so words are always on screen */
+  position: sticky;
+  top: 0;
+}
 .wf-story.on li > * {
   opacity: 0;
   transition: opacity var(--dur-slow) var(--ease-enter);   /* link: the step belongs to the sky that comes with it */

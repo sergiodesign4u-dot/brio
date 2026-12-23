@@ -1,5 +1,7 @@
 # Node 3.1 - First program confirm (pre-selected by size)
 
+> **Since Horizon, 23 December 2026:** where this file names the Pulse card or the 0.4 Program card, the coloured screen has a Stage with a Ridge, or a Program ground (`docs/decisions.md` D-48). The category filter of 5.0 is not in the product (D-49).
+
 *Page node, wizard step 2. Source of truth for ia/onboarding-program.html. Cluster 3 Onboarding, type: page (wizard step), surface [op] operator app. Language: English (US). Mockups are black and white, wireframe level (color arrives at Concept, stage 06). Uses the wizard shell from 3.0. This is where the interpretive layer (E1) and the canonical program card (0.4) do the work of making a first choice feel easy and right.*
 
 ## Page: First program confirm (3.1)

@@ -27,6 +27,15 @@
           <a class="wf-navlink" href="security-privacy.html">Security</a>
           <a class="wf-navlink" href="help.html">Help</a>
         </div>
+        <details class="wf-menu">
+          <summary>Menu</summary>
+          <div>
+            <a class="wf-navlink" href="pricing.html">Pricing</a>
+            <a class="wf-navlink" href="security-privacy.html">Security</a>
+            <a class="wf-navlink" href="help.html">Help</a>
+            <a class="wf-navlink" href="login.html">Log in</a>
+          </div>
+        </details>
         <span class="sp"></span>
         <a class="wf-navlink" href="login.html">Log in</a>
         <a class="wf-btn solid compact" href="signup.html">Start free</a>
@@ -34,8 +43,8 @@
     </nav>
 
     <main class="wf-content full" id="content">
-      <section class="wf-stage tall" data-sky="steady" aria-label="Introduction">
-        <canvas class="wf-sky" data-mode="hero" aria-hidden="true"></canvas>
+      <section class="wf-stage tall" data-sky="steady" data-score="5.6" aria-label="Introduction">
+        <canvas class="wf-sky" data-mode="low" aria-hidden="true"></canvas>
         <p class="wf-eyebrow">Employee wellbeing for teams with no HR</p>
         <h1 class="giant">See how the team is, not who said it.</h1>
         <div class="low row">
@@ -82,7 +91,10 @@
   </div>
 <div class="wf-overlay" role="presentation">
   <div class="wf-dialog" role="dialog" aria-modal="true" aria-labelledby="cc-title">
-    <h2 id="cc-title">Manage cookie preferences</h2>
+    <div class="wf-dialog-h">
+      <h2 id="cc-title">Manage cookie preferences</h2>
+      <a class="wf-rowlink" href="cookie-consent.html">Close</a>
+    </div>
     <p class="wf-micro">Choose which cookies Brio may use. Essential cookies are always on. <a href="legal.html">Read the Privacy Policy</a>.</p>
 
     <div class="cookie-cat">
@@ -103,12 +115,9 @@
 
 
     <div class="wf-btns">
-      <a class="wf-btn" href="index.html">Reject all</a>
       <a class="wf-btn solid" href="index.html">Save choices</a>
+      <a class="wf-btn" href="index.html">Reject all</a>
       <a class="wf-btn" href="index.html">Accept all</a>
-    </div>
-    <div class="wf-btns end">
-      <a class="wf-btn" href="cookie-consent.html">Cancel</a>
     </div>
   </div>
 </div>

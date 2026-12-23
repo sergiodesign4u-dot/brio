@@ -42,6 +42,10 @@
 .wf-ground .wf-tag {
   background: none;
 }
+.wf-ground .wf-tag {   /* no plate, so no inset either: the word starts on the edge of the text */
+  padding-inline: 0;
+  border-inline: 0;
+}
 /* the actions of a row of grounds stand on one line, whatever the length of the words */
 .wf-ground > .wf-btns {
   margin-top: auto;

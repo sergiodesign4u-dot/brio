@@ -1,5 +1,7 @@
 # Node 5.0 - Program library (browse + pick)
 
+> **Since Horizon, 23 December 2026:** where this file names the Pulse card or the 0.4 Program card, the coloured screen has a Stage with a Ridge, or a Program ground (`docs/decisions.md` D-48). The category filter of 5.0 is not in the product (D-49).
+
 *Page node, and the exemplar for the listing template (the first listing built at Step 5). Source of truth for ia/program-library.html. Cluster 5 Programs, type: page (listing), surface [op] operator app. Language: English (US). Mockups are black and white, wireframe level (color arrives at Concept, stage 06).*
 
 ## Listing template (applies to every listing page node)

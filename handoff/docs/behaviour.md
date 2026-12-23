@@ -78,7 +78,7 @@
 |---|---|---|
 | The same address fails twice | the row stays with its reason; skipping is always possible | `invite-send-error.md` |
 | Invites failed and the operator skips | back to 3.2; the link and the code still work | `design/invite-send-error.html`; `invite-send-error.md` |
-| Nobody was invited | onboarding still ends at 4.0 `dashboard-open.html` | `onboarding-invite.md` |
+| Nobody was invited | "Invite later" ends at 4.0 `dashboard-first-noinvite.html`, whose action is "Invite the team"; with invites it is `dashboard-first.html` | `design/onboarding-invite.html`; D-49 |
 | A cycle closed with too few answers | the screen leads to 5.2, and by a quiet link to 6.0; from 6.0 the invite can be sent again (`team-roster-manage.html`) | `design/dashboard-empty.html`, `design/team-roster-pending.html`; `flows.md` |
 | The team cannot reach the minimum at all | **no screen.** The flow explains the limit, offers to invite more, and ends honestly if that is impossible | `flows.md` |
 
@@ -158,14 +158,14 @@ No account, no navigation: the token in the link is the access. The whole path i
 
 | Node | State | When | What is there | Source |
 |---|---|---|---|---|
-| 7.0 | owner already has access | invited before | **no screen**: status, a way to 9.0, a way to revoke | `share-owner.md` |
+| 7.0 | owner already has access | invited before | `share-owner-access.html`; "Revoke access" asks first, `share-owner-revoke.html`, and then the plan stays | `design/share-owner-access.html`; D-49 |
 | 7.0 | no score yet | no closed cycle with enough answers | **no screen**; sharing is allowed, the owner sees the waiting state | `share-owner.md` |
 | 7.1 | sending | the invite goes out | **no screen**; by the common rule for a running action | `invite-owner.md` |
 | 7.2 | seats changed | the number is edited | the total is counted again | `upgrade.md` |
 | 7.2 | paying | the charge runs | **no screen**; inputs lock, leaving is possible until the charge is submitted | `upgrade.md` |
 | 7.3 | declined | the card fails, once or again | `payment-failed.html`; retry to 7.2, or stay on Free to 4.0 | `design/payment-failed.html`; `payment-failed.md` |
 | 9.0 | no score yet | no closed cycle with enough answers | `owner-dashboard-empty.html`; the privacy part stays | `design/owner-dashboard-empty.html`; `owner-dashboard.md` |
-| 9.0 | falling | the score dropped | the same page, the drop said plainly; **no screen** | `owner-dashboard.md` |
+| 9.0, 9.2, 4.1, 7.0 | falling | the score dropped | the drop said plainly: `owner-dashboard-dip.html`, `owner-digest-dip.html`, `team-pulse-dip.html`, `share-owner-dip.html` | D-49 |
 | 9.0 | access ended | revoked, or the plan went down | **no screen**; a plain sentence, no data | `owner-dashboard.md` |
 | 9.2 | no score this month | too few answers | **no screen**; the email says so, without a partial number | `owner-digest.md` |
 
@@ -236,8 +236,8 @@ Nodes no flow passes through, and whose behaviour cannot be read from the look.
 | 8.1 Change of plan | asked in a dialog. "Change plan" opens the next plan up, the list beside it opens any other; the size of a plan is who it is made for, not a minimum. The change starts with the next billing cycle and nothing is charged before; from Free to Starter the way is 7.2, charged at once. While it runs both buttons are disabled; when it fails the current plan is kept; accepted, it is said on 8.1 with its date and can be taken back. Running and failed are drawn on the move to Growth and hold for every plan | `design/settings-plan-confirm.html`, `design/settings-plan-downgrade.html`, `design/settings-plan-loading.html`, `design/settings-plan-error.html`, `design/settings-plan-scheduled.html`, `design/settings-plan-scheduled-free.html`; `settings-plan.md`; D-41 |
 | 8.1 A second change before the date | the last choice counts and replaces the one that waits; the dialog adds one sentence about it | mc: settings-plan-confirm.html, "Dialog, replaced"; D-42 |
 | 8.1 After the move to Free | past trends and the owner dashboard are kept and hidden; a paid plan shows them again. How long they are kept belongs to question 2 below | `design/settings-plan-downgrade.html`; D-42 |
-| 8.3 Notifications | every change saves in place; the owner digest is disabled with a reason while there is no owner, **no screen** for that | `settings-notifications.md` |
-| 8.4 Delete account | the button waits for the word asked for; success leads to 2.1, which says that the account and the company data are deleted | `design/settings-account-delete.html`, `design/login-deleted.html`; `settings-account.md` |
+| 8.3 Notifications | reminders go on Thursday, to everyone and never by who has answered (D-49); every change saves in place; the owner digest is disabled with a reason while there is no owner, **no screen** for that | `settings-notifications.md` |
+| 8.4 Delete account | ends at once the plan (no further charges), the access of the owner and an open check-in (D-49); the button waits for the word asked for; success leads to 2.1, which says that the account and the company data are deleted | `design/settings-account-delete.html`, `design/login-deleted.html`; `settings-account.md` |
 | 1.3 Contact | name, valid email and message are required; after an error the form stays filled | `design/contact-error.html`; `contact.md` |
 | 11.3 Cookies | nothing optional loads before a choice; the choice can be reopened from the footer | `design/cookie-consent.html`; `cookie-consent.md` |
 

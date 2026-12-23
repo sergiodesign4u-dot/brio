@@ -27,13 +27,23 @@
     </nav>
 
     <main class="wf-content full" id="content">
-      <header class="wf-stage band" data-sky="open">
-        <canvas class="wf-sky" data-mode="band" data-seed="11" aria-hidden="true"></canvas>
-        <h1>Before you answer</h1>
-      </header>
+      <section class="wf-stage tall" data-sky="open" aria-label="Before you answer">
+        <canvas class="wf-sky" data-mode="own" data-seed="11" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <h1 class="giant">Before you answer</h1>
+          <div class="means">
+            <p>No one sees your answer, not your manager and not the owner. It joins the answers of at least 5 people, and only the team score is ever shown.</p>
+            <div class="wf-btns"><a class="wf-btn solid" href="checkin-questions.html">Continue</a></div>
+            <p>Rather not answer? <a href="checkin-entry.html">Leave, nothing has been recorded</a>.</p>
+          </div>
+        </div>
+      </section>
       <section class="wf-part two" aria-label="How your answer is protected">
-        <p class="wf-lead">Here is exactly how your answer is protected. This is how it works, not just a promise.</p>
+        <h2>How your answer is protected</h2>
         <div>
+        <details class="wf-see">
+          <summary>Read the five promises</summary>
+          <div class="see-body">
         <ol class="wf-claims">
           <li>
             <span class="c-lead">No one sees your individual response.</span>
@@ -56,7 +66,8 @@
             <span class="c-body">The owner sees the team score, the trend, and what share of the team answered. Never any individual, any answer, or any group smaller than 5.</span>
           </li>
         </ol>
-
+          </div>
+        </details>
         <details class="wf-see">
           <summary>See exactly what your manager sees</summary>
           <div class="see-body">
@@ -82,9 +93,6 @@
             <p class="wf-cannot">They never see: your name beside an answer, your answer, or any group smaller than 5.</p>
           </div>
         </details>
-
-        <div class="wf-btns"><a class="wf-btn solid" href="checkin-questions.html">Continue</a></div>
-        <p class="wf-micro">Rather not answer? <a href="checkin-entry.html">Leave, nothing has been recorded</a>.</p>
         </div>
       </section>
     </main>

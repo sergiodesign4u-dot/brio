@@ -103,9 +103,12 @@
   <div class="wf-dialog" role="dialog" aria-modal="true" aria-labelledby="del-title">
     <h2 id="del-title">Delete your account?</h2>
     <p>This permanently erases your account and your company's data. It cannot be undone (GDPR erasure).</p>
-    <div class="wf-list" role="list" aria-label="What is erased">
+    <div class="wf-list" role="list" aria-label="What is erased and what ends">
       <div class="wf-list-row" role="listitem"><span class="who">Your operator account and login</span></div>
       <div class="wf-list-row" role="listitem"><span class="who">Your company's programs and aggregate history</span></div>
+      <div class="wf-list-row" role="listitem"><span class="who">Your plan <small>It ends now, and there are no further charges</small></span></div>
+      <div class="wf-list-row" role="listitem"><span class="who">Your owner's access <small>It ends now</small></span></div>
+      <div class="wf-list-row" role="listitem"><span class="who">An open check-in <small>It closes now, and its link stops working</small></span></div>
     </div>
     <div class="wf-strip2">Your team's answers are erased too. They were never shown by person.</div>
     <div class="wf-field">
@@ -113,8 +116,8 @@
       <input class="wf-input" id="del-confirm" placeholder="DELETE" aria-label="Type DELETE to confirm">
     </div>
     <div class="wf-btns stack">
-      <a class="wf-btn solid block" href="settings-account.html">Cancel</a>
-      <button class="wf-btn block" type="button" disabled>Delete account</button>
+      <button class="wf-btn solid block" type="button" disabled>Delete account</button>
+      <a class="wf-btn block" href="settings-account.html">Cancel</a>
     </div>
   </div>
 </div>

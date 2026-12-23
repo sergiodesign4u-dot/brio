@@ -2105,3 +2105,37 @@ The grey screen is the source: it passed the voice pass (the user's decision, st
 | check-in-setup-loading.html | Cadence |
 
 Gone with the old look: "Employee wellbeing, without surveillance" and its paragraph behind the cookie banner (the banner now stands over 0.0 as it is), the eyebrows "Help center" and "Contact and support", which repeated the H1, and "Employee wellbeing for teams with no HR" on the home of a logged-in person, where the greeting stands.
+
+### Audit round 3
+
+*D-49, 23 December 2026. Strings that are new or reworded.*
+
+| File | String |
+|---|---|
+| dashboard-open.html | and the score appears after that. |
+| dashboard-first.html | First week. The first check-in is out. It closes at the end of Friday, and your first score appears after that, if at least 5 people answer. There is no live count, for anyone. / See who is invited |
+| dashboard-first-noinvite.html | No invites. Your program is ready, and nobody has been invited yet. Invite at least 5 people, so that a score can be shown. / Invite the team |
+| dashboard-shared.html | Nothing needs fixing, and your owner sees the same read. |
+| team-pulse-dip.html | The team has dropped for two weeks in a row. A short, warm message to everyone usually helps. |
+| threshold-alert-recovered.html | The team pulse has come back up since the alert of Aug 3. Nothing needs action now. |
+| share-owner-dip.html | The team is dipping. Your owner can hear it from you now, with what you are doing about it. |
+| share-owner-access.html | Your owner has access. marcus@acme.co sees the team score, the trend, and what share of the team answered. Never who. / Who has access / Revoke access |
+| share-owner-revoke.html | Revoke access? marcus@acme.co will no longer open the owner dashboard, and the monthly digest stops. Your plan stays as it is. You can invite an owner again at any time. / Keep access |
+| owner-dashboard.html | What you see. Never individual responses, names, or who answered. Never any drill-down, or any sub-group below 5. / A short read of the month by email. It takes under two minutes. |
+| owner-dashboard-dip.html | The team has dropped for two weeks in a row. Your operator has the same read and a message for everyone. This is the whole team, not any one person. |
+| owner-digest-dip.html | The team dropped at the start of August and stayed low. The last week was a little higher. |
+| owner-digest-preview.html | Preview, what your owner receives every month |
+| settings-plan-free.html | Nothing is billed. Your team has 18 people, so new check-ins wait until it fits or you upgrade. / No invoices yet. You have not been charged. / Upgrade to Starter |
+| settings-notifications.html | Weekly, sent to everyone on Thursday. |
+| settings-account-delete.html | Your plan. It ends now, and there are no further charges / Your owner's access. It ends now / An open check-in. It closes now, and its link stops working |
+| checkin-entry.html | If it has expired, the next check-in brings a new one. |
+| checkin-expired.html | If you answered, your answer was counted with the team. / The next check-in brings a new link, on Monday. |
+| checkin-privacy.html | No one sees your answer, not your manager and not the owner. It joins the answers of at least 5 people, and only the team score is ever shown. / Read the five promises |
+| checkin-questions.html | Where your answer goes |
+| help.html | No answer matches. Try another word, or contact support below. |
+| onboarding-program.html | The program you chose. You picked Money Calm. Confirm it, or browse other programs. |
+| upgrade.html | Turns on the owner dashboard and the full pulse with trends, for up to 50 people. You can leave without being charged. |
+| public pages, phone | Menu |
+| check-in-setup.html, Move More | Did you find time to move this week? / How easy was it to step away from your desk? / Did the shared goal feel within reach? |
+| check-in-setup.html, Money Calm | How settled did you feel about money this week? / How clear is your pay and what comes with it? / Do you know who to ask about pay? |
+| check-in-setup.html, Team Ties | How connected did you feel to the team? / Did you feel supported this week? / Did you talk with someone outside your usual work? |

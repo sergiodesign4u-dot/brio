@@ -1,5 +1,7 @@
 # Node 4.0 - Dashboard (operator home)
 
+> **Since Horizon, 23 December 2026:** where this file names the Pulse card or the 0.4 Program card, the coloured screen has a Stage with a Ridge, or a Program ground (`docs/decisions.md` D-48). The category filter of 5.0 is not in the product (D-49).
+
 *Page node. Source of truth for ia/dashboard.html. Cluster 4 Dashboard and pulse, type: page, surface [op] operator app (the app home). Language: English (US). Mockups are black and white, wireframe level (color arrives at Concept, stage 06). This is the pulse aha and the operator's home, 1 tap from login; it is where founder decision D1 pays off (the aggregate appears only at minimum-N, with no live count) and where the interpretive layer (E1) does its work.*
 
 ## Page: Dashboard (4.0)

@@ -1,5 +1,7 @@
 # Node 3.0 - Company setup (name, size)
 
+> **Since Horizon, 23 December 2026:** where this file names the Pulse card or the 0.4 Program card, the coloured screen has a Stage with a Ridge, or a Program ground (`docs/decisions.md` D-48). The category filter of 5.0 is not in the product (D-49).
+
 *Page node, wizard step 1. Source of truth for ia/onboarding-company.html. Cluster 3 Onboarding, type: page (wizard step), surface [op] operator app. Language: English (US). Mockups are black and white, wireframe level (color arrives at Concept, stage 06). The onboarding is a linear, one-time, time-budgeted (under 5 minutes) wizard; it is sequential depth, not navigational depth, and is not reachable from global nav after it is finished.*
 
 ## Page: Company setup (3.0)

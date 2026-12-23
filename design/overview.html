@@ -43,7 +43,7 @@ body { padding-top: var(--size-rail-bar); }
 .o-screens span .o-dot { background: var(--line-control); }
 .o-meter { height: 8px; border-radius: var(--radius-full); background: var(--line-hairline); overflow: hidden; margin-top: var(--space-4); }
 .o-meter i { display: block; height: 100%; background: var(--bg-action); }
-.o-fill { width: 100%; }   /* 109 of 109 state pages, the number and not a rounding of it */
+.o-fill { width: 100%; }   /* 126 of 126 state pages, the number and not a rounding of it */
 .o-foot p + p { margin-top: var(--space-2); }
 .o-foot { margin-top: 72px; padding-top: var(--space-5); border-top: 1px solid var(--line-control); font-size: var(--text-13); color: var(--text-secondary); }
 </style>
@@ -58,9 +58,9 @@ body { padding-top: var(--size-rail-bar); }
   <header class="o-head">
     <p class="o-label">Stage 07, UI and Visual</p>
     <h1>The product in colour</h1>
-    <p class="o-lede">The whole product: 47 screens with their states, 109 pages, assembled from one system rather than drawn. The sample came first at stage 07; the rest was dressed at stage 12, in eight batches. Six states of 8.1 Plan and four of 2.4 Reset password came after it.</p>
+    <p class="o-lede">The whole product: 47 screens with their states, 126 pages, assembled from one system rather than drawn. The sample came first at stage 07; the rest was dressed at stage 12, in eight batches. Six states of 8.1 Plan and four of 2.4 Reset password came after it.</p>
     <div class="o-meter" aria-hidden="true"><i class="o-fill"></i></div>
-    <p class="o-note"><b>109 of 109 state pages are in colour</b>, across 47 of 47 screens. The bar above is that number and not a rounding of it.</p>
+    <p class="o-note"><b>126 of 126 state pages are in colour</b>, across 47 of 47 screens. The bar above is that number and not a rounding of it.</p>
   </header>
 
   <section class="o-sec" id="kit">
@@ -83,7 +83,7 @@ body { padding-top: var(--size-rail-bar); }
     <p class="o-lede">Grouped the way the product is grouped. Every state page that exists in grey now exists in colour, and so do six states of 8.1 Plan and four of 2.4 Reset password that never had a grey page.</p>
 
     <div class="o-group">
-      <h3>Public and acquisition <span class="o-count">28 of 28 state pages in colour</span></h3>
+      <h3>Public and acquisition <span class="o-count">29 of 29 state pages in colour</span></h3>
       <div class="o-screens">
         <a href="index.html"><i class="o-dot"></i>Home 0.0</a>
         <a href="home-operator.html"><i class="o-dot"></i>Home, operator back</a>
@@ -109,22 +109,29 @@ body { padding-top: var(--size-rail-bar); }
     </div>
 
     <div class="o-group">
-      <h3>Operator <span class="o-count">64 of 64 state pages in colour</span></h3>
+      <h3>Operator <span class="o-count">76 of 76 state pages in colour</span></h3>
       <div class="o-screens">
         <a href="dashboard.html"><i class="o-dot"></i>Dashboard 4.0</a>
         <a href="dashboard-open.html"><i class="o-dot"></i>Cycle open</a>
+        <a href="dashboard-first.html"><i class="o-dot"></i>First week</a>
+        <a href="dashboard-first-noinvite.html"><i class="o-dot"></i>First week, nobody invited</a>
+        <a href="dashboard-shared.html"><i class="o-dot"></i>Owner has access</a>
         <a href="dashboard-empty.html"><i class="o-dot"></i>Pre-minimum-N</a>
         <a href="dashboard-noprogram.html"><i class="o-dot"></i>No program</a>
         <a href="dashboard-alert.html"><i class="o-dot"></i>Threshold alert</a>
         <a href="dashboard-loading.html"><i class="o-dot"></i>Loading</a>
         <a href="dashboard-error.html"><i class="o-dot"></i>Error</a>
         <a href="team-pulse.html"><i class="o-dot"></i>Team pulse 4.1, six states</a>
+        <a href="team-pulse-dip.html"><i class="o-dot"></i>Pulse, dipping</a>
         <a href="threshold-alert.html"><i class="o-dot"></i>Threshold alert 4.2, four states</a>
         <a href="program-library.html"><i class="o-dot"></i>Programs 5.0</a>
         <a href="program-library-empty.html"><i class="o-dot"></i>Programs, no results</a>
         <a href="team-roster.html"><i class="o-dot"></i>Team 6.0</a>
         <a href="team-roster-manage.html"><i class="o-dot"></i>Team, manage</a>
         <a href="share-owner.html"><i class="o-dot"></i>Owner 7.0</a>
+        <a href="share-owner-dip.html"><i class="o-dot"></i>Owner, dipping team</a>
+        <a href="share-owner-access.html"><i class="o-dot"></i>Owner has access</a>
+        <a href="share-owner-revoke.html"><i class="o-dot"></i>Owner, revoke dialog</a>
         <a href="onboarding-company.html"><i class="o-dot"></i>Setup 3.0 to 3.3, nine states</a>
         <a href="program-library-error.html"><i class="o-dot"></i>Programs, error and loading</a>
         <a href="program-detail.html"><i class="o-dot"></i>Program detail 5.1, seven states</a>
@@ -133,6 +140,7 @@ body { padding-top: var(--size-rail-bar); }
         <a href="invite-owner.html"><i class="o-dot"></i>Invite owner, upgrade and payment 7.1 to 7.3, four pages</a>
         <a href="settings.html"><i class="o-dot"></i>Settings 8.0 to 8.4, six pages</a>
         <a href="settings-plan-confirm.html"><i class="o-dot"></i>Plan 8.1, change of plan, six states</a>
+        <a href="settings-plan-free.html"><i class="o-dot"></i>Plan, on Free</a>
       </div>
     </div>
 
@@ -152,9 +160,12 @@ body { padding-top: var(--size-rail-bar); }
     </div>
 
     <div class="o-group">
-      <h3>Owner and system <span class="o-count">9 of 9 state pages in colour</span></h3>
+      <h3>Owner and system <span class="o-count">13 of 13 state pages in colour</span></h3>
       <div class="o-screens">
         <a href="owner-dashboard.html"><i class="o-dot"></i>Owner dashboard 9.0 and digest 9.2, three pages</a>
+        <a href="owner-dashboard-dip.html"><i class="o-dot"></i>Owner, dipping team</a>
+        <a href="owner-digest-dip.html"><i class="o-dot"></i>Digest, dipping team</a>
+        <a href="owner-digest-preview.html"><i class="o-dot"></i>Digest, preview for the operator</a>
         <a href="not-found.html"><i class="o-dot"></i>Not found 11.0</a>
         <a href="server-error.html"><i class="o-dot"></i>Server error 11.1</a>
         <a href="maintenance.html"><i class="o-dot"></i>Maintenance 11.2</a>
@@ -207,7 +218,10 @@ body { padding-top: var(--size-rail-bar); }
     <p>Coverage is stated as a number rather than implied by a page that looks finished. 24 of 99 at stage 07, 25 of 99 since stage 09, 99 of 99 since stage 12.</p>
     <h3 style="margin-top:28px">And what stage 08 did to all of it</h3>
     <p>The flat kit became <a href="kit/overview.html">a system</a>: two levels of token, a dark theme paired role by role, and 37 component files loaded by level. The screens changed one stylesheet link and nothing else. Three things do look different, and each one is written down: the boundary of a control was raised from 1.5:1 to 3.19:1, the selected chip was given a boundary of its own, and the program library finally lays out because a variable it read had never been declared. <b>554 measured differences across these 24 screens in two viewports, every one of them attributable to one of those three.</b> The evidence is on <a href="kit/pixel-proof.html">the proof page</a>.</p>
-    <p><b>And stage 09 added one screen.</b> <a href="share-owner.html">Owner 7.0</a> was the test of the system: assembled from its components, patterns and tokens alone, with no style on the screen. What the system lacked is not drawn in by hand; it is written into the system backlog on <a href="kit/why.html#backlog">the system guide</a>.</p>
+    <p><b>And stage 09 added one screen.</b> <a href="share-owner.html">Owner 7.0</a>
+        <a href="share-owner-dip.html"><i class="o-dot"></i>Owner, dipping team</a>
+        <a href="share-owner-access.html"><i class="o-dot"></i>Owner has access</a>
+        <a href="share-owner-revoke.html"><i class="o-dot"></i>Owner, revoke dialog</a> was the test of the system: assembled from its components, patterns and tokens alone, with no style on the screen. What the system lacked is not drawn in by hand; it is written into the system backlog on <a href="kit/why.html#backlog">the system guide</a>.</p>
   </footer>
 
 </div>
