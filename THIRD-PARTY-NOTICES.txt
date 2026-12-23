@@ -1,0 +1,32 @@
+What in this repository belongs to other people. The LICENSE file does not
+cover it.
+
+1. TYPEFACES, SIL Open Font License 1.1. The pages load them from Google
+   Fonts. No copy stands in this repository.
+   Funnel Display, Funnel Sans    https://github.com/Dicotype/Funnel
+   Inter, Inter Tight             the pages of the first concept
+                                  https://github.com/rsms/inter
+
+2. MERMAID 10. Three documentation pages in ia/ load it from
+   cdn.jsdelivr.net. No copy stands in this repository.
+   MIT License, https://github.com/mermaid-js/mermaid
+
+3. ICONS from the Solar set by 480 Design, CC BY 4.0
+   https://creativecommons.org/licenses/by/4.0/
+   https://www.figma.com/community/file/1166831539721848736
+   Where: design/system/tokens.css (shield, lock, cross, chevron, grid, chart,
+   team, pulse, warning) and the concept pages in design/concept/.
+   Changed: written into the css as pictures and painted in the colours of
+   Brio. The icons sun, dash, hills, pair and eye and the week stamps were
+   drawn for Brio.
+
+4. PHOTOGRAPHS from Unsplash, on two pages of design/concept/. They are loaded
+   from images.unsplash.com and no copy stands in this repository.
+   Unsplash License, https://unsplash.com/license
+
+5. SCREENSHOTS AND QUOTES IN THE RESEARCH, research/
+   Pages of other products are shown as sources, for study and comment. The
+   rights stay with their owners.
+
+6. NAMES. Culture Amp, Gusto, Headspace, Workleap and other product names are
+   trademarks of their owners. Brio has no link with these companies.

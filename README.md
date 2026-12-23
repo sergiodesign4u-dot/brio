@@ -68,3 +68,9 @@ The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [A
 | Handoff | Done | [Hand-off](https://sergiodesign4u-dot.github.io/brio/handoff/handoff.html) |
 
 **Never checked:** Safari, a real iPhone, a screen reader. The Privacy Policy is a draft with no legal review.
+
+## Licence
+
+© 2026 Serhii Shevchenko. All rights reserved. You are welcome to read this repository, run it on your computer and quote it with a link. Using it in a product, publishing it or showing it as your own work needs written permission: see [`LICENSE`](LICENSE).
+
+The typefaces, the Solar icons, the Unsplash photographs and the research screenshots belong to their owners: see [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
