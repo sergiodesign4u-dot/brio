@@ -9,7 +9,7 @@ const [pg, scene, target, state, name] = process.argv.slice(2);
 if (!name || !['hover', 'focus', 'open', 'none'].includes(state)) { console.error('usage: states.mjs <page> <scene> <target> <hover|focus|open|none> <name>'); process.exit(2); }
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../screens/states'), b = await open();
 await pool(b, ['light', 'dark'], async (page, theme) => {
-  await load(page, b.url(`design/kit/${pg}.html`), 1280, theme);
+  await load(page, b.url(`design/kit/${pg}.html`), 1280, theme); await page.setViewportSize({ width: 1280, height: 1600 });   // an open picture is taller than a laptop
   const el = page.locator(target).first();
   await el.scrollIntoViewIfNeeded();
   if (state === 'hover') await el.hover(); else if (state === 'open') await el.click(); else if (state === 'focus') { await page.keyboard.press('Tab'); await el.focus(); }

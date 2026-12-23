@@ -467,7 +467,7 @@ Five components entered: Requirements list, See row, Plan card, Question set, To
 4. **1.5 draws what the owner can and cannot see** as sky and ground, as 0.0 does, in place of the screenshot of the old dashboard. The picture moved above the five promises.
 5. **Save on the check-in setup stands under Cadence**, the last thing a person sets, and not after two blocks about privacy (D-44: an action stands under what it acts on).
 6. **The cookie banner stands over the real 0.0**, not over a home page of its own that nobody else sees.
-7. **Twelve parts of the system are now worn by no screen:** Pulse card, Spark, Program card, Alert banner, State, Hero, Media, Icon slot, Error code, System block, and the patterns Closing CTA and Feature section (counted by `census.mjs`). They are kept until the user decides.
+7. **Twelve parts of the system are now worn by no screen:** Pulse card, Spark, Program card, Alert banner, State, Hero, Media, Icon slot, Error code, System block, and the patterns Closing CTA and Feature section (counted by `census.mjs`). Removed by D-48.
 8. **One heading of an accepted page moved:** "Above the horizon" on 0.0 has the line height of a heading, 14px less at 360 and 23px at 1280, because 1.5 has two lines there. The computed-style diff finds nothing else on the 84 earlier pages.
 
 Rejected: a sky on settings and plans, because there it would have to say how the team is on a page that is not about the team.
@@ -482,3 +482,14 @@ Rejected: a sky on settings and plans, because there it would have to say how th
 4. **The open list wears the system** through `appearance: base-select`. The select stays native, so the keyboard, the screen reader and the phone keep working. A browser without this property shows the list of its own system.
 
 Rejected: a list drawn in script, because it would have to rebuild the keyboard and the screen reader for two options.
+
+## D-48 - Twelve parts leave the system
+
+**Decided by the user on 23 December 2026.** After Horizon no screen wears them, and a rule nobody wears is a decision nobody made.
+
+1. **Ten components:** Spark, Icon slot, Media slot, Error code, Alert banner, Pulse card, Program card, State block, System block, Hero. **Two patterns:** Closing CTA, Feature section. Their css, pages and rows are gone, with ten tokens only they read and the rules of other files that waited for them. 40 components and 6 patterns stay.
+2. **What stands in their place:** a Stage for the read, a state, an alert and the top of a public page; a Ridge for the trend; a Program ground for a program.
+3. **Rules U4, U5, U9 and U12 retire** with the components they name. Their numbers are not used again.
+4. **The records of stages 07 to 12 keep their rows,** because they say what was true then.
+
+Rejected: keeping the parts "for later", because git keeps them.

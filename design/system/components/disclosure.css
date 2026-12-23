@@ -71,10 +71,3 @@
 .wf-see .see-body .wf-micro {
   margin-bottom: var(--space-3);
 }
-.wf-see .see-body .wf-pulse {
-  border-radius: var(--radius-md);
-  padding: var(--space-4);
-}
-.wf-see .see-body .wf-spark {
-  margin-top: var(--space-4);
-}

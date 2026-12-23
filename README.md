@@ -48,7 +48,7 @@ The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [A
 
 ## Status
 
-**The new look, Horizon, is on the branch `horizon` (23 December 2026). The live site stays on v1.0.** The look and its reasons: `design/concept/redesign.html`, D-43 to D-47.
+**The new look, Horizon, is on the branch `horizon` (23 December 2026). The live site stays on v1.0.** The look and its reasons: `design/concept/redesign.html`, D-43 to D-48.
 
 - **Done:** the design system carries it, and all 115 pages stand on it. The user accepted all four batches and the new switch and select.
 - **Next:** audit round 3 and the new screens of round 2 (`design/kit/audit-rounds.html`).

@@ -2,6 +2,8 @@
 
 *The decision record of how Brio behaves with width. Stage 12 reads its own screen's row in the width audit instead of deciding it again; stage 13 reads the registry instead of guessing. Shown on [`design/kit/responsive.html`](../responsive.html). Values live in `design/system/tokens.css`; this file says where each one came from.*
 
+*Updated 23 December 2026 (D-48): ten components and two patterns left the system (listed at the end of `inventory.md`). The rows about them below record their own time.*
+
 **What the stage does not do.** Brio has been responsive since stage 04: every screen is a live mobile-first page. This stage does not add responsiveness, it names what exists, moves it into the system and puts it on tokens. There is no mobile, tablet and desktop version: there is one layout that breathes, with one named change of behaviour.
 
 ## The ladder of three ways

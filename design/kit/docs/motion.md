@@ -2,6 +2,8 @@
 
 *The decision record of what moves in Brio and why. Shown live on [`design/kit/motion.html`](../motion.html). Values live in `design/system/tokens.css`; this file says where each one came from.*
 
+*Updated 23 December 2026 (D-48): ten components and two patterns left the system (listed at the end of `inventory.md`). The rows about them below record their own time.*
+
 ## Three jobs, and no fourth
 
 A movement for which none of the three can be named does not enter the product.

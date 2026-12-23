@@ -3,7 +3,7 @@
  * design/kit/docs/inventory.md and shown on geometry.html, because a selector in
  * the system that appears in no list is a decision nobody made.
  */
-.wf-grid4 > .wf-card {   /* stage 12: the gap of the grid is the distance, as in the grid of three */
+.wf-grid4 > .wf-card {   /* stage 12: the gap of the grid is the distance */
   margin-bottom: 0;
 }
 .wf-grid4 {
@@ -65,14 +65,11 @@
   max-width: var(--size-col);
   margin: 0 auto;
 }
-/* An Icon slot beside a strip or a heading: 1.0 and 1.4 (backlog R5). */
+/* A mark beside a strip or a heading: 1.0 and 1.4 (backlog R5). */
 .wf-beside {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-}
-.wf-beside > .wf-ico {
-  flex: none;
 }
 .wf-beside:has(> h2) {
   gap: var(--space-3);
@@ -106,7 +103,7 @@
  * states its own margin always wins, and this only answers where the gap was zero.
  * Found by dressing all 74 grey pages and measuring the gap between siblings. ---- */
 /* small text under a block */
-:where(.wf-list, .wf-pulse, .wf-grid3, .wf-grid4, .wf-plans, .wf-usebar, .wf-progcard, .wf-copy, .pd-q, .ci-q, .price-total, .wf-dialog-h, .cookie-cat, .wf-radio) + :where(.wf-micro),
+:where(.wf-list, .wf-grid4, .wf-plans, .wf-usebar, .wf-copy, .pd-q, .ci-q, .price-total, .wf-dialog-h, .cookie-cat, .wf-radio) + :where(.wf-micro),
 :where(.wf-card, .wf-dialog) > :where(p) + :where(.wf-micro) {
   margin-top: var(--space-3);
 }
@@ -115,9 +112,9 @@
   margin-top: var(--space-2);
 }
 /* a block under small text, a metric or another block */
-:where(.wf-micro, .wf-body, .wf-err, .wf-metric, .ci-count) + :where(.wf-field, .wf-copy, .wf-plan, .ci-set, fieldset, .cookie-cat, .ci-q, .wf-btns, .wf-spark, .wf-btn),
+:where(.wf-micro, .wf-body, .wf-err, .wf-metric, .ci-count) + :where(.wf-field, .wf-copy, .wf-plan, .ci-set, fieldset, .cookie-cat, .ci-q, .wf-btns, .wf-btn),
 :where(.wf-plan, .price-total, .wf-plans) + :where(.wf-field, fieldset, .wf-micro),
-:where(.wf-list, .wf-pulse, .wf-state, .wf-card, .wf-progcard, .wf-btns) + :where(.wf-list, .wf-card, .wf-strip2, .wf-btns, .wf-pulse):where(:not(.wf-grid3 > *, .wf-grid4 > *, .pg-grid > *)) {   /* the cells of a grid keep the gap of the grid */
+:where(.wf-list, .wf-card, .wf-btns) + :where(.wf-list, .wf-card, .wf-strip2, .wf-btns):where(:not(.wf-grid4 > *, .pg-grid > *)) {   /* the cells of a grid keep the gap of the grid */
   margin-top: var(--space-4);
 }
 /* a word beside a button, 1.0 */
@@ -129,16 +126,12 @@
 :where(.wf-dialog) > :where(.wf-strip2) + :where(.wf-field) {
   margin-top: var(--space-4);
 }
-/* the program card under its breadcrumb, 5.1: the card holds the h1 */
-:where(.wf-eyebrow) + :where(.wf-progcard) {
-  margin-top: var(--space-3);
-}
 /* a card after a form, 3.3 (stage 12): the form ends with its buttons */
 :where(form) + :where(.wf-card) {
   margin-top: var(--space-4);
 }
 /* a heading with no lead before the block, 3.1 error (batch 2) */
-:where(h1) + :where(.wf-state, .wf-list, .wf-card, .wf-progcard) {
+:where(h1) + :where(.wf-list, .wf-card) {
   margin-top: var(--space-5);
 }
 /* the first block under a page header, and the sections of a page without a grid */

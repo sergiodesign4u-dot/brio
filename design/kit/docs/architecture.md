@@ -167,20 +167,17 @@ The component part is the five things above with its reasoning; the composition 
 | U1 | One `h1` per screen. | composition | Counter: 100 of 100 grey pages, never two. Decided above: the wireframe contract in `CLAUDE.md` and `wireframes/docs/conventions.md` line 27 | none, base type | count `h1`: exactly one |
 | U2 | Outside the App bar and a Dialog, every `.wf-btn.solid` on a screen leads to the same place. A second action takes the outline `.wf-btn`. | composition | Decided above: "exactly one main action per screen" in the wireframe contract of `CLAUDE.md`, `conventions.md` lines 49 and 71. Counter: the literal "one solid per screen" fails on 15 pages, all of them repeats of one action (Pricing says "Start free" four times); by destination it holds on 98 of 99 pages. The one breach, `contact`, is in `backlog.md` | Button, Action pair | list the targets of every solid button outside `.wf-appbar` and `.wf-dialog`: one target |
 | U3 | One Dialog at a time, and at most one solid Button inside it. | composition | Counter: 7 grey screens carry a dialog, never two, never two solid buttons in one | Dialog, Button | count `.wf-dialog` and the solid buttons inside it: at most one each |
-| U4 | One State block per screen. A screen is in one state. | composition | Counter: 17 grey screens, never two | State block | count `.wf-state`: at most one |
-| U5 | One Pulse card per screen. A screen gives one team read. | composition | Counter: 9 grey screens, never two | Pulse card | count `.wf-pulse`: at most one |
 | U6 | One Outcome badge per screen. | composition | Counter: 8 grey screens, never two | Outcome badge | count `.wf-badge`: at most one |
-| U7 | One Hero and one Content grid per screen. | composition | Counter: Hero on 12 grey screens and Content grid on 33, never two of either | Hero, Content grid | count `.wf-hero` and `.wf-grid`: at most one each |
+| U7 | One Content grid per screen. | composition | Counter: on 33 grey screens, never two | Content grid | count `.wf-grid`: at most one |
 | U8 | A Metric never carries a number on a screen of an open cycle. It reads "Cycle open" or "Waiting", and the score waits for the close. | context | Decided above: `docs/decisions.md` D-02 and the non-negotiables in `CLAUDE.md`, no live count in a small team. Counter: 4 open cycle screens, no digit in any Metric | Metric | on a screen of an open cycle, no digit inside `.wf-metric` |
-| U9 | A Media slot stands only on the public pages and the sign up and log in panel, never inside the operator, employee or owner app. | context | Decided above: `docs/decisions.md` D-19 and attribute A5 as amended in `design/concept/docs/concept.md`. Critique: stage 06 log, row 24. Counter: 6 grey pages, all public or auth | Media slot | no `.wf-media` on a screen whose shell is operator, employee, wizard or owner |
 | U10 | The Bottom tab bar and the App footer stand only in the operator shell. | context | Counter: on 49 of 49 operator pages, on none of the 50 others | Bottom tab bar, App footer | no `.wf-tabbar` or `.wf-appfoot` outside the operator shell |
 | U11 | The Public footer stands only on public pages, and never on a screen that has the App footer. | context | Counter: 16 of 16 public pages, never beside the App footer | Public footer, App footer | `.wf-pubfoot` and `.wf-appfoot` never on one screen |
-| U12 | A Hero stands only on public pages. | context | Counter: 12 of 12 public | Hero | no `.wf-hero` outside the public shell |
 
-**Considered and left out.** A maximum of one is a candidate, not a rule, and these three were judged coincidence:
+**Retired on 23 December 2026 with their components (D-48):** U4 State block, U5 Pulse card, U9 Media slot, U12 Hero, and the half of U7 about the Hero. The numbers are not used again.
 
-- **Spark and Alert banner, one per screen.** Spark stands on 10 screens and Alert on 3, never two. Too thin to be a rule rather than a coincidence; the counter keeps them in view.
-- **No Pulse card, Spark or Metric on a public page.** Holds on the counter, but nothing above it was ever decided, so it would be the counter speaking alone.
-- **Claims list, Proof disclosure, Error code, Split auth, System block, one per screen.** Each stands on one or two screens. A maximum of one there means only that it has not repeated yet.
+**Considered and left out.** A maximum of one is a candidate, not a rule, and these two were judged coincidence:
+
+- **No Metric on a public page.** Holds on the counter, but nothing above it was ever decided, so it would be the counter speaking alone.
+- **Claims list, Proof disclosure, Split auth, one per screen.** Each stands on one or two screens. A maximum of one there means only that it has not repeated yet.
 
 **How the count was taken.** Every grey page loaded in a browser with its shell rendered, every component counted per page, the dialog layer and the system pages included. The coloured sample was not used to count. `design/kit/docs/census.md` measures the forms of controls on the sample and cannot say how many of a thing stand on one screen, so it was not a cross check here; the per component totals in `inventory.md` were, and they agree for every component this section names.

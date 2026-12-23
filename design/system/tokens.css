@@ -88,10 +88,8 @@
   --space-hair: 2px;             /* the smallest optical nudge, an icon against a line of text */
   --space-icon-inset: 42px;      /* icon 20 plus the gutters on both sides */
   --space-icon-inset-sm: 26px;   /* icon 16 plus one gutter */
-  --space-icon-stack: 34px;      /* an icon standing above a centred heading */
 
   /* ---- radius: Horizon: soft, as a worn hill ---- */
-  --radius-xs:   3px;    /* one spark bar, the smallest shape in the language */
   --radius-sm:   4px;
   --radius-md:   12px;
   --radius-lg:   20px;
@@ -136,10 +134,7 @@
      value is a row in design/kit/docs/tokens-audit.md. A font-size is never
      switched at a breakpoint: the ramp IS the adaptation. */
   --text-display: clamp(2.25rem, 1.40625rem + 3.75vw, 4rem);   /* 36 to 64px, 360 to 1107. The page heading */
-  --text-read: clamp(2.5rem, 1.796rem + 3.125vw, 4rem);   /* 40 to 64px, 360 to 1128. The score word inside a card */
-  --text-hero: clamp(2.5rem, 1.234rem + 5.625vw, 5.5rem);   /* 40 to 88px, 360 to 1213. The first heading of a public page */
   --text-section: clamp(1.75rem, 1.328rem + 1.875vw, 3rem);   /* 28 to 48px, 360 to 1427. The heading of a part */
-  --text-code:    clamp(3.5rem, 1.4545rem + 9.0909vw, 6rem);        /* 56 to 96px, 360 to 800. The error code on 404 and 500 */
   /* The glyph inside the outcome badge. Until stage 10 it was two fixed steps,
      22 under 520px and 26 above, switched by a media query; now one ramp over
      the same 360 to 520 band, so 360 and every width from 520 are unchanged.
@@ -174,20 +169,16 @@
   /* The outcome badge and the icon slot. On a phone the action of an outcome
      screen has to stay reachable without scrolling, so the box gives back what
      it can afford: 44px at 360, 56px from 520. Until stage 10 that was a jump at
-     520px written twice, in badge.css and icon-slot.css, over a second token
+     520px, over a second token
      (--size-badge-box-sm); now it is one ramp in one place, and the two files
      read it without a query. Fluid in rem plus vw like the display steps. */
   --size-badge-box:   clamp(2.75rem, 1.0625rem + 7.5vw, 3.5rem);   /* 44 to 56px, 360 to 520 */
-  --size-spark:       56px;   /* the trend spark, five cycles */
-  --size-bar:         18px;   /* one bar of the spark */
   --size-skel-line:   14px;   /* a line of loading skeleton */
   --size-skel-block:  52px;   /* a block of loading skeleton */
   --size-skel-act:   190px;   /* the skeleton standing in for a button */
   --size-control-h:   40px;   /* the height a control occupies while loading */
   --size-button:      3.25rem; /* 52px. A button and a field, Horizon */
   --size-touch:       44px;   /* the smallest comfortable pointer target, WCAG 2.5.5 */
-  --size-media-sm:   140px;   /* the media slot at its resting size, carried from the wireframe */
-  --size-media:      260px;   /* the media slot when it holds a product screenshot, the shot modifier */
   --size-dialog:     27.5rem; /* 440px. The dialog panel, geometry carried from the wireframe. In rem since stage 10, a container */
   --size-textarea:   120px;   /* the resting height of a textarea, needed by the contact form */
   --size-appbar:      4.75rem; /* 76px. The bar that lies on a sky: the stage keeps this place free */
@@ -328,9 +319,8 @@
   --text-on-action: var(--white);   /* the label on the solid button. 18.59 / 15.47 */
   --text-alert: var(--red-700);   /* the error line, the alert tag. 6.54 / 9.45 */
   /* ---- glyph: an icon through a mask, 3:1 ---- */
-  --glyph-strong: var(--plum-900);   /* the icon in an icon slot. 18.59 / 17.30 */
+  --glyph-strong: var(--plum-900);   /* an icon as strong as the text. 18.59 / 17.30 */
   --glyph-action: var(--sun-600);   /* the shield, the lock, the marks of a list. 4.43 / 7.48 */
-  --glyph-alert: var(--red-700);   /* the mark on an alert. 6.54 / 9.45 */
   /* ---- fill ---- */
   --bg-page: var(--white);   /* the ground. Plain on purpose: the sky is loud. 1.00 / 1.00 */
   --bg-surface: var(--white);   /* a card, a dialog, the bar. The same value as the ground: a surface is told by its line, not by a fill. 1.00 / 1.00 */
@@ -373,7 +363,6 @@
   --text-alert: var(--red-300);
   --glyph-strong: var(--cream-50);
   --glyph-action: var(--sun-400);
-  --glyph-alert: var(--red-300);
   --bg-page: var(--plum-950);
   --bg-surface: var(--plum-950);
   --bg-recessed: var(--plum-850);

@@ -28,12 +28,8 @@
 @import url('components/status.css');   /* Status pill */
 @import url('components/badge.css');   /* Outcome badge */
 @import url('components/metric.css');   /* Metric */
-@import url('components/spark.css');   /* Spark */
 @import url('components/skeleton.css');   /* Skeleton */
-@import url('components/icon-slot.css');   /* Icon slot */
-@import url('components/media.css');   /* Media slot */
 @import url('components/error-text.css');   /* Error text */
-@import url('components/error-code.css');   /* Error code */
 @import url('components/cannot.css');   /* Cannot line */
 @import url('components/requirements.css');   /* Requirements list */
 @import url('components/see-row.css');   /* See row */
@@ -43,9 +39,6 @@
 @import url('components/copy-field.css');   /* Copy field */
 @import url('components/card.css');   /* Card */
 @import url('components/privacy-strip.css');   /* Privacy strip */
-@import url('components/alert.css');   /* Alert banner */
-@import url('components/pulse.css');   /* Pulse card */
-@import url('components/program-card.css');   /* Program card */
 @import url('components/list-row.css');   /* List row */
 @import url('components/claims.css');   /* Claims list */
 @import url('components/plan.css');   /* Plan card */
@@ -57,13 +50,10 @@
 
 /* ---- LEVEL 3, organisms: contain molecules, or are the frame a screen stands in ---- */
 @import url('components/list.css');   /* List */
-@import url('components/state.css');   /* State block */
-@import url('components/system-block.css');   /* System block */
 @import url('components/disclosure.css');   /* Proof disclosure */
 @import url('components/dialog.css');   /* Dialog */
 @import url('components/stage.css');   /* Stage */
 @import url('components/story.css');   /* Story */
-@import url('components/hero.css');   /* Hero */
 @import url('components/auth.css');   /* Split */
 @import url('components/appbar.css');   /* App bar */
 @import url('components/tabbar.css');   /* Bottom tab bar */
@@ -79,5 +69,3 @@
 @import url('patterns/outcome-head.css');   /* Outcome head */
 @import url('patterns/privacy-card.css');   /* Privacy card */
 @import url('patterns/read-card.css');   /* Read card */
-@import url('patterns/feature-section.css');   /* Feature section */
-@import url('patterns/closing-cta.css');   /* Closing CTA */

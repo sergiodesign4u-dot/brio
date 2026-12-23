@@ -43,7 +43,7 @@ table.k-t tr:last-child td { border-bottom: none; }
 .k-type-row { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--line-hairline); }
 .k-type-row:last-child { border-bottom: none; }
 .k-type-spec { min-width: 210px; font-size: var(--text-11); letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); }
-.k-bar { height: 12px; background: var(--bg-action); border-radius: var(--radius-xs); }
+.k-bar { height: 12px; background: var(--bg-action); border-radius: var(--radius-sm); }
 .k-shape { height: 64px; background: var(--bg-accent-soft); }
 .k-gap-lg { margin-top: var(--space-7); }
 .k-gap-md { margin-top: var(--space-6); }
@@ -66,6 +66,7 @@ table.k-t tr:last-child td { border-bottom: none; }
     <h1>Component kit</h1>
     <p class="k-lede">A screen in this product is not drawn, it is assembled from the classes below. Nothing on a screen carries a style of its own: a value written on a page is a second copy of that value, and drift starts there. Missing a detail means adding it to the system first: a css file, a page, a registry row, an inventory row and an import, and only then on the screen.</p>
     <p class="k-note"><b>Frozen at stage 07, and now running on the system.</b> This page is kept as a smoke test: it is the showcase of the flat kit, and the only thing that changed at stage 08 is the stylesheet it loads. It now reads <code>design/system/index.css</code>, and if a component here still looks right, the split into two token levels and thirty seven files did not move anything. The living documentation is one page per component, from <a href="overview.html">the hub</a>. The chain from the pixel of the brand plate is unbroken through the move: <code>plate pixel</code>, <code>DESIGN-artifacts.md</code>, <code>kit.css</code>, and now <code>design/system/tokens.css</code>.</p>
+    <p class="k-note"><b>Updated 23 December 2026.</b> Pulse card, State block, Alert banner, Trend spark, Program card and Media slot left the system (D-48), so their demos are gone from this page. The inventory below keeps its rows as they were at stage 07.</p>
   </header>
 
   <!-- ========================= TOKENS ========================= -->
@@ -90,9 +91,7 @@ table.k-t tr:last-child td { border-bottom: none; }
 
     <h3 class="k-label k-gap-lg">Type</h3>
     <div class="k-stage k-gap-sm">
-      <div class="k-type-row"><span class="k-type-spec">--size-hero, marketing only</span><span style="font-family:var(--font-display);font-size:var(--text-hero);font-weight:700;letter-spacing:-.02em">Run wellbeing without HR</span></div>
       <div class="k-type-row"><span class="k-type-spec">--size-display, the page h1</span><span style="font-family:var(--font-display);font-size:var(--text-display);font-weight:700;letter-spacing:-.02em">Your team pulse</span></div>
-      <div class="k-type-row"><span class="k-type-spec">--size-read, the pulse read</span><span style="font-family:var(--font-display);font-size:var(--text-read);font-weight:700;letter-spacing:-.03em;line-height:1">Steady</span></div>
       <div class="k-type-row"><span class="k-type-spec">--size-metric, tabular</span><span style="font-family:var(--font-display);font-size:var(--text-24);font-weight:600;letter-spacing:-.02em">72% <span style="font-family:var(--font-body);font-size:var(--text-14);font-weight:400;color:var(--text-secondary)">of the team answered</span></span></div>
       <div class="k-type-row"><span class="k-type-spec">--size-state-title / --size-brand</span><span style="font-family:var(--font-display);font-size:var(--text-20);font-weight:600;letter-spacing:-.02em">No score for this cycle</span></div>
       <div class="k-type-row"><span class="k-type-spec">--size-body</span><span style="font-size:var(--text-16)">The team is holding steady this week, in line with last.</span></div>
@@ -186,18 +185,7 @@ table.k-t tr:last-child td { border-bottom: none; }
         <p class="k-note">Solid means the main action of the zone, and there is one per screen. Full width is layout, not a variant.</p>
       </div>
 
-      <div class="k-demo">
-        <h3>Pulse card</h3>
-        <div class="k-body">
-          <div class="wf-pulse">
-            <div class="read">Steady</div>
-            <p class="interp">The team is holding steady this week, in line with last.</p>
-            <div class="act-lbl">Suggested next step</div>
-            <a class="wf-btn solid" href="#components">Share with your owner</a>
-          </div>
-        </div>
-        <p class="k-note">The read, its interpretation and the next step live in one block. A lone number does not exist in this language.</p>
-      </div>
+      
 
       <div class="k-demo">
         <h3>Privacy strip</h3>
@@ -210,36 +198,16 @@ table.k-t tr:last-child td { border-bottom: none; }
         <p class="k-note">On 42 of 99 screens. The mechanism sentence, on the surface where data is asked for.</p>
       </div>
 
-      <div class="k-demo">
-        <h3>State block</h3>
-        <div class="k-body">
-          <div class="wf-state">
-            <div class="n">No score for this cycle</div>
-            <p class="sub">No score yet, and no live count while the cycle is open.</p>
-            <a class="wf-btn solid" href="#components">Edit check-in</a>
-          </div>
-        </div>
-      </div>
+      
+
+      
 
       <div class="k-demo">
-        <h3>Alert banner</h3>
-        <div class="k-body">
-          <div class="wf-alert" role="status">
-            <span class="tag">Alert</span>
-            <span>Wellbeing dipped this week.</span>
-            <span class="sp"></span>
-            <a class="wf-btn" href="#components">See what changed</a>
-          </div>
-        </div>
-        <p class="k-note">A dip is stated, never dramatised: the colour is on the mark and the tag, not down the side of the block.</p>
-      </div>
-
-      <div class="k-demo">
-        <h3>Trend spark and metric</h3>
+        <h3>Metric</h3>
         <div class="k-body">
           <div class="wf-card">
             <h2>This week</h2>
-            <div class="wf-spark" aria-hidden="true"><span class="bar h44"></span><span class="bar h55"></span><span class="bar h48"></span><span class="bar hi h52"></span><span class="bar hi h52"></span></div>
+            
             <p class="wf-metric">72% <span>of the team answered</span></p>
             <p class="wf-micro">Holding steady over the last five cycles. Aggregate only, never who.</p>
           </div>
@@ -277,18 +245,7 @@ table.k-t tr:last-child td { border-bottom: none; }
         </div>
       </div>
 
-      <div class="k-demo">
-        <h3>Program card</h3>
-        <div class="k-body">
-          <div class="wf-progcard">
-            <p class="cat">Mental health</p>
-            <p class="title">Steady Weeks</p>
-            <p class="meta">Weekly check-in, 1 question, runs continuously</p>
-            <p class="desc">A gentle weekly pulse on how the team is really doing. You get a plain-language read; no individual answers are ever shown to anyone.</p>
-            <div class="wf-btns k-gap-sm"><a class="wf-btn" href="#components">Select</a></div>
-          </div>
-        </div>
-      </div>
+      
 
       <div class="k-demo">
         <h3>Outcome badge and skeleton</h3>
@@ -322,7 +279,7 @@ table.k-t tr:last-child td { border-bottom: none; }
             <div class="see-body">
               <p class="wf-micro">This is the whole of what your manager and the owner ever see:</p>
               <div class="wf-card">
-                <div class="wf-pulse"><div class="read">Steady</div><p class="interp">The team is holding steady this week.</p></div>
+                <p>Steady. The team is holding steady this week.</p>
                 <p class="wf-metric">72% <span>of the team answered</span></p>
                 <p class="wf-cannot">They never see: your name, your answer, or any group smaller than 5.</p>
               </div>
@@ -345,13 +302,7 @@ table.k-t tr:last-child td { border-bottom: none; }
         <p class="k-note">One dialog, six uses. Six rows in the inventory would have become six css files at stage 08.</p>
       </div>
 
-      <div class="k-demo">
-        <h3>Media slot</h3>
-        <div class="k-body">
-          <div class="wf-media"><img src="../visuals/team-table.jpg" alt="Four colleagues around a table, looking at printed pages together"></div>
-        </div>
-        <p class="k-note">The one component that carries attribute A5 into the product. Photography rules and the generation prompt live in <code>design/visuals/README.md</code>.</p>
-      </div>
+      
 
     </div>
   </section>

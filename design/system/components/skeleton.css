@@ -37,9 +37,6 @@
 .wf-skel.tall {
   height: var(--size-skel-block);
 }
-.wf-pulse .wf-skel.tall + .wf-skel {
-  margin-top: var(--space-4);
-}
 .wf-skel.act {
   width: var(--size-skel-act);
   height: var(--size-control-h);

@@ -18,11 +18,9 @@
   gap: var(--space-3);
   flex-wrap: wrap;
 }
-.wf-pulse + .wf-btns,
 .wf-strip2 + .wf-btns,
 .wf-narrow .wf-btns,
-.wf-dialog .wf-btns,
-.wf-progcard .wf-btns {
+.wf-dialog .wf-btns {
   margin-top: var(--space-4);
 }
 /* the helper line under the row: "On a paid plan already?..." (stage 09 step 5, S5).
@@ -30,9 +28,6 @@
 .wf-btns + .wf-micro {
   display: block;
   margin-top: var(--space-3);
-}
-.wf-state .wf-btns {
-  justify-content: center;
 }
 /* Stacked and pushed to the end, stage 12: arrangements the grey screens set inline.
    stack: one full width Button under another, in a rail card, a Dialog, an outcome.
@@ -43,8 +38,4 @@
 }
 .wf-btns.end {
   justify-content: flex-end;
-}
-.wf-narrow:has(> .wf-errcode) .wf-btns,
-.wf-sys .wf-btns {
-  justify-content: center;
 }

@@ -200,7 +200,6 @@ A primitive says what the value is; a role says why the colour is here; a sky sa
 | `--text-alert` | ink | `--red-700` | `--red-300` | `--bg-page` | 6.54 | 9.45 | 4.5 | passes |
 | `--glyph-strong` | glyph | `--plum-900` | `--cream-50` | `--bg-page` | 18.59 | 17.30 | 3 | passes |
 | `--glyph-action` | glyph | `--sun-600` | `--sun-400` | `--bg-page` | 4.43 | 7.48 | 3 | passes |
-| `--glyph-alert` | glyph | `--red-700` | `--red-300` | `--bg-page` | 6.54 | 9.45 | 3 | passes |
 | `--bg-page` | fill | `--white` | `--plum-950` | `--bg-page` | 1.00 | 1.00 | 3 | by its line or its word, not by this fill |
 | `--bg-surface` | fill | `--white` | `--plum-950` | `--bg-page` | 1.00 | 1.00 | 3 | by its line or its word, not by this fill |
 | `--bg-recessed` | fill | `--lilac-50` | `--plum-850` | `--bg-page` | 1.12 | 1.11 | 3 | by its line or its word, not by this fill |
@@ -247,10 +246,7 @@ A primitive says what the value is; a role says why the colour is here; a sky sa
 | `--text-24` | `1.5rem` | 24px |
 | `--text-32` | `2rem` | 32px. The wordmark |
 | `--text-display` | `clamp(2.25rem, 1.40625rem + 3.75vw, 4rem)` | 36 to 64px, 360 to 1107. The page heading |
-| `--text-read` | `clamp(2.5rem, 1.796rem + 3.125vw, 4rem)` | 40 to 64px, 360 to 1128. The score word inside a card |
-| `--text-hero` | `clamp(2.5rem, 1.234rem + 5.625vw, 5.5rem)` | 40 to 88px, 360 to 1213. The first heading of a public page |
 | `--text-section` | `clamp(1.75rem, 1.328rem + 1.875vw, 3rem)` | 28 to 48px, 360 to 1427. The heading of a part |
-| `--text-code` | `clamp(3.5rem, 1.4545rem + 9.0909vw, 6rem)` | 56 to 96px, 360 to 800. The error code on 404 and 500 |
 | `--text-badge` | `clamp(1.375rem, 0.8125rem + 2.5vw, 1.625rem)` | 22 to 26px, 360 to 520. The outcome badge glyph |
 | `--text-word` | `max(3rem, min(1rem + 21cqi, 29svh))` | the word of the week: Steady, Dipping |
 | `--text-word-long` | `max(2.75rem, min(.5rem + 17cqi, 29svh))` | the same for two words: Open week |
@@ -274,7 +270,7 @@ A primitive says what the value is; a role says why the colour is here; a sky sa
 - **Three ways, in this order.** Fluid first (`clamp()` in rem, `%`, `auto-fill`, `flex-wrap`), then the container and the measure (`max-width`, `ch`, `@container`), and a breakpoint only where neither can do it, with the reason written down. Origin: technical decision, the ladder of stage 10.
 - **One breakpoint, named by what changes.** `--bp-shell-wide: 45rem` (720px at the default root): the shell changes form there and nowhere else. The app tabs leave the bottom bar for the app bar, the public header shows its links, the sign up form gets its proof panel, the public footer stands in one row of four. Why here: below 45rem the auth form column falls under 20rem, the width the same form has on a phone. In rem, so it moves with the reader's own font size (at 200% text the shell stays narrow until 1440px). Origin: audit rows 2.0 and 2.1 plus every operator node, `responsive.md` Registry of breakpoints. Rejected: 768 and 1024 (devices, not content), 520 and 760 (a size and a place question, and a second shell).
 - **The shell is form A.** The four operator tabs move into the app bar; there is no rail, because the navigation model of `ia/docs/sitemap.md` has four top-level items and no permanent second level. One navigation carrier at every width, checked by computed style and by Tab. Origin: stage 10 step 3, the user's choice.
-- **Components answer to their place, not the screen.** The content column `.wf-content` declares `container-type`; seven rules measure it, on three thresholds, each the content column of a screen width the product already switched at: 30rem (Alert banner, Outcome head), 42.5rem (Content grid, `.wf-grid4`, `.wf-contact`, Feature section) and 45rem (Hero). Origin: stage 10 step 4, `responsive.md` Container thresholds.
+- **Components answer to their place, not the screen.** The content column `.wf-content` declares `container-type`; the rules measure it, on two thresholds since D-48, each the content column of a screen width the product already switched at: 30rem (Outcome head), 42.5rem (Content grid, `.wf-grid4`, `.wf-contact`). Origin: stage 10 step 4, `responsive.md` Container thresholds.
 - **Measure.** Running text stops at `--container-text: 60ch` (the hero lead 62ch, the state sentence 46ch, the pulse sentence 44ch); the page column at `--container-page: 71.25rem`. A measured block in a centred place is centred as a block too. Origin: technical decision, two defects of stage 10 (the closing band, the micro after a block button).
 - **Type and inset ramp, never switch.** The six display steps are `clamp()` with a rem term, equal to the stage 08 scale at 360. The outcome badge (44 to 56px) and the page inset (16 to 28 / 20 / 40px) ramp over 360 to 520. No font size inside a query. Origin: WCAG 1.4.4, `tokens-audit.md`.
 - **The screen holds no width.** No `@media` in a screen file, ever: adaptation lives in a token, a component, a pattern or the shell (`architecture.md` Contribution to the system, `design/system/CLAUDE.md` rule 7). Origin: the inline style of stage 04, which this rule prevents from happening again at stage 12.
@@ -316,7 +312,6 @@ A consequence worth stating, and stage 08 tested it: a card is told apart from t
 | `--radius-lg` | 20px | cards, panels, images | Horizon, D-43 |
 | `--radius-full` | 999px | badges and pills only, never a button | attribute A3: a pill button would start shouting |
 | `--radius-sm` | 4px | the alert tag, skeleton lines | technical decision |
-| `--radius-xs` | 3px | one bar of the trend spark | technical decision, the smallest shape in the language |
 
 **Line width is two primitives**, named at stage 08 because the focus ring stopped being a literal there: `--line-1` 1px for every border in the product, `--line-2` 2px for the focus ring and the current tab underline.
 
@@ -330,13 +325,9 @@ Each entry is what the code actually does today on `design/dashboard.html`, its 
 - **Action button.** Solid in the ink of the ridge, `--glow-200` at night, 12px radius, 52px high, one per screen. The outline button has a boundary of 4.12 and more. The ring of focus is never removed.
 - **Card.** The ground, 20px radius, one hairline. On a screen with a sky the parts of a page are told by space and not by cards.
 - **Status and switch.** A dot and a word. The switch is a small horizon: the sun is up, or it is behind the hill, and On or Off is written beside it.
-- **Pulse card.** The read, its interpretation, then the next step, where the read stands in a card.
 - **Privacy strip.** Paper inside a white card, 8px radius, a shield drawn from a CSS mask in the action colour, text at `--size-ui`. It carries the mechanism sentence and it repeats on almost every screen. Origin: attribute A2, voice P2.
-- **Alert banner.** White, hairline, the warning icon and the tag in `--color-alert`, the sentence in ink. It wraps in a place of 30rem or less (a container query since stage 10) rather than pushing the page sideways. Origin: voice P3, a dip is stated and never dramatised.
-- **State block.** A centred title, a muted sentence under it, and the action. The error variant carries the warning icon above the title, selected through the `aria-label` the wireframe already had. Origin: attribute A1.
 - **Outcome badge.** A circle in the soft accent with an ink glyph, 44px at 360 growing to 56px at 520 (one fluid token since stage 10). There is no green here. Origin: voice P3, decision D-16.
 - **Form field.** Label at `--size-label` in ink, input with an 8px radius and a `--color-line-strong` border, hint in muted under it. The focus ring is the action colour. The radio option is a full-width row; the chosen one takes the action colour on its border. Origin: attribute A1 and the wireframe structure.
-- **Trend spark.** Five bars, `--size-bar` wide, soft accent with the last two in the action colour, 56px tall. It shows the shape of five cycles and no axis, because the interpretation is written beside it in words. Origin: attribute A4.
 - **Claims list and the proof disclosure.** The five mechanism claims as rows in one card, and a `details` block that opens the actual owner view. It carries a chevron in the action colour, because proof that nobody opens is a promise again. Origin: attribute A2.
 
 ## Do's and Don'ts

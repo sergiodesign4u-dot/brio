@@ -258,39 +258,29 @@ Nothing is deferred to the backlog from this list. The backlog at step 6 collect
 | Button | 1 | `components/button.css` | `button.html` | 85 | all | does not adapt: the placer sets its width |
 | Checkbox | 1 | `components/checkbox.css` | `checkbox.html` | 3 | all | does not adapt |
 | Chip | 1 | `components/chip.css` | `chip.html` | 10 | all | does not adapt: the row wraps in `.wf-tags` |
-| Error code | 1 | `components/error-code.css` | `error-code.html` | 2 | all | does not adapt |
 | Error text | 1 | `components/error-text.css` | `error-text.html` | 8 | all | does not adapt |
-| Icon slot | 1 | `components/icon-slot.css` | `icon-slot.html` | 9 | all | fluid: 44 to 56px over 360 to 520 |
 | Input | 1 | `components/input.css` | `input.html` | 32 | all | fluid: fills its field |
-| Media slot | 1 | `components/media.css` | `media.html` | 10 | all | fluid: fills its slot, ratio kept |
 | Metric | 1 | `components/metric.css` | `metric.html` | 17 | all | does not adapt |
 | Outcome badge | 1 | `components/badge.css` | `badge.html` | 10 | all | fluid: 44 to 56px, glyph 22 to 26, over 360 to 520 |
 | Radio option | 1 | `components/radio.css` | `radio.html` | 6 | all | does not adapt |
 | Select | 1 | `components/select.css` | `select.html` | 2 | all | fluid: fills its field |
 | Skeleton | 1 | `components/skeleton.css` | `skeleton.html` | 9 | all | fluid: fills its slot |
-| Spark | 1 | `components/spark.css` | `spark.html` | 10 | all | does not adapt |
 | Status pill | 1 | `components/status.css` | `status.html` | 16 | all | does not adapt |
-| Alert banner | 2 | `components/alert.css` | `alert.html` | 3 | all | container: stacks at 30rem of place or less |
 | Card | 2 | `components/card.css` | `card.html` | 50 | all | does not adapt: fills its slot |
 | Claims list | 2 | `components/claims.css` | `claims.html` | 2 | all | does not adapt |
 | Copy field | 2 | `components/copy-field.css` | `copy-field.html` | 12 | all | fluid: the link shrinks, the button keeps its size |
 | Field | 2 | `components/field.css` | `field.html` | 33 | all | does not adapt: fills the form |
 | List row | 2 | `components/list-row.css` | `list-row.html` | 19 | all | fluid: wraps, the name keeps 8rem |
 | Privacy strip | 2 | `components/privacy-strip.css` | `privacy-strip.html` | 44 | all | does not adapt: wraps as text |
-| Program card | 2 | `components/program-card.css` | `program-card.html` | 9 | all | fluid: fills a cell of the auto-fill grid |
-| Pulse card | 2 | `components/pulse.css` | `pulse.html` | 9 | all | fluid: fills its column, the sentence stops at 44ch |
 | App bar | 3 | `components/appbar.css` | `appbar.html` | 97 | all | shell: tabs in the bar from 45rem |
 | App footer | 3 | `components/app-footer.css` | `app-footer.html` | 49 | all | fluid: wraps |
 | Bottom tab bar | 3 | `components/tabbar.css` | `tabbar.html` | 49 | all | shell: shown under 45rem only |
 | Content grid | 3 | `components/content-grid.css` | `content-grid.html` | 34 | all | container: main and rail over 42.5rem of place |
 | Dialog | 3 | `components/dialog.css` | `dialog.html` | 6 | all | container: 27.5rem at most, full width under it |
-| Hero | 3 | `components/hero.css` | `hero.html` | 12 | all | container: copy and visual side by side over 45rem of place |
 | List | 3 | `components/list.css` | `list.html` | 19 | all | does not adapt: takes the place |
 | Proof disclosure | 3 | `components/disclosure.css` | `disclosure.html` | 1 | all | does not adapt |
 | Public footer | 3 | `components/public-footer.css` | `public-footer.html` | 16 | all | shell: four columns from 45rem, two by two under it |
 | Split | 3 | `components/auth.css` | `auth.html` | 24 | all | container: two sides over 42.5rem |
-| State block | 3 | `components/state.css` | `state.html` | 17 | all | container: the sentence stops at 46ch |
-| System block | 3 | `components/system-block.css` | `system-block.html` | 2 | all | does not adapt |
 | Cannot line | 1 | `components/cannot.css` | `cannot.html` | 2 | all | does not adapt |
 | Requirements list | 1 | `components/requirements.css` | `requirements.html` | 2 | all | does not adapt |
 | See row | 1 | `components/see-row.css` | `see-row.html` | 2 | all | does not adapt |
@@ -312,14 +302,14 @@ Nothing is deferred to the backlog from this list. The backlog at step 6 collect
 | **Page header** | no file since stage 09 step 6: base type carries it, its rule lives in `base.css` (D-26) | `page-header.html` | `.wf-eyebrow`, `h1`, `.wf-lead` (base type) | 18: 1.6, 4.0, 4.1, 4.2, 5.0, 5.1, 5.2, 6.0, 7.0, 7.1, 7.2, 7.3, 8.0, 8.1, 8.2, 8.3, 8.4, 11.4 | all, since stage 12 | container: the lead keeps 60ch, the H1 ramps with the scale |
 | **Action pair** | `patterns/action-pair.css` | `action-pair.html` | Button, solid and outline, in `.wf-btns` | 21: 0.0, 1.1, 1.2, 1.3, 1.5, 3.1, 3.3, 4.0, 4.1, 4.2, 5.0, 5.1, 5.2, 6.0, 7.0, 7.1, 7.2, 7.3, 11.3, 11.4, server-error | all, since stage 12 | fluid: wraps |
 | **Outcome head** | `patterns/outcome-head.css` | `outcome-head.html` | Outcome badge, `h1`, `.wf-lead`, then Privacy strip or Button | 7: 2.2, 2.3, 2.4, 10.3, 10.4, 10.5, 10.6 | all, since stage 12 | container: the lead's gap tightens at 30rem of place or less |
-| **Read card** | `patterns/read-card.css` | `read-card.html` | Card, `h2`, Spark (optional), Metric, `.wf-micro` | 5: 4.0, 4.1, 6.0, 9.0, 9.2 | all, since stage 12 | does not adapt: the content grid decides |
+| **Read card** | `patterns/read-card.css` | `read-card.html` | Card, `h2`, Metric, `.wf-micro` | 5: 4.0, 4.1, 6.0, 9.0, 9.2 | all, since stage 12 | does not adapt: the content grid decides |
 | **Privacy card** | `patterns/privacy-card.css` | `privacy-card.html` | Card, Privacy strip, `.wf-micro` link | 5: 4.0, 4.1, 4.2, 5.1, 5.2 | all, since stage 12 | does not adapt: the content grid decides |
 | **Form stack** | `patterns/form-stack.css` | `form-stack.html` | Field, Button (solid, block), `.wf-micro` after the form | 6: 1.3, 2.0, 2.1, 2.4, 3.0, 10.4 | all, since stage 12 | container: the narrow column, 30rem |
-| **Closing CTA** | `patterns/closing-cta.css` | `closing-cta.html` | `h2`, `.wf-body`, Button (solid) | 7: 0.0, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5 | all, since stage 12 | container: the sentence keeps 60ch, centred |
-| **Feature section** | `patterns/feature-section.css` | `feature-section.html` | `h2`, `.wf-grid3`, Card, Icon slot | 3: 0.0, 1.2, 1.5 | all, since stage 12 | container: three a row over 42.5rem of place, one under |
 
 **How the count was taken.** Step 1 counted exact sequences of children on every grey page and found 25 compositions on three nodes or more: 11 were the anatomy of an existing component, 3 too generic to be a composition (a heading over text), 2 folded into the Page header, and 9 candidates, of which 8 became patterns and the marketing page was left out by decision. The numbers above are measured again by each pattern's own selector, which is looser than an exact sequence, so several grew: Page header 17 to 18, Action pair 18 to 21, Privacy card 4 to 5, Form stack 4 to 6.
 
 **Candidates**, with no file: settings list page (8.0, 8.3) and icon beside the privacy strip (1.0, 1.4) on two screens; none on three (D-26). Two left the list at stage 12, by the user's decision: the decision card, whose whole composition stands on 7.0 alone, and the owner pulse with a metric, which 9.0 and 9.2 build from a Pulse card and two Read cards and 7.0 in another order. Shown on `patterns.html`.
 
 **Deleted at stage 12, step 6, by the decision of the user.** The Document switch, whose only screen, 1.6, lost its tabs; the logo strip, the testimonial, the avatar and the person card; the pending line of 1.6; five bar heights of the Spark; five rules for neighbours that no longer meet; `--red-600`, `--text-quote`, `--leading-quote`, `--size-switch`, and at step 7 `--size-logo-w`, `--size-logo-h`. Nothing moved on any screen (396 captures). The tables of stages 08 to 11 keep their rows: they record their own time.
+
+**Deleted on 23 December 2026, by the decision of the user (D-48).** Ten components and two patterns no screen wore after Horizon: Spark, Icon slot, Media slot, Error code, Alert banner, Pulse card, Program card, State block, System block, Hero, Closing CTA, Feature section. With them their tokens: `--size-spark`, `--size-bar`, `--size-media`, `--size-media-sm`, `--space-icon-stack`, `--text-code`, `--text-read`, `--text-hero`, `--glyph-alert`, `--radius-xs`. 40 components and 6 patterns stay. The tables of stages 07 to 12 keep their rows: they record their own time.
