@@ -5,7 +5,7 @@
  */
 .wf-errcode {
   font-size: var(--text-code);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-display);
   color: var(--text-primary);
   line-height: var(--leading-tight);
   letter-spacing: -0.02em;

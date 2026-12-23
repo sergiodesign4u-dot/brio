@@ -7,16 +7,14 @@
   <title>First program - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -28,38 +26,33 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-narrow">
+    <main class="wf-content full" id="content">
+      <header class="wf-part">
         <p class="wf-eyebrow"><a href="onboarding-company.html">Back</a> / Step 2 of 3</p>
         <h1>Your recommended program</h1>
         <p class="wf-lead">Based on a team of 10 to 24, Brio suggests starting here. Confirm it, or browse other programs.</p>
-
-        <div class="wf-progcard">
-          <span class="wf-tag">Recommended for your size</span>
-          <div class="cat">Mental health</div>
-          <div class="title">Steady Weeks</div>
-          <div class="meta">Weekly check-in, 1 question, runs continuously</div>
-          <p class="desc">A gentle weekly pulse on how the team is really doing. You get a plain-language read; no individual answers are ever shown to anyone.</p>
+      </header>
+      <section class="wf-part near" aria-label="Recommended program">
+        <div class="wf-ground wide" data-sky="steady-weeks">
+          <canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas>
+          <div>
+            <div class="badges"><span class="wf-tag">Recommended for your size</span></div>
+            <h2>Steady Weeks</h2>
+            <p>Mental health. A gentle weekly pulse on how the team is really doing. You get a plain-language read; no individual answers are ever shown to anyone.</p>
+            <p>Weekly check-in, 1 question, runs continuously. Employees answer in under 30 seconds.</p>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="onboarding-invite.html">Confirm and continue</a>
+              <a class="wf-btn" href="program-library.html">Browse programs</a>
+            </div>
+          </div>
         </div>
-
-        <p class="wf-micro">What it runs: one short check-in each week. You see an aggregate read, employees answer in under 30 seconds.</p>
-
-        <div class="wf-btns">
-          <a class="wf-btn solid" href="onboarding-invite.html">Confirm and continue</a>
-          <a class="wf-btn" href="program-library.html">Browse programs</a>
-        </div>
-      </div>
+      </section>
     </main>
   </div>
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'First program confirm 3.1, Resolved';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 </body>
 </html>

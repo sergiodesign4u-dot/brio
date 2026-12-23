@@ -6,14 +6,14 @@
 
 **Purpose:** turn the intent from 7.0 into a real invite. The operator enters the owner's email, sees plainly that the owner dashboard is a paid feature, and either upgrades (free plan) or sends the invite directly (paid plan). The privacy boundary was already established on 7.0, so here the reminder is condensed and the focus is the email, the plan, and the unlock. **Jobs:** S2 (bring the owner in) and item 8 (the paid unlock, the business model). Persona: Priya (operator, inviting Marcus the owner and, if needed, upgrading).
 
-**URL / slug:** `/app/owner/invite` (operator app, Owner tab). **Breadcrumbs:** none; reached from 7.0. **Reached from:** 7.0 Share with owner (Invite your owner). **Forward:** 7.2 Upgrade or paywall (the upgrade dialog, free plan), 9.2 Monthly owner digest (a preview of what the owner receives), and 9.0 Owner dashboard once the owner is live.
+**URL / slug:** `/app/owner/invite` (operator app, Owner tab). **Breadcrumbs:** none; reached from 7.0. **Reached from:** 7.0 Share with owner (Invite your owner). **Forward:** 7.2 Upgrade or paywall (the upgrade dialog, free plan), 9.2 Monthly owner digest (a preview of what the owner receives), and the preview of 9.0 Owner dashboard.
 
 ### Content blocks (mobile-first priority)
 
 1. **0.1 Navigation**: the operator app nav with the Owner tab active.
 2. **Heading**: "Invite your owner".
 3. **Owner email field**: a labelled email field (and an optional owner name), so the invite reaches the right person.
-4. **Plan comparison (owner dashboard = paid)**: a compact comparison of the current free plan and the paid Starter plan, with the owner dashboard shown as the paid unlock. Reuses the 0.6 canonical plan tiers. Pricing is a hypothesis [?], benchmarked against competitors.
+4. **Plan comparison (owner dashboard = paid)**: a compact comparison of the current free plan and the paid Starter plan, with the owner dashboard shown as the paid unlock. Reuses the 0.6 canonical plan tiers. A line under the comparison says that Free covers up to 10 people, how many the team has, and what Starter costs for that team. Pricing is a hypothesis [?], benchmarked against competitors.
 5. **Condensed privacy reminder**: one 0.3 line ("your owner sees aggregate only, never individual data"), continuity with 7.0 without repeating the full boundary.
 6. **Primary action (plan-dependent)**: on the free plan, "Upgrade and invite" opens the 7.2 Upgrade dialog; on a paid plan, "Send invite" sends the owner invite directly. On success, the "invite sent" confirmation.
 
@@ -28,7 +28,7 @@
 - **Email validation:** inline text for an invalid email (not color alone).
 - **Upgrade dialog open:** the 7.2 Upgrade or paywall dialog; on payment failure it routes to 7.3, and a recoverable exit returns here (F3 DE3).
 - **Sending / submitting:** the primary control shows an in-progress state; the field locks.
-- **Confirmation (invite sent):** a success state, "your owner will get a link", with a way to preview what the owner receives (9.2 Monthly owner digest) and, once live, open 9.0 Owner dashboard.
+- **Confirmation (invite sent):** a success state, "your owner will get a link", with a way to preview what the owner receives (9.2 Monthly owner digest) and what the owner sees (`design/owner-dashboard-preview.html`, a preview of 9.0 with a way back to 4.0). The operator never enters the page of the owner itself.
 - **Owner already has access:** the owner's status is shown, with manage or revoke, rather than a fresh invite.
 
 ### Primary CTA

@@ -7,16 +7,14 @@
   <title>Plan - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen" inert>
@@ -108,7 +106,7 @@
         <div class="wf-list-row" role="listitem"><span class="who">Starter, now <small>18 seats &times; $5, billed monthly</small></span><span class="wf-micro">$90 / month</span></div>
         <div class="wf-list-row" role="listitem"><span class="who">Growth, from Aug 12, 2026 <small>18 seats &times; $9, billed monthly</small></span><span class="wf-micro">$162 / month</span></div>
       </div>
-      <p class="wf-micro" role="status">Changing your plan. This finishes on its own.</p>
+      <p class="wf-micro" role="status">Changing your plan. This finishes on its own, then tells you <a href="settings-plan-scheduled.html">when Growth starts</a>.</p>
       <div class="wf-btns stack">
         <button class="wf-btn solid block" type="button" disabled aria-busy="true">Changing plan...</button>
         <button class="wf-btn block" type="button" disabled>Stay on Starter</button>
@@ -117,12 +115,6 @@
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Plan 8.1, Changing';
-</script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 </body>
 </html>

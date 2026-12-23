@@ -19,7 +19,7 @@
 
 | Shell | Zone | Type | Text | Note |
 |-------|------|------|------|------|
-| all | brand | heading | Brio | wordmark, every shell |
+| all | brand | heading | Brio | wordmark, every shell; on the public pages a link to 0.0 |
 | all with links in the bar | skip link | link | Skip to content | seen on focus only; stage 12 |
 | operator | app tab | nav-pill | Dashboard | job tab 1 |
 | operator | app tab | nav-pill | Programs | job tab 2 |
@@ -74,7 +74,7 @@
 | index.html | Card 1 | subhead | 1. Pick a program | |
 | index.html | Card 1 | body | Brio recommends a first program by your team size. You launch it, you do not build it. | |
 | index.html | Card 2 | subhead | 2. The team checks in | |
-| index.html | Card 2 | body | A weekly check-in takes under 30 seconds. No account is needed for the first one. | |
+| index.html | Card 2 | body | A weekly check-in takes under 30 seconds. No account is needed. | |
 | index.html | Card 3 | subhead | 3. You read the pulse | |
 | index.html | Card 3 | body | A plain-language score, what it means, and one next step. Aggregate only, never who. | |
 | index.html | Privacy strip | heading | Your team's privacy is the product | |
@@ -143,12 +143,11 @@
 | Card Starter | list-item | ✓ Up to 50 people | |
 | Card Starter | list-item | ✓ Full program library and trends | |
 | Card Starter | list-item | ✓ Owner dashboard, aggregate only | |
-| Card Starter | list-item | ✓ Custom nudge scheduling | |
 | Card Starter | button | Choose Starter | |
 | Card Growth | subhead | Growth | plan-name |
 | Card Growth | metric | $9 | |
 | Card Growth | metric | / seat / month | |
-| Card Growth | list-item | ✓ 51 to 200+ people | |
+| Card Growth | list-item | ✓ Made for 51 to 200+ people, open to any team size | |
 | Card Growth | list-item | ✓ Multi-team aggregation | |
 | Card Growth | list-item | ✓ Advanced trend analytics | |
 | Card Growth | list-item | ✓ Integrations and priority support | |
@@ -186,7 +185,7 @@
 | Step 2 | subhead | It aggregates | |
 | Step 2 | body | A score appears only after the check-in closes, and only if at least 5 people answered, so no one stands out. | |
 | Step 3 | subhead | The owner reads | |
-| Step 3 | body | The owner sees a team number and a trend, never an individual. | |
+| Step 3 | body | The owner sees a team score and a trend, never an individual. | |
 | How it works | helper | If fewer than 5 people answer, no results are shown at all. On a small team, that is the point: no one can be singled out. | |
 | Five promises | heading | The five things we promise | |
 | Promise 1 | list-item | 1 Aggregate only. No one, not a manager and not the owner, ever sees an individual answer. | |
@@ -197,13 +196,13 @@
 | Can/cannot | heading | What the owner can and cannot see | |
 | Can/cannot | subhead | Can see | |
 | Can list | list-item | + The team wellbeing score and its trend | |
-| Can list | list-item | + How many people took part | |
+| Can list | list-item | + The share of the team that answered | |
 | Can/cannot | subhead | Cannot see | |
 | Cannot list | list-item | × Any individual response, name, or who answered | |
 | Cannot list | list-item | × Any group smaller than 5 | |
 | FAQ | heading | Privacy questions | |
 | FAQ row 1 | list-item | Can my manager see my answer? | |
-| FAQ row 1 | body | No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered. | |
+| FAQ row 1 | body | No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered. Your manager also sees who was invited, never who answered. | |
 | FAQ row 2 | list-item | What if my team is small? | |
 | FAQ row 2 | body | If fewer than 5 answer, no results are shown at all, so no one can be singled out. | |
 | FAQ row 3 | list-item | Do you sell my data? | |
@@ -268,7 +267,6 @@
 | contact.html | Aside 2 | body | We reply to your email, usually within about one business day. | |
 | contact.html | Aside 3 | subhead | A note on privacy | |
 | contact.html | Aside 3 | body | Messages here are support requests, not wellbeing data. They are never mixed with the private, aggregate-only check-ins. | |
-| contact.html | Reply | body | We aim to reply within about one business day. | |
 | contact.html | Final CTA | heading | Start free in five minutes | |
 | contact.html | Final CTA | button | Start free | |
 | contact-error.html | Error banner | state-message | Could not send. Please try again, or email us directly at support@brio.example. | |
@@ -299,14 +297,16 @@
 | Setting up 1 | list-item | How do I get started with Brio? | |
 | Setting up 1 | body | Sign up, tell us your company size, and Brio pre-selects a first program for you; setup takes about five minutes. | |
 | Setting up 2 | list-item | How do I invite my team? | |
-| Setting up 2 | body | From the Team tab, share an invite link or a join code; people can take their first check-in without creating an account. | |
+| Setting up 2 | body | From the Team tab, share an invite link or a join code. No account is needed to answer. | |
 | Setting up 3 | list-item | How long does a check-in take? | |
-| Setting up 3 | body | Under 30 seconds, one to three quick questions, with no account needed the first time. | |
+| Setting up 3 | body | Under 30 seconds, one to three quick questions. No account is needed. | |
+| Setting up, added | list-item | Do employees need an account? | the row on 0.0 leads here |
+| Setting up, added | body | No. They open the check-in from the link or with a join code, and no account is needed. | |
 | Privacy | heading | Privacy and your data | |
 | Privacy 1 | list-item | Can my manager see my answer? | |
-| Privacy 1 | body | No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered. | |
+| Privacy 1 | body | No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered. Your manager also sees who was invited, never who answered. | |
 | Privacy, added | list-item | What does the owner actually see? | |
-| Privacy, added | body | The team score, its trend, and how many people answered. Never a name and never an answer. | |
+| Privacy, added | body | The team score, its trend, and the share of the team that answered. Never a name and never an answer. | |
 | Privacy 2 | list-item | What if my team is small? | |
 | Privacy 2 | body | If fewer than 5 answer, no results are shown at all, so no one can be singled out. | |
 | Privacy 3 | list-item | Do you sell my data? | |
@@ -321,7 +321,7 @@
 | Billing 2 | list-item | What do I get when I upgrade? | |
 | Billing 2 | body | Paid plans add the full program library, trends, and the owner dashboard; pricing is per seat. | |
 | Billing 3 | list-item | Can I change or cancel anytime? | |
-| Billing 3 | body | Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. With a larger team, new check-ins stop until it fits. Changes take effect from the next billing cycle. | |
+| Billing 3 | body | Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. With a larger team, new check-ins stop until it fits. Moving from Free to a paid plan is charged at once. Other changes take effect from the next billing cycle. | |
 | Billing | helper | See the full breakdown on pricing. | |
 | Billing | link | pricing | |
 | Still | heading | Still need help? | |
@@ -389,7 +389,7 @@
 | Answers | heading | How wellbeing answers are handled | |
 | Answers | legal | Employee wellbeing answers are aggregate only. A score appears only after the check-in closes, and only if at least 5 people answered. There is no live count while a check-in is open. Individual data is never shown to a manager or the owner, and is never sold. | |
 | Use | heading | How we use information | |
-| Use | legal | Account details are used to run your account, send check-ins and invites, and bill a paid plan. Check-in answers are used for the team score, its trend, and how many people answered. The subscription pays for Brio. Individual data is never sold. | draft |
+| Use | legal | Account details are used to run your account, send check-ins and invites, and bill a paid plan. Check-in answers are used for the team score, its trend, and the share of the team that answered. The subscription pays for Brio. Individual data is never sold. | draft |
 | Rights | heading | Your rights | |
 | Rights | legal | You can ask to see, correct, or delete the information Brio holds about you, and that includes your own check-in answers. Taking part in a check-in is voluntary. People in the European Union and the United Kingdom also have rights under the GDPR and the UK GDPR. To use any of them, write to Brio support. | draft |
 | Retention | heading | Data retention and security | |
@@ -435,6 +435,7 @@
 |-------|------|------|------|------|
 | login.html | Header | heading | Log in to Brio | H1 |
 | login.html | Header | subhead | Welcome back. Pick up where you left off with your team. | |
+| login-deleted.html | Header | subhead | Your account and company data are deleted. | in place of the welcome, after 8.4; the rest as login.html |
 | login.html | Form | field-label | Work email | |
 | login.html | Form | placeholder | you@company.com | placeholder-attr |
 | login.html | Form | field-label | Password | |
@@ -453,7 +454,7 @@
 | Zone | Type | Text | Note |
 |------|------|------|------|
 | Header | heading | Check your email | H1 |
-| Header | subhead | We sent a link to priya@acme.co. Open it to continue. | UGC (email) |
+| Header | subhead | Check priya@acme.co for a link from Brio. Open it to continue. | UGC (email) |
 | Body | helper | Open your email app to continue. | |
 | Body | helper | The link expires in about 15 minutes. | |
 | Body | button | Did not get it? Resend |  |
@@ -577,6 +578,7 @@
 | onboarding-invite.html | Email | placeholder | name@company.com | placeholder-attr |
 | onboarding-invite.html | Email | button | Send invites | divergence: "Send invites" vs roster "Send" |
 | onboarding-invite.html | Email | helper | The roster is who you invited. It is never linked to who answered what. | reused on roster |
+| onboarding-invite.html, -loading | Limit of Free | helper | Free covers up to 10 people. With a larger team, new check-ins stop until it fits or you move to a paid plan. | D-41 |
 | onboarding-invite.html | Footer | button | Finish and go to your dashboard | |
 | onboarding-invite.html | Footer | link | Invite later | cf home "invite the team" |
 | onboarding-invite-loading.html | Email | button | Sending... | busy state |
@@ -621,12 +623,13 @@
 | dashboard.html | Trend | metric | 72% of the team answered | illustrative |
 | dashboard.html | Trend | helper | Holding steady over the last five cycles. Aggregate only, never who. | |
 | dashboard.html | Privacy | privacy-strip | Aggregate only. You never see who answered. | on all states |
-| dashboard.html | Privacy | link | What your owner can and cannot see | on all states |
+| dashboard.html | Privacy | link | What your owner can and cannot see | on all states; to 8.2 |
 | dashboard-empty.html | State | state-message | No score for this cycle | stage 12: shown only after the cycle has closed |
 | dashboard-empty.html | State | state-message | This cycle closed with fewer than 5 answers, so there is no score. That way no single answer can be singled out. | |
 | dashboard-empty.html | State | button | Edit check-in | stage 12, was Nudge the team |
+| dashboard-empty.html | State | link | Invite the team | quiet, to 6.0 |
 | dashboard-open.html | State | state-message | This cycle is open | |
-| dashboard-open.html | State | state-message | Results appear after it closes. There is no running tally, for anyone, so no one can work out who answered or when. | |
+| dashboard-open.html | State | state-message | It closes at the end of Friday, and results appear after that. There is no live count, for anyone, so no one can work out who answered or when. | the send day is always Monday |
 | dashboard-open.html | State | button | See your programs | divergence: vs "Programs" / "Browse programs" |
 | dashboard-error.html | State | state-message | Could not load your pulse | |
 | dashboard-error.html | State | state-message | Something went wrong on our side. Your team data is safe. Try again, or head to your programs in the meantime. | reassurance pattern |
@@ -662,9 +665,10 @@
 | team-pulse-empty.html | State | state-message | No score for this cycle | stage 12: shown only after the cycle has closed |
 | team-pulse-empty.html | State | state-message | This cycle closed with fewer than 5 answers, so there is no score. That way no single answer can be singled out. | |
 | team-pulse-empty.html | State | button | Edit check-in | stage 12, was Nudge the team |
+| team-pulse-empty.html | State | link | Invite the team | quiet, to 6.0 |
 | team-pulse-empty.html | Trend | helper | Past cycles that met the minimum still show. This one has no score. | |
 | team-pulse-open.html | State | state-message | This cycle is open | |
-| team-pulse-open.html | State | state-message | The current score appears after the cycle closes. There is no live count, for anyone, so no one can work out who answered or when. | near-dup of dashboard-open |
+| team-pulse-open.html | State | state-message | It closes at the end of Friday, and the current score appears after that. There is no live count, for anyone, so no one can work out who answered or when. | near-dup of dashboard-open |
 | team-pulse-open.html | State | button | Edit check-in | |
 | team-pulse-open.html | Trend | helper | Closed cycles still show. The open one appears once it closes. | |
 | team-pulse-error.html | State | state-message | Could not load the pulse | cf dashboard "Could not load your pulse" |
@@ -739,6 +743,7 @@
 | program-library.html | Grid | program-name | Team Ties | |
 | program-library.html | Grid | program-desc | A sense of how connected people feel to the team, reported as a share, never as who. | |
 | program-library.html | Grid | button | Select | on each library card |
+| program-library.html | Recommended | helper | One program runs at a time. To start another one, end Steady Weeks first. | in the card of the running program |
 | program-library-empty.html | State | state-message | No active program yet | dup of dashboard-noprogram |
 | program-library-empty.html | State | state-message | Start with the one we recommend for your size. You can always browse the four categories and switch later. | |
 | program-library-empty.html | State | button | Start with Steady Weeks | divergence: another start-a-program label |
@@ -758,14 +763,15 @@
 | program-detail.html | Header | program-desc | Weekly check-in, 1 question, runs continuously | |
 | program-detail.html | Status | subhead | Status | |
 | program-detail.html | Status | metric | Active | |
-| program-detail.html | Status | helper | next check-in goes out Monday | the send day chosen on 5.2 |
+| program-detail.html | Status | helper | next check-in goes out Monday | the send day is always Monday |
+| program-detail-saved.html | Status | state-message | Saved. Applies from the next cycle. | after Save on 5.2; the rest as program-detail.html |
 | program-detail.html | Status | button | Edit check-in | divergence: "Edit check-in" vs "Adjust check-in" (4.1) |
 | program-detail.html | Status | button | End program | |
 | program-detail.html | What runs | subhead | What it runs | |
 | program-detail.html | What runs | body | One short check-in each week, in the Mental health category. The team answers in under 30 seconds. You read an aggregate pulse; no individual answers are ever shown to anyone. | |
 | program-detail.html | Questions | subhead | Check-in questions | |
-| program-detail.html | Questions | body | How has this week felt for you? | question; cf checkin "How has work felt this week?" |
-| program-detail.html | Questions | status-badge | Emoji | answer type |
+| program-detail.html | Questions | body | How has work felt this week? | question; the same words as 10.2 |
+| program-detail.html | Questions | status-badge | Word scale | answer type |
 | program-detail.html | Questions | helper | This program carries 1 question. Edit check-in to change the questions or type. | |
 | program-detail.html | Status | helper | Ending a program stops future check-ins. Past aggregate results stay available. | |
 | program-detail.html | Privacy | privacy-strip | You see aggregate only, never who answered. | |
@@ -777,27 +783,30 @@
 | program-detail-draft.html | Status | button | Finish setup | |
 | program-detail-draft.html | Questions | body | Not set up yet. Choose 1 to 3 questions and how the team answers. | |
 | program-detail-draft.html | Status | helper | A draft never sends anything to the team until you activate it. | |
+| program-detail-draft-move.html, -money, -ties | Status | helper | One program runs at a time. If Steady Weeks is running, end it before you start Move More. | the name of the program changes; the rest as program-detail-draft.html |
+| program-detail-draft-move.html, -money, -ties | What runs | body | Small movement goals the team shares in aggregate. Encouragement, never a leaderboard. One short check-in each week, in the Physical category. The team answers in under 30 seconds. You read an aggregate pulse; no individual answers are ever shown to anyone. | the first sentences are the card of the program on 5.0 |
 | program-detail-end.html | Dialog | heading | End this program? | danger-confirm; cf toast "End this program?" |
-| program-detail-end.html | Dialog | body | Ending Steady Weeks stops all future check-ins. Past aggregate results stay available on the team pulse. This does not change anyone's privacy; no individual answers are ever revealed. | |
+| program-detail-end.html | Dialog | body | Ending Steady Weeks stops all future check-ins. A check-in that is already open still runs to its close, and gives a score if at least 5 people answered. Past aggregate results stay available on the team pulse. This does not change anyone's privacy; no individual answers are ever revealed. | |
 | program-detail-end.html | Dialog | button | Keep running | |
 | program-detail-end.html | Dialog | button | End program | |
 | program-detail-ended.html | Header | status-badge | Ended | |
-| program-detail-ended.html | Header | program-desc | Weekly check-in, 1 question, completed | |
+| program-detail-ended.html | Header | program-desc | Weekly check-in, 1 question | |
 | program-detail-ended.html | Status | metric | Ended | |
-| program-detail-ended.html | Status | helper | this program has finished | |
+| program-detail-ended.html | Status | helper | no new check-ins go out | |
+| program-detail-ended.html | Status | helper | A check-in that is already open still runs to its close, and gives a score if at least 5 people answered. | the sentence of the End dialog |
 | program-detail-ended.html | Status | button | View results | |
 | program-detail-ended.html | Status | button | Reactivate | |
 | program-detail-ended.html | What ran | subhead | What it ran | past tense variant |
 | program-detail-ended.html | What ran | body | A weekly check-in in the Mental health category. Its aggregate results stay available on the team pulse. No individual answers were ever shown to anyone. | |
-| program-detail-ended.html | Questions | helper | Reactivate to run this check-in again from the next cycle. | |
+| program-detail-ended.html | Questions | helper | Reactivate to run this check-in again. | |
 | program-detail-error.html | State | heading | Could not load this program | H1 |
 | program-detail-error.html | State | state-message | Something went wrong on our side. Your program is safe. Try again, or go back to the library. | |
 | program-detail-error.html | State | button | Try again | |
-| program-detail-error.html | State | button | Back to programs | |
+| program-detail-error.html | State | button | Browse programs | |
 | program-detail-loading.html | Header | heading | Program | H1 (skeleton) |
 | program-detail-notfound.html | State | heading | Program not found | H1 |
 | program-detail-notfound.html | State | state-message | This program may have ended or the link may be out of date. Head back to the library to pick one. | |
-| program-detail-notfound.html | State | button | Back to programs | |
+| program-detail-notfound.html | State | button | Browse programs | |
 | program-detail-notfound.html | State | button | Back to dashboard | |
 
 #### 5.2 Check-in setup (check-in-setup.html + 2 states)
@@ -809,16 +818,16 @@
 | check-in-setup.html | Header | subhead | For Steady Weeks. Pick 1 to 3 questions the team answers each week, in under 30 seconds. | |
 | check-in-setup.html | Questions | field-label | Questions, pick 1 to 3 | legend |
 | check-in-setup.html | Questions | helper | 1 of 3 selected | |
-| check-in-setup.html | Questions | field-label | How has this week felt for you? | q1; matches program-detail question |
+| check-in-setup.html | Questions | field-label | How has work felt this week? | q1; matches program-detail question |
 | check-in-setup.html | Questions | field-label | How manageable was your workload? | q2 |
 | check-in-setup.html | Questions | field-label | Did you feel supported this week? | q3 |
 | check-in-setup.html | Questions | field-label | How connected did you feel to the team? | q4 |
-| check-in-setup.html | Questions | list-item | Emoji / Slider | answer-type options per question |
+| check-in-setup.html | Questions | list-item | Word scale / Slider | answer-type options per question |
 | check-in-setup.html | Questions | helper | You can pick up to 3. A fourth is blocked to keep the check-in under 30 seconds. | |
 | check-in-setup.html | Cadence | field-label | Cadence | legend |
 | check-in-setup.html | Cadence | field-label | Weekly | radio |
 | check-in-setup.html | Cadence | helper | Weekly in the current plan. Heavier cadences come later. | |
-| check-in-setup.html | Cadence | field-label | Send day, optional | Monday to Friday options |
+| check-in-setup.html | Cadence | body | The check-in goes out every Monday and closes at the end of Friday. | the day is not chosen in this version |
 | check-in-setup.html | Privacy aside | subhead | How privacy stays protected | |
 | check-in-setup.html | Privacy aside | status-badge | Always on | x2 |
 | check-in-setup.html | Privacy aside | body | A score appears only after the check-in closes, and only if at least 5 people answered. | |
@@ -831,7 +840,7 @@
 | check-in-setup.html | Save bar | button | Save and activate | opened from a draft or an ended program |
 | check-in-setup.html | Save bar | button | Back to program | |
 | check-in-setup.html | Save bar | helper | Your changes apply from the next cycle, not the open one. | program already active |
-| check-in-setup.html | Save bar | helper | This starts the program. The first check-in goes out to your team on the send day you chose. | opened from a draft or an ended program |
+| check-in-setup.html | Save bar | helper | This starts the program. The first check-in goes out now, or on Monday if you start on a Friday or at the weekend. | opened from a draft or an ended program |
 | check-in-setup-error.html | Error | state-message | Could not save. Your setup is kept, please try again. | cf company "Could not save. Your details are kept, please try again." |
 | check-in-setup-error.html | Save bar | button | Try again | divergence: "Try again" vs "Retry" |
 | check-in-setup-error.html | Save bar | helper | Your questions and cadence are kept as you left them. | |
@@ -867,7 +876,7 @@
 | team-roster.html | Members | status-badge | Active | |
 | team-roster.html | Members | status-badge | Invited | on Dev P. row |
 | team-roster.html | Members | link | Manage | on Active rows |
-| team-roster.html | Members | link | Resend | on Invited rows |
+| team-roster.html | Members | link | Manage | on Invited rows too; said to a screen reader as "Manage invite" with the name; Resend invite is in the dialog |
 | team-roster.html | Members | list-item | 14 more team members | illustrative truncation |
 | team-roster.html | Members | helper | identity used for the invite only | |
 | team-roster-empty.html | Invite | subhead | Invite your team to get started | divergence: vs "Invite your team" |
@@ -885,7 +894,7 @@
 | team-roster-error.html | State | button | Back to dashboard | |
 | team-roster-manage.html | Dialog | heading | Manage invite | |
 | team-roster-manage.html | Dialog | body | Dev P. - dev@acme.co - Invited | UGC |
-| team-roster-manage.html | Dialog | button | Resend invite | |
+| team-roster-manage.html | Dialog | button | Resend | |
 | team-roster-manage.html | Dialog | button | Copy join link | |
 | team-roster-manage.html | Dialog | button | Regenerate code | |
 | team-roster-manage.html | Dialog | button | Revoke invite | |
@@ -941,9 +950,10 @@
 | invite-owner.html | Compare Free | plan-name | Free / Up to 10 people / Aggregate score for you / No owner dashboard | |
 | invite-owner.html | Compare Starter | status-badge | Your upgrade | |
 | invite-owner.html | Compare Starter | plan-name | Starter, $5 / seat / month / Up to 50 people / Full pulse with trends / Owner dashboard included | illustrative price |
+| invite-owner.html | Compare | helper | Free covers up to 10 people. Your team has 18, so Starter is $90 / month for 18 seats. | illustrative |
 | invite-owner-sent.html | Header | heading | Invite sent | H1 |
-| invite-owner-sent.html | Header | subhead | Starter is on, $50 / month for 10 seats. The invite went to marcus@acme.co. Your owner sees a team-level signal only, never any individual's answers. | |
-| invite-owner-sent.html | Actions | button | Open the owner dashboard | |
+| invite-owner-sent.html | Header | subhead | Starter is on, $90 / month for 18 seats. The invite went to marcus@acme.co. Your owner sees a team-level signal only, never any individual's answers. | |
+| invite-owner-sent.html | Actions | button | Preview the owner dashboard | opens `owner-dashboard-preview.html` |
 | invite-owner-sent.html | Actions | button | Preview the monthly digest they receive | |
 | invite-owner-sent.html | Actions | button | Back to dashboard | |
 
@@ -956,8 +966,9 @@
 | Dialog | helper | Turns on the owner dashboard. You can leave without being charged. | |
 | Dialog plan | plan-name | Starter / $5 / seat / month / Owner dashboard included / Up to 50 people, full pulse with trends | illustrative |
 | Dialog | field-label | Seats (your team size) | |
-| Dialog total | metric | 10 seats × $5, billed monthly | illustrative |
-| Dialog total | metric | $50 / month | illustrative |
+| Dialog seats | helper | Free covers up to 10 people. Your team has 18. | illustrative team size |
+| Dialog total | metric | 18 seats × $5, billed monthly | illustrative |
+| Dialog total | metric | $90 / month | illustrative |
 | Payment | subhead | Payment | |
 | Payment | field-label | Card number | |
 | Payment | placeholder | 1234 1234 1234 1234 | placeholder-attr |
@@ -967,7 +978,6 @@
 | Payment | placeholder | CVC | placeholder-attr |
 | Dialog | button | Upgrade now | |
 | Dialog | button | Stay on Free | |
-| Dialog | helper | If the card is declined, you will not be charged and can try again. | |
 | Backdrop | body | marcus@acme.co | UGC (readonly, dimmed) |
 
 #### 7.3 Payment failed (payment-failed.html)
@@ -977,7 +987,7 @@
 | Dialog | heading | Payment did not go through | H1 |
 | Dialog | link | Close | aria-label "Close, stay on the Free plan" |
 | Dialog | state-message | Your card was declined. | |
-| Dialog | helper | You have not been charged, and your team stays on the Free plan. | |
+| Dialog | helper | You have not been charged, and your team stays on the Free plan. The invite was not sent. | |
 | Dialog | button | Try again | |
 | Dialog | button | Stay on the Free plan and try again later | |
 
@@ -1044,7 +1054,7 @@
 | settings-plan-loading.html | Dialog | metric | $90 / month | illustrative |
 | settings-plan-loading.html | Dialog | list-item | Growth, from Aug 12, 2026 | helper "18 seats × $9, billed monthly"; illustrative |
 | settings-plan-loading.html | Dialog | metric | $162 / month | illustrative, 18 seats × $9 |
-| settings-plan-loading.html | Dialog | state-message | Changing your plan. This finishes on its own. | said to a screen reader as well |
+| settings-plan-loading.html | Dialog | state-message | Changing your plan. This finishes on its own, then tells you when Growth starts. | said to a screen reader as well |
 | settings-plan-loading.html | Dialog | button | Changing plan... | disabled |
 | settings-plan-loading.html | Dialog | button | Stay on Starter | disabled |
 | settings-plan-error.html | Dialog | heading | Change to Growth? | the same dialog |
@@ -1089,8 +1099,9 @@
 | Can see | subhead | What you and the owner can see | |
 | Can see | body | The team wellbeing score and its trend | |
 | Can see | body | Participation as a share of the team | |
+| Can see | body | You also see who was invited, never who answered | |
 | Cannot see | subhead | What no one can see | |
-| Cannot see | body | Any individual response, name, or who answered | |
+| Cannot see | body | Any individual response, a name beside an answer, or who answered | |
 | Cannot see | body | Any drill-down to a person | |
 | Cannot see | body | Any sub-group below 5 | |
 | Cannot see | privacy-strip | Nothing on this page is a setting. The boundary is built into how Brio works. | |
@@ -1177,12 +1188,12 @@
 | Zone | Type | Text | Note |
 |------|------|------|------|
 | Head | body | Brio <wellbeing@brio.app> | sender |
-| Head | heading | Your Acme team wellbeing, June | UGC (company); illustrative (month) |
+| Head | heading | Your Acme team wellbeing, July | UGC (company); illustrative (month) |
 | Pulse | body | Steady | pulse-read |
 | Pulse | metric | 7.4 out of 10 | illustrative |
 | Pulse | body | The team score is in line with recent cycles. | |
 | Trend | heading | Trend | |
-| Trend | helper | In line with last month | illustrative |
+| Trend | helper | up from 6.5 in June | illustrative |
 | Participation | heading | Participation | |
 | Participation | metric | 72% of the team answered | illustrative |
 | Participation | helper | A share of the team, never who. | |
@@ -1208,8 +1219,7 @@
 | Code form | field-label | Have a code instead? | |
 | Code form | field-label | Enter your join code | placeholder |
 | Code form | button | Continue | |
-| Help | helper | Link not working? If it has expired, ask your operator to resend it. | "operator" (employee-facing) |
-| Help | link | ask your operator to resend it | |
+| Help | helper | Link not working? If it has expired, ask whoever set up this check-in to resend it. | plain text, no link |
 
 #### 10.1 Pre-Q1 privacy disclosure (checkin-privacy.html)
 
@@ -1218,22 +1228,22 @@
 | Header | heading | Before you answer | H1 |
 | Header | body | Here is exactly how your answer is protected. This is how it works, not just a promise. | |
 | Claims | privacy-disclosure | No one sees your individual response. | |
-| Claims | privacy-disclosure | Not your manager, not the owner, no one. There is no named list and no individual timeline. | "your manager" vs "your operator" (10.0) |
+| Claims | privacy-disclosure | Not your manager, not the owner, no one. There is no list of who answered and no individual timeline. | "your manager" vs "your operator" (10.0) |
 | Claims | privacy-disclosure | Your answer joins an aggregate of at least 5. | |
 | Claims | privacy-disclosure | Nothing is shown until the check-in closes, and only if at least 5 people answered, so no single response can be picked out. | |
 | Claims | privacy-disclosure | No running count while the check-in is open. | |
 | Claims | privacy-disclosure | No one watches answers arrive, so no one can guess who answered when. | |
 | Claims | privacy-disclosure | The owner pays for the team view, never for your answers. | |
 | Claims | privacy-disclosure | The subscription buys an aggregate read of team wellbeing. The business is built on never exposing an individual. | |
-| Claims | privacy-disclosure | Results appear only after the cycle closes, and only as a team number. | |
+| Claims | privacy-disclosure | Results appear only after the cycle closes, and only as a team score. | |
 | Claims | privacy-disclosure | The owner sees the team score, the trend, and what share of the team took part. Never any individual, any answer, or any group smaller than 5. | |
 | Toggle | button | See exactly what your manager sees | "your manager" |
-| Disclosure | helper | This is the whole of what your manager and the owner ever see: | |
+| Disclosure | helper | Your manager and the owner see the team score, its trend, and the share of the team that answered. Your manager also sees who was invited, never who answered. | |
 | Disclosure | subhead | Acme Co. team pulse | UGC (company) |
 | Disclosure | body | Steady | pulse-read |
 | Disclosure | body | The team is holding steady this week. | |
 | Disclosure | metric | 72% of the team answered | illustrative |
-| Disclosure | privacy-disclosure | They never see: your name, your answer, or any group smaller than 5. | |
+| Disclosure | privacy-disclosure | They never see: your name beside an answer, your answer, or any group smaller than 5. | |
 | CTA | button | Continue | |
 | Opt-out | helper | Rather not answer? Leave, nothing has been recorded. | |
 | Opt-out | link | Leave, nothing has been recorded | |
@@ -1243,7 +1253,7 @@
 | State | Zone | Type | Text | Note |
 |-------|------|------|------|------|
 | checkin-questions.html | Progress | eyebrow | Question 1 of 1 | |
-| checkin-questions.html | Question | question | How has work felt this week? | cf program "How has this week felt for you?" |
+| checkin-questions.html | Question | question | How has work felt this week? | the same words as 5.1 and 5.2 |
 | checkin-questions.html | Answers | scale-label | Rough | product scale label |
 | checkin-questions.html | Answers | scale-label | Okay | |
 | checkin-questions.html | Answers | scale-label | Good | |
@@ -1252,9 +1262,7 @@
 | checkin-questions-loading.html | Header | heading | Sending your answer | H1 |
 | checkin-questions-loading.html | Header | body | This takes a moment. It finishes on its own, and your answer is only recorded once. | |
 | checkin-questions-loading.html | Submit | button | Sending... | busy state |
-| checkin-questions-loading.html | Helper | helper | On success you go to the confirmation. If it does not go through, your answers are kept so you can retry. | |
 | checkin-questions-loading.html | Nav | button | Continue to confirmation | wireframe nav aid, not product copy |
-| checkin-questions-loading.html | Nav | button | If sending fails | wireframe nav aid, not product copy |
 
 #### 10.3 Check-in complete (checkin-complete.html)
 
@@ -1378,12 +1386,11 @@
 | Toast error | state-message | Check the address and try again. | |
 | Toast error | button | Try again | |
 | Toast undo | state-message | Program ended | |
-| Toast undo | button | Undo | |
 | Inline | heading | Inline message | doc |
 | Inline | state-message | Some invites did not send. Your join link and code still work, so this never blocks you. | matches 3.3 body |
 | Dialog | heading | Dialog | doc |
 | Dialog example | heading | End this program? | matches 5.1 dialog |
-| Dialog example | body | Ending Steady Weeks stops all future check-ins. Past aggregate results stay available on the team pulse. This does not change anyone's privacy; no individual answers are ever revealed. | as on 5.1 |
+| Dialog example | body | Ending Steady Weeks stops all future check-ins. A check-in that is already open still runs to its close, and gives a score if at least 5 people answered. Past aggregate results stay available on the team pulse. This does not change anyone's privacy; no individual answers are ever revealed. | as on 5.1 |
 | Dialog example | button | End program | |
 | Dialog example | button | Keep running | |
 | When to use | heading | When to use which | doc |
@@ -1427,7 +1434,7 @@
 
 ### C3. Tone and cliche watch (decide the rule in Steps 3 to 4)
 
-*Good news first: the prototype is already clean of the worst defaults. No exclamation marks in copy, no emoji in system messages (the word "Emoji" is an answer-type label, not a glyph), no "Welcome!", no "successfully", no em dash. The audit below is about the subtler drift.*
+*Good news first: the prototype is already clean of the worst defaults. No exclamation marks in copy, no emoji in system messages (the answer type once labelled "Emoji" is "Word scale" since v1.0), no "Welcome!", no "successfully", no em dash. The audit below is about the subtler drift.*
 
 | Item | Where | Question for the rule |
 |------|-------|-----------------------|
@@ -1447,7 +1454,7 @@
 - **Hypothesis hedges:** "Pricing is a working figure [?]" (invite-owner, upgrade); "Hypothesis" / "Hypothesis pricing" badges (pricing, settings-plan); "All pricing is a hypothesis". The `[?]` marker must not ship.
 - **Pending legal / contact:** "Last updated: pending legal review", "Final wording is pending legal review" (x5, legal), "Exact address pending", "support@brio.example", "Exact response times are being finalized" (contact).
 - **Prototype notes:** "Amounts are a hypothesis. Download is not wired up in this prototype." (settings-plan).
-- **Wireframe nav aids (not product copy):** "Continue to confirmation", "If sending fails" (checkin-questions-loading); "Back to Dashboard, or see the all screens hub" and the whole `toast.html` component-reference surface ("Component", "When to use which", "aria-live", "role=dialog").
+- **Wireframe nav aids (not product copy):** "Continue to confirmation" (checkin-questions-loading; "If sending fails" was removed after v1.0); "Back to Dashboard, or see the all screens hub" and the whole `toast.html` component-reference surface ("Component", "When to use which", "aria-live", "role=dialog").
 
 ### C5. Near-duplicate state messages worded differently
 
@@ -1613,7 +1620,7 @@ The grey screen is the source: it passed the voice pass (the user's decision, st
 | reset-password.html | Setting a new password logs you out on all other devices. |
 | security-privacy.html | No one, not a manager and not the owner, sees an individual answer. A score appears only after the check-in closes, and only if at least 5 people answered. While a check-in is open, no one sees a live count. |
 | security-privacy.html | No live count. While a check-in is open, no one sees a live count. |
-| security-privacy.html | How many people answered |
+| security-privacy.html | The share of the team that answered |
 | settings-account-delete.html | Log in with a magic link |
 | settings-account-delete.html | Passwordless email log-in. |
 | settings-account.html | Log in with a magic link |
@@ -1624,7 +1631,7 @@ The grey screen is the source: it passed the voice pass (the user's decision, st
 | settings.html | Logged in as priya@acme.co |
 | settings.html | Your subscription, seats, and invoices |
 | settings.html | Name, email, password, log out |
-| team-pulse-open.html | The current score appears after the cycle closes. There is no live count, for anyone, so no one can work out who answered or when. |
+| team-pulse-open.html | It closes at the end of Friday, and the current score appears after that. There is no live count, for anyone, so no one can work out who answered or when. |
 | threshold-alert.html | The team is dipping as a group this fortnight. This is a prompt to check in with everyone, not a read on any individual, and it is not a diagnosis of anyone. Acting early is the point: a short, warm message to the whole team usually helps. |
 | toast.html | Non-blocking but persistent, next to the thing that failed, keeping the form filled. For errors the user must act on in place, such as an invite-send or submit failure. |
 | toast.html | Blocking and modal, until dismissed. For decisions and confirmations, such as ending a program, upgrading, or cookie consent. |
@@ -1633,7 +1640,6 @@ The grey screen is the source: it passed the voice pass (the user's decision, st
 | toast.html | Blocking, modal. Decisions and confirmations. |
 | upgrade.html | Enter your owner's email. The owner dashboard is a paid feature, so on the Free plan you will turn it on before the invite sends. |
 | upgrade.html | Turns on the owner dashboard. You can leave without being charged. |
-| upgrade.html | , you will not be charged and can try again. |
 
 ### Stage 12, said to a screen reader on loading screens
 
@@ -1649,6 +1655,422 @@ The grey screen is the source: it passed the voice pass (the user's decision, st
 | program-detail-loading.html | Loading this program. |
 | team-roster-loading.html | Loading your team. |
 
+### After v1.0, audit round 1
+
+*The findings and their numbers are in `design/kit/docs/audit-rounds.md`. Changed in colour only.*
+
+| Finding | File | Was | Now |
+|---|---|---|---|
+| R2 | checkin-privacy.html | This is the whole of what your manager and the owner ever see: | Your manager and the owner see the team score, its trend, and the share of the team that answered. Your manager also sees who was invited, never who answered. |
+| R2 | checkin-privacy.html | They never see: your name, your answer, or any group smaller than 5. | They never see: your name beside an answer, your answer, or any group smaller than 5. |
+| R4 | dashboard-open.html | Results appear after it closes. | It closes at the end of Friday, and results appear after that. |
+| R4 | team-pulse-open.html | The current score appears after the cycle closes. | It closes at the end of Friday, and the current score appears after that. |
+| R5 | dashboard-empty.html, team-pulse-empty.html | none | Invite the team |
+| R7 | settings-plan-loading.html | This finishes on its own. | This finishes on its own, then tells you when Growth starts. |
+| R8 | program-detail-end.html, toast.html | none | A check-in that is already open still runs to its close, and gives a score if at least 5 people answered. |
+| R10 | index.html, home-operator.html, home-owner.html | No account is needed for the first one. | No account is needed. |
+| R10 | help.html | people can take their first check-in without creating an account | No account is needed to answer. |
+| R10 | help.html | with no account needed the first time | No account is needed. |
+| R11 | security-privacy.html, help.html, legal.html | how many people answered | the share of the team that answered |
+| R13 | pricing.html | 51 to 200+ people | Made for 51 to 200+ people, open to any team size |
+| R14 | check-in-setup.html, -error, program-detail.html, -end, -ended | Emoji | Word scale |
+| R15 | checkin-privacy.html, security-privacy.html | team number | team score |
+| R16 | checkin-questions-loading.html | On success you go to the confirmation. (and the rest), If sending fails | removed |
+| R16 | upgrade.html | If the card is declined, you will not be charged and can try again. | removed |
+| R17 | checkin-entry.html | a link in the line | the same words as plain text |
+| R18 | payment-failed.html | none | The invite was not sent. |
+| R19 | help.html | none | Do employees need an account? No. They open the check-in from the link or with a join code, and no account is needed. |
+| R19 | contact.html | Email us directly, When we reply, each said twice | each said once, in the cards beside the form |
+| R19 | team-roster.html, -open, -pending, -manage | Resend | Manage, said to a screen reader as "Manage invite" with the name |
+
+### After v1.0, audit round 2
+
+*The findings and their numbers are in `design/kit/docs/audit-rounds.md`. Changed in colour only.*
+
+| Finding | File | Was | Now |
+|---|---|---|---|
+| R45 | upgrade.html | 10 seats × $5, billed monthly; $50 / month | 18 seats × $5, billed monthly; $90 / month |
+| R45 | upgrade.html | none | Free covers up to 10 people. Your team has 18. |
+| R45 | invite-owner.html | none | Free covers up to 10 people. Your team has 18, so Starter is $90 / month for 18 seats. |
+| R45 | invite-owner-sent.html | Starter is on, $50 / month for 10 seats. | Starter is on, $90 / month for 18 seats. |
+| R46 | check-in-setup.html, -error | Send day, optional, with Monday to Friday | The check-in goes out every Monday and closes at the end of Friday. |
+| R47 | check-in-setup.html, from a draft or an ended program | The first check-in goes out to your team on the send day you chose. | The first check-in goes out to your team now. |
+| R47 | program-detail-ended.html | Reactivate to run this check-in again from the next cycle. | Reactivate to run this check-in again. |
+| R48 | program-detail-saved.html | none | Saved. Applies from the next cycle. |
+| R51 | program-library.html | none | One program runs at a time. To start another one, end Steady Weeks first. |
+| R51 | program-detail-draft-move.html, -money, -ties | none | One program runs at a time. If Steady Weeks is running, end it before you start Move More. (and the other two names) |
+| R52 | program-detail-ended.html | this program has finished; Weekly check-in, 1 question, completed | no new check-ins go out; Weekly check-in, 1 question |
+| R52 | program-detail-ended.html | none | A check-in that is already open still runs to its close, and gives a score if at least 5 people answered. |
+| R53 | settings-privacy.html | none | You also see who was invited, never who answered |
+| R53 | settings-privacy.html | Any individual response, name, or who answered | Any individual response, a name beside an answer, or who answered |
+| R53 | security-privacy.html, help.html | none | Your manager also sees who was invited, never who answered. |
+| R54 | checkin-privacy.html | There is no named list and no individual timeline. | There is no list of who answered and no individual timeline. |
+| R55 | onboarding-invite.html, -loading | none | Free covers up to 10 people. With a larger team, new check-ins stop until it fits or you move to a paid plan. |
+| R56 | invite-owner-sent.html | Open the owner dashboard | Preview the owner dashboard |
+| R56 | owner-dashboard-preview.html | Owner view, aggregate only; Acme Co. - Owner view | Back to dashboard; Preview, what your owner sees |
+| R56 | owner-dashboard-preview.html | See the latest monthly digest. | removed on the preview only |
+| R58 | help.html | Changes take effect from the next billing cycle. | Moving from Free to a paid plan is charged at once. Other changes take effect from the next billing cycle. |
+| R63 | login-deleted.html | Welcome back. Pick up where you left off with your team. | Your account and company data are deleted. |
+| R64 | toast.html | Undo | removed |
+| R65 | team-roster-manage.html | Resend invite | Resend |
+| R66 | program-detail-error.html, -notfound | Back to programs | Browse programs |
+
 ## Status
 
 **Voice stage (05) complete.** All 99 product screens speak one voice, written against `voice.md`, audited, and fixed. Global state: 0 em dash, no banned terms, one H1 per page, markup and user content untouched (every wireframe change is a one-for-one text swap). The voice document (Tone, 5 Principles, Dictionary, Forbidden, Microcopy) is the source of truth; this file is the inventory plus the was / now record. `voice.html` is live in the roadmap (active), the Next badge has moved to Concept, and CLAUDE.md and README.md carry the Voice section with Voice = Done.
+
+### Horizon, the first six screens
+
+*D-43. The strings below are what the screens say now. For these six files they replace the rows above.*
+
+| File | String |
+|---|---|
+| index.html | Employee wellbeing for teams with no HR |
+| index.html | See how the team is, not who said it. |
+| index.html | Brio runs a weekly check-in for small companies with no HR team. Every answer sinks into one landscape, and that is all anyone can see. |
+| index.html | Start free |
+| index.html | See how privacy works |
+| index.html | One question a week. One honest word back. |
+| index.html | You do not need an HR background. Brio recommends a first program, sends the question, reads the answers as a group, and tells you what to do next. |
+| index.html | How a week works |
+| index.html | Monday |
+| index.html | The question goes out. |
+| index.html | The team answers from a link in under 30 seconds. No account is needed. |
+| index.html | Until Friday |
+| index.html | Only fog. |
+| index.html | There is no live count, for you or for the owner. No one can work out who answered. |
+| index.html | After Friday |
+| index.html | The fog lifts. |
+| index.html | You get a word, a score, and what it means. It takes at least 5 answers. Under that, the fog stays. |
+| index.html | In a hard week |
+| index.html | You see the weather turn. |
+| index.html | Brio tells you the team is dipping and gives you a message you can send to everyone. |
+| index.html | Above the horizon |
+| index.html | What you and the owner see. |
+| index.html | The team score |
+| index.html | Its trend |
+| index.html | The share that answered |
+| index.html | Under the ground |
+| index.html | What no one sees, on any plan. |
+| index.html | See exactly what the owner can and cannot see |
+| index.html | A name beside an answer |
+| index.html | A single answer |
+| index.html | Any group smaller than 5 |
+| index.html | Start with one program. Each has its own ground. |
+| index.html | Steady Weeks |
+| index.html | Mental health. A gentle weekly pulse on how the team is really doing. |
+| index.html | Move More |
+| index.html | Physical. Small movement goals the team shares. Encouragement, never a leaderboard. |
+| index.html | Money Calm |
+| index.html | Financial. A low-pressure read on how settled the team feels about money. |
+| index.html | Team Ties |
+| index.html | Social. A sense of how connected people feel to the team. |
+| index.html | Start free, upgrade when you are ready |
+| index.html | Paid plans add the owner dashboard and the full program library. |
+| index.html | See pricing |
+| index.html | Free |
+| index.html | Up to 10 people, one program |
+| index.html | Starter |
+| index.html | All programs, trends, and the owner dashboard |
+| index.html | $5 / seat / month |
+| index.html | Growth |
+| index.html | Made for 51 to 200+, open to any team size |
+| index.html | $9 / seat / month |
+| index.html | Questions people ask |
+| index.html | Can my manager see my answer? |
+| index.html | Read |
+| index.html | Do employees need an account? |
+| index.html | What does the owner actually see? |
+| index.html | Look up on Friday. |
+| index.html | No credit card. Free for up to 10 people. |
+| dashboard.html | Your team pulse, week of Aug 3 |
+| dashboard.html | Steady |
+| dashboard.html | out of 10, up 0.1 from last week |
+| dashboard.html | The team is holding steady this week, in line with last. |
+| dashboard.html | Share with your owner |
+| dashboard.html | View full pulse |
+| dashboard.html | Took part |
+| dashboard.html | of the team answered. Holding steady over the last five cycles. Aggregate only, never who. |
+| dashboard.html | Running now |
+| dashboard.html | Steady Weeks |
+| dashboard.html | One question, sent on Monday, closed at the end of Friday |
+| dashboard.html | Manage |
+| dashboard.html | Program library |
+| dashboard.html | Browse programs |
+| dashboard.html | What your owner sees |
+| dashboard.html | Aggregate only. You never see who answered, and neither does your owner. |
+| dashboard.html | What your owner can and cannot see |
+| dashboard-alert.html | Your team pulse, week of Aug 3 |
+| dashboard-alert.html | Dipping |
+| dashboard-alert.html | out of 10, down 0.8 from last week |
+| dashboard-alert.html | The team has dropped for two weeks in a row. It is worth a look now, before it settles into a pattern. |
+| dashboard-alert.html | See what changed |
+| dashboard-alert.html | View full pulse |
+| dashboard-alert.html | Took part |
+| dashboard-alert.html | of the team answered. Participation held steady; the score is what dipped. Aggregate only, never who. |
+| dashboard-alert.html | Running now |
+| dashboard-alert.html | Steady Weeks |
+| dashboard-alert.html | One question, sent on Monday, closed at the end of Friday |
+| dashboard-alert.html | Manage |
+| dashboard-alert.html | Program library |
+| dashboard-alert.html | Browse programs |
+| dashboard-alert.html | What your owner sees |
+| dashboard-alert.html | Aggregate only. You never see who answered, and neither does your owner. |
+| dashboard-alert.html | What your owner can and cannot see |
+| dashboard-open.html | Your team pulse, week of Aug 3 |
+| dashboard-open.html | Open week |
+| dashboard-open.html | This cycle is open. It closes at the end of Friday, and results appear after that. There is no live count, for anyone, so no one can work out who answered or when. |
+| dashboard-open.html | Browse programs |
+| dashboard-open.html | What your owner sees |
+| dashboard-open.html | Aggregate only. You never see who answered, and neither does your owner. |
+| dashboard-open.html | What your owner can and cannot see |
+| checkin-questions.html | Question 1 of 1 |
+| checkin-questions.html | How has work felt this week? |
+| checkin-questions.html | Send answers |
+| checkin-questions.html | Your answer joins a team aggregate. A score appears only after the check-in closes, and only if at least 5 people answered. There is no live count. |
+| team-roster.html | Your team |
+| team-roster.html | Invite your team |
+| team-roster.html | Join link |
+| team-roster.html | Copy |
+| team-roster.html | Or share the join code: |
+| team-roster.html | STEADY-OTTER |
+| team-roster.html | Invite by email |
+| team-roster.html | Send invites |
+| team-roster.html | 18 people |
+| team-roster.html | The roster is who you invited. It is never linked to who answered what. |
+| team-roster.html | Yemi O. |
+| team-roster.html | yemi@acme.co |
+| team-roster.html | Active |
+| team-roster.html | Manage |
+| team-roster.html | Sam K. |
+| team-roster.html | sam@acme.co |
+| team-roster.html | Ana R. |
+| team-roster.html | ana@acme.co |
+| team-roster.html | Dev P. |
+| team-roster.html | dev@acme.co |
+| team-roster.html | Invited |
+| team-roster.html | 14 more team members |
+| team-roster.html | identity used for the invite only |
+| team-roster.html | Took part |
+| team-roster.html | of 18 answered last cycle. A share, never who. You never see individual answers. |
+
+### Horizon, the second batch
+
+*D-44, 23 December 2026. Strings of these files that are new or reworded. What is not listed is said as before.*
+
+| File | String |
+|---|---|
+| index.html | Your team pulse, week of Aug 3 |
+| index.html | out of 10, up 0.1 from last week |
+| index.html | The team is holding steady this week, in line with last. |
+| index.html | An example of what you see when a week closes: a word, a score, and the last five weeks. |
+| index.html | Set up in under 5 minutes. No credit card. |
+| index.html | What no one sees, on any plan. See exactly what the owner can and cannot see |
+| index.html | Start with Steady Weeks |
+| index.html | Start with Move More |
+| index.html | Start with Money Calm |
+| index.html | Start with Team Ties |
+| index.html | Every plan starts with one program. Starter and Growth open all four. |
+| index.html | How many people are on your team? |
+| index.html | Covers up to 10 people, your team has 18 |
+| index.html | One program, weekly check-in |
+| index.html | Aggregate score for the operator |
+| index.html | No owner dashboard |
+| index.html | Fits your team |
+| index.html | $90 a month for 18 people |
+| index.html | Choose Starter |
+| index.html | Up to 50 people |
+| index.html | Full program library and trends |
+| index.html | Owner dashboard, aggregate only |
+| index.html | $162 a month for 18 people |
+| index.html | Choose Growth |
+| index.html | Made for 51 to 200+ people, open to any team size |
+| index.html | Multi-team aggregation |
+| index.html | Advanced trend analytics |
+| index.html | Integrations and priority support |
+| index.html | Pricing is per seat and billed monthly. The owner does not take a seat. |
+| pricing.html | How many people are on your team? |
+| pricing.html | Covers up to 10 people, your team has 18 |
+| pricing.html | Fits your team |
+| pricing.html | $90 a month for 18 people |
+| pricing.html | $162 a month for 18 people |
+| pricing.html | Pricing is per seat and billed monthly. The owner does not take a seat. |
+| pricing.html | What you pay for |
+| pricing.html | More answers in the Help center |
+| dashboard.html | The team is holding steady this week, in line with last. Nothing needs fixing, so the next step is to show your owner. |
+| dashboard-empty.html | Your team pulse, week of Aug 3 |
+| dashboard-empty.html | What your owner sees |
+| dashboard-empty.html | Aggregate only. You never see who answered, and neither does your owner. |
+| dashboard-error.html | What your owner sees |
+| dashboard-error.html | Aggregate only. You never see who answered, and neither does your owner. |
+| dashboard-error.html | What your owner can and cannot see |
+| dashboard-noprogram.html | What your owner sees |
+| dashboard-noprogram.html | Aggregate only. You never see who answered, and neither does your owner. |
+| team-pulse.html | Team pulse, week of Aug 3 |
+| team-pulse.html | out of 10, up 0.1 from last week |
+| team-pulse.html | Week by week |
+| team-pulse.html | Week of Aug 3 |
+| team-pulse.html | Week of Jul 27 |
+| team-pulse.html | down 0.2 |
+| team-pulse.html | Week of Jul 20 |
+| team-pulse.html | up 0.3 |
+| team-pulse.html | Week of Jul 13 |
+| team-pulse.html | down 0.5 |
+| team-pulse.html | Week of Jul 6 |
+| team-pulse.html | up 1.2 |
+| team-pulse.html | Week of Jun 29 |
+| team-pulse.html | down 0.4 |
+| team-pulse.html | Week of Jun 22 |
+| team-pulse.html | up 0.8 |
+| team-pulse.html | Week of Jun 15 |
+| team-pulse.html | first check-in |
+| team-pulse.html | Took part |
+| team-pulse.html | of the team answered. That is above the minimum of 5, so a score can be shown. You never see who answered. |
+| team-pulse.html | What your owner sees |
+| team-pulse.html | Aggregate only. You never see who answered, and neither does your owner. |
+| team-pulse.html | What your owner can and cannot see |
+| team-pulse-open.html | Team pulse, week of Aug 3 |
+| team-pulse-open.html | Open week |
+| team-pulse-open.html | This cycle is open. It closes at the end of Friday, and the current score appears after that. There is no live count, for anyone, so no one can work out who answered or when. |
+| team-pulse-open.html | Week by week |
+| team-pulse-open.html | Week of Aug 3 |
+| team-pulse-open.html | open until the end of Friday |
+| team-pulse-open.html | Week of Jul 27 |
+| team-pulse-open.html | down 0.2 |
+| team-pulse-open.html | Week of Jul 20 |
+| team-pulse-open.html | up 0.3 |
+| team-pulse-open.html | Week of Jul 13 |
+| team-pulse-open.html | down 0.5 |
+| team-pulse-open.html | Week of Jul 6 |
+| team-pulse-open.html | up 1.2 |
+| team-pulse-open.html | Week of Jun 29 |
+| team-pulse-open.html | down 0.4 |
+| team-pulse-open.html | Week of Jun 22 |
+| team-pulse-open.html | up 0.8 |
+| team-pulse-open.html | Week of Jun 15 |
+| team-pulse-open.html | first check-in |
+| team-pulse-open.html | Aggregate only, never who. |
+| team-pulse-open.html | What your owner sees |
+| team-pulse-open.html | Aggregate only. You never see who answered, and neither does your owner. |
+| team-pulse-open.html | What your owner can and cannot see |
+| team-pulse-empty.html | Team pulse, week of Aug 3 |
+| team-pulse-empty.html | Week by week |
+| team-pulse-empty.html | Week of Aug 3 |
+| team-pulse-empty.html | fewer than 5 answers, no score |
+| team-pulse-empty.html | Week of Jul 27 |
+| team-pulse-empty.html | down 0.2 |
+| team-pulse-empty.html | Week of Jul 20 |
+| team-pulse-empty.html | up 0.3 |
+| team-pulse-empty.html | Week of Jul 13 |
+| team-pulse-empty.html | down 0.5 |
+| team-pulse-empty.html | Week of Jul 6 |
+| team-pulse-empty.html | up 1.2 |
+| team-pulse-empty.html | Week of Jun 29 |
+| team-pulse-empty.html | down 0.4 |
+| team-pulse-empty.html | Week of Jun 22 |
+| team-pulse-empty.html | up 0.8 |
+| team-pulse-empty.html | Week of Jun 15 |
+| team-pulse-empty.html | first check-in |
+| team-pulse-empty.html | Aggregate only, never who. |
+| team-pulse-empty.html | What your owner sees |
+| team-pulse-empty.html | Aggregate only. You never see who answered, and neither does your owner. |
+| team-pulse-empty.html | What your owner can and cannot see |
+| team-pulse-nodata.html | What your owner sees |
+| team-pulse-nodata.html | Aggregate only. You never see who answered, and neither does your owner. |
+| team-pulse-error.html | What your owner sees |
+| team-pulse-error.html | Aggregate only. You never see who answered, and neither does your owner. |
+| team-pulse-error.html | What your owner can and cannot see |
+| threshold-alert.html | out of 10, down from 7.3 two weeks ago |
+| threshold-alert.html | The team went from Steady to Dipping over the last two cycles. A short, warm message to the whole team usually helps. |
+| threshold-alert.html | Go to the message |
+| threshold-alert.html | Where it comes from |
+| threshold-alert.html | Your weekly Mental health check-in |
+| threshold-alert.html | Manage |
+| threshold-alert.html | What this alert never does |
+| threshold-alert-recovered.html | What this alert never does |
+| program-library.html | Mental health. A gentle weekly pulse on how the team is really doing. You get a plain-language read; no individual answers are ever shown to anyone. |
+| program-library.html | Weekly check-in, 1 question, runs continuously. |
+| program-library.html | Three more to choose from |
+| program-library.html | Physical. Small movement goals the team shares in aggregate. Encouragement, never a leaderboard. |
+| program-library.html | Weekly check-in, 1 question. |
+| program-library.html | Financial. A low-pressure read on how settled the team feels about money stress this week. |
+| program-library.html | Social. A sense of how connected people feel to the team, reported as a share, never as who. |
+| program-library-empty.html | No active program yet. Start with the one Brio recommends for your size. You can switch later. |
+| program-library-empty.html | Mental health. A gentle weekly pulse on how the team is really doing. You get a plain-language read; no individual answers are ever shown to anyone. |
+| program-library-empty.html | Weekly check-in, 1 question, runs continuously. |
+| program-library-empty.html | Three more to choose from |
+| program-library-empty.html | Physical. Small movement goals the team shares in aggregate. Encouragement, never a leaderboard. |
+| program-library-empty.html | Weekly check-in, 1 question. |
+| program-library-empty.html | Financial. A low-pressure read on how settled the team feels about money stress this week. |
+| program-library-empty.html | Social. A sense of how connected people feel to the team, reported as a share, never as who. |
+| program-detail.html | Mental health. Weekly check-in, 1 question, runs continuously. |
+| program-detail.html | The next check-in goes out Monday. |
+| program-detail.html | This program carries 1 question. Edit check-in |
+| program-detail-saved.html | Mental health. Weekly check-in, 1 question, runs continuously. |
+| program-detail-saved.html | The next check-in goes out Monday. |
+| program-detail-saved.html | This program carries 1 question. Edit check-in |
+| program-detail-ended.html | Mental health. Weekly check-in, 1 question. |
+| program-detail-ended.html | No new check-ins go out. |
+| program-detail-draft.html | Mental health. Weekly check-in, 1 question, not started. |
+| program-detail-draft.html | Finish the check-in to activate. |
+| program-detail-draft-move.html | Physical. Weekly check-in, 1 question, not started. |
+| program-detail-draft-move.html | Finish the check-in to activate. |
+| program-detail-draft-move.html | A draft never sends anything to the team until you activate it. One program runs at a time. If Steady Weeks is running, end it before you start Move More. |
+| program-detail-draft-money.html | Financial. Weekly check-in, 1 question, not started. |
+| program-detail-draft-money.html | Finish the check-in to activate. |
+| program-detail-draft-money.html | A draft never sends anything to the team until you activate it. One program runs at a time. If Steady Weeks is running, end it before you start Money Calm. |
+| program-detail-draft-ties.html | Social. Weekly check-in, 1 question, not started. |
+| program-detail-draft-ties.html | Finish the check-in to activate. |
+| program-detail-draft-ties.html | A draft never sends anything to the team until you activate it. One program runs at a time. If Steady Weeks is running, end it before you start Team Ties. |
+| team-roster-open.html | 18 people |
+| team-roster-open.html | Took part |
+| team-roster-open.html | Open |
+| team-roster-pending.html | 4 invited |
+| team-roster-pending.html | Took part |
+| team-roster-pending.html | for the first answers. Invites are out. A score appears after the cycle closes, if at least 5 people have answered. |
+| team-roster-empty.html | No one has joined yet. Your team pulse appears after a cycle closes with at least 5 answers. |
+| team-roster-empty.html | Who sees this |
+| index.html, pricing.html | Covers your whole team |
+| index.html, pricing.html | Covers up to 50 people, your team has 51 |
+
+### Horizon, the third batch
+
+*D-45, 23 December 2026. Strings of these files that are new or reworded. What is not listed is said as before.*
+
+| File | String |
+|---|---|
+| checkin-already.html | You are done for this cycle. You will be invited again next cycle. |
+| checkin-entry.html, checkin-expired.html | Join code |
+| checkin-privacy.html, owner-dashboard-preview.html, owner-dashboard.html, owner-digest.html, share-owner.html | 7.7 Jul 6 |
+| checkin-privacy.html, owner-dashboard-preview.html, owner-dashboard.html, owner-digest.html, share-owner.html | 7.2 Jul 13 |
+| checkin-privacy.html, owner-dashboard-preview.html, owner-dashboard.html, owner-digest.html, share-owner.html | 7.5 Jul 20 |
+| checkin-privacy.html, owner-dashboard-preview.html, owner-dashboard.html, owner-digest.html, share-owner.html | 7.3 Jul 27 |
+| checkin-privacy.html, owner-dashboard-preview.html, owner-dashboard.html, share-owner.html | 7.4 Aug 3 |
+| checkin-submit-error.html | Still not working? |
+| checkin-submit-error.html | Wait a moment, then try again. Your answers stay saved, so you can come back to this link. |
+| invite-send-error.html, onboarding-invite-loading.html, onboarding-invite.html | A score needs at least 5 answers. |
+| link-expired.html, login-deleted.html, login-error.html, login-loading.html, login.html, magic-link-sent.html, reset-password-error.html, reset-password-loading.html, reset-password-request-error.html, reset-password-request-loading.html, reset-password-request-sent.html, reset-password-request.html, reset-password-success.html, reset-password.html, signup-error.html, signup-loading.html, signup.html | You see the team. Never a person. |
+| onboarding-company-error.html, onboarding-company-loading.html, onboarding-company.html, onboarding-program-error.html | Set up in under 5 minutes. |
+| onboarding-program-error.html | Could not pick one automatically. Brio still marks the ones that fit a team of 10 to 24. |
+| onboarding-program.html | Mental health. A gentle weekly pulse on how the team is really doing. You get a plain-language read; no individual answers are ever shown to anyone. |
+| onboarding-program.html | Weekly check-in, 1 question, runs continuously. Employees answer in under 30 seconds. |
+| owner-dashboard-empty.html, owner-dashboard-preview.html, owner-dashboard.html | What you can see |
+| owner-dashboard-empty.html | The aggregate score, the trend, participation as a share, after a cycle closes with at least 5 answers. |
+| owner-dashboard-empty.html, owner-dashboard-preview.html, owner-dashboard.html | What you cannot see |
+| owner-dashboard-empty.html, owner-dashboard-preview.html, owner-dashboard.html | Individual responses, names, who answered, any drill-down, or any sub-group below 5. |
+| owner-dashboard-preview.html, owner-dashboard.html | Team wellbeing is steady this month, in line with recent cycles. This is the whole team read, not any one person. |
+| owner-dashboard-preview.html, owner-dashboard.html | Took part |
+| owner-dashboard-preview.html, owner-dashboard.html | of the team answered. A share of the team, never who. |
+| owner-dashboard-preview.html, owner-dashboard.html | The aggregate score, the trend, participation as a share. |
+| owner-dashboard.html | Every month |
+| owner-dashboard.html | Updated this cycle. This read takes under two minutes. |
+| owner-dashboard.html | See the latest monthly digest |
+| owner-digest.html | Your Acme team wellbeing, July |
+| owner-digest.html | Team wellbeing, July |
+| owner-digest.html | 7.4 out of 10, up from 6.5 in June |
+| owner-digest.html | The team held steady through July. |
+| owner-digest.html | 6.5 Jun 29 |
+| share-owner.html | Your team's pulse is holding steady, a good moment to share this with your owner. The owner dashboard is a paid feature. You turn it on when you invite your owner. |
+| share-owner.html | Acme Co. - Owner view |
+| share-owner.html | 7.4 out of 10 |
+| checkin-entry.html | It takes under 30 seconds, and no account is needed. Your name is never shown with your answers. No named responses, no individual timeline. |

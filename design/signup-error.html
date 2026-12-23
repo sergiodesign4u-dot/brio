@@ -7,60 +7,55 @@
   <title>Sign up - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
     <a class="wf-skip" href="#content">Skip to content</a>
     <nav class="wf-appbar" id="wf-appbar" aria-label="Brio">
       <div class="wf-appbar-inner">
-        <span class="wf-brand">Brio</span>
+        <span><a class="wf-navlink" href="index.html"><span class="wf-brand">Brio</span></a></span>
         <span class="sp"></span>
         <a class="wf-settings" href="login.html">Log in</a>
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-auth-grid">
-        <aside class="wf-auth-brand" aria-hidden="true">
-          <div class="wf-media"><img src="visuals/team-table.jpg" alt="Four colleagues around a table in a small office"></div>
-          <div class="wf-auth-proof"><span class="wf-ico sm"></span><span>Aggregate only, never who</span></div>
-          <div class="wf-auth-proof"><span class="wf-ico sm"></span><span>No individual answers, ever</span></div>
-          <div class="wf-auth-proof"><span class="wf-ico sm"></span><span>No live count</span></div>
-        </aside>
+    <main class="wf-content full" id="content">
+      <div class="wf-split">
+        <div class="wf-stage" data-sky="steady">
+          <canvas class="wf-sky" data-mode="split" data-seed="6" aria-hidden="true"></canvas>
+          <p class="giant">You see the team. Never a person.</p>
+        </div>
         <div class="wf-narrow">
         <h1>Start free</h1>
         <p class="wf-lead">Run real wellbeing for your team, even with no HR. No credit card, and no individual answers are ever shown to anyone.</p>
 
         <form>
-          <label class="wf-field">
-            <span class="k">Work email</span>
-            <input class="wf-input" type="email" value="priya@acme.co" autocomplete="email" aria-invalid="true">
-            <span class="wf-err" role="alert">This email already has an account.</span>
-          </label>
-          <label class="wf-field">
-            <span class="k">Password</span>
-            <input class="wf-input" type="password" placeholder="At least 12 characters" autocomplete="new-password" aria-invalid="true">
-            <span class="wf-err" role="alert">Use at least 12 characters.</span>
-          </label>
+          <div class="wf-field">
+            <label class="k" for="su-1">Work email</label>
+            <input class="wf-input" id="su-1" aria-describedby="su-1-err" type="email" value="priya@acme.co" autocomplete="email" aria-invalid="true">
+            <span class="wf-err" id="su-1-err" role="alert">This email already has an account.</span>
+          </div>
+          <div class="wf-field">
+            <label class="k" for="su-2">Password</label>
+            <input class="wf-input" id="su-2" aria-describedby="su-2-err" type="password" placeholder="At least 12 characters" autocomplete="new-password" aria-invalid="true">
+            <span class="wf-err" id="su-2-err" role="alert">Use at least 12 characters.</span>
+          </div>
           <a class="wf-btn solid block" href="login.html">Log in instead</a>
         </form>
 
         <p><a class="wf-micro" href="magic-link-sent.html">Email me a link instead</a></p>
         <p class="wf-micro">By continuing you agree to the <a href="legal.html">Privacy Policy</a>.</p>
         <p class="wf-strip2">Aggregate only. Brio never shows any individual's answers.</p>
+        </div>
       </div>
-      </div>
-    
     </main>
 
 
@@ -69,13 +64,8 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Sign up 2.0, error';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

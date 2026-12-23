@@ -1,5 +1,7 @@
 # Concept
 
+> **Replaced in part on 23 December 2026 by Horizon** (D-43, `design/concept/redesign.html`). Still binding: the designer's anti-references, and A2, A4 and A5 in what they claim. A1 and A3 now read: the ground is plain and exact, the sky is loud and says one thing, how the week went. The base direction, the brand plate, the layout and the photo list below are history.
+
 *Stage 06 Concept. How Brio found and proved its visual language: designer taste (recorded, not held in the head), visual attributes (each traced to a data line and a borrowed technique), the chosen brand, and the chosen layout. Taste is data too. Every decision downstream must have a pair here or in `references.md`, or it is invention.*
 
 *Companion file: `design/concept/docs/references.md` (Refero sources, base and techniques).*

@@ -2,71 +2,71 @@
 name: Brio
 description: Employee wellbeing for a small company with no HR team, where the privacy boundary is the product.
 colors:
-  # PRIMITIVE, light ramp: pixels of brand plate A, plus the alert swatch of plate D
   white: "#FFFFFF"
-  mist-50: "#F7F8FC"
-  ink-900: "#1D1D1D"
-  slate-600: "#5B6171"
-  blue-600: "#346FEC"
-  blue-300: "#A4BEF3"
-  red-700: "#B92928"
-  # PRIMITIVE, dark ramp: added at stage 08, same hue at another lightness
-  slate-950: "#101218"
-  slate-900: "#191C24"
-  slate-850: "#21242D"
-  slate-400: "#A0A7B8"
-  slate-200: "#E4E6EC"
-  blue-400: "#8FB2F7"
-  blue-900: "#32456B"
-  red-300: "#F5908E"
-  # PRIMITIVE, alpha steps of one slate
-  slate-a13: "rgba(91, 97, 113, .13)"
-  slate-a16: "rgba(91, 97, 113, .16)"
-  slate-a70: "rgba(91, 97, 113, .70)"
-  ink-a45: "rgba(29, 29, 29, .45)"
-  dslate-a14: "rgba(160, 167, 184, .14)"
-  dslate-a20: "rgba(160, 167, 184, .20)"
-  dslate-a55: "rgba(160, 167, 184, .55)"
+  lilac-50: "#F5F1F8"
+  plum-900: "#1B0A2E"
+  plum-600: "#5F526E"
+  plum-500: "#857892"
+  plum-200: "#DDD6E3"
+  sun-600: "#DB3F1C"
+  sun-500: "#FF5C3D"
+  sun-100: "#FFE1D6"
+  glow-200: "#FFE9A8"
+  cream-50: "#FFF1E2"
+  red-700: "#B3261E"
+  red-50: "#FDEEEC"
+  plum-950: "#120A24"
+  plum-850: "#1F1436"
+  plum-750: "#3A2C50"
+  plum-450: "#8D7CA3"
+  plum-300: "#B9A9C4"
+  sun-400: "#FF7A5C"
+  sun-900: "#54233A"
+  red-300: "#FF9B91"
+  red-950: "#3A1624"
+  plum-a13: "rgba(95, 82, 110, .13)"
+  plum-a45: "rgba(27, 10, 46, .45)"
+  cream-a14: "rgba(255, 241, 226, .14)"
   black-a60: "rgba(0, 0, 0, .60)"
 typography:
   display:
-    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "clamp(1.625rem, 1.34375rem + 1.25vw, 2.125rem)"
-    fontWeight: 700
-    lineHeight: 1.12
+    fontFamily: "Funnel Display, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(2.25rem, 1.40625rem + 3.75vw, 4rem)"
+    fontWeight: 500
+    lineHeight: 1.04
     letterSpacing: "-0.02em"
   read:
-    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "clamp(1.875rem, 1.5234rem + 1.5625vw, 2.5rem)"
-    fontWeight: 700
+    fontFamily: "Funnel Display, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(2.5rem, 1.796rem + 3.125vw, 4rem)"
+    fontWeight: 500
     lineHeight: 1
     letterSpacing: "-0.03em"
   metric:
-    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Funnel Display, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "24px"
     fontWeight: 600
     letterSpacing: "-0.02em"
     fontFeature: "tnum"
   title:
-    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Funnel Display, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "20px"
     fontWeight: 600
     letterSpacing: "-0.02em"
   body:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Funnel Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.55
   ui:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Funnel Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "15px"
     fontWeight: 500
     lineHeight: 1
   label:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Funnel Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "13px"
     fontWeight: 600
-    letterSpacing: "0.06em"
+    letterSpacing: "0"
   # documentation chrome only, never the product: the stand sets code and markup samples
   mono:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -75,8 +75,8 @@ typography:
 rounded:
   xs: "3px"
   sm: "4px"
-  md: "8px"
-  lg: "16px"
+  md: "12px"
+  lg: "20px"
   full: "999px"
 spacing:
   s1: "4px"
@@ -91,45 +91,45 @@ spacing:
   page-bottom: "clamp(28px to 40px over 360 to 520)"
 components:
   button-primary:
-    backgroundColor: "{colors.blue-600}"
+    backgroundColor: "{colors.plum-900}"
     textColor: "{colors.white}"
     typography: "{typography.ui}"
     rounded: "{rounded.md}"
     padding: "12px 20px"
-    height: "44px"
+    height: "52px"
   button-plain:
     backgroundColor: "{colors.white}"
-    textColor: "{colors.ink-900}"
+    textColor: "{colors.plum-900}"
     typography: "{typography.ui}"
     rounded: "{rounded.md}"
     padding: "12px 20px"
-    height: "44px"
+    height: "52px"
   card:
     backgroundColor: "{colors.white}"
-    textColor: "{colors.ink-900}"
+    textColor: "{colors.plum-900}"
     rounded: "{rounded.lg}"
     padding: "20px"
   pulse-card:
     backgroundColor: "{colors.white}"
-    textColor: "{colors.ink-900}"
+    textColor: "{colors.plum-900}"
     typography: "{typography.read}"
     rounded: "{rounded.lg}"
     padding: "28px"
   privacy-strip:
-    backgroundColor: "{colors.mist-50}"
-    textColor: "{colors.ink-900}"
+    backgroundColor: "{colors.lilac-50}"
+    textColor: "{colors.plum-900}"
     typography: "{typography.ui}"
     rounded: "{rounded.md}"
     padding: "12px 16px 12px 42px"
   input:
     backgroundColor: "{colors.white}"
-    textColor: "{colors.ink-900}"
+    textColor: "{colors.plum-900}"
     typography: "{typography.ui}"
     rounded: "{rounded.md}"
-    padding: "12px 12px"
+    padding: "12px 16px"
   badge-outcome:
-    backgroundColor: "{colors.blue-300}"
-    textColor: "{colors.ink-900}"
+    backgroundColor: "{colors.sun-100}"
+    textColor: "{colors.plum-900}"
     rounded: "{rounded.full}"
     size: "clamp(2.75rem, 1.0625rem + 7.5vw, 3.5rem)"
   tag-alert:
@@ -147,126 +147,115 @@ components:
 
 ## Overview
 
-Brio is operated by somebody who was handed "people stuff" without being trained for it, and answered by employees who have to believe an anonymity promise made by their own employer. So the surface has one job before it has any other: **look like a privacy product rather than a wellness brand**. Light paper, one blue that means "you can act on this", hairline structure, real photographs of real small teams, and no decoration that has to be explained.
+*Rewritten in December 2026 for Horizon, the direction the user chose on the 23rd (D-43). Before it the product had one blue on light paper; that language is in git, tag v1.0.*
 
-The system is deliberately quiet. There is no gradient, no shadow, no second accent, and no success colour. A dip is called a dip and a confirmation states a fact. If a screen looks exciting, something has gone wrong with it.
+Brio is operated by somebody who was handed "people stuff" without being trained for it, and answered by employees who have to believe a privacy promise made by their own employer. So the picture carries the promise: a team is a landscape, and in a landscape nobody can point at a person.
 
-**Creative north star: the calm instrument.** A thing that reports honestly, in plain words, and does not perform. Anti-references, recorded and still binding: the category reflex of cream and sage with rounded blobs; playful illustration with emoji and motivational tone; and corporate stock-SaaS polish.
+**Creative north star: loud sky, quiet ground.** The sky says how the week went: a sunset when the team is steady, rain when it dips, fog while a check-in is open, night in the dark theme. Under it the ground is plain, and forms, lists and tables stand there without a picture. A dip is still called a dip, and the word stands beside the weather.
+
+Still not ours: cream and sage with blobs, faces and emoji, motivational tone, stock SaaS polish.
 
 ## Colors
 
-One accent, and it means one thing. `#346FEC` marks what can be acted on and nothing else. Everything that is not an action is ink, muted, or paper.
+A primitive says what the value is; a role says why the colour is here; a sky says how the week went. A component reads only a role. The file is `design/system/tokens.css`, the live page is `design/kit/color.html`. The solid button is the ink of the nearest ridge, not the sun.
 
-**Since stage 08 the colour layer has two levels.** A primitive says what the value is and where it came from; a role says why this colour is here and which surface it paints. A component reads only a role. The full file is `design/system/tokens.css` and the live page is `design/kit/color.html`.
+### Primitives
 
-### Primitive, light ramp
-
-| Token | Value | Origin |
+| Token | Value | What it is |
 |---|---|---|
-| `--white` | `#FFFFFF` | pixel of plate A, swatch 2 |
-| `--mist-50` | `#F7F8FC` | pixel of plate A, swatch 1 |
-| `--ink-900` | `#1D1D1D` | pixel of plate A, swatch 3 |
-| `--slate-600` | `#5B6171` | pixel of plate A, swatch 6 |
-| `--blue-600` | `#346FEC` | pixel of plate A, swatch 5 |
-| `--blue-300` | `#A4BEF3` | pixel of plate A, swatch 4 |
-| `--red-700` | `#B92928` | pixel of plate D, alert swatch, fixed at stage 07 |
+| `--white` | `#FFFFFF` | the ground of every page, light |
+| `--lilac-50` | `#F5F1F8` | a surface sunk into the ground |
+| `--plum-900` | `#1B0A2E` | the nearest ridge at sunset: ink and the solid button |
+| `--plum-600` | `#5F526E` | the same plum, secondary ink |
+| `--plum-500` | `#857892` | the boundary of a control |
+| `--plum-200` | `#DDD6E3` | hairline |
+| `--sun-600` | `#DB3F1C` | the sun where it has to be read as a line or a glyph on white |
+| `--sun-500` | `#FF5C3D` | the sun itself, a fill |
+| `--sun-100` | `#FFE1D6` | the sun as a soft plate |
+| `--glow-200` | `#FFE9A8` | the disc of the sun: the solid button at night |
+| `--cream-50` | `#FFF1E2` | ink at night and on a dark sky |
+| `--red-700` | `#B3261E` | alert |
+| `--red-50` | `#FDEEEC` | alert, a soft plate |
+| `--plum-950` | `#120A24` | the ground at night |
+| `--plum-850` | `#1F1436` | a surface sunk into the night |
+| `--plum-750` | `#3A2C50` | hairline at night |
+| `--plum-450` | `#8D7CA3` | the boundary of a control at night |
+| `--plum-300` | `#B9A9C4` | secondary ink at night |
+| `--sun-400` | `#FF7A5C` | the sun at night |
+| `--sun-900` | `#54233A` | the sun as a soft plate at night |
+| `--red-300` | `#FF9B91` | alert at night |
+| `--red-950` | `#3A1624` | alert plate at night |
+| `--plum-a13` | `rgba(95, 82, 110, .13)` | loading only |
+| `--plum-a45` | `rgba(27, 10, 46, .45)` | the dialog ground |
+| `--cream-a14` | `rgba(255, 241, 226, .14)` | loading only, night |
+| `--black-a60` | `rgba(0, 0, 0, .60)` | the dialog ground at night |
 
-### Primitive, dark ramp
+### Roles, both themes, measured
 
-*Added at stage 08 step 3. Same hue as `--slate-600` at another lightness, so the dark theme is the same material and not a second palette. Nothing here carries a role: the dark theme redefines the roles, never the primitives.*
+| Role | Paints | Light | Night | Against | Light ratio | Night ratio | Threshold | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| `--text-primary` | ink | `--plum-900` | `--cream-50` | `--bg-page` | 18.59 | 17.30 | 4.5 | passes |
+| `--text-secondary` | ink | `--plum-600` | `--plum-300` | `--bg-page` | 7.20 | 8.71 | 4.5 | passes |
+| `--text-on-action` | ink | `--white` | `--plum-900` | `--bg-action` | 18.59 | 15.47 | 4.5 | passes |
+| `--text-alert` | ink | `--red-700` | `--red-300` | `--bg-page` | 6.54 | 9.45 | 4.5 | passes |
+| `--glyph-strong` | glyph | `--plum-900` | `--cream-50` | `--bg-page` | 18.59 | 17.30 | 3 | passes |
+| `--glyph-action` | glyph | `--sun-600` | `--sun-400` | `--bg-page` | 4.43 | 7.48 | 3 | passes |
+| `--glyph-alert` | glyph | `--red-700` | `--red-300` | `--bg-page` | 6.54 | 9.45 | 3 | passes |
+| `--bg-page` | fill | `--white` | `--plum-950` | `--bg-page` | 1.00 | 1.00 | 3 | by its line or its word, not by this fill |
+| `--bg-surface` | fill | `--white` | `--plum-950` | `--bg-page` | 1.00 | 1.00 | 3 | by its line or its word, not by this fill |
+| `--bg-recessed` | fill | `--lilac-50` | `--plum-850` | `--bg-page` | 1.12 | 1.11 | 3 | by its line or its word, not by this fill |
+| `--bg-control` | fill | `--white` | `--plum-950` | `--bg-page` | 1.00 | 1.00 | 3 | by its line or its word, not by this fill |
+| `--bg-action` | fill | `--plum-900` | `--glow-200` | `--bg-page` | 18.59 | 15.96 | 3 | passes |
+| `--bg-mark` | fill | `--sun-500` | `--sun-400` | `--bg-page` | 3.07 | 7.48 | 3 | passes |
+| `--bg-accent-soft` | fill | `--sun-100` | `--sun-900` | `--bg-page` | 1.24 | 1.53 | 3 | by its line or its word, not by this fill |
+| `--bg-alert-soft` | fill | `--red-50` | `--red-950` | `--bg-page` | 1.13 | 1.21 | 3 | by its line or its word, not by this fill |
+| `--line-hairline` | line | `--plum-200` | `--plum-750` | `--bg-page` | 1.42 | 1.51 | 3 | by its line or its word, not by this fill |
+| `--line-control` | line | `--plum-500` | `--plum-450` | `--bg-page` | 4.12 | 5.07 | 3 | passes |
+| `--line-action` | line | `--plum-900` | `--glow-200` | `--bg-page` | 18.59 | 15.96 | 3 | passes |
+| `--line-alert` | line | `--red-700` | `--red-300` | `--bg-page` | 6.54 | 9.45 | 3 | passes |
+| `--text-hover` | ink | `--plum-900` | `--cream-50` | `--bg-page` | 18.59 | 17.30 | 4.5 | passes |
+| `--line-hover` | line | `--plum-900` | `--cream-50` | `--bg-page` | 18.59 | 17.30 | 3 | passes |
+| `--color-focus` | line | `--sun-600` | `--sun-400` | `--bg-page` | 4.43 | 7.48 | 3 | passes |
+| `--bg-tile` | fill | `--white` | `--cream-50` | `--bg-page` | 1.00 | 17.30 | 3 | by its line or its word, not by this fill |
+| `--text-tile` | ink | `--plum-900` | `--plum-900` | `--bg-tile` | 18.59 | 16.76 | 4.5 | passes |
+| `--bg-tile-on` | fill | `--plum-900` | `--plum-950` | `--bg-page` | 18.59 | 1.00 | 3 | by its line or its word, not by this fill |
+| `--text-tile-on` | ink | `--cream-50` | `--cream-50` | `--bg-tile-on` | 16.76 | 17.30 | 4.5 | passes |
+| `--bg-deep` | fill | `--plum-900` | `--plum-850` | `--bg-page` | 18.59 | 1.11 | 3 | by its line or its word, not by this fill |
+| `--text-deep` | ink | `--cream-50` | `--cream-50` | `--bg-deep` | 16.76 | 15.63 | 4.5 | passes |
+| `--bg-skeleton` | fill | `--plum-a13` | `--cream-a14` | `--bg-page` | 1.21 | 1.41 | 3 | by its line or its word, not by this fill |
+| `--bg-overlay` | fill | `--plum-a45` | `--black-a60` | `--bg-page` | 3.05 | 1.06 | 3 | by its line or its word, not by this fill |
 
-| Token | Value | Origin |
-|---|---|---|
-| `--slate-950` | `#101218` | derived from `--slate-600`, the dark page |
-| `--slate-900` | `#191C24` | derived from `--slate-600`, the dark card |
-| `--slate-850` | `#21242D` | derived from `--slate-600`, the dark recessed surface |
-| `--slate-400` | `#A0A7B8` | derived from `--slate-600`, dark secondary text |
-| `--slate-200` | `#E4E6EC` | derived from `--slate-600`, dark primary text |
-| `--blue-400` | `#8FB2F7` | derived from `--blue-600`, the lighter step the dark theme needs |
-| `--blue-900` | `#32456B` | derived from `--blue-600`, the soft accent plate on dark |
-| `--red-300` | `#F5908E` | derived from `--red-700`, alert ink and line on dark |
+### The skies
 
-### Primitive, alpha steps
+`--sky-top`, `--sky-hor`, `--sky-sun`, `--sky-far`, `--sky-near`, `--sky-haze` and `--sky-ground`, chosen by `data-sky`: `steady`, `dip`, `open`, each with a night, and one for every program. On a stage the ink roles are redefined for the weather. Text over a picture is measured from its pixels.
 
-| Token | Value | Origin |
-|---|---|---|
-| `--slate-a13` | `rgba(91, 97, 113, .13)` | derived from `--slate-600`, loading only |
-| `--slate-a16` | `rgba(91, 97, 113, .16)` | derived from `--slate-600`, hairline |
-| `--slate-a70` | `rgba(91, 97, 113, .70)` | derived from `--slate-600`, control boundary. Raised from `.28` at stage 08 step 4 |
-| `--ink-a45` | `rgba(29, 29, 29, .45)` | derived from `--ink-900`, the dialog ground |
-| `--dslate-a14` `--dslate-a20` `--dslate-a55` | `rgba(160, 167, 184, …)` | derived from `--slate-400`, the same three jobs on dark |
-| `--black-a60` | `rgba(0, 0, 0, .60)` | the dialog ground on dark, where an ink alpha would be invisible |
-
-### Semantic roles, both themes, every contrast measured
-
-*A role declares the surface it paints, and the threshold follows from it: ink 4.5:1, a glyph 3:1 as a graphical object under WCAG 1.4.11, fill and line 3:1. The four state roles are here too, because a state without a pair in the second theme does not exist.*
-
-| Role | Paints | Light | Dark | Measured against | Light ratio | Dark ratio | Threshold |
-|---|---|---|---|---|---|---|---|
-| `--text-primary` | ink | `#1D1D1D` | `#E4E6EC` | `--bg-surface` | 16.86 | 13.65 | 4.5 |
-| `--text-primary` | ink | `#1D1D1D` | `#E4E6EC` | `--bg-page` | 15.88 | 15.0 | 4.5 |
-| `--text-secondary` | ink | `#5B6171` | `#A0A7B8` | `--bg-surface` | 6.19 | 7.07 | 4.5 |
-| `--text-secondary` | ink | `#5B6171` | `#A0A7B8` | `--bg-page` | 5.83 | 7.77 | 4.5 |
-| `--text-on-action` | ink | `#FFFFFF` | `#101218` | `--bg-action` | 4.53 | 8.81 | 4.5 |
-| `--text-alert` | ink | `#B92928` | `#F5908E` | `--bg-surface` | 6.16 | 7.51 | 4.5 |
-| `--text-hover` | ink | `#1D1D1D` | `#E4E6EC` | `--bg-surface` | 16.86 | 13.65 | 4.5 |
-| `--glyph-strong` | glyph | `#1D1D1D` | `#E4E6EC` | `--bg-accent-soft` | 9.02 | 7.65 | 3.0 |
-| `--glyph-action` | glyph | `#346FEC` | `#8FB2F7` | `--bg-page` | 4.27 | 8.81 | 3.0 |
-| `--glyph-alert` | glyph | `#B92928` | `#F5908E` | `--bg-surface` | 6.16 | 7.51 | 3.0 |
-| `--glyph-select` | glyph | `#5B6171` | `#A0A7B8` | `--bg-surface` | 6.19 | 7.07 | 3.0 |
-| `--bg-surface` | fill | `#FFFFFF` | `#191C24` | `--bg-page` | 1.06 | 1.1 | 3.0 |
-| `--bg-recessed` | fill | `#F7F8FC` | `#21242D` | `--bg-surface` | 1.06 | 1.1 | 3.0 |
-| `--bg-control` | fill | `#FFFFFF` | `#191C24` | `--bg-surface` | 1.0 | 1.0 | 3.0 |
-| `--bg-action` | fill | `#346FEC` | `#8FB2F7` | `--bg-surface` | 4.53 | 8.01 | 3.0 |
-| `--bg-accent-soft` | fill | `#A4BEF3` | `#32456B` | `--bg-surface` | 1.87 | 1.78 | 3.0 |
-| `--bg-skeleton` | fill | `rgba(91, 97, 113, .13)` | `rgba(160, 167, 184, .14)` | `--bg-surface` | 1.2 | 1.28 | 3.0 |
-| `--bg-overlay` | fill | `rgba(29, 29, 29, .45)` | `rgba(0, 0, 0, .60)` | `--bg-page` | 2.81 | 1.08 | 3.0 |
-| `--line-hairline` | line | `rgba(91, 97, 113, .16)` | `rgba(160, 167, 184, .20)` | `--bg-surface` | 1.25 | 1.45 | 3.0 |
-| `--line-control` | line | `rgba(91, 97, 113, .70)` | `rgba(160, 167, 184, .55)` | `--bg-surface` | 3.19 | 3.06 | 3.0 |
-| `--line-control` | line | `rgba(91, 97, 113, .70)` | `rgba(160, 167, 184, .55)` | `--bg-page` | 3.08 | 3.16 | 3.0 |
-| `--line-action` | line | `#346FEC` | `#8FB2F7` | `--bg-surface` | 4.53 | 8.01 | 3.0 |
-| `--line-alert` | line | `#B92928` | `#F5908E` | `--bg-surface` | 6.16 | 7.51 | 3.0 |
-| `--line-hover` | line | `#5B6171` | `#A0A7B8` | `--bg-surface` | 6.19 | 7.07 | 3.0 |
-| `--color-focus` | line | `#346FEC` | `#8FB2F7` | `--bg-surface` | 4.53 | 8.01 | 3.0 |
-| `--color-focus` | line | `#346FEC` | `#8FB2F7` | `--bg-page` | 4.27 | 8.81 | 3.0 |
-| `--opacity-disabled` | opacity | `.45` | `.5` | not applicable | | | none |
-
-**Three rows sit below their threshold on purpose, and each has a rule attached.** `--bg-accent-soft` at 1.87 and 1.78 never identifies a state on its own: the selected chip is identified by its action coloured border at 4.53 and the outcome badge by its glyph at 9.02. `--line-hairline` at 1.25 separates without enclosing and no control depends on it. The two surface separations, card against page, are not contrast requirements at all and are tabulated so the number is visible rather than assumed.
-
-**One role is measured as a glyph and would fail as text.** `--glyph-action` is the shield on the privacy strip, on 42 of 99 screens, and it measures 4.27 against the page. It passes at the 3:1 of a graphical object and would fail at the 4.5 of text, which is exactly why the action blue is never set as a label anywhere in Brio.
-
-**There is no success colour, on purpose.** Origin: voice principle P3, honest signals and never flattering ones. A confirmation carries the soft accent and an ink glyph; green would be the product congratulating a person for answering one question about a hard week. Recorded as decision D-16.
-
-**There is no hover fill role.** This product has no hover fill anywhere: its hover language is a link darkening its ink and a bordered control darkening its line. A `--bg-hover` that nothing reads would be an empty role.
+**There is no success colour, on purpose.** Voice principle P3 and decision D-16: a good week is weather too, and nobody is congratulated.
 
 ## Typography
 
-Two real families, chosen at stage 06 against the character of plate A and approved by the designer: **Inter Tight** for display, **Inter** for body. Origin of the pair: decision of the user. Figures are tabular everywhere (`font-feature-settings: "tnum"`), because a pulse score that shifts sideways as it changes undercuts the one thing it is there to do.
+**Funnel Display** speaks, **Funnel Sans** is read. Headings, the word of the week and numbers are Display at 500 with tight tracking: size raises the voice, not weight. Labels are in sentence case. Figures are tabular.
 
-**At stage 08 the sixteen purposeful names became ten steps of one scale.** Not one value moved: `--size-micro` and `--size-eyebrow` were both 13px, `--size-h2` and `--size-ui` were both 15px, three names shared 20px. The purpose now lives in the class that reads the step, which is where it belongs, and the scale can be read as a scale.
-
-| Token | Value | Where it is read | Origin |
-|---|---|---|---|
-| `--text-11` | 11px | the alert tag, the chip | technical decision |
-| `--text-12` | 12px | the mobile tab bar, an app footer link | technical decision |
-| `--text-13` | 13px | micro copy, the eyebrow, a row link | technical decision |
-| `--text-14` | 14px | a form label, an app bar tab, a public footer link | technical decision |
-| `--text-15` | 15px | running UI text, a button label, a card heading | technical decision |
-| `--text-16` | 16px | body text on a marketing page | technical decision |
-| `--text-20` | 20px | a state block title, the wordmark, a program card title | pixel of plate A, identity zone, for the wordmark |
-| `--text-24` | 24px | participation, the one number on a card | attribute A4 |
-| `--text-display` | clamp 26 to 34 | the page h1 | attribute A3, restraint: the heading states, it does not shout |
-| `--text-read` | clamp 30 to 40 | the pulse read, the word that answers the question | attribute A4, the read is the thing being read |
-| `--text-hero` | clamp 30 to 46 | the marketing display step, never inside the product | technical decision |
-| `--text-section` | clamp 20 to 26 | a marketing section heading | technical decision |
-| `--text-badge` | clamp 22 to 26, 360 to 520 | the glyph inside an outcome badge (replaced the fixed 22 and 26 at stage 10) | technical decision |
-| `--text-code` | clamp 56 to 96 | the error code on 404 and 500 | carried from the wireframe at stage 08 |
-
-*Stage 10: every step is rem (the pixels above are at the default 16px root), and the six clamp steps ramp linearly from 360px with a rem term in the middle, so they grow with zoom (WCAG 1.4.4) and a 360px screen does not move. Floors and ceilings unchanged; each value is a row in `design/kit/docs/tokens-audit.md`.*
-
-**Weight and rhythm are tokens too.** `--weight-regular` 400, `--weight-medium` 500, `--weight-strong` 600, `--weight-bold` 700, and four leading steps: `--leading-tight` 1, `--leading-heading` 1.12, `--leading-lead` 1.5, `--leading-body` 1.55. The link carries `--underline-offset` 3px and `--underline-thickness` 2px.
-
-**One weight was not carried across.** The error code is set at 800 on the two grey screens and joins the coloured scale at 700 instead, rather than reintroducing a weight the system does not have. Neither screen exists in colour, so nothing that had a "before" changed.
+| Token | Value | Where |
+|---|---|---|
+| `--text-11` | `0.6875rem` | 11px |
+| `--text-12` | `0.75rem` | 12px |
+| `--text-13` | `0.8125rem` | 13px |
+| `--text-14` | `0.875rem` | 14px |
+| `--text-15` | `0.9375rem` | 15px |
+| `--text-16` | `1rem` | 16px |
+| `--text-20` | `1.25rem` | 20px |
+| `--text-24` | `1.5rem` | 24px |
+| `--text-32` | `2rem` | 32px. The wordmark |
+| `--text-display` | `clamp(2.25rem, 1.40625rem + 3.75vw, 4rem)` | 36 to 64px, 360 to 1107. The page heading |
+| `--text-read` | `clamp(2.5rem, 1.796rem + 3.125vw, 4rem)` | 40 to 64px, 360 to 1128. The score word inside a card |
+| `--text-hero` | `clamp(2.5rem, 1.234rem + 5.625vw, 5.5rem)` | 40 to 88px, 360 to 1213. The first heading of a public page |
+| `--text-section` | `clamp(1.75rem, 1.328rem + 1.875vw, 3rem)` | 28 to 48px, 360 to 1427. The heading of a part |
+| `--text-code` | `clamp(3.5rem, 1.4545rem + 9.0909vw, 6rem)` | 56 to 96px, 360 to 800. The error code on 404 and 500 |
+| `--text-badge` | `clamp(1.375rem, 0.8125rem + 2.5vw, 1.625rem)` | 22 to 26px, 360 to 520. The outcome badge glyph |
+| `--text-word` | `max(3rem, min(1rem + 21cqi, 29svh))` | the word of the week: Steady, Dipping |
+| `--text-word-long` | `max(2.75rem, min(.5rem + 17cqi, 29svh))` | the same for two words: Open week |
+| `--text-giant` | `clamp(3.25rem, 1.42rem + 8.1cqi, 10rem)` | 52 to 160px. The landing page heading, a question, a story step |
+| `--text-huge` | `clamp(4.5rem, 3.09rem + 6.25cqi, 10rem)` | 72 to 160px. One number that stands alone |
 
 ## Layout
 
@@ -313,11 +302,9 @@ Motion does one of three jobs, or it is not there: **answer** (the action was ta
 
 ## Elevation & Depth
 
-**Flat, on purpose.** There is not one shadow in the system. Depth comes from paper (`#F7F8FC`) against surface (`#FFFFFF`) and from hairline borders, which is the Apple restraint recorded in `references.md`: elevation through tonal contrast rather than through floating. Origin: attribute A3.
+**No shadows.** Depth lives in the sky, where the ridges stand one behind another. On the ground a surface is told by a hairline and by space, which is the Apple restraint recorded in `references.md`: elevation through tonal contrast rather than through floating. Origin: attribute A3.
 
 A consequence worth stating, and stage 08 tested it: a card is told apart from the page by one hairline and one step of tone. If a component ever needs a shadow to be legible, the composition is wrong before the shadow is.
-
-**The dark theme is where that would have failed and did not.** A system that separated a card from the page with a shadow would have lost the separation the moment the ground went dark, because a shadow on a dark ground is invisible. Here the separation is tonal and it survived: card against page measures 1.06 in the light theme and 1.10 in the dark, and the hairline goes from 1.25 to 1.45. Both moved slightly in the right direction rather than disappearing.
 
 ## Shapes
 
@@ -325,8 +312,8 @@ A consequence worth stating, and stage 08 tested it: a card is told apart from t
 
 | Token | Value | Where it is read | Origin |
 |---|---|---|---|
-| `--radius-md` | 8px | buttons, inputs, tabs, the privacy strip | plate A, UI component zone, measured on the shape |
-| `--radius-lg` | 16px | cards, panels, images | plate A, UI component zone |
+| `--radius-md` | 12px | buttons, inputs, tabs, the privacy strip | Horizon, D-43 |
+| `--radius-lg` | 20px | cards, panels, images | Horizon, D-43 |
 | `--radius-full` | 999px | badges and pills only, never a button | attribute A3: a pill button would start shouting |
 | `--radius-sm` | 4px | the alert tag, skeleton lines | technical decision |
 | `--radius-xs` | 3px | one bar of the trend spark | technical decision, the smallest shape in the language |
@@ -339,9 +326,11 @@ A consequence worth stating, and stage 08 tested it: a card is told apart from t
 
 Each entry is what the code actually does today on `design/dashboard.html`, its six states, and the eight screens of the employee check-in.
 
-- **Action button.** Solid `--color-action` with a white label, 8px radius, 44px minimum height, one per screen. Everything else is the plain control: white surface, `--color-line-strong` border, ink label, same geometry. Focus is a 2px ring in the action colour, offset 2px; the outline is never removed. Origin: attribute A3 (one accent, only for action) and the wireframe contract (exactly one main action per screen).
-- **Card.** White, 16px radius, one hairline, 20px padding, no shadow. Origin: attribute A1 and A3.
-- **Pulse card.** The aha of the product: the read at `--size-read`, the plain-language interpretation under it, a hairline, then the suggested next step. A number never appears without its interpretation and never as a lone metric tile. Origin: attribute A4, voice P1 and P4.
+- **Stage, Sky, Ridge.** The top of a screen. The ridge runs through the scores of five weeks, which stand in the markup as text. Pages: `design/kit/stage.html`, `sky.html`, `ridge.html`.
+- **Action button.** Solid in the ink of the ridge, `--glow-200` at night, 12px radius, 52px high, one per screen. The outline button has a boundary of 4.12 and more. The ring of focus is never removed.
+- **Card.** The ground, 20px radius, one hairline. On a screen with a sky the parts of a page are told by space and not by cards.
+- **Status and switch.** A dot and a word. The switch is a small horizon: the sun is up, or it is behind the hill, and On or Off is written beside it.
+- **Pulse card.** The read, its interpretation, then the next step, where the read stands in a card.
 - **Privacy strip.** Paper inside a white card, 8px radius, a shield drawn from a CSS mask in the action colour, text at `--size-ui`. It carries the mechanism sentence and it repeats on almost every screen. Origin: attribute A2, voice P2.
 - **Alert banner.** White, hairline, the warning icon and the tag in `--color-alert`, the sentence in ink. It wraps in a place of 30rem or less (a container query since stage 10) rather than pushing the page sideways. Origin: voice P3, a dip is stated and never dramatised.
 - **State block.** A centred title, a muted sentence under it, and the action. The error variant carries the warning icon above the title, selected through the `aria-label` the wireframe already had. Origin: attribute A1.
@@ -354,19 +343,19 @@ Each entry is what the code actually does today on `design/dashboard.html`, its 
 
 **Do**
 
-- Put one action per screen, and make it the only blue thing.
+- Take the weather from the state, and write the word beside it.
+- Put one solid button on a screen.
 - Write the number and its meaning together, always.
-- Show the privacy mechanism on the surface where data is asked for, in the specific sentence: aggregate only, minimum of five, no live count.
-- Use a photograph of people working, in daylight, not performing for the camera.
-- Reach for a hairline and a tone step before reaching for any other separator.
+- Show the privacy mechanism where data is asked for: aggregate only, minimum of 5, no live count.
+- Keep the ground plain, so the sky can be loud.
 
 **Don't**
 
-- Do not add a second accent, a gradient, or a shadow. If something is not legible without them, fix the composition.
-- Do not celebrate. No green success state, no exclamation, no congratulation for answering.
-- Do not put accent text on the page background: it measures 4.27 and fails AA.
-- Do not use a pill radius on a button, and do not use the soft accent for anything that carries meaning on its own.
-- Do not style a screen. A screen is assembled from the kit; a value written on the page is a second copy of that value, and drift starts there.
+- No sky behind a form, a table or a paragraph, and no text across the sun unless it is as large as a heading.
+- No weather for decoration. Rain where nothing dipped is a false signal.
+- No gradient and no shadow outside a sky.
+- No celebration: no green, no exclamation, no confetti.
+- Do not style a screen. A value written on the page is a second copy, and drift starts there.
 
 ## Documentation chrome is not the product
 

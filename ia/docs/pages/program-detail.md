@@ -15,7 +15,7 @@
 1. **Nav + header card** (0.1 operator, Programs active; 0.4 card in its header-summary form): category, title, cadence and duration, status badge (draft / active / ended). Back to 5.0. First screen on mobile.
 2. **Status and primary action band**: the one clear next step, which changes by status (see States and CTA). Kept high so the non-expert always sees what to do.
 3. **Overview / what it runs**: one short paragraph, cadence, duration, category. Plain language, no HR jargon.
-4. **Check-in questions it carries**: the 1 to 3 questions shown read-only here, each with its type (emoji or slider). Editing them is 5.2, not here; this block is a summary with an "Edit check-in (to 5.2)" link.
+4. **Check-in questions it carries**: the 1 to 3 questions shown read-only here, each with its type (word scale or slider). Editing them is 5.2, not here; this block is a summary with an "Edit check-in (to 5.2)" link.
 5. **Privacy reminder** (0.3 operator variant, condensed): "You see aggregate only, never who answered." Reinforced at the manage surface because this is where the operator configures data collection. Reuse of the canonical component, not a new one.
 6. **Manage actions**, in the status band and nowhere else: finish setup (to 5.2, where saving activates a draft), end (active to ended, a destructive action that opens the 0.5 confirm dialog), edit check-in (to 5.2). Reuse of 0.5 Dialog for the End confirm.
 7. **App shell footer** (minimal): privacy link (1.1) and help, not the public marketing footer (0.2).
@@ -27,9 +27,10 @@
 ### States
 
 - **Guest (not authed):** redirect to 2.1 Log in, return here after.
-- **Draft:** check-in not finished; the one action is Finish setup (to 5.2), where "Save and activate" starts the program. There is no separate Activate.
+- **Draft:** check-in not finished; the one action is Finish setup (to 5.2), where "Save and activate" starts the program. There is no separate Activate. Every program of the library has a draft of its own: `design/program-detail-draft.html`, `-draft-move.html`, `-draft-money.html`, `-draft-ties.html`. The last three say that one program runs at a time and that Steady Weeks, if it runs, is ended first.
 - **Active (running):** shows the day the next check-in goes out; manage actions are Edit check-in (to 5.2) and End program (0.5 confirm). Per-program participation and results are read on the dashboard, never a per-person view here.
-- **Ended:** shows it completed; actions are View results (to 4.1) and Reactivate.
+- **Active, change saved:** `design/program-detail-saved.html`. The same page after Save on 5.2, with "Saved. Applies from the next cycle." in the status band.
+- **Ended:** says that no new check-ins go out and that one already open still runs to its close; actions are View results (to 4.1) and Reactivate.
 - **Loading:** skeleton header and body until the program resolves.
 - **Error:** "Could not load this program, retry" plus a link back to 5.0, never a dead-end (MS4).
 - **Not found (bad slug):** "Program not found" plus back to 5.0, never a dead-end.

@@ -32,7 +32,7 @@ E1 is a core MVP job: make the non-expert operator feel competent. So the pulse 
 
 - **Default (score ready, N of 5 or more met):** the pulse card shows score, interpretation, and next action; trend and participation render.
 - **Pre-minimum-N empty (4.3):** the cycle closed with fewer than 5 answers; "No score for this cycle" and Edit check-in (to 5.2). Shown only after the cycle has closed; an open cycle always shows the open state, whatever the number of answers, because a change at the fifth answer would be a live count (D-02). A registered state, never a dead-end; this is the D1 privacy math made visible (J3, E2).
-- **Cycle open, no live count (4.4):** "This cycle is open, results appear after it closes," with no running tally, for anyone. A registered state that closes the timing-inference vector (J3, D1).
+- **Cycle open, no live count (4.4):** "This cycle is open," with the day it closes ("It closes at the end of Friday, and results appear after that"), and no live count, for anyone. A registered state that closes the timing-inference vector (J3, D1).
 - **No program yet (first run):** if no program is running, the card guides to pick one (to 5.0), rather than showing an empty pulse.
 - **Loading:** skeleton pulse card and panels.
 - **Error:** "Could not load your pulse, retry" plus a link to Programs, never a dead-end (MS4).

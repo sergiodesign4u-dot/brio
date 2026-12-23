@@ -1,29 +1,18 @@
-/* Brio - the design-only navigator for the coloured screens (stage 07).
+/* Brio - the registry of the coloured screens and the panel that shows it.
  *
- * Two navigations meet on a coloured screen and they answer different questions.
- * The roadmap sidebar from the root /_nav.js answers "where am I in the project";
- * this file answers "which screen am I on and what else is in colour". It has its
- * own namespace, window.DESIGN_NAV, and never touches window.NAV.
+ * A screen carries one navigation: this panel. It replaced the roadmap rail and the strip
+ * above the screen, which were two half-answers to one question. The way back into the
+ * project is the first link of the panel. The registry has its own namespace,
+ * window.DESIGN_NAV, and never touches window.NAV; the hub, overview.html, keeps the roadmap.
  *
- * A screen carries one empty <nav id="dz-strip"></nav> and loads this file. The
- * strip is prototype chrome: it sits outside .wf-screen, so the markup of the
- * screen itself stays comparable to its grey original, class for class.
+ * A screen carries an empty <aside id="ds-panel"></aside>, the first thing in its body,
+ * loads _theme.js in the head and this file at the end. The panel is prototype chrome,
+ * drawn by _proto.css, and stands outside .wf-screen.
  *
- * The only manual edit is a row below. Adding a coloured screen means one row; with no
- * grey file behind it, the row says grey: false and the link to the original is not built.
- *
- * Stage 08 added one thing: the theme switch. It sits in this strip, which means it
- * sits on every coloured screen, and it is here rather than in the root navigator
- * because the roadmap renders the grey stages too and a theme means nothing there.
+ * The only manual edit is a row below. A label that ends with a number opens a node, and
+ * the rows after it are the states of that node, up to the next number. With no grey file
+ * behind it, the row says grey: false and the link to the original is not built.
  */
-
-/* the theme is applied before the first paint, so a screen never flashes light */
-(function () {
-  try {
-    var t = localStorage.getItem('brio-theme');
-    if (t) document.documentElement.setAttribute('data-theme', t);
-  } catch (e) {}
-})();
 
 window.DESIGN_NAV = {
   /* every screen that exists in colour, grouped the way the product is grouped */
@@ -40,6 +29,7 @@ window.DESIGN_NAV = {
       { f: 'login.html',                 s: 'Log in 2.1' },
       { f: 'login-error.html',           s: 'Log in, error' },
       { f: 'login-loading.html',         s: 'Log in, submitting' },
+      { f: 'login-deleted.html',         s: 'Log in, account deleted', grey: false },
       { f: 'magic-link-sent.html',       s: 'Link sent 2.2' },
       { f: 'link-expired.html',          s: 'Link expired 2.3' },
       { f: 'reset-password-request.html', s: 'Reset request 2.4', grey: false },
@@ -90,8 +80,13 @@ window.DESIGN_NAV = {
       { f: 'program-library.html',       s: 'Programs 5.0' },
       { f: 'program-library-error.html',   s: 'Programs, error' },
       { f: 'program-library-loading.html', s: 'Programs, loading' },
+      { f: 'program-library-empty.html', s: 'Programs, no results' },
       { f: 'program-detail.html',          s: 'Program detail 5.1' },
+      { f: 'program-detail-saved.html',    s: 'Program, change saved', grey: false },
       { f: 'program-detail-draft.html',    s: 'Program, draft' },
+      { f: 'program-detail-draft-move.html', s: 'Program, draft of Move More', grey: false },
+      { f: 'program-detail-draft-money.html', s: 'Program, draft of Money Calm', grey: false },
+      { f: 'program-detail-draft-ties.html', s: 'Program, draft of Team Ties', grey: false },
       { f: 'program-detail-end.html',      s: 'Program, end dialog' },
       { f: 'program-detail-ended.html',    s: 'Program, ended' },
       { f: 'program-detail-error.html',    s: 'Program, error' },
@@ -100,7 +95,6 @@ window.DESIGN_NAV = {
       { f: 'check-in-setup.html',          s: 'Check-in setup 5.2' },
       { f: 'check-in-setup-error.html',    s: 'Setup, save failed' },
       { f: 'check-in-setup-loading.html',  s: 'Setup, saving' },
-      { f: 'program-library-empty.html', s: 'Programs, no results' },
       { f: 'team-roster.html',           s: 'Team 6.0' },
       { f: 'team-roster-empty.html',     s: 'Team, no members' },
       { f: 'team-roster-pending.html',   s: 'Team, invites out' },
@@ -129,6 +123,7 @@ window.DESIGN_NAV = {
     { label: 'Owner', screens: [
       { f: 'owner-dashboard.html',       s: 'Owner dashboard 9.0' },
       { f: 'owner-dashboard-empty.html', s: 'No score yet' },
+      { f: 'owner-dashboard-preview.html', s: 'Preview for the operator', grey: false },
       { f: 'owner-digest.html',          s: 'Monthly digest 9.2' },
     ] },
     { label: 'System', screens: [
@@ -152,12 +147,17 @@ window.DESIGN_NAV = {
   ],
 };
 
+/* The first number of a node is its cluster, as in ia/docs/sitemap.md. */
+window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Setup', 'Dashboard and pulse',
+  'Programs', 'Team', 'Inviting the owner', 'Settings', 'Owner', 'Employee check-in', 'System'];
+
 (function () {
-  var mount = document.getElementById('dz-strip');
+  var mount = document.getElementById('ds-panel');
   if (!mount) return;
 
+  var root = document.documentElement;
   var here = (location.pathname.split('/').pop() || 'index.html');
-  var base = window.DESIGN_NAV_BASE || '';
+  var current = null, node = null, nodes = [];
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -165,64 +165,146 @@ window.DESIGN_NAV = {
     if (text != null) n.textContent = text;
     return n;
   }
-
-  mount.className = 'dz-strip';
-  mount.setAttribute('aria-label', 'Coloured screens');
-
-  var current = null;
-  window.DESIGN_NAV.groups.forEach(function (g) {
-    g.screens.forEach(function (s) { if (s.f === here) current = { g: g, s: s }; });
-  });
-
-  mount.appendChild(el('span', 'dz-id', current ? current.g.label + ', in colour' : 'Coloured screens'));
-
-  /* the group this screen belongs to opens; the others stay one link each */
-  window.DESIGN_NAV.groups.forEach(function (g) {
-    if (current && g === current.g) {
-      g.screens.forEach(function (s) {
-        var a = el('a', s.f === here ? 'on' : null, s.s);
-        a.href = base + s.f;
-        if (s.f === here) a.setAttribute('aria-current', 'page');
-        mount.appendChild(a);
-      });
-    } else {
-      var a = el('a', 'dz-group', g.label);
-      a.href = base + g.screens[0].f;
-      mount.appendChild(a);
-    }
-  });
-
-  [['All coloured screens', 'overview.html'], ['Component kit', 'kit/kit.html']].forEach(function (pair) {
-    var a = el('a', 'dz-out', pair[0]);
-    a.href = base + pair[1];
-    mount.appendChild(a);
-  });
-
-  /* the theme switch. The dark half of every role is written in design/system/tokens.css,
-     so nothing here knows a colour: it flips one attribute on <html>. */
-  var themeBtn = el('button', 'dz-theme');
-  themeBtn.type = 'button';
-  function themeLabel() {
-    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    themeBtn.textContent = dark ? 'Light' : 'Dark';
-    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    themeBtn.setAttribute('aria-label', dark ? 'Switch to the light theme' : 'Switch to the dark theme');
+  function link(cls, text, href) { var a = el('a', cls, text); a.href = href; return a; }
+  function button(cls, text, label) {
+    var b = el('button', cls, text);
+    b.type = 'button';
+    if (label) { b.setAttribute('aria-label', label); b.title = label; }
+    return b;
   }
-  themeBtn.addEventListener('click', function () {
-    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (dark) document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', 'dark');
-    try { localStorage.setItem('brio-theme', dark ? 'light' : 'dark'); } catch (e) {}
-    themeLabel();
-  });
-  themeLabel();
-  mount.appendChild(themeBtn);
 
-  /* one way only: the grey prototype is frozen and never links forward to colour */
-  if (current && current.s.grey !== false) {
-    var grey = el('a', 'dz-out', 'Grey original');
-    grey.href = base + '../wireframes/' + current.s.f;
-    mount.appendChild(grey);
+  window.DESIGN_NAV.groups.forEach(function (g) {
+    g.screens.forEach(function (s) {
+      var m = /^(.*) (\d+)\.(\d+)$/.exec(s.s), name;
+      if (m) {
+        nodes.push({ id: m[2] + '.' + m[3], cluster: +m[2], order: +m[3], label: m[1], states: [] });
+        name = 'Main state';
+      } else {
+        name = s.s.replace(/^[^,]*, /, '');
+        name = name.charAt(0).toUpperCase() + name.slice(1);
+      }
+      var n = nodes[nodes.length - 1], st = { f: s.f, name: name, row: s };
+      n.states.push(st);
+      if (s.f === here) { node = n; current = { g: g, s: s, name: name }; }
+    });
+  });
+  nodes.sort(function (a, b) { return a.cluster - b.cluster || a.order - b.order; });
+
+  /* inside a frame this is the product and not the prototype */
+  if (window.self !== window.top) mount.remove(); else panel();
+
+  function panel() {
+    mount.setAttribute('aria-label', 'All screens of the product');
+    var state = node && node.states.length > 1 ? current.name : '';
+
+    /* folded: the way out, the theme and the name of the screen */
+    var strip = el('div', 'ds-strip');
+    var open = button('ds-fold', '\u00BB', 'Show the panel ( \\ )');
+    var hub = link('ds-fold', '\u2190', 'overview.html');
+    hub.setAttribute('aria-label', 'All screens'); hub.title = 'All screens';
+    strip.appendChild(open); strip.appendChild(hub);
+    strip.appendChild(button('ds-theme ds-theme-dot'));
+    if (node) strip.appendChild(el('span', 'ds-strip-name', node.id + ' \u00B7 ' + node.label + (state ? ' \u00B7 ' + state : '')));
+    mount.appendChild(strip);
+
+    var head = el('div', 'ds-head');
+    head.appendChild(link('ds-hub', '\u2190 All screens', 'overview.html'));
+    head.appendChild(button('ds-theme'));
+    var fold = button('ds-fold ds-fold-in', '\u00AB', 'Fold the panel ( \\ )');
+    head.appendChild(fold);
+    head.appendChild(el('span', 'ds-badge', 'Product'));
+    if (node) {
+      var now = el('p', 'ds-now');
+      now.appendChild(el('span', 'ds-node', node.id));
+      now.appendChild(document.createTextNode(node.label));
+      if (state) now.appendChild(el('span', 'ds-now-state', state));
+      head.appendChild(now);
+    }
+    mount.appendChild(head);
+
+    var tree = el('details', 'ds-tree');
+    tree.appendChild(el('summary', null, 'All screens and states'));
+    var nav = el('nav'), box = null, last = -1, focus = null;
+    nav.setAttribute('aria-label', 'Screens');
+    nodes.forEach(function (n) {
+      if (n.cluster !== last) {
+        last = n.cluster;
+        box = el('div', 'ds-group');
+        box.appendChild(el('div', 'ds-group-t', n.cluster + ' \u00B7 ' + window.DESIGN_NAV.clusters[n.cluster]));
+        nav.appendChild(box);
+      }
+      var on = n === node, a = link('ds-link' + (on ? ' is-current' : ''), null, n.states[0].f);
+      a.appendChild(el('span', 'ds-node', n.id));
+      a.appendChild(el('span', null, n.label));
+      if (n.states.length > 1 && !on) a.appendChild(el('span', 'ds-count', String(n.states.length)));
+      if (on) { focus = a; if (n.states.length === 1) a.setAttribute('aria-current', 'page'); }
+      box.appendChild(a);
+      if (on && n.states.length > 1) {
+        var ul = el('ul', 'ds-states');
+        n.states.forEach(function (s) {
+          var li = el('li'), sa = link('ds-state' + (s.f === here ? ' is-current' : ''), s.name, s.f);
+          if (s.f === here) { sa.setAttribute('aria-current', 'page'); focus = sa; }
+          li.appendChild(sa); ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      }
+    });
+    tree.appendChild(nav);
+    mount.appendChild(tree);
+
+    var out = el('div', 'ds-out');
+    out.appendChild(el('div', 'ds-group-t', 'Out of the product'));
+    out.appendChild(link(null, '\u2190 The whole project', '../index.html'));
+    out.appendChild(link(null, 'Design system', 'kit/overview.html'));
+    /* one way only: the grey prototype is frozen and never links forward to colour */
+    if (current && current.s.grey !== false) out.appendChild(link(null, 'Grey original \u2197', '../wireframes/' + here));
+    mount.appendChild(out);
+
+    /* wide: the tree is always open and stands where you are. Narrow: it waits behind its summary. */
+    var wide = window.matchMedia('(min-width: 900px)');
+    function centre() {
+      if (!focus || !wide.matches) return;
+      var a = focus.getBoundingClientRect(), b = tree.getBoundingClientRect();
+      tree.scrollTop += a.top - b.top - (b.height - a.height) / 2;
+    }
+    function fit() { tree.open = wide.matches; centre(); }
+    wide.addEventListener('change', fit);
+    tree.addEventListener('toggle', function () { if (wide.matches) tree.open = true; });
+    fit();
+
+    /* the choice is kept for the next screen; _theme.js reads it before the first paint */
+    function setFold(shut, take) {
+      if (shut) root.setAttribute('data-panel', 'closed'); else root.removeAttribute('data-panel');
+      try { localStorage.setItem('brio-panel', shut ? 'closed' : 'open'); } catch (e) {}
+      if (!shut) centre();
+      if (take) (shut ? open : fold).focus({ preventScroll: true });
+    }
+    fold.addEventListener('click', function () { setFold(true, true); });
+    open.addEventListener('click', function () { setFold(false, true); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '\\' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, select')) return;
+      e.preventDefault();
+      setFold(root.getAttribute('data-panel') !== 'closed', false);
+    });
+
+    /* the theme: the dark half of every role is in design/system/tokens.css, this flips one attribute */
+    var themes = mount.querySelectorAll('.ds-theme');
+    function label() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      themes.forEach(function (b) {
+        b.textContent = dark ? 'Dark' : 'Light';
+        b.setAttribute('aria-label', 'Theme: ' + (dark ? 'dark' : 'light') + '. Switch');
+      });
+    }
+    themes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('brio-theme', dark ? 'light' : 'dark'); } catch (e) {}
+        label();
+      });
+    });
+    label();
   }
 
   /* 3.0: the button waits for a name and a size, as IA 3.0 asks. Read from markup that is
@@ -238,9 +320,29 @@ window.DESIGN_NAV = {
     ready();
   }
 
+  /* 0.0 and 1.0: the number of people sets the price of every plan and the plan that fits. */
+  var seats = document.querySelector('.wf-seats input');
+  if (seats) {
+    var plans = document.querySelectorAll('[data-rate]'), chip = document.querySelector('.wf-plan .wf-tag');
+    var count = function () {
+      var n = +seats.value, fit = n <= 10 ? 0 : n <= 50 ? 1 : 2;
+      document.querySelector('.wf-seats output').textContent = n;
+      plans.forEach(function (p, i) {
+        var rate = +p.getAttribute('data-rate'), fits = i === fit;
+        p.querySelector('.tot').textContent = i === 0 ? (n <= 10 ? 'Covers your whole team' : 'Covers up to 10 people, your team has ' + n)
+          : i === 1 && n > 50 ? 'Covers up to 50 people, your team has ' + n : '$' + (rate * n).toLocaleString('en-US') + ' a month for ' + n + ' people';
+        p.classList.toggle('rec', fits);
+        p.querySelector('.wf-btn').classList.toggle('solid', fits);
+        if (fits) p.querySelector('.ph').appendChild(chip);
+      });
+    };
+    seats.addEventListener('input', count);
+    count();
+  }
+
   /* 5.2 opened from a draft or an ended program: saving also starts it, and the button says so.
    * A draft has nothing chosen yet, and the button waits for the first question (IA 5.2). */
-  var from = /[?&](draft|ended)\b/.exec(location.search);
+  var from = /[?&](draft|ended)\b(?:=(\w+))?/.exec(location.search);
   if (from && current && current.s.f === 'check-in-setup.html') {
     var setup = document.querySelector('.wf-content form');
     var save = setup.querySelector('.wf-btn.solid');
@@ -248,10 +350,18 @@ window.DESIGN_NAV = {
     start.type = 'button';
     start.className = save.className;
     start.textContent = 'Save and activate';
-    start.addEventListener('click', function () { location.href = save.href; });
+    start.addEventListener('click', function () { location.href = from[1] === 'draft' ? 'dashboard-open.html' : 'team-pulse-open.html'; });
     save.replaceWith(start);
     start.closest('.wf-card').querySelector('.wf-micro').textContent =
-      'This starts the program. The first check-in goes out to your team on the send day you chose.';
+      'This starts the program. The first check-in goes out now, or on Monday if you start on a Friday or at the weekend.';
+    var title = { move: 'Move More', money: 'Money Calm', ties: 'Team Ties' }[from[2]];
+    var home = 'program-detail-' + from[1] + (title ? '-' + from[2] : '') + '.html';
+    document.querySelectorAll('.wf-content a[href="program-detail.html"]').forEach(function (a) { a.setAttribute('href', home); });
+    if (title) {
+      var crumb = document.querySelector('.wf-content .wf-eyebrow a[href="' + home + '"]'), lead = document.querySelector('.wf-content .wf-lead');
+      crumb.textContent = title;
+      lead.textContent = lead.textContent.replace('Steady Weeks', title);
+    }
     if (from[1] === 'draft') {
       var boxes = setup.querySelectorAll('.ci-q input[type="checkbox"]');
       var count = function () {
@@ -266,14 +376,35 @@ window.DESIGN_NAV = {
     }
   }
 
+  /* 10.2: Send answers waits for a choice (audit R57). */
+  var send102 = document.getElementById('send-answers');
+  if (send102) {
+    var chosen = function () { send102.disabled = !send102.form.querySelector('input:checked'); };
+    send102.form.addEventListener('change', chosen);
+    send102.addEventListener('click', function () { location.href = 'checkin-questions-loading.html'; });
+    chosen();
+  }
+
   /* 8.4: Delete account waits for the word DELETE. */
   var word = document.getElementById('del-confirm');
   if (word) {
     var del = word.closest('.wf-dialog').querySelector('.wf-btns button');
     var typed = function () { del.disabled = word.value.trim() !== 'DELETE'; };
     word.addEventListener('input', typed);
-    del.addEventListener('click', function () { location.href = 'login.html'; });
+    del.addEventListener('click', function () { location.href = 'login-deleted.html'; });
     typed();
+  }
+
+  /* The name Brio on a public page opens the home of the person who is logged in (audit R59).
+   * The last page behind the log in says who that is; the home of a guest, 2.x and the check-in end it. */
+  if (current) {
+    var f = current.s.f, who = null;
+    try { who = sessionStorage.getItem('brio-who'); } catch (e) {}
+    if (f === 'home-owner.html' || /^owner-dashboard(-empty)?\.html$/.test(f)) who = 'owner';
+    else if (f === 'home-operator.html' || document.querySelector('.wf-tabs')) who = 'operator';
+    else if (f === 'index.html' || node.cluster === 2 || node.cluster === 10) who = null;
+    try { if (who) sessionStorage.setItem('brio-who', who); else sessionStorage.removeItem('brio-who'); } catch (e) {}
+    if (who) document.querySelectorAll('.wf-appbar a[href="index.html"]').forEach(function (a) { a.setAttribute('href', 'home-' + who + '.html'); });
   }
 
   /* 11.3: the word beside a consent box says what the box says. */

@@ -119,6 +119,17 @@ Organisms: 12 = 5 that move + 7 that stand still on purpose.
 
 All 38 components: 13 move, 25 stand still on purpose.
 
+### Added with Horizon
+
+| Component | States it has | Verdict | What moves | Job | Token |
+|---|---|---|---|---|---|
+| Sky | moving, still | MOVES | clouds, rain and fog drift slowly; a change of weather takes about a second. Drawn by `sky.js`, so there is no css duration | status; answer on 10.2 | none, in the script |
+| Story | told, waits | MOVES | opacity of the words of a step | link | `--dur-slow` |
+| Button | hover, pressed | MOVES | rises 2px, comes back when pressed | answer | `--dur-fast` |
+| Ridge, Week mark, Answer, Program ground, Stage | see their pages | still | | | |
+
+With less motion a sky is one still frame, and a change of weather is at once. Out of view and in a hidden tab nothing is drawn.
+
 ### Added at stage 12
 
 | Component | States it has | Verdict | What moves | Job | Token |

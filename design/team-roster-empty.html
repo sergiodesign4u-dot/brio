@@ -7,16 +7,14 @@
   <title>Team - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -35,16 +33,17 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
-        <p class="wf-eyebrow">Team</p>
+    <main class="wf-content full" id="content">
+      <header class="wf-stage band" data-sky="open">
+        <canvas class="wf-sky" data-mode="band" data-seed="11" aria-hidden="true"></canvas>
         <h1>Your team</h1>
       </header>
-
-      <section aria-label="Invite your team to get started">
-        <div class="wf-card wf-col">
+      <section class="wf-part two" aria-label="Invite your team">
+        <div>
           <h2>Invite your team to get started</h2>
-          <p class="wf-body">No one has joined yet. Share the join link or code, or send email invites. Your team pulse appears after a cycle closes with at least 5 answers.</p>
+          <p class="wf-body">No one has joined yet. Your team pulse appears after a cycle closes with at least 5 answers.</p>
+        </div>
+        <div>
           <div class="wf-field">
             <label class="k" for="join-link">Join link</label>
             <div class="wf-copy">
@@ -52,7 +51,7 @@
               <button class="wf-btn" type="button">Copy</button>
             </div>
           </div>
-          <p class="wf-micro">Or share the join code: <strong>STEADY-OTTER</strong></p>
+          <p class="wf-body">Or share the join code: <strong>STEADY-OTTER</strong></p>
           <div class="wf-field">
             <label class="k" for="invite-email">Invite by email</label>
             <div class="wf-copy">
@@ -60,7 +59,12 @@
               <button class="wf-btn solid" type="button">Send invites</button>
             </div>
           </div>
-          <p class="wf-micro">The roster is who you invited. It is never linked to who answered what.</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Privacy">
+        <h2>Who sees this</h2>
+        <div>
+          <p class="wf-lead">The roster is who you invited. It is never linked to who answered what.</p>
         </div>
       </section>
     </main>
@@ -80,13 +84,8 @@
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Team 6.0, No members';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

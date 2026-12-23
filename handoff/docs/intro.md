@@ -38,13 +38,13 @@ Read in this order: the system guide `design/kit/why.html`, then Behaviour below
 
 - **It is the whole product, assembled and clickable. It is not an application.** There is no data, no API, no router and no stored state. Screens are static and show one invented company.
 - **A state is a file of its own,** named after the screen with the state at the end, not a switch inside the screen.
-- **A few screens react through the strip above them.** That script belongs to the prototype; Behaviour names the four places.
+- **A few screens react through the panel beside them.** That script belongs to the prototype; Behaviour names the four places.
 - **The stack is not chosen.** Nothing here depends on one. The system is plain CSS with custom properties, and can be lifted whole.
 - **Where the application will live is not decided either.** This repository stays the reference for how it looks and behaves.
 
 ## Which theme is the main one {#theme}
 
-Light. The dark theme is complete: every colour role has its pair, and every screen was checked in both. The product gives a person no switch for it; the switch in the strip belongs to the prototype. Shipping dark is a product decision, not a design task.
+Light. The dark theme is complete: every colour role has its pair, and every screen was checked in both. The product gives a person no switch for it; the switch in the panel belongs to the prototype. Shipping dark is a product decision, not a design task.
 
 ## Who decides {#owner}
 

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+<script src="../system/sky.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Organism</p>
+<h1 class="kit-h1">Story</h1>
+<p class="kit-lede">Two parts of the home page: a week told by the weather, and the horizon between what is seen and what is not.</p>
+<h2 class="kit-h2">Anatomy</h2><div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-stage wf-above" data-sky="steady" style="min-height:24rem"><canvas class="wf-sky" data-mode="split" aria-hidden="true"></canvas><h2>Above the horizon</h2><ul><li>The team score</li></ul></div><div class="wf-below"><h2>Under the ground</h2><ul><li>A single answer</li></ul></div></div></div><ul class="kit-legend"><li><code>.wf-story</code><span>the week: the picture stays and the steps pass</span></li><li><code>li[data-step]</code><span>a step, with the weather it brings</span></li><li><code>.wf-above</code><span>what people see, in the sky</span></li><li><code>.wf-below</code><span>what no one sees, under the ground</span></li></ul><h3 class="kit-h3">Behaviour at width</h3><p class="kit-p">Fluid. A step is as tall as the window.</p><h2 class="kit-h2">Variants and sizes</h2><p class="kit-p">The week is long, so it is shown where it lives: <a href="../index.html#how">0.0 Home, how a week works</a>.</p><h2 class="kit-h2">When to use it</h2><p class="kit-p">Once on the home page.</p><h2 class="kit-h2">The rule, and the anti rule</h2><div class="kit-do"><p class="kit-p"><b>Do this.</b> Scrolling chooses the step, and the step chooses the weather.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this.</b> Do not take the wheel from the reader: the page scrolls as any page. Do not hide a fact in it that is not said elsewhere.</p></div><h2 class="kit-h2">States</h2><p class="kit-p">A step is told or it waits. Without the script every step is visible. With less motion the words and the sky change at once.</p><h2 class="kit-h2">Technical</h2><table class="kit-table"><tr><th>Level</th><td>3, organism</td></tr><tr><th>File</th><td><code class="kit-code">design/system/components/story.css</code></td></tr><tr><th>Roles it reads</th><td><code class="kit-code">--bg-deep, --text-deep, --text-primary</code></td></tr><tr><th>In the product</th><td>1 screen: index</td></tr><tr><th>Where it came from</th><td>Horizon, the direction chosen by the user on 23 December 2026 (D-43)</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;div class=&quot;wf-stage wf-above&quot; data-sky=&quot;steady&quot; style=&quot;min-height:24rem&quot;&gt;&lt;canvas class=&quot;wf-sky&quot; data-mode=&quot;split&quot; aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;&lt;h2&gt;Above the horizon&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;The team score&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div class=&quot;wf-below&quot;&gt;&lt;h2&gt;Under the ground&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;A single answer&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</pre>
+</div>
+</main>
+</body>
+</html>

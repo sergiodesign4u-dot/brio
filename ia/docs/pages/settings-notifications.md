@@ -11,7 +11,7 @@
 ### Content blocks (mobile-first priority)
 
 1. **Section context**: inside the app chrome, "Settings / Notifications"; on mobile a back to the Settings index.
-2. **Check-in reminders**: a toggle plus a cadence (weekly by default, with an optional send day). The gentle nudge that keeps participation up (J4); email in the MVP.
+2. **Check-in reminders**: a toggle and one line that says when they go: weekly, sent Mondays. The day is not chosen in this version. The gentle nudge that keeps participation up (J4); email in the MVP.
 3. **Weekly team digest (to you)**: a toggle for the operator's weekly summary of the team pulse (item 9).
 4. **Monthly owner digest**: a toggle for the owner's monthly email (item 10), the same digest as 9.2; on for a paid account where the owner is invited.
 5. **Threshold alert delivery**: a toggle for how the early-warning alert (4.2) reaches the operator (email in the MVP), so a meaningful drop is not missed.

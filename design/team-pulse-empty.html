@@ -7,16 +7,14 @@
   <title>Team pulse - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -35,34 +33,51 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
-        <p class="wf-eyebrow">Dashboard</p>
-        <h1>Team pulse</h1>
-      </header>
-
-      <div class="wf-grid">
-        <section aria-label="No score for this cycle">
-          <div class="wf-state">
-            <div class="n">No score for this cycle</div>
-            <p class="sub">This cycle closed with fewer than 5 answers, so there is no score. That way no single answer can be singled out.</p>
-            <a class="wf-btn solid" href="check-in-setup.html">Edit check-in</a>
-          </div>
-        </section>
-
-        <aside aria-label="Trend and participation">
-          <div class="wf-card">
-            <h2>Trend</h2>
-            <div class="wf-spark" aria-hidden="true">
-              <span class="bar h44"></span><span class="bar h52"></span><span class="bar h48"></span><span class="bar h60"></span><span class="bar h55"></span><span class="bar hi h58"></span><span class="bar hi h56"></span>
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="open" aria-label="Team pulse and next step">
+        <canvas class="wf-sky" data-mode="chart" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <h1 class="wk">Team pulse, week of Aug 3</h1>
+          <p class="word long">No score</p>
+          <div class="means">
+            <p>This cycle closed with fewer than 5 answers, so there is no score. That way no single answer can be singled out.</p>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="check-in-setup.html">Edit check-in</a>
+              <a class="wf-btn" href="team-roster.html">Invite the team</a>
             </div>
-            <p class="wf-micro">Past cycles that met the minimum still show. This one has no score.</p>
           </div>
-          <div class="wf-card">
-            <div class="wf-strip2">Aggregate only. You never see who answered.</div>
-          </div>
-        </aside>
-      </div>
+        </div>
+        <ol class="wf-ridge" aria-label="Last five check-ins">
+          <li><b>7.7</b> Jul 6</li>
+          <li><b>7.2</b> Jul 13</li>
+          <li><b>7.5</b> Jul 20</li>
+          <li><b>7.3</b> Jul 27</li>
+          <li class="open"><b>No score</b> Aug 3</li>
+        </ol>
+      </section>
+      <section class="wf-part two" aria-label="Trend">
+        <h2>Week by week</h2>
+        <div>
+          <ul class="wf-list">
+            <li class="wf-list-row"><span class="who">Week of Aug 3 <small>fewer than 5 answers, no score</small></span></li>
+            <li class="wf-list-row"><span class="who">Week of Jul 27 <small>down 0.2</small></span><span class="price">7.3</span></li>
+            <li class="wf-list-row"><span class="who">Week of Jul 20 <small>up 0.3</small></span><span class="price">7.5</span></li>
+            <li class="wf-list-row"><span class="who">Week of Jul 13 <small>down 0.5</small></span><span class="price">7.2</span></li>
+            <li class="wf-list-row"><span class="who">Week of Jul 6 <small>up 1.2</small></span><span class="price">7.7</span></li>
+            <li class="wf-list-row"><span class="who">Week of Jun 29 <small>down 0.4</small></span><span class="price">6.5</span></li>
+            <li class="wf-list-row"><span class="who">Week of Jun 22 <small>up 0.8</small></span><span class="price">6.9</span></li>
+            <li class="wf-list-row"><span class="who">Week of Jun 15 <small>first check-in</small></span><span class="price">6.1</span></li>
+          </ul>
+          <p class="wf-micro">Aggregate only, never who.</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Privacy">
+        <h2>What your owner sees</h2>
+        <div>
+          <p class="wf-lead">Aggregate only. You never see who answered, and neither does your owner.</p>
+          <p><a href="settings-privacy.html">What your owner can and cannot see</a></p>
+        </div>
+      </section>
     </main>
 
     <footer class="wf-appfoot" id="wf-appfoot">
@@ -80,13 +95,8 @@
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Team pulse 4.1, Minimum-N not met';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

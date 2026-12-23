@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+<script src="../system/sky.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Molecule</p>
+<h1 class="kit-h1">Answer</h1>
+<p class="kit-lede">One answer of the check-in, as large as a thumb. The sky answers back.</p>
+<h2 class="kit-h2">Anatomy</h2><div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-stage" data-sky="steady" data-score="7" style="padding:var(--space-6)"><canvas class="wf-sky" data-mode="side" aria-hidden="true"></canvas><fieldset class="wf-answers" aria-label="How has work felt this week?"><label class="wf-answer" data-answer="dip" data-height="5.6"><input type="radio" name="a" value="rough"><span class="wf-mark dip" aria-hidden="true"></span>Rough</label><label class="wf-answer" data-answer="steady" data-height="6.2"><input type="radio" name="a" value="okay"><span class="wf-mark low" aria-hidden="true"></span>Okay</label><label class="wf-answer" data-answer="steady" data-height="8.2"><input type="radio" name="a" value="good"><span class="wf-mark high" aria-hidden="true"></span>Good</label></fieldset></div></div></div><ul class="kit-legend"><li><code>.wf-answers</code><span>the group, a fieldset named by the question</span></li><li><code>.wf-answer</code><span>a label with a radio inside</span></li><li><code>data-answer, data-height</code><span>the weather and the height of the sun it stands for</span></li></ul><h3 class="kit-h3">Behaviour at width</h3><p class="kit-p">One column, and three in a row over 35rem of place.</p><h2 class="kit-h2">Variants and sizes</h2><div class="wf-stage" data-sky="steady" data-score="7" style="padding:var(--space-6)"><canvas class="wf-sky" data-mode="side" aria-hidden="true"></canvas><fieldset class="wf-answers" aria-label="How has work felt this week?"><label class="wf-answer" data-answer="dip" data-height="5.6"><input type="radio" name="b" value="rough"><span class="wf-mark dip" aria-hidden="true"></span>Rough</label><label class="wf-answer" data-answer="steady" data-height="6.2"><input type="radio" name="b" value="okay"><span class="wf-mark low" aria-hidden="true"></span>Okay</label><label class="wf-answer" data-answer="steady" data-height="8.2"><input type="radio" name="b" value="good"><span class="wf-mark high" aria-hidden="true"></span>Good</label></fieldset></div><h2 class="kit-h2">When to use it</h2><p class="kit-p">For the question an employee answers. A choice in a form is a <a href="radio.html">Radio option</a>.</p><h2 class="kit-h2">The rule, and the anti rule</h2><div class="kit-do"><p class="kit-p"><b>Do this.</b> The sky changes only on the screen of the person who answers, before the answer is sent.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this.</b> No answer is chosen in advance. No colour says that an answer is wrong: rain is weather, not a mistake.</p></div><h2 class="kit-h2">States</h2><p class="kit-p">Rest, chosen, focus. The chosen one is dark with a light line; a real radio stays inside, so the arrow keys work.</p><h2 class="kit-h2">Technical</h2><table class="kit-table"><tr><th>Level</th><td>2, molecule</td></tr><tr><th>File</th><td><code class="kit-code">design/system/components/answer.css</code></td></tr><tr><th>Roles it reads</th><td><code class="kit-code">--bg-tile, --text-tile, --bg-tile-on, --text-tile-on, --text-primary</code></td></tr><tr><th>In the product</th><td>1 screen: checkin-questions</td></tr><tr><th>Where it came from</th><td>Horizon, the direction chosen by the user on 23 December 2026 (D-43)</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;label class=&quot;wf-answer&quot; data-answer=&quot;dip&quot; data-height=&quot;5.6&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot; value=&quot;rough&quot;&gt;&lt;span class=&quot;wf-mark dip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Rough&lt;/label&gt;</pre>
+</div>
+</main>
+</body>
+</html>

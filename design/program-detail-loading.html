@@ -7,16 +7,14 @@
   <title>Program detail - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -36,27 +34,15 @@
     </nav>
 
     <p class="wf-sr" role="status">Loading this program.</p>
-    <main class="wf-content" id="content">
-      <header>
+    <main class="wf-content full" id="content">
+      <header class="wf-part" aria-busy="true">
         <p class="wf-eyebrow"><a href="program-library.html">Programs</a></p>
         <h1>Program</h1>
+        <div class="wf-card"><div class="wf-skel w40"></div><div class="wf-skel tall w50"></div><div class="wf-skel w50"></div><div class="wf-skel act"></div></div>
       </header>
-
-      <div class="wf-card" aria-busy="true">
-        <div class="wf-skel w40"></div>
-        <div class="wf-skel tall w50"></div>
-        <div class="wf-skel w50"></div>
-      </div>
-
-      <div class="wf-grid" aria-busy="true">
-        <section aria-label="Loading the program">
-          <div class="wf-card"><div class="wf-skel w50"></div><div class="wf-skel w70"></div><div class="wf-skel w70"></div></div>
-          <div class="wf-card"><div class="wf-skel w40"></div><div class="wf-skel w70"></div></div>
-        </section>
-        <aside aria-label="Loading">
-          <div class="wf-card"><div class="wf-skel w50"></div><div class="wf-skel tall"></div></div>
-        </aside>
-      </div>
+      <section class="wf-part" aria-label="Loading the program" aria-busy="true">
+        <div class="wf-card"><div class="wf-skel w50"></div><div class="wf-skel w70"></div><div class="wf-skel w70"></div></div>
+      </section>
     </main>
 
     <footer class="wf-appfoot" id="wf-appfoot">
@@ -75,13 +61,7 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Program detail 5.1, Loading';
-</script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

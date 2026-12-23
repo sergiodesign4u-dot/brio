@@ -425,3 +425,34 @@ Five components entered: Requirements list, See row, Plan card, Question set, To
 3. **A company that moves to Free keeps its history, hidden,** and sees it again on a paid plan. How long it is kept stays open with the other questions of data.
 4. **The last choice of a plan counts.** It replaces a change that waits for its date, and the dialog says so.
 5. **A new reset link cancels the older one,** and the page of a stale link says to open the newest email.
+
+## D-43 - Horizon, the new look
+
+**Decided by the user on 23 December 2026,** after two rounds of directions and a third round on the chosen one (`design/concept/redesign.html`).
+
+1. **Horizon is the look of the product.** The team is a landscape: sunset when it is steady, rain when it dips, fog while a check-in is open. The other directions stay on the page as examples.
+2. **Loud sky, quiet ground.** Forms, lists, tables, dialogs and settings have no picture.
+3. **It replaces the rules of stage 06** that forbade gradients and bright screens, the single blue accent, Inter, and layout direction 02 as the shape of the dashboard. It keeps what those rules protected: no individual is shown, a dip is called a dip, nobody is congratulated, one main action on a screen.
+4. **A sky is a state, not decoration,** and it is never the only sign: the word stands beside it.
+5. **The product moves in batches.** The first six screens are 0.0, the three states of 4.0, 10.2 and 6.0. The live site stays on v1.0 until the user says otherwise.
+6. **Only Monday is a send day in the first version,** a team of 18 is 18 seats and $90 a month everywhere, and "Send answers" waits for a choice (audit round 2).
+
+## D-44 - The home page sells, an action stands under its sentence
+
+**Decided by the user on 23 December 2026,** after the first six screens of Horizon.
+
+1. **Every part of 0.0 that shows something leads to the next step.** The user: "we have to sell the product, not only tell about it". Four program cards, the example of a closed week, the ground of privacy and three plans each carry an action. The labels stay few: "Start free", "Start with" and the program, "Choose" and the plan.
+2. **Plans are compared as cards, with the action above the list.** Seen in the pricing sections of Mobbin the same day: Grok, Polar, Agentmail, Exa and Photon show plans side by side, Grok puts the action above the list and marks one plan, Agentmail and Exa ask how much is needed and answer with a price. Brio asks how many people are on the team.
+3. **An action stands under the sentence that asks for it, on the left edge of the word.** On 4.0 it stood on the far side of the picture with no visible reason. The sentence now names the reason.
+4. **A company on Free with more than 10 people** follows the rule of D-41: no new check-in starts until the roster fits or the plan is a paid one.
+5. **A program that starts on a Friday or at the weekend** sends its first check-in on the next Monday.
+6. **Fog also stands where there is nothing to read:** no score, no program, a page that could not load.
+
+## D-45 - Horizon on the owner screens, the check-in, and the way in
+
+**The batch was approved by the user on 23 December 2026.** The choices inside it were made while building and wait for the user on screen.
+
+1. **A short task stands in a Split:** the picture on one side, the form on paper on the other. Log in, sign up, a new password, steps 1 and 3 of the setup. On a phone the picture is a strip and its line is not shown.
+2. **An employee meets fog, before the question and after it.** The week is open, so a sunset there would say how the team is before anyone has answered. 10.2 keeps its own sky, which follows the answer.
+3. **The owner reads the same picture as the operator:** the word, the score, five weeks as a ridge. The bars of the old chart are gone from every screen.
+4. **The digest is for July, not June.** The weeks of June on 4.1 average 6.5 and those of July 7.4, so "June, 7.4, in line with last month" contradicted the product's own data. It now reads "up from 6.5 in June". This replaces the caption agreed at stage 12.

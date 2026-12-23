@@ -7,16 +7,14 @@
   <title>Invite team - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -28,8 +26,13 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-narrow">
+    <main class="wf-content full" id="content">
+      <div class="wf-split">
+        <div class="wf-stage" data-sky="open">
+          <canvas class="wf-sky" data-mode="split" data-seed="6" aria-hidden="true"></canvas>
+          <p class="giant">A score needs at least 5 answers.</p>
+        </div>
+        <div class="wf-narrow">
         <p class="wf-eyebrow"><a href="onboarding-program.html">Back</a> / Step 3 of 3</p>
         <h1>Invite your team</h1>
         <p class="wf-lead">Share the link or code, or send email invites. You can always invite more later.</p>
@@ -52,21 +55,18 @@
         </div>
 
         <p class="wf-micro">The roster is who you invited. It is never linked to who answered what.</p>
+        <p class="wf-micro">Free covers up to 10 people. With a larger team, new check-ins stop until it fits or you move to a paid plan.</p>
 
-        <a class="wf-btn solid block" href="dashboard.html">Finish and go to your dashboard</a>
-        <p><a class="wf-micro" href="dashboard.html">Invite later</a></p>
+        <a class="wf-btn solid block" href="dashboard-open.html">Finish and go to your dashboard</a>
+        <p><a class="wf-micro" href="dashboard-open.html">Invite later</a></p>
+        </div>
       </div>
     </main>
   </div>
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Invite team 3.2, Default';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 </body>
 </html>

@@ -4,10 +4,7 @@
  * Stands on 19 of the 99 screens in the product: help, index, owner-dashboard, owner-dashboard-empty, pricing, security-privacy and 13 more
  */
 .wf-list {
-  border: var(--line-1) solid var(--line-hairline);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--bg-surface);
+  border-block: var(--line-1) solid var(--line-hairline);   /* Horizon: rows on the ground, no box */
 }
 /* Inside a Card the card is the frame, stage 12 (backlog S7). */
 .wf-card .wf-list {

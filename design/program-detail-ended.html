@@ -7,16 +7,14 @@
   <title>Program detail - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -35,52 +33,43 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
+    <main class="wf-content full" id="content">
+      <header class="wf-part">
         <p class="wf-eyebrow"><a href="program-library.html">Programs</a> / Steady Weeks</p>
-        <article class="wf-progcard">
-          <div class="pd-head">
-            <span class="wf-status">Ended</span>
+        <div class="wf-ground wide" data-sky="steady-weeks">
+          <canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas>
+          <div>
+            <div class="badges"><span class="wf-status">Ended</span></div>
+            <h1>Steady Weeks</h1>
+            <p>Mental health. Weekly check-in, 1 question.</p>
+            <p><strong>No new check-ins go out.</strong></p>
+            <div class="wf-btns"><a class="wf-btn solid" href="team-pulse.html">View results</a><a class="wf-btn" href="check-in-setup.html?ended">Reactivate</a></div>
           </div>
-          <div class="cat">Mental health</div>
-          <h1>Steady Weeks</h1>
-          <div class="meta">Weekly check-in, 1 question, completed</div>
-        </article>
-      </header>
-
-      <div class="wf-card">
-        <h2 class="wf-card-h">Status</h2>
-        <p class="wf-metric">Ended <span>this program has finished</span></p>
-        <div class="wf-btns">
-          <a class="wf-btn solid" href="team-pulse.html">View results</a>
-          <a class="wf-btn" href="check-in-setup.html?ended">Reactivate</a>
         </div>
-      </div>
-
-      <div class="wf-grid">
-        <section aria-label="What this program ran">
-          <div class="wf-card">
-            <h2>What it ran</h2>
-            <p class="wf-lead">A weekly check-in in the Mental health category. Its aggregate results stay available on the team pulse. No individual answers were ever shown to anyone.</p>
+        <p class="wf-micro">A check-in that is already open still runs to its close, and gives a score if at least 5 people answered.</p>
+      </header>
+      <section class="wf-part two" aria-label="What it ran">
+        <h2>What it ran</h2>
+        <div>
+          <p class="wf-lead">A weekly check-in in the Mental health category. Its aggregate results stay available on the team pulse. No individual answers were ever shown to anyone.</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Check-in questions">
+        <h2>Check-in questions</h2>
+        <div>
+          <div class="wf-list">
+            <div class="wf-list-row"><span class="who">How has work felt this week? <small>Word scale</small></span></div>
           </div>
-
-          <div class="wf-card">
-            <h2>Check-in questions</h2>
-            <div class="pd-q">
-              <span class="qt">How has this week felt for you?</span>
-              <span class="wf-status">Emoji</span>
-            </div>
-            <p class="wf-micro">Reactivate to run this check-in again from the next cycle.</p>
-          </div>
-        </section>
-
-        <aside aria-label="Privacy">
-          <div class="wf-card">
-            <div class="wf-strip2">You see aggregate only, never who answered.</div>
-            <a class="wf-micro" href="security-privacy.html">What your owner can and cannot see</a>
-          </div>
-        </aside>
-      </div>
+          <p class="wf-micro">Reactivate to run this check-in again.</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Privacy">
+        <h2>Privacy</h2>
+        <div>
+          <p class="wf-lead">You see aggregate only, never who answered.</p>
+          <p><a href="settings-privacy.html">What your owner can and cannot see</a></p>
+        </div>
+      </section>
     </main>
 
     <footer class="wf-appfoot" id="wf-appfoot">
@@ -99,13 +88,8 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Program detail 5.1, Ended';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

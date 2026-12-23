@@ -97,7 +97,7 @@
     /* the question */
     .wf-q { color: #fff; font-size: 16px; font-weight: 700; text-align: center; line-height: 1.4; margin-bottom: 18px; }
 
-    /* emoji scale (grayscale, structural, not colored glyphs) */
+    /* word scale (grayscale, structural, not colored glyphs) */
     .wf-emoji { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
     .wf-emoji .op { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
     .wf-emoji .dot { width: 42px; height: 42px; border: 1px solid #6a6a6a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #cfcfcf; }
@@ -142,7 +142,7 @@
     </div>
     <div class="crumb">IA / Detail Layer / Pages / Questions (10.2) &middot; URL: /c/{invite-token} (questions step)</div>
     <h1>Questions</h1>
-    <p class="hero-intro">The body of the check-in: the employee answers the 1 to 3 questions the operator configured, in under 30 seconds, with quick emoji or slider taps and nothing to type. This is the employee-side render of 5.2 Check-in setup (the same curated questions and answer types). One question per screen, a progress indicator, then Submit. A failed submit goes to 10.6 with answers preserved, never a dead-end. For Yemi the employee. Serves J4 and item 3; on flow F2. Private token-gated surface, so noindex. Source of truth: ia/docs/pages/checkin-questions.md.</p>
+    <p class="hero-intro">The body of the check-in: the employee answers the 1 to 3 questions the operator configured, in under 30 seconds, with quick word scale or slider taps and nothing to type. This is the employee-side render of 5.2 Check-in setup (the same curated questions and answer types). One question per screen, a progress indicator, then Submit. A failed submit goes to 10.6 with answers preserved, never a dead-end. For Yemi the employee. Serves J4 and item 3; on flow F2. Private token-gated surface, so noindex. Source of truth: ia/docs/pages/checkin-questions.md.</p>
   </section>
 
   <!-- Blocks -->
@@ -154,21 +154,21 @@
       <li><strong>Minimal top bar with an anonymity anchor</strong>: the Brio mark and the company name, plus a small "Your name is never shown with your answers" reminder.</li>
       <li><strong>Progress</strong>: "Question 1 of 3" (or dots), so effort is bounded and the end is visible (J4). A one-question free-tier check-in shows a single step.</li>
       <li><strong>The question</strong>: one question per screen, its text the focus.</li>
-      <li><strong>The answer input</strong>: emoji scale or slider, whichever the operator chose in 5.2. Quick taps, nothing to type.</li>
+      <li><strong>The answer input</strong>: word scale or slider, whichever the operator chose in 5.2. Quick taps, nothing to type.</li>
       <li><strong>Move on</strong>: Next to the following question, Back to the previous one; on the last question the primary becomes Submit.</li>
     </ol>
-    <p><strong>Components used:</strong> the 10.0 / 10.1 check-in chrome (no nav, no account). The emoji scale and the slider are thin page-specific controls; their types come from 0.6 Canonical lists and mirror 5.2. No new global is invented; the privacy content itself lives at 10.1.</p>
+    <p><strong>Components used:</strong> the 10.0 / 10.1 check-in chrome (no nav, no account). The word scale and the slider are thin page-specific controls; their types come from 0.6 Canonical lists and mirror 5.2. No new global is invented; the privacy content itself lives at 10.1.</p>
   </section>
 
   <!-- Wireframe -->
   <section id="mockup">
     <div class="section-label">Black and white, wireframe level</div>
     <h2>Wireframe</h2>
-    <p>No color and no brand: structure only, color arrives at Concept (stage 06). One question per screen on a phone. Two answer types are shown (emoji scale and slider), then the submitting state. The emoji scale is drawn in grayscale as bordered options, never carried by color. The desktop version centers the same one-question card.</p>
+    <p>No color and no brand: structure only, color arrives at Concept (stage 06). One question per screen on a phone. Two answer types are shown (word scale and slider), then the submitting state. The word scale is drawn in grayscale as bordered options, never carried by color. The desktop version centers the same one-question card.</p>
 
     <div class="wf-row">
       <div>
-        <div class="wf-cap" style="margin-bottom:8px;">Mobile 360px, Question 1 (emoji type)</div>
+        <div class="wf-cap" style="margin-bottom:8px;">Mobile 360px, Question 1 (word scale type)</div>
         <div class="wf-phone">
           <div class="wf-phoneinner">
             <div class="wf-checkbar"><span class="wf-logo">Brio</span><div class="co">for Acme</div><div class="wf-minianon"><span>&#128274;</span><span>Anonymous</span></div></div>
@@ -188,7 +188,7 @@
             </div>
           </div>
         </div>
-        <div class="wf-note">emoji scale from 5.2 &middot; grayscale, selected = filled (not color) &middot; end labels &middot; Next to Q2 &middot; anonymity anchor persists in the bar.</div>
+        <div class="wf-note">word scale from 5.2 &middot; grayscale, selected = filled (not color) &middot; end labels &middot; Next to Q2 &middot; anonymity anchor persists in the bar.</div>
       </div>
 
       <div>
@@ -290,9 +290,10 @@
       <table>
         <thead><tr><th>State</th><th>What shows</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td>Question (emoji)</td><td>the question, a row of emoji options, progress</td><td>Next (or Submit on the last)</td></tr>
+          <tr><td>Question (word scale)</td><td>the question, a row of worded options, progress</td><td>Next (or Submit on the last)</td></tr>
           <tr><td>Question (slider)</td><td>the question, a slider with end labels and a live value</td><td>Next (or Submit)</td></tr>
           <tr><td>One-question (free tier)</td><td>a single question, no multi-step progress</td><td>Submit directly</td></tr>
+          <tr><td>Nothing chosen</td><td>the question without an answer</td><td>the button waits, disabled, until there is an answer</td></tr>
           <tr><td>In progress</td><td>progress advances; Back returns without losing the answer</td><td>Back / Next</td></tr>
           <tr><td>Submitting (loading)</td><td>a brief sending state, no double submit (F2 Submit)</td><td>route on result</td></tr>
           <tr><td>Submit error</td><td>-</td><td>to 10.6 Submit error, answers preserved (never a dead-end)</td></tr>
@@ -317,7 +318,7 @@
     <h3>In-app findability (not SEO, still specified)</h3>
     <ul>
       <li>exactly one H1 per screen (the current question) for the accessible document outline</li>
-      <li>the emoji options and the slider are labelled form controls with a group label, never carried by color alone</li>
+      <li>the worded options and the slider are labelled form controls with a group label, never carried by color alone</li>
       <li>the progress is a live region ("Question 2 of 3"); Next, Back, and Submit are labelled controls</li>
       <li>tap targets at least 44px; the flow works without an account</li>
     </ul>
@@ -326,7 +327,7 @@
 
   <footer>
     <p>Brio - Information Architecture, Detail Layer - Node 10.2 Questions - July 2026</p>
-    <p style="margin-top:4px;">The body of the employee check-in: 1 to 3 curated questions rendered from 5.2, one per screen, answered with quick emoji or slider taps under 30 seconds, with a persistent anonymity anchor and no account. Submit goes to 10.3 on success and 10.6 (answers preserved) on failure, never a dead-end. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/checkin-questions.md.</p>
+    <p style="margin-top:4px;">The body of the employee check-in: 1 to 3 curated questions rendered from 5.2, one per screen, answered with quick word scale or slider taps under 30 seconds, with a persistent anonymity anchor and no account. Submit goes to 10.3 on success and 10.6 (answers preserved) on failure, never a dead-end. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/checkin-questions.md.</p>
     <p style="margin-top:8px;"><a href="https://github.com/sergiodesign4u-dot/brio">github.com/sergiodesign4u-dot/brio</a></p>
   </footer>
 

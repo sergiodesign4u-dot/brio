@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Log in - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <script src="_theme.js"></script>
+</head>
+<body>
+
+<aside class="ds-panel" id="ds-panel"></aside>
+
+<div>
+  <div class="wf-screen">
+    <a class="wf-skip" href="#content">Skip to content</a>
+    <nav class="wf-appbar" aria-label="Brio">
+      <div class="wf-appbar-inner">
+        <span><a class="wf-navlink" href="index.html"><span class="wf-brand">Brio</span></a></span>
+        <span class="sp"></span>
+        <a class="wf-settings" href="signup.html">Sign up</a>
+      </div>
+    </nav>
+
+    <main class="wf-content full" id="content">
+      <div class="wf-split">
+        <div class="wf-stage" data-sky="steady">
+          <canvas class="wf-sky" data-mode="split" data-seed="6" aria-hidden="true"></canvas>
+          <p class="giant">You see the team. Never a person.</p>
+        </div>
+        <div class="wf-narrow">
+        <h1>Log in to Brio</h1>
+        <p class="wf-lead" role="status">Your account and company data are deleted.</p>
+
+        <form>
+          <label class="wf-field">
+            <span class="k">Work email</span>
+            <input class="wf-input" type="email" placeholder="you@company.com" autocomplete="email">
+          </label>
+          <label class="wf-field">
+            <span class="k">Password</span>
+            <input class="wf-input" type="password" placeholder="Your password" autocomplete="current-password">
+          </label>
+          <p><a class="wf-micro" href="reset-password-request.html">Forgot password?</a></p>
+          <a class="wf-btn solid block" href="dashboard.html">Log in</a>
+        </form>
+
+        <p><a class="wf-micro" href="magic-link-sent.html">Email me a link instead</a></p>
+        <p class="wf-micro">New to Brio? <a href="signup.html">Create an account</a></p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="system/sky.js"></script>
+<script src="_nav.js"></script>
+</body>
+</html>

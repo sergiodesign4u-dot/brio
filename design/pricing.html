@@ -8,23 +8,21 @@
   <title>Pricing for team wellbeing software | Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
     <a class="wf-skip" href="#content">Skip to content</a>
     <nav class="wf-appbar" aria-label="Brio">
       <div class="wf-appbar-inner">
-        <span class="wf-brand">Brio</span>
+        <span><a class="wf-navlink" href="index.html"><span class="wf-brand">Brio</span></a></span>
         <div class="wf-navlinks">
           <a class="wf-navlink" href="pricing.html" aria-current="page">Pricing</a>
           <a class="wf-navlink" href="security-privacy.html">Security</a>
@@ -36,85 +34,87 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-mkt">
-
-        <section class="wf-hero" aria-label="Introduction">
-          <div class="wf-hero-grid">
-            <div>
-              <p class="wf-eyebrow">Pricing</p>
-              <h1>Simple pricing for team wellbeing</h1>
-              <p class="wf-lead">Simple, transparent pricing for employee wellbeing, per seat. Start free for up to 10 people with one program and a weekly check-in. Upgrade for the full program library, trends, and the owner dashboard. No demo and no sales call.</p>
-              <div class="wf-btns">
-                <a class="wf-btn solid" href="signup.html">Start free</a>
-                <span class="wf-micro">No demo, no card.</span>
-              </div>
-            </div>
-            <div class="wf-media shot"><img src="visuals/product-owner-view.jpg" alt="What the owner sees: a team score and its trend"></div>
+    <main class="wf-content full" id="content">
+      <header class="wf-stage band" data-sky="steady" aria-label="Introduction">
+        <canvas class="wf-sky" data-mode="own" data-seed="11" aria-hidden="true"></canvas>
+        <h1>Simple pricing for team wellbeing</h1>
+      </header>
+      <section class="wf-part" id="plans" aria-label="Compare plans">
+        <h2 class="wf-sr">Compare plans</h2>
+        <div class="wf-seats">
+          <label for="seats">How many people are on your team?</label>
+          <output for="seats">18</output>
+          <input type="range" id="seats" min="5" max="200" value="18">
+        </div>
+        <div class="wf-plans">
+          <div class="wf-plan" data-rate="0">
+            <div class="ph"><h3 class="pn">Free</h3></div>
+            <div class="pp"><b>$0</b> <span>/ month</span></div>
+            <p class="tot">Covers up to 10 people, your team has 18</p>
+            <div class="pcta"><a class="wf-btn block" href="signup.html">Start free</a></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Up to 10 people</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>One program, weekly check-in</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Aggregate score for the operator</span></div>
+            <div class="prow no"><span class="mk">&#215;</span><span>No owner dashboard</span></div>
           </div>
-        </section>
-
-        <section id="plans" aria-label="Compare plans">
-          <h2>Compare plans</h2>
-          <div class="wf-plans">
-            <div class="wf-plan">
-              <div class="ph"><span class="pn">Free</span></div>
-              <div class="pp"><b>$0</b> <span>/ month</span></div>
-              <div class="prow"><span class="mk">&#10003;</span><span>Up to 10 people</span></div>
-              <div class="prow"><span class="mk">&#10003;</span><span>One program, weekly check-in</span></div>
-              <div class="prow"><span class="mk">&#10003;</span><span>Aggregate score for the operator</span></div>
-              <div class="prow no"><span class="mk">&#215;</span><span>No owner dashboard</span></div>
-              <div class="pcta"><a class="wf-btn block" href="signup.html">Start free</a></div>
-            </div>
-            <div class="wf-plan rec">
-              <div class="ph"><span class="pn">Starter</span><span class="wf-tag on">Recommended</span></div>
-              <div class="pp"><b>$5</b> <span>/ seat / month</span></div>
-              <div class="prow"><span class="mk">&#10003;</span><span>Up to 50 people</span></div>
-              <div class="prow"><span class="mk">&#10003;</span><span>Full program library and trends</span></div>
-              <div class="prow"><span class="mk">&#10003;</span><span>Owner dashboard, aggregate only</span></div>
-              <div class="prow"><span class="mk">&#10003;</span><span>Custom nudge scheduling</span></div>
-              <div class="pcta"><a class="wf-btn solid block" href="signup.html">Choose Starter</a></div>
-            </div>
-            <div class="wf-plan">
-              <div class="ph"><span class="pn">Growth</span></div>
-              <div class="pp"><b>$9</b> <span>/ seat / month</span></div>
-              <div class="prow"><span class="mk">&#10003;</span><span>51 to 200+ people</span></div>
-              <div class="prow"><span class="mk">&#10003;</span><span>Multi-team aggregation</span></div>
-              <div class="prow"><span class="mk">&#10003;</span><span>Advanced trend analytics</span></div>
-              <div class="prow"><span class="mk">&#10003;</span><span>Integrations and priority support</span></div>
-              <div class="pcta"><a class="wf-btn block" href="signup.html">Choose Growth</a></div>
-            </div>
+          <div class="wf-plan rec" data-rate="5">
+            <div class="ph"><h3 class="pn">Starter</h3><span class="wf-tag on">Fits your team</span></div>
+            <div class="pp"><b>$5</b> <span>/ seat / month</span></div>
+            <p class="tot">$90 a month for 18 people</p>
+            <div class="pcta"><a class="wf-btn solid block" href="signup.html">Choose Starter</a></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Up to 50 people</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Full program library and trends</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Owner dashboard, aggregate only</span></div>
           </div>
-          <p class="wf-micro">Pricing is per seat and billed monthly.</p>
-        </section>
-
-        <section id="owner-paid" aria-label="Why the owner dashboard is paid">
-          <h2>Why the owner dashboard is paid</h2>
-          <div class="wf-strip2">Free gives you, the operator, the team aggregate. The owner dashboard, the honest read of the team your owner wants, is what a paid plan adds. You upgrade to give the owner an aggregate-only read, never a per-person one.</div>
-        </section>
-
-        <section id="privacy" aria-label="Your team's answers stay private">
-          <h2>Your team's answers stay private</h2>
-          <div class="wf-strip2">The subscription pays for the aggregate. Individual answers are never shown or sold, because the privacy boundary is the product, not a setting. <a href="security-privacy.html">See exactly what the owner can and cannot see</a>.</div>
-        </section>
-
-        <section id="faq" aria-label="Pricing questions">
-          <h2>Pricing questions</h2>
-          <div class="wf-list" role="list">
-            <div class="wf-list-row" role="listitem"><span class="who">Is there really a free plan?</span><a class="wf-rowlink" href="help.html#billing">Read</a></div>
-            <div class="wf-list-row" role="listitem"><span class="who">What counts as a seat?</span><a class="wf-rowlink" href="help.html#billing">Read</a></div>
-            <div class="wf-list-row" role="listitem"><span class="who">Can I change or cancel anytime?</span><a class="wf-rowlink" href="help.html#billing">Read</a></div>
+          <div class="wf-plan" data-rate="9">
+            <div class="ph"><h3 class="pn">Growth</h3></div>
+            <div class="pp"><b>$9</b> <span>/ seat / month</span></div>
+            <p class="tot">$162 a month for 18 people</p>
+            <div class="pcta"><a class="wf-btn block" href="signup.html">Choose Growth</a></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Made for 51 to 200+ people, open to any team size</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Multi-team aggregation</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Advanced trend analytics</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Integrations and priority support</span></div>
+          </div>
+        </div>
+        <p class="wf-micro">Pricing is per seat and billed monthly. The owner does not take a seat.</p>
+      </section>
+      <section class="wf-part two" aria-label="What you pay for">
+        <h2>What you pay for</h2>
+        <div>
+          <p class="wf-lead">Simple, transparent pricing for employee wellbeing, per seat. Start free for up to 10 people with one program and a weekly check-in. Upgrade for the full program library, trends, and the owner dashboard. No demo and no sales call.</p>
+        </div>
+      </section>
+      <section class="wf-part two" id="owner-paid" aria-label="Why the owner dashboard is paid">
+        <h2>Why the owner dashboard is paid</h2>
+        <div>
+          <p class="wf-lead">Free gives you, the operator, the team aggregate. The owner dashboard, the honest read of the team your owner wants, is what a paid plan adds. You upgrade to give the owner an aggregate-only read, never a per-person one.</p>
+        </div>
+      </section>
+      <section class="wf-part two" id="privacy" aria-label="Your team's answers stay private">
+        <h2>Your team's answers stay private</h2>
+        <div>
+          <p class="wf-lead">The subscription pays for the aggregate. Individual answers are never shown or sold, because the privacy boundary is the product, not a setting.</p>
+          <p><a href="security-privacy.html">See exactly what the owner can and cannot see</a></p>
+        </div>
+      </section>
+      <section class="wf-part two" id="faq" aria-label="Pricing questions">
+        <h2>Pricing questions</h2>
+        <div>
+          <div class="wf-list">
+            <div class="wf-list-row"><span class="who">Is there really a free plan?</span><a class="wf-rowlink" href="help.html#billing" aria-label="Read, Is there really a free plan?">Read</a></div>
+            <div class="wf-list-row"><span class="who">What counts as a seat?</span><a class="wf-rowlink" href="help.html#billing" aria-label="Read, What counts as a seat?">Read</a></div>
+            <div class="wf-list-row"><span class="who">Can I change or cancel anytime?</span><a class="wf-rowlink" href="help.html#billing" aria-label="Read, Can I change or cancel anytime?">Read</a></div>
           </div>
           <p class="wf-micro">More answers in the <a href="help.html">Help center</a>.</p>
-        </section>
-
-        <section class="wf-cta-final" aria-label="Get started">
-          <h2>Start free in five minutes</h2>
-          <p class="wf-body">No credit card. Free for up to 10 people.</p>
-          <a class="wf-btn solid" href="signup.html">Start free</a>
-        </section>
-
-      </div>
+        </div>
+      </section>
+      <section class="wf-stage wf-last" data-sky="steady" data-night aria-label="Get started">
+        <canvas class="wf-sky" data-mode="own" data-seed="7" aria-hidden="true"></canvas>
+        <h2 class="giant">Start free in five minutes</h2>
+        <p>No credit card. Free for up to 10 people.</p>
+        <div class="wf-btns"><a class="wf-btn solid" href="signup.html">Start free</a></div>
+      </section>
     </main>
 
     <footer class="wf-pubfoot">
@@ -147,13 +147,8 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Pricing 1.0, Default';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

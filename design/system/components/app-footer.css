@@ -30,3 +30,7 @@
   color: var(--text-hover);
   text-decoration: underline;
 }
+.wf-screen:has(> main.full) > .wf-appfoot > .wf-appfoot-inner {
+  max-width: none;
+  padding-inline: var(--space-stage-x);
+}

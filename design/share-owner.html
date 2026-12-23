@@ -7,16 +7,14 @@
   <title>Share with your owner - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -35,57 +33,62 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
-        <p class="wf-eyebrow">Owner</p>
-        <h1>Give your owner the team read</h1>
-        <p class="wf-lead">Your team's pulse is holding steady, a good moment to share this with your owner.</p>
-      </header>
-
-      <div class="wf-grid">
-        <section aria-label="What your owner will see">
-          <div class="wf-card">
-            <h2 class="wf-card-h">What your owner will see</h2>
-            <div class="wf-pulse">
-              <div class="read">Steady</div>
-              <p class="wf-metric">7.4 <span>out of 10, holding steady</span></p>
-              <p class="interp">Team wellbeing is steady this month. Your owner sees this read, the trend, and how much of the team answered.</p>
-              <div class="wf-spark" aria-hidden="true">
-                <span class="bar h48"></span><span class="bar h60"></span><span class="bar h55"></span><span class="bar h58"></span><span class="bar hi h56"></span><span class="bar hi h57"></span>
-              </div>
-              <p class="wf-metric">72% <span>of the team answered</span></p>
-            </div>
-            <p class="wf-micro">This is the owner's view. Aggregate only, never who.</p>
-          </div>
-        </section>
-
-        <aside aria-label="What the owner can and cannot see">
-          <div class="wf-card">
-            <h2 class="wf-card-h">Your owner sees</h2>
-            <div class="wf-list" role="list">
-              <div class="wf-list-row" role="listitem"><span class="who">The team wellbeing score</span></div>
-              <div class="wf-list-row" role="listitem"><span class="who">The trend</span></div>
-              <div class="wf-list-row" role="listitem"><span class="who">Participation as a share of the team</span></div>
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="steady" aria-label="Share with your owner">
+        <canvas class="wf-sky" data-mode="own" data-seed="6" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <h1 class="giant">Give your owner the team read</h1>
+          <div class="means">
+            <p>Your team's pulse is holding steady, a good moment to share this with your owner. The owner dashboard is a paid feature. You turn it on when you invite your owner.</p>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="invite-owner.html">Invite your owner</a>
+              <a class="wf-btn" href="dashboard.html">Back to dashboard</a>
             </div>
           </div>
-          <div class="wf-card">
-            <h2 class="wf-card-h">Your owner never sees</h2>
-            <p class="wf-cannot">Any individual's responses</p>
-            <p class="wf-cannot">Names, or who answered</p>
-            <p class="wf-cannot">Any drill-down into a person</p>
-          </div>
-        </aside>
-      </div>
-
-      <div class="wf-card">
-        <h2>Invite your owner</h2>
-        <p class="wf-lead">The owner dashboard is a paid feature. You turn it on when you invite your owner.</p>
-        <div class="wf-strip2">Your owner sees a team-level signal only, never any individual's answers.</div>
-        <div class="wf-btns">
-          <a class="wf-btn solid" href="invite-owner.html">Invite your owner</a>
-          <a class="wf-btn" href="dashboard.html">Back to dashboard</a>
         </div>
-      </div>
+      </section>
+      <section class="wf-part" aria-label="What your owner will see">
+        <h2>What your owner will see</h2>
+        <figure>
+          <div class="wf-stage framed" data-sky="steady">
+            <canvas class="wf-sky" data-mode="chart" aria-hidden="true"></canvas>
+            <div class="wf-say">
+              <p class="wk">Acme Co. - Owner view</p>
+              <p class="word">Steady</p>
+              <div class="means">
+                <p class="wf-metric">7.4 <span>out of 10</span></p>
+                <p>Team wellbeing is steady this month. Your owner sees this read, the trend, and how much of the team answered.</p>
+              </div>
+            </div>
+            <ol class="wf-ridge" aria-label="Last five check-ins">
+          <li><b>7.7</b> Jul 6</li>
+          <li><b>7.2</b> Jul 13</li>
+          <li><b>7.5</b> Jul 20</li>
+          <li><b>7.3</b> Jul 27</li>
+          <li><b>7.4</b> Aug 3</li>
+        </ol>
+          </div>
+          <figcaption class="wf-micro">This is the owner's view. Aggregate only, never who.</figcaption>
+        </figure>
+      </section>
+      <section class="wf-part two" aria-label="Your owner sees">
+        <h2>Your owner sees</h2>
+        <div>
+          <ul class="wf-list">
+            <li class="wf-list-row"><span class="who">The team wellbeing score</span></li>
+            <li class="wf-list-row"><span class="who">The trend</span></li>
+            <li class="wf-list-row"><span class="who">Participation as a share of the team</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Your owner never sees">
+        <h2>Your owner never sees</h2>
+        <div>
+          <p class="wf-cannot">Any individual's responses</p>
+          <p class="wf-cannot">Names, or who answered</p>
+          <p class="wf-cannot">Any drill-down into a person</p>
+        </div>
+      </section>
     </main>
 
 
@@ -105,12 +108,7 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Owner 7.0';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 </body>
 </html>

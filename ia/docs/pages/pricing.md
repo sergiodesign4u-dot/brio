@@ -54,6 +54,7 @@ Pricing is indexed. Copy is ready, not "fill later"; final query volumes are def
 **B. Heading structure** (exactly one H1, then H2s in block order)
 - **H1:** `Simple pricing for team wellbeing`
 - **H2:** Compare plans
+- **H2:** What you pay for
 - **H2:** Why the owner dashboard is paid
 - **H2:** Your team's answers stay private
 - **H2:** Pricing questions

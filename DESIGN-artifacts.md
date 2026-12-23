@@ -1,5 +1,7 @@
 # DESIGN-artifacts.md
 
+> **History since 23 December 2026.** The values below are those of plate A, the look of v1.0. The product now runs on Horizon: `design/system/tokens.css`, written down in `DESIGN.md` (D-43).
+
 *Draft design document, written at stage 06 (Concept). It holds the approved brand decisions and the concept language, and nothing else. The product `DESIGN.md` is not this file: stage 07 builds it from the real code of the coloured screens plus this document. Every value below carries its origin on the same line. A value with no origin is not entered here at all, because stage 07 turns this file into tokens and a token with an unverifiable origin poisons everything downstream.*
 
 **Route:** no existing brand and no existing design system (`docs/decisions.md` D-11). So the language is found from scratch: brand plates generated, one chosen.

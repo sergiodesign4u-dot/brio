@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit rounds, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Verification</p>
+<h1 class="kit-h1">Audit rounds</h1>
+<p class="kit-lede">Round 1, on the product as released in v1.0. A design critique of 28 screens gave 25 of 40, a second reader walked every flow at two widths, and Codex looked for contradictions between files. The wrong words and links were checked in the files.</p>
+<h2 class="kit-h2">Already done</h2><ul><li class="kit-p">The check-in question is one sentence everywhere: &quot;How has work felt this week?&quot;</li><li class="kit-p">The price page no longer sells custom nudge scheduling.</li><li class="kit-p">2.2 no longer promises an email to every address.</li><li class="kit-p">The card fields of 7.2 can be filled in by the browser.</li><li class="kit-p">On 2.0 and 3.3 a screen reader hears the name of a field and its error apart.</li><li class="kit-p">The panel of the prototype shows every screen and state, and keeps the current one in view.</li></ul>
+<h2 class="kit-h2">Fixed (40)</h2><div class="kit-scroll"><table class="kit-table"><tr><th>#</th><th>Weight</th><th>Screen</th><th>What was wrong</th><th>What changed</th><th>Found by</th></tr>
+<tr><td>R1</td><td>high</td><td>3.2</td><td>After onboarding &quot;Finish&quot; opens a dashboard with five weeks of history</td><td>&quot;Finish&quot; and &quot;Invite later&quot; on 3.2 open <code class="kit-code">dashboard-open.html</code>, also while invites are sent</td><td>UX</td></tr>
+<tr><td>R2</td><td>high</td><td>10.1</td><td>The employee reads &quot;This is the whole of what your manager ever sees&quot;, yet the manager also sees the list of invited people</td><td>The line under the toggle names what they see and adds the invited list; &quot;your name&quot; became &quot;your name beside an answer&quot;</td><td>UX</td></tr>
+<tr><td>R3</td><td>medium</td><td>10.2</td><td>Sending fails, &quot;you will not have to answer again&quot;, and &quot;Try again&quot; opens an empty question</td><td>&quot;Try again&quot; opens the sending screen, then the confirmation</td><td>UX</td></tr>
+<tr><td>R4</td><td>medium</td><td>4.0</td><td>An open week does not say when it closes, and its button leads to programs</td><td>4.0 and 4.1 of an open week say &quot;It closes at the end of Friday&quot;. The button of 4.0 stays: &quot;Browse programs&quot;</td><td>UX, design</td></tr>
+<tr><td>R5</td><td>medium</td><td>4.0, 4.1</td><td>Fewer than 5 answers: the only action is &quot;Edit check-in&quot;</td><td>A quiet link &quot;Invite the team&quot; to 6.0 beside the main button</td><td>UX</td></tr>
+<tr><td>R6</td><td>medium</td><td>5.2</td><td>A program started a second ago opens &quot;Steady 7.4&quot;</td><td>&quot;Save and activate&quot; opens the pulse of an open week; plain &quot;Save&quot; stays. Round 2: a new draft opens the open dashboard, because it has no history yet</td><td>UX</td></tr>
+<tr><td>R7</td><td>medium</td><td>8.1</td><td>The change to Growth never finishes: its loading screen leads nowhere</td><td>The line of the running change leads to <code class="kit-code">settings-plan-scheduled.html</code></td><td>UX</td></tr>
+<tr><td>R8</td><td>medium</td><td>5.1</td><td>Ending a program does not say that the open week still runs out and gives a score</td><td>One sentence in the dialog, and in its example on 11.4</td><td>UX</td></tr>
+<tr><td>R9</td><td>medium</td><td>11 screens</td><td>&quot;What your owner can and cannot see&quot; takes a logged-in person to the public page</td><td>11 screens link to 8.2</td><td>UX</td></tr>
+<tr><td>R10</td><td>medium</td><td>0.0, 1.4</td><td>&quot;No account is needed for the first one&quot; hints at a later account</td><td>&quot;No account is needed.&quot; on the three home pages and twice in Help</td><td>UX</td></tr>
+<tr><td>R11</td><td>medium</td><td>1.1, 1.4, 1.6</td><td>&quot;How many people answered&quot; against &quot;a share of the team&quot; inside the product</td><td>&quot;The share of the team that answered&quot; on 1.1, 1.4 and 1.6</td><td>UX</td></tr>
+<tr><td>R12</td><td>medium</td><td>1.x</td><td>No public page links back to the home page</td><td>The name is a link to 0.0 on 16 public pages; the bar looks the same to the pixel</td><td>UX</td></tr>
+<tr><td>R13</td><td>medium</td><td>1.0</td><td>Growth is &quot;51 to 200+&quot; here and &quot;open to any team size&quot; in Settings</td><td>&quot;Made for 51 to 200+ people, open to any team size&quot;</td><td>Codex</td></tr>
+<tr><td>R14</td><td>medium</td><td>5.1, 5.2</td><td>The answer type is called &quot;Emoji&quot;, the product has none</td><td>&quot;Word scale&quot; on 5.1 and 5.2. The examples in the kit still say &quot;Emoji&quot;</td><td>Design</td></tr>
+<tr><td>R15</td><td>medium</td><td>10.1, 1.1</td><td>&quot;Team number&quot; where the dictionary says &quot;team score&quot;</td><td>&quot;Team score&quot; on 10.1 and 1.1</td><td>Codex</td></tr>
+<tr><td>R16</td><td>low</td><td>10.2, 7.2</td><td>Prototype notes in the copy: &quot;If sending fails&quot;, &quot;card is declined&quot;</td><td>Both notes removed; the error states open from the panel of the prototype</td><td>UX</td></tr>
+<tr><td>R17</td><td>low</td><td>10.0</td><td>&quot;Ask whoever set this up&quot; is a link to an error</td><td>Plain text</td><td>UX</td></tr>
+<tr><td>R18</td><td>low</td><td>7.3</td><td>A declined card does not say that the invite was not sent</td><td>&quot;The invite was not sent.&quot; on 7.3</td><td>UX</td></tr>
+<tr><td>R19</td><td>low</td><td>0.0, 1.3, 6.0</td><td>A missing answer in Help, headings said twice on Contact, &quot;Resend&quot; that opens &quot;Manage invite&quot;</td><td>The answer is in Help; each heading of Contact is said once; the row says &quot;Manage&quot; and opens &quot;Manage invite&quot;</td><td>UX, Codex</td></tr>
+<tr><td>R45</td><td>high</td><td>7.0, 7.1, 7.2, 6.0, 8.1</td><td>The company is on Free with 10 seats and pays $50, while the roster has 18 people and Settings shows 18 seats and $90</td><td>7.2 and 7.1 count 18 seats and $90 / month. 7.1 and 7.2 say that Free covers up to 10 people and the team has 18. The invoice of June stays at 17 seats and $85</td><td>UX</td></tr>
+<tr><td>R46</td><td>high</td><td>5.2, 4.0, 4.1</td><td>The send day can be any day from Monday to Friday, but every open week closes &quot;at the end of Friday&quot;. The rule says the end of the fifth day</td><td>Only Monday. 5.2 says &quot;The check-in goes out every Monday and closes at the end of Friday.&quot; in place of the choice</td><td>Codex</td></tr>
+<tr><td>R48</td><td>medium</td><td>4.0, 4.1</td><td>&quot;Edit check-in&quot;, then &quot;Save&quot;, always lands on &quot;Steady 7.4&quot;, also from an open week or a week with too few answers</td><td>&quot;Save&quot; opens <code class="kit-code">program-detail-saved.html</code>: &quot;Saved. Applies from the next cycle.&quot; &quot;Try again&quot; after an error leads there too</td><td>UX</td></tr>
+<tr><td>R49</td><td>medium</td><td>4.0, 4.1</td><td>&quot;No active program yet&quot; opens a library where Steady Weeks is active</td><td>Both links open <code class="kit-code">program-library-empty.html</code></td><td>UX</td></tr>
+<tr><td>R50</td><td>medium</td><td>5.0</td><td>&quot;Start with Steady Weeks&quot; opens a program that already runs</td><td>&quot;Start with Steady Weeks&quot; and &quot;Select&quot; beside it open <code class="kit-code">program-detail-draft.html</code></td><td>UX</td></tr>
+<tr><td>R52</td><td>medium</td><td>5.1</td><td>The dialog says an open check-in runs to its close, the next screen says &quot;This program has finished&quot;</td><td>The ended page says &quot;no new check-ins go out&quot; and repeats the sentence about the open check-in</td><td>UX</td></tr>
+<tr><td>R53</td><td>medium</td><td>8.2, 1.1, 1.4</td><td>10.1 says the manager also sees who was invited, three other pages about privacy do not</td><td>8.2: &quot;You also see who was invited, never who answered&quot;. 1.1 and 1.4: the same about &quot;your manager&quot;, in the answer to &quot;Can my manager see my answer?&quot;</td><td>UX</td></tr>
+<tr><td>R54</td><td>medium</td><td>10.1</td><td>&quot;There is no named list&quot; stands above &quot;Your manager also sees who was invited&quot;</td><td>&quot;There is no list of who answered and no individual timeline.&quot;</td><td>Codex</td></tr>
+<tr><td>R55</td><td>medium</td><td>3.0, 3.2</td><td>A team of 10 to 24 people starts on Free without a word about its limit</td><td>3.2, also while invites are sent: Free covers up to 10 people, and with a larger team new check-ins stop until it fits or the plan is a paid one</td><td>UX</td></tr>
+<tr><td>R56</td><td>medium</td><td>7.1</td><td>&quot;Open the owner dashboard&quot; leaves Priya in the view of the owner with no way back</td><td>&quot;Preview the owner dashboard&quot; opens <code class="kit-code">owner-dashboard-preview.html</code>, named a preview, with &quot;Back to dashboard&quot;</td><td>UX</td></tr>
+<tr><td>R57</td><td>medium</td><td>10.2</td><td>&quot;Send answers&quot; works with nothing chosen, and the employee reads &quot;Your answer joined&quot;</td><td>&quot;Send answers&quot; is disabled until an answer is chosen</td><td>UX</td></tr>
+<tr><td>R58</td><td>medium</td><td>1.4</td><td>&quot;Changes take effect from the next billing cycle&quot;, but moving from Free to a paid plan is charged at once</td><td>&quot;Moving from Free to a paid plan is charged at once. Other changes take effect from the next billing cycle.&quot;</td><td>UX</td></tr>
+<tr><td>R60</td><td>low</td><td>2.x</td><td>&quot;Brio&quot; is plain text on the login and sign up pages</td><td>The name is a link to 0.0 on the 16 pages of 2.x and on the new one after an account is deleted</td><td>UX</td></tr>
+<tr><td>R61</td><td>low</td><td>4.1</td><td>&quot;Invite the team&quot; opens a roster of 18 people</td><td>&quot;Invite the team&quot; on 4.1 opens <code class="kit-code">team-roster-empty.html</code></td><td>UX</td></tr>
+<tr><td>R64</td><td>low</td><td>11.3</td><td>The message &quot;Program ended&quot; has an &quot;Undo&quot; button, and the rules say there is no undo</td><td>&quot;Undo&quot; removed. The toast stands on 11.4</td><td>UX</td></tr>
+<tr><td>R65</td><td>low</td><td>6.0</td><td>&quot;Resend invite&quot; on one screen, the voice rules say &quot;Resend&quot;</td><td>&quot;Resend&quot;</td><td>Codex</td></tr>
+<tr><td>R66</td><td>low</td><td>5.1</td><td>&quot;Back to programs&quot;, the voice rules say &quot;Browse programs&quot;</td><td>&quot;Browse programs&quot; on both pages</td><td>Codex</td></tr>
+<tr><td>R47</td><td>medium</td><td>5.2</td><td>&quot;The first check-in goes out on the send day you chose&quot;, and the next screen says the week is already open</td><td>&quot;The first check-in goes out to your team now.&quot; The ended page no longer says &quot;from the next cycle&quot;</td><td>UX</td></tr>
+<tr><td>R51</td><td>medium</td><td>5.0</td><td>&quot;Select&quot; on three other programs opens Steady Weeks</td><td>Each of the three has a draft of its own, and 5.2 opened from it carries its name. 5.0 and the drafts say &quot;One program runs at a time&quot;</td><td>UX</td></tr>
+<tr><td>R59</td><td>low</td><td>0.0, 1.4</td><td>For a person who is logged in, &quot;Brio&quot; opens the home page of a guest</td><td>For a logged-in person the name opens <code class="kit-code">home-operator.html</code> or <code class="kit-code">home-owner.html</code> on every public page</td><td>UX</td></tr>
+<tr><td>R63</td><td>low</td><td>8.4, 2.1</td><td>After the account is deleted the login page says &quot;Welcome back&quot;</td><td>Deleting ends on <code class="kit-code">login-deleted.html</code>: &quot;Your account and company data are deleted.&quot; in place of the welcome</td><td>UX</td></tr>
+</table></div>
+<h2 class="kit-h2">Round 2, still open (1)</h2><p class="kit-p">Round 2, 23 December 2026, after the 19 fixes. Two independent readers: a walk through every flow at two widths, and Codex on contradictions between files. The quotes were checked in the files. Seventeen of the 19 fixes hold; R2 is true on 10.1 only, and R6 needed a second fix, made the same day.</p><div class="kit-scroll"><table class="kit-table"><tr><th>#</th><th>Weight</th><th>Screen</th><th>What is wrong</th><th>Proposal</th><th>Found by</th><th>Why it is open</th></tr><tr><td>R62</td><td>low</td><td>8.2</td><td>&quot;What your team sees&quot; opens the real check-in and can be sent</td><td>The preview from R24</td><td>UX</td><td>Waits for the screen of R24, which does not exist yet</td></tr>
+</table></div>
+<h2 class="kit-h2">Needs a new screen or your decision (11)</h2><div class="kit-scroll"><table class="kit-table"><tr><th>#</th><th>Weight</th><th>Screen</th><th>What is wrong</th><th>Proposal</th><th>Found by</th></tr>
+<tr><td>R20</td><td>high</td><td>4.1</td><td>The alert says the team has dropped, then &quot;View full pulse&quot; shows &quot;Steady 7.4&quot;</td><td>Draw the pulse of a dipping team</td><td>UX</td></tr>
+<tr><td>R21</td><td>high</td><td>3.1</td><td>&quot;Browse programs&quot; leaves onboarding and nothing leads back</td><td>A library inside onboarding</td><td>UX</td></tr>
+<tr><td>R22</td><td>high</td><td>6.0</td><td>&quot;Remove from team&quot; does not exist, although the move to Free asks for a smaller team</td><td>A dialog for an active person and the full list</td><td>UX</td></tr>
+<tr><td>R23</td><td>high</td><td>6.0</td><td>Nothing says what turns &quot;Invited&quot; into &quot;Active&quot;. If answering does, the list shows who answered</td><td>The status changes only between weeks</td><td>UX, partly a guess</td></tr>
+<tr><td>R24</td><td>medium</td><td>5.2</td><td>The preview of a check-in looks like a real one and can be sent</td><td>A labelled preview that sends nothing</td><td>UX</td></tr>
+<tr><td>R25</td><td>medium</td><td>2.2</td><td>Signing up by link skips onboarding</td><td>A version of the screen for sign-up</td><td>UX</td></tr>
+<tr><td>R26</td><td>medium</td><td>3.2, 6.0</td><td>Invites are sent with no confirmation</td><td>A &quot;sent&quot; state</td><td>UX</td></tr>
+<tr><td>R27</td><td>medium</td><td>4.0, 4.1</td><td>The trend is sold on Starter and is already visible before the upgrade</td><td>A Free view without the trend</td><td>UX</td></tr>
+<tr><td>R28</td><td>medium</td><td>9.2</td><td>&quot;Unsubscribe&quot; opens the dashboard</td><td>A small page of email settings</td><td>UX</td></tr>
+<tr><td>R29</td><td>medium</td><td>2.0</td><td>The plan chosen on the price page is lost at sign-up</td><td>A line that names the plan</td><td>UX</td></tr>
+<tr><td>R30</td><td>low</td><td>10.1</td><td>&quot;Leave&quot; returns the employee to the invitation</td><td>A state &quot;You can close this tab&quot;</td><td>UX</td></tr>
+</table></div>
+<h2 class="kit-h2">Goes into the redesign (12)</h2><div class="kit-scroll"><table class="kit-table"><tr><th>#</th><th>Weight</th><th>Screen</th><th>What is wrong</th><th>Proposal</th><th>Found by</th></tr>
+<tr><td>R31</td><td>high</td><td>all</td><td>One white card for everything: a score, an invoice and a question weigh the same</td><td>A main stage and quiet parts</td><td>Design</td></tr>
+<tr><td>R32</td><td>high</td><td>0.0, 1.1, 10.1</td><td>Privacy is told on every screen and drawn on none</td><td>One picture of the mechanism</td><td>Design</td></tr>
+<tr><td>R33</td><td>high</td><td>4.0, 4.1, 9.0</td><td>The chart is a row of small bars without dates or values</td><td>A large form that carries the data</td><td>Design</td></tr>
+<tr><td>R34</td><td>high</td><td>4.0, 4.2</td><td>A dip looks like a steady week with a banner</td><td>Its own composition</td><td>Design</td></tr>
+<tr><td>R35</td><td>high</td><td>4.0</td><td>An open week looks like missing data</td><td>A sealed week with its opening day</td><td>Design</td></tr>
+<tr><td>R36</td><td>high</td><td>4.0</td><td>The score bars stand right above &quot;72% answered&quot; and read as participation</td><td>Two measures kept apart</td><td>Design</td></tr>
+<tr><td>R37</td><td>high</td><td>10.1, 10.2</td><td>179 words before one question, then three plain radio rows</td><td>One picture, one sentence, a large answer scale</td><td>Design</td></tr>
+<tr><td>R38</td><td>high</td><td>0.0, 1.1</td><td>The first screen is a shrunken screenshot, its small text cannot be read on a phone</td><td>A live first screen</td><td>Design</td></tr>
+<tr><td>R39</td><td>medium</td><td>0.0, 1.0, 1.1, 1.4</td><td>Two screenshots repeat on four pages, and one icon has several meanings</td><td>One proof for each page, one meaning for each icon</td><td>Design</td></tr>
+<tr><td>R40</td><td>medium</td><td>5.0</td><td>Programs differ only by text</td><td>A sign of its own for each program</td><td>Design</td></tr>
+<tr><td>R41</td><td>medium</td><td>phone</td><td>The public menu disappears, the bottom bar is small text</td><td>A menu and a designed bar</td><td>Design</td></tr>
+<tr><td>R42</td><td>low</td><td>5.0 and system</td><td>Icons and chart in high contrast, small filter chips, pale bars</td><td>Requirements for the new components</td><td>Backlog H5, H8, H9</td></tr>
+</table></div>
+<h2 class="kit-h2">Withdrawn after checking (2)</h2><div class="kit-scroll"><table class="kit-table"><tr><th>#</th><th>Weight</th><th>Screen</th><th>What is wrong</th><th>Proposal</th><th>Found by</th></tr>
+<tr><td>R43</td><td>-</td><td>1.3, 3.0, 5.2</td><td>&quot;Try again&quot; leads to success, not to the form</td><td>By design: in the prototype the second attempt works</td><td>Codex</td></tr>
+<tr><td>R44</td><td>-</td><td>documents</td><td>The rollout plan says 25 screens are in colour, the overview says all</td><td>The plan is a dated record of the start of stage 12</td><td>Codex</td></tr>
+</table></div>
+</div></main>
+</body>
+</html>

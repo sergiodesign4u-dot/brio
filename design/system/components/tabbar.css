@@ -8,6 +8,7 @@
   flex-wrap: wrap;   /* stage 12 step 7: two by two when the text is doubled */
   position: sticky;
   bottom: 0;
+  z-index: 3;
   background: var(--bg-surface);
   border-top: var(--line-1) solid var(--line-hairline);
 }
@@ -17,13 +18,27 @@ html:has(.wf-tabbar) {
 }
 .wf-tabbar a {
   flex: 1;
-  text-align: center;
-  padding: var(--space-3) var(--space-1);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-hair);
+  padding: var(--space-2) var(--space-1);
   min-height: var(--size-touch); /* 43px by its content alone (stage 09 step 6, V9) */
   font-size: var(--text-12);
   color: var(--text-secondary);
   text-decoration: none;
 }
+.wf-tabbar a::before {
+  content: "";
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  background: currentColor;
+  -webkit-mask: var(--icon-dash) center / contain no-repeat;
+  mask: var(--icon-dash) center / contain no-repeat;
+}
+.wf-tabbar a:nth-child(2)::before { -webkit-mask-image: var(--icon-hills); mask-image: var(--icon-hills); }
+.wf-tabbar a:nth-child(3)::before { -webkit-mask-image: var(--icon-pair); mask-image: var(--icon-pair); }
+.wf-tabbar a:nth-child(4)::before { -webkit-mask-image: var(--icon-eye); mask-image: var(--icon-eye); }
+.wf-tabbar a.on::before { background: var(--glyph-action); }
 .wf-tabbar a.on {
   color: var(--text-primary);
   font-weight: var(--weight-strong);
@@ -42,4 +57,7 @@ html:has(.wf-tabbar) {
   html:has(.wf-tabbar) {
     scroll-padding-bottom: auto;
   }
+}
+@media (forced-colors: active) {
+  .wf-tabbar a::before { background: LinkText; }
 }

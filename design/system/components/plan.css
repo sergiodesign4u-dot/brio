@@ -33,6 +33,39 @@
 .wf-plan.rec {
   border-color: var(--line-action);
 }
+/* Horizon: the plan that fits stands on the deep ground, and it is the only one with a solid action. */
+.wf-plans:not(.two) > .wf-plan {
+  padding: var(--space-6);
+}
+.wf-plans:not(.two) > .wf-plan.rec {
+  background: var(--bg-deep);
+  border-color: var(--bg-deep);
+  color: var(--text-deep);
+  --text-primary: var(--text-deep);
+  --text-secondary: var(--text-deep);
+  --line-control: var(--text-deep);
+  --line-hover: var(--text-deep);
+  --line-action: var(--text-deep);
+  --color-focus: var(--text-deep);
+  --bg-accent-soft: transparent;
+  --bg-action: var(--text-deep);
+  --text-on-action: var(--plum-900);
+}
+.wf-plans:not(.two) .pn {
+  font-size: var(--text-24);
+}
+.wf-plans:not(.two) .pp b {
+  font-size: var(--text-section);
+}
+.wf-plan .tot {   /* what it comes to for the team on the slider */
+  font-size: var(--text-16);
+  font-weight: var(--weight-strong);
+  min-height: 2.8em;
+}
+.wf-plans:not(.two) .pcta {
+  margin: 0;
+  padding: var(--space-3) 0 var(--space-5);
+}
 .wf-plan .ph {
   display: flex;
   flex-wrap: wrap;
@@ -57,7 +90,7 @@
 .wf-plan .pp b {
   font-family: var(--font-display);
   font-size: var(--text-24);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-display);
   letter-spacing: -.02em;
   color: var(--text-primary);
 }

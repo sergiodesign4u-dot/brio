@@ -50,6 +50,7 @@ Social proof (logos, testimonials) is [?], not invented; no block for it stands 
 - **Guest (default):** hero CTA is Start free; full marketing page.
 - **Logged-in operator:** hero greets "Welcome back" and the CTA is Go to your dashboard (to 4.0); the rest of the page still renders for reference.
 - **Logged-in owner:** rare here; the CTA points to the owner dashboard (9.0).
+- **The name Brio, logged in:** on every public page it opens this node in the state of the person, `design/home-operator.html` or `design/home-owner.html`, never the page of a guest.
 - **Loading / error:** a static marketing page, so no data states; only the auth check is async and defaults to the guest view until resolved.
 
 ### Primary CTA
@@ -75,8 +76,8 @@ Home is indexed (public).
 - Twitter: `summary_large_image`
 
 **B. Heading structure (one H1, then ordered H2s):**
-- H1: `Employee wellbeing for teams with no HR`
-- H2, in block order: `How Brio works` -> `Your team's privacy is the product` -> `Programs for every kind of wellbeing` -> `Start free, upgrade when you are ready` -> `Questions people ask` -> `Start in five minutes`
+- H1: `See how the team is, not who said it.` (Horizon, D-43; the phrase "Employee wellbeing for teams with no HR" stays in the title and stands above the H1)
+- H2, in block order: `One question a week. One honest word back.` -> `How a week works` -> `Above the horizon` -> `Under the ground` -> `Start with one program. Each has its own ground.` -> `Start free, upgrade when you are ready` -> `Questions people ask` -> `Look up on Friday.`
 
 **C. Ready SEO text (indexable, not a placeholder):**
 `Brio is employee wellbeing software for small companies with no HR team. Whoever got handed people work gets a guided way to run real programs, and the owner gets an honest team read. Individual answers are never shown to anyone.`

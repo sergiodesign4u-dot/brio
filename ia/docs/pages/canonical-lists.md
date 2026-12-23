@@ -26,7 +26,7 @@ Source: CLAUDE.md business model. All prices are hypotheses [?], benchmarked in 
 | Tier | Seats | Key unlocks | Price [?] |
 |------|-------|-------------|-----------|
 | Free | up to 10 | 1 active program, weekly 1-question pulse, aggregate to operator only, 3 to 5 programs | 0 |
-| Starter | up to 50 | full library, full pulse with trends, owner dashboard, custom nudge scheduling | ~4 to 6 per seat / month [?] |
+| Starter | up to 50 | full library, full pulse with trends, owner dashboard | ~4 to 6 per seat / month [?] |
 | Growth | 51 to 200+ | multi-team aggregation, advanced trend analytics, integrations, priority support | ~8 to 10 per seat / month [?] |
 
 Consumed by: 1.0 Pricing, 7.2 Upgrade, 8.1 Plan and subscription. The owner dashboard being a paid unlock is a fixed product rule.
@@ -51,7 +51,7 @@ The mapping of a size bucket to a specific recommended program is [?] pending pr
 
 Small enumerations reused across the check-in and program nodes. Source: sitemap.md entities 3, 5, 6.
 
-- **Check-in input types:** emoji scale, slider. Consumed by 5.2 Check-in setup, 10.2 Questions.
+- **Check-in input types:** word scale, slider. Consumed by 5.2 Check-in setup, 10.2 Questions.
 - **Cadence:** weekly (MVP default). Consumed by 5.2, 5.1. Other cadences are LATER / paid (custom nudge, item 11).
 - **Program status:** draft, active, ended. Consumed by 0.4 card badge, 5.0, 5.1.
 - **Cycle status:** open, closed. Consumed by 4.4, 5.2, and the pulse computation. No live count while open (D1).

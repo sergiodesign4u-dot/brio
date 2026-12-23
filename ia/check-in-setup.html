@@ -148,11 +148,11 @@
     <p>Block 1 is the first screen on mobile. Order reasoned from the 360px baseline up.</p>
     <ol>
       <li><strong>Nav + header</strong> (0.1 operator, Programs active): H1 "Set up the check-in", subhead naming the program. Back to 5.1.</li>
-      <li><strong>Question picker</strong>: a short curated list for the category; select 1 to 3, with a live "N of 3 selected" counter; each selected question gets a type control, emoji or slider. Curated, not free-text, to keep the employee check-in low-effort. The item 3 / J4 surface.</li>
-      <li><strong>Cadence</strong>: weekly in the MVP (free tier is weekly, one question); optional send day; heavier cadences deferred <span class="hyp">?</span>.</li>
+      <li><strong>Question picker</strong>: a short curated list for the category; select 1 to 3, with a live "N of 3 selected" counter; each selected question gets a type control, word scale or slider. Curated, not free-text, to keep the employee check-in low-effort. The item 3 / J4 surface.</li>
+      <li><strong>Cadence</strong>: weekly in the MVP (free tier is weekly, one question); the days are said and not chosen, out every Monday and closed at the end of Friday, and the first one goes out when the program starts; a choice of the day and heavier cadences deferred <span class="hyp">?</span>.</li>
       <li><strong>Privacy mechanics (D1)</strong>: two fixed statements, not toggles. Minimum-N of 5: no score until at least 5 answer. No live count: no running tally while a cycle is open, for anyone. Closes the small-team timing-inference vector (D1, research/strategy.md Section 5).</li>
       <li><strong>Employee preview</strong>: what the team will see, a short near-anonymous check-in under 30 seconds with the privacy note before Q1 (links to the 10.x surface, 0.3 employee variant). Reinforces J3.</li>
-      <li><strong>Save band</strong>: "Save" for an active program, "Save and activate" for a draft or an ended one, then to 4.1 Team pulse detail; back to 5.1.</li>
+      <li><strong>Save band</strong>: "Save" for an active program, then to 5.1, which says the change is saved; "Save and activate" for a draft or an ended one, then to the open week on 4.0 or 4.1; back to 5.1.</li>
       <li><strong>App shell footer</strong> (minimal): privacy link (1.1) and help.</li>
     </ol>
     <p><strong>Components used:</strong> 0.1 Navigation, 0.3 Privacy-disclosure (operator variant for D1, employee variant in the preview), 0.6 Canonical lists (answer types, cadence). The question picker and cadence control are thin page-specific form controls, not globals. No new global invented.</p>
@@ -191,7 +191,7 @@
         </tbody>
       </table>
     </div>
-    <p>Primary CTA: Save the check-in to 4.1 Team pulse detail (where results appear once minimum-N is met); back to 5.1 as the secondary path.</p>
+    <p>Primary CTA: Save the check-in, to 5.1 with "Saved. Applies from the next cycle."; or Save and activate, to the open week on 4.0 or 4.1. Back to 5.1 as the secondary path.</p>
   </section>
 
   <!-- Wireframe -->
@@ -215,17 +215,17 @@
               <div class="wf-sec">
                 <div class="lbl">2 &middot; question picker (1 to 3)</div>
                 <div class="wf-count">2 of 3 selected</div>
-                <div class="wf-opt"><span class="box on"></span><span class="qt">How has the team felt this week?</span><span class="wf-toggle"><span class="on">emoji</span><span>slider</span></span></div>
-                <div class="wf-opt"><span class="box on"></span><span class="qt">How manageable was your workload?</span><span class="wf-toggle"><span>emoji</span><span class="on">slider</span></span></div>
-                <div class="wf-opt off"><span class="box"></span><span class="qt">Did you feel supported this week?</span><span class="wf-toggle"><span>emoji</span><span>slider</span></span></div>
+                <div class="wf-opt"><span class="box on"></span><span class="qt">How has the team felt this week?</span><span class="wf-toggle"><span class="on">word scale</span><span>slider</span></span></div>
+                <div class="wf-opt"><span class="box on"></span><span class="qt">How manageable was your workload?</span><span class="wf-toggle"><span>word scale</span><span class="on">slider</span></span></div>
+                <div class="wf-opt off"><span class="box"></span><span class="qt">Did you feel supported this week?</span><span class="wf-toggle"><span>word scale</span><span>slider</span></span></div>
               </div>
               <div class="wf-sec">
                 <div class="lbl">3 &middot; cadence</div>
-                <div class="wf-chips" style="display:flex;gap:8px;"><span class="wf-chip on">Weekly</span><span class="wf-plain">send day: Mon</span></div>
+                <div class="wf-chips" style="display:flex;gap:8px;"><span class="wf-chip on">Weekly</span><span class="wf-plain">out Monday, closes Friday</span></div>
               </div>
               <div class="wf-sec">
                 <div class="lbl">6 &middot; save</div>
-                <span class="wf-b solid">Save check-in</span> <span class="wf-plain">to 4.1 team pulse</span>
+                <span class="wf-b solid">Save check-in</span> <span class="wf-plain">to 5.1, saved</span>
               </div>
             </div>
             <div>
@@ -256,7 +256,7 @@
           <div class="wf-sec"><div class="lbl"><span class="wf-bnum">1</span>header</div><div class="wf-hl"></div></div>
           <div class="wf-sec"><div class="lbl"><span class="wf-bnum">2</span>questions</div>
             <div class="wf-count">2 of 3</div>
-            <div class="wf-opt"><span class="box on"></span><span class="qt">Team mood?</span><span class="wf-toggle"><span class="on">emoji</span></span></div>
+            <div class="wf-opt"><span class="box on"></span><span class="qt">Team mood?</span><span class="wf-toggle"><span class="on">word scale</span></span></div>
             <div class="wf-opt off"><span class="box"></span><span class="qt">Supported?</span></div>
           </div>
           <div class="wf-sec"><div class="lbl"><span class="wf-bnum">3</span>cadence</div><span class="wf-chip on">Weekly</span></div>
@@ -294,7 +294,7 @@
 
   <footer>
     <p>Brio - Information Architecture, Detail Layer - Node 5.2 Check-in setup - July 2026</p>
-    <p style="margin-top:4px;">Pick 1 to 3 questions with emoji or slider types, weekly cadence, and the fixed D1 privacy guarantees (minimum-N of 5, no live count) stated in the UI. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/check-in-setup.md.</p>
+    <p style="margin-top:4px;">Pick 1 to 3 questions with word scale or slider types, weekly cadence, and the fixed D1 privacy guarantees (minimum-N of 5, no live count) stated in the UI. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/check-in-setup.md.</p>
     <p style="margin-top:8px;"><a href="https://github.com/sergiodesign4u-dot/brio">github.com/sergiodesign4u-dot/brio</a></p>
   </footer>
 

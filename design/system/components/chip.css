@@ -6,10 +6,8 @@
 .wf-tag {
   display: inline-flex;
   align-items: center;
-  font-size: var(--text-11);
+  font-size: var(--text-12);
   font-weight: var(--weight-strong);
-  letter-spacing: .04em;
-  text-transform: uppercase;
   color: var(--text-secondary);
   border: var(--line-1) solid var(--line-control);
   border-radius: var(--radius-full);

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seats, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Molecule</p>
+<h1 class="kit-h1">Seats</h1>
+<p class="kit-lede">How many people, asked once, and every plan answers with its price.</p>
+<h2 class="kit-h2">Anatomy</h2><div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-seats"><label for="s1">How many people are on your team?</label><output for="s1">18</output><input type="range" id="s1" min="5" max="200" value="18"></div></div></div><ul class="kit-legend"><li><code>.wf-seats</code><span>the row</span></li><li><code>label</code><span>the question</span></li><li><code>output</code><span>the number, read aloud when it changes</span></li><li><code>input</code><span>a real range field, from 5 to 200</span></li></ul><h3 class="kit-h3">Behaviour at width</h3><p class="kit-p">Fluid. The question and the number share a line, the field takes the whole width under them.</p><h2 class="kit-h2">Variants and sizes</h2><div class="wf-seats"><label for="s2">How many people are on your team?</label><output for="s2">18</output><input type="range" id="s2" min="5" max="200" value="18"></div><h2 class="kit-h2">When to use it</h2><p class="kit-p">Above the Plan cards, on 0.0 and 1.0.</p><h2 class="kit-h2">The rule, and the anti rule</h2><div class="kit-do"><p class="kit-p"><b>Do this.</b> Say what the price comes to for this team, and mark the plan that fits.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this.</b> Do not hide the price of a seat behind it: it stays on the card.</p></div><h2 class="kit-h2">States</h2><p class="kit-p">Rest, moved, focus.</p><h2 class="kit-h2">Technical</h2><table class="kit-table"><tr><th>Level</th><td>2, molecule</td></tr><tr><th>File</th><td><code class="kit-code">design/system/components/seats.css</code></td></tr><tr><th>Roles it reads</th><td><code class="kit-code">--bg-action, --color-focus, --text-primary</code></td></tr><tr><th>In the product</th><td>2 screens: index, pricing</td></tr><tr><th>Where it came from</th><td>Horizon, the direction chosen by the user on 23 December 2026 (D-43)</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;div class=&quot;wf-seats&quot;&gt;&lt;label for=&quot;s1&quot;&gt;How many people are on your team?&lt;/label&gt;&lt;output for=&quot;s1&quot;&gt;18&lt;/output&gt;&lt;input type=&quot;range&quot; id=&quot;s1&quot; min=&quot;5&quot; max=&quot;200&quot; value=&quot;18&quot;&gt;&lt;/div&gt;</pre>
+</div>
+</main>
+</body>
+</html>

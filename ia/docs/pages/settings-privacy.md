@@ -13,7 +13,7 @@
 1. **Section context**: inside the app chrome, "Settings / Privacy center"; on mobile a back to the Settings index.
 2. **Intro and structural note**: one line that this is exactly what can and cannot be seen, and that it is built in, not a setting, marked with a "Structural" lock label (Principle 1, and founder decision D1).
 3. **The five claims (operator framing)**: the canonical 0.3 spine, each an icon and one plain sentence, framed as "what you see": aggregate only (you see the team aggregate, never an individual response); minimum-N of 5 (no score until at least 5 answer); no live count (no running tally while a cycle is open); subscription as privacy (the subscription pays for the aggregate, the business never exposes an individual); and the lead-in to what the owner can and cannot see.
-4. **Can and cannot panel**: two lists, operator framed. Can see: the team wellbeing score and its trend, and participation as a share of the team. Cannot see: any individual response, name, or who answered; any drill-down to a person; any sub-group below the minimum of 5.
+4. **Can and cannot panel**: two lists, operator framed. Can see: the team wellbeing score and its trend, and participation as a share of the team; the operator also sees who was invited, never who answered. Cannot see: any individual response, a name beside an answer, or who answered; any drill-down to a person; any sub-group below the minimum of 5.
 5. **Same promise everywhere (quiet)**: a note that this is the same promise the team sees before they answer (10.1) and the public explainer (1.1), so the operator knows it does not differ by audience.
 
 ### Components used

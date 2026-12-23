@@ -10,29 +10,34 @@
   border: var(--line-1) solid var(--line-control);
   border-radius: var(--radius-md);
   padding: var(--space-3) var(--space-5);
-  min-height: var(--size-touch);
-  font-size: var(--text-15);
-  font-weight: var(--weight-medium);
+  min-height: var(--size-button);
+  justify-content: center;
+  font-size: var(--text-16);
+  font-weight: var(--weight-strong);
   line-height: var(--leading-tight);
   color: var(--text-primary);
   background: var(--bg-control);
   cursor: pointer;
   text-decoration: none;
   font-family: inherit;
-  transition: border-color var(--dur-fast) var(--ease-standard);   /* answer. The focus ring is not listed: it appears at once */
+  transition: border-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);   /* answer. The focus ring is not listed: it appears at once */
 }
-a.wf-btn:hover, button.wf-btn:hover {
+/* Horizon: a button rises a little under the pointer and comes back when it is pressed. */
+a.wf-btn:hover, button.wf-btn:hover:not(:disabled) {
+  transform: translateY(calc(-1 * var(--space-hair)));
   border-color: var(--line-hover);
 }
 .wf-btn.solid {
   background: var(--bg-action);
   color: var(--text-on-action);
-  border-color: var(--line-action);
-  font-weight: var(--weight-medium);
+  border-color: var(--bg-action);
+}
+.wf-btn:active, button.wf-btn:active:not(:disabled) {
+  transform: none;
 }
 a.wf-btn.solid:hover, button.wf-btn.solid:hover {   /* the boundary is part of the fill: under the pointer it stays, it does not take --line-hover */
   color: var(--text-on-action);
-  border-color: var(--line-action);
+  border-color: var(--bg-action);
 }
 .wf-btn:focus-visible {
   outline: var(--line-2) solid var(--color-focus);

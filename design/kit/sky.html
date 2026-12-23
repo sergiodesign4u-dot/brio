@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky, Brio design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="_page.css">
+<script src="_nav.js"></script>
+<script src="../system/sky.js"></script>
+</head>
+<body class="kit-body">
+<aside id="kit-panel"></aside>
+<main class="kit-main">
+<div class="kit-wrap">
+<p class="kit-eyebrow">Atom</p>
+<h1 class="kit-h1">Sky</h1>
+<p class="kit-lede">The picture of the product. One shader draws the sunset, the rain, the fog, the night and the land of every program.</p>
+<h2 class="kit-h2">Anatomy</h2><div class="kit-scene on-surface kit-anat"><div class="wf-screen"><div class="wf-stage" data-sky="steady" style="height:14rem;padding:0;border-radius:var(--radius-md)"><canvas class="wf-sky" data-mode="hero" aria-hidden="true"></canvas></div></div></div><ul class="kit-legend"><li><code>.wf-sky</code><span>the canvas, hidden from a screen reader</span></li><li><code>data-mode</code><span>the composition: hero, chart, band, side, story, split, own, low, card, prog</span></li><li><code>data-sky</code><span>the weather, on the nearest parent</span></li><li><code>data-night</code><span>the night version whatever the theme</span></li></ul><h3 class="kit-h3">Behaviour at width</h3><p class="kit-p">It fills its stage. On a narrow stage the sun is smaller and moves in, and the ridge goes lower so the text stays on the sky.</p><h2 class="kit-h2">Variants and sizes</h2><div class="kit-row stretch"><div class="kit-cell"><div class="wf-stage" data-sky="steady" style="height:14rem;padding:0;border-radius:var(--radius-md)"><canvas class="wf-sky" data-mode="card" aria-hidden="true"></canvas></div><p class="kit-mark"><b>steady</b></p></div><div class="kit-cell"><div class="wf-stage" data-sky="dip" style="height:14rem;padding:0;border-radius:var(--radius-md)"><canvas class="wf-sky" data-mode="card" aria-hidden="true"></canvas></div><p class="kit-mark"><b>dip</b></p></div><div class="kit-cell"><div class="wf-stage" data-sky="open" style="height:14rem;padding:0;border-radius:var(--radius-md)"><canvas class="wf-sky" data-mode="card" aria-hidden="true"></canvas></div><p class="kit-mark"><b>open</b></p></div></div><div class="kit-row stretch"><div class="kit-cell"><div class="wf-stage" data-sky="steady-weeks" style="height:14rem;padding:0;border-radius:var(--radius-md)"><canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas></div><p class="kit-mark"><b>Steady Weeks</b></p></div><div class="kit-cell"><div class="wf-stage" data-sky="move-more" style="height:14rem;padding:0;border-radius:var(--radius-md)"><canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas></div><p class="kit-mark"><b>Move More</b></p></div><div class="kit-cell"><div class="wf-stage" data-sky="money-calm" style="height:14rem;padding:0;border-radius:var(--radius-md)"><canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas></div><p class="kit-mark"><b>Money Calm</b></p></div><div class="kit-cell"><div class="wf-stage" data-sky="team-ties" style="height:14rem;padding:0;border-radius:var(--radius-md)"><canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas></div><p class="kit-mark"><b>Team Ties</b></p></div></div><h2 class="kit-h2">When to use it</h2><p class="kit-p">At the top of a screen that says how the team is, asks how a person is, or opens a part of the product; and on a program.</p><h2 class="kit-h2">The rule, and the anti rule</h2><div class="kit-do"><p class="kit-p"><b>Do this.</b> The weather comes from the state. A dip is rain, an open week is fog.</p></div><div class="kit-dont kit-gap"><p class="kit-p"><b>Not this.</b> No sky behind a form, a table or a paragraph. No weather for decoration: rain on a screen where nothing dipped is a false signal.</p></div><h2 class="kit-h2">States</h2><p class="kit-p">Moving and still. With less motion it is one still frame. Off the screen or in a hidden tab it does not draw. Without WebGL or a script, the same colours stand as a css gradient.</p><h2 class="kit-h2">Technical</h2><table class="kit-table"><tr><th>Level</th><td>1, atom</td></tr><tr><th>File</th><td><code class="kit-code">design/system/components/sky.css</code></td></tr><tr><th>Roles it reads</th><td><code class="kit-code">--sky-top, --sky-hor, --sky-sun, --sky-far, --sky-near, --sky-haze, --sky-ground</code></td></tr><tr><th>In the product</th><td>6 screens and growing: the rest follow in batches</td></tr><tr><th>Where it came from</th><td>Horizon, the direction chosen by the user on 23 December 2026 (D-43)</td></tr></table><h3 class="kit-h3">Markup to copy</h3><pre class="kit-scene on-surface kit-pre">&lt;canvas class=&quot;wf-sky&quot; data-mode=&quot;hero&quot; aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;
+...
+&lt;script src=&quot;system/sky.js&quot;&gt;&lt;/script&gt;</pre>
+</div>
+</main>
+</body>
+</html>

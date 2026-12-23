@@ -4,7 +4,7 @@
 
 ## Page: Questions (10.2)
 
-**Purpose:** the employee answers the 1 to 3 questions the operator configured, in under 30 seconds, with quick emoji or slider inputs and nothing to type. It is the render, on the employee side, of 5.2 Check-in setup: the same 1 to 3 curated questions and the same answer types. **Jobs:** J4 (a check-in under 30 seconds) and item 3 (low-effort check-in). It also feeds J2 for the operator (the answers become the aggregate pulse), but the employee experience is pure low-effort answering. Persona: Yemi (employee). Design Principle 5 (low effort for everyone).
+**Purpose:** the employee answers the 1 to 3 questions the operator configured, in under 30 seconds, with quick word scale or slider inputs and nothing to type. It is the render, on the employee side, of 5.2 Check-in setup: the same 1 to 3 curated questions and the same answer types. **Jobs:** J4 (a check-in under 30 seconds) and item 3 (low-effort check-in). It also feeds J2 for the operator (the answers become the aggregate pulse), but the employee experience is pure low-effort answering. Persona: Yemi (employee). Design Principle 5 (low effort for everyone).
 
 **URL / slug:** `/c/{invite-token}` (the questions step of the check-in flow, after 10.1); the token is the access, there is no login. **Breadcrumbs:** none. **No navigation, by design:** this is a linear near-anonymous flow, not an app. **Reached from:** 10.1 Pre-Q1 privacy disclosure (Continue). **Forward:** 10.3 Check-in complete (on a successful submit); **on failure:** 10.6 Submit error (answers preserved, never a dead-end, F2).
 
@@ -13,18 +13,19 @@
 1. **Minimal check-in top bar with a persistent anonymity anchor**: the Brio mark and the company name, plus a small "Your name is never shown with your answers" reminder (the full disclosure was 10.1; here it is only a quiet anchor so trust carries through every question).
 2. **Progress**: "Question 1 of 3" (or dots), so effort is bounded and the end is visible (J4). A one-question free-tier check-in shows a single step.
 3. **The question**: one question per screen, its text the focus of the screen. One question at a time keeps each screen tiny and each answer considered.
-4. **The answer input**: emoji scale or slider, whichever the operator chose in 5.2. Emoji is a row of options from struggling to great; slider is a track with end labels and a readout. Quick taps, nothing to type.
+4. **The answer input**: word scale or slider, whichever the operator chose in 5.2. Word scale is a row of options from struggling to great; slider is a track with end labels and a readout. Quick taps, nothing to type.
 5. **Move on**: Next to the following question; Back to the previous one within the flow; on the last question the primary becomes Submit.
 
 ### Components used
 
-The 10.0 / 10.1 check-in chrome (minimal top bar, no nav, no account). The emoji scale and the slider are page-specific form controls, thin, not globals; their types come from 0.6 Canonical lists (answer types) and mirror 5.2. No new global component is invented. The privacy content itself is not repeated here (it is 10.1); only the small persistent anchor remains.
+The 10.0 / 10.1 check-in chrome (minimal top bar, no nav, no account). The word scale and the slider are page-specific form controls, thin, not globals; their types come from 0.6 Canonical lists (answer types) and mirror 5.2. No new global component is invented. The privacy content itself is not repeated here (it is 10.1); only the small persistent anchor remains.
 
 ### States
 
-- **Question (emoji type):** the question, a row of emoji options, Next (or Submit on the last).
+- **Question (word scale type):** the question, a row of worded options, Next (or Submit on the last).
 - **Question (slider type):** the question, a slider with end labels and a live value, Next (or Submit).
 - **One-question check-in (free tier):** a single question, Submit directly, no multi-step progress.
+- **Nothing chosen:** the button of the question (Next, or Submit on the last) waits, disabled, until there is an answer.
 - **In progress:** progress indicator advances; Back returns to the prior answer without losing it.
 - **Submitting (loading):** after Submit, a brief sending state; this is the F2 Submit transition, no double submit.
 - **Submit error:** to 10.6 Submit error, with the answers preserved so the employee retries, never re-enters (F2, never a dead-end).
@@ -45,7 +46,7 @@ Questions is a private, token-gated employee surface. It is not indexed and carr
 
 - **robots:** `noindex, nofollow`. Token-gated and personal; never indexed.
 - **schema.org / hreflang / OG:** none.
-- **In-app findability (not SEO, still specified):** exactly one H1 per screen (the current question) for the accessible document outline; the emoji options and the slider are labelled form controls with a group label, never carried by color alone; the progress is a live region ("Question 2 of 3"); Next, Back, and Submit are labelled controls; tap targets at least 44px; the flow works without an account.
+- **In-app findability (not SEO, still specified):** exactly one H1 per screen (the current question) for the accessible document outline; the worded options and the slider are labelled form controls with a group label, never carried by color alone; the progress is a live region ("Question 2 of 3"); Next, Back, and Submit are labelled controls; tap targets at least 44px; the flow works without an account.
 
 ## Canonical reuse and next
 

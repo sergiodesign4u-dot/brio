@@ -7,6 +7,19 @@
   border-bottom: var(--line-1) solid var(--line-hairline);
   background: var(--bg-surface);
 }
+/* Over a sky the bar has no ground of its own: it lies on the picture and takes its ink (tokens.css). */
+.wf-screen:has(> main > .wf-stage) > .wf-appbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  border: 0;
+  background: none;
+}
+/* a page that runs edge to edge has one left edge: the bar, the parts and the footer share it */
+.wf-screen:has(> main.full) > .wf-appbar > .wf-appbar-inner {
+  max-width: none;
+  padding-inline: var(--space-stage-x);
+}
 .wf-appbar-inner {
   max-width: var(--container-page);
   margin: 0 auto;
@@ -16,12 +29,35 @@
   gap: 0 var(--space-5);
   padding: var(--space-4) var(--space-5);
 }
+/* The wordmark. The o of Brio is the sun with a ridge in front of it. The word stays in the
+ * markup as text; what is seen is drawn here, so the 109 screens changed without a line. */
 .wf-brand {
-  font-family: var(--font-display);
-  font-weight: var(--weight-bold);
-  font-size: var(--text-20);
-  letter-spacing: -.03em;
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 0;
+  line-height: var(--leading-tight);
   color: var(--text-primary);
+}
+.wf-brand::before {
+  content: "Bri";
+  content: "Bri" / "";
+  font-family: var(--font-display);
+  font-weight: var(--weight-strong);
+  font-size: var(--text-32);
+  letter-spacing: -.055em;
+}
+.wf-brand::after {
+  content: "";
+  width: calc(var(--text-32) * .6);
+  height: calc(var(--text-32) * .6);
+  margin-left: var(--space-hair);
+  transform: translateY(var(--line-1));
+  background: currentColor;
+  -webkit-mask: var(--icon-sun) center / contain no-repeat;
+  mask: var(--icon-sun) center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .wf-brand::after { background: CanvasText; forced-color-adjust: none; }
 }
 .wf-tabs {
   display: none;   /* the narrow shell carries the tabs in .wf-tabbar */
@@ -31,7 +67,8 @@
   margin-left: auto;
 }
 .wf-tab {
-  font-size: var(--text-14);
+  font-size: var(--text-15);
+  font-weight: var(--weight-strong);
   color: var(--text-secondary);
   text-decoration: none;
   padding: var(--space-3) 0;   /* stage 12: 44px, it was 42 */
@@ -47,7 +84,8 @@ a.wf-tab:hover {
   border-bottom: var(--line-2) solid var(--line-action);
 }
 .wf-settings {
-  font-size: var(--text-14);
+  font-size: var(--text-15);
+  font-weight: var(--weight-strong);
   color: var(--text-secondary);
   text-decoration: none;
   padding: var(--space-3) 0;
@@ -90,7 +128,8 @@ a.wf-settings:hover {
   gap: var(--space-5);
 }
 .wf-navlink {
-  font-size: var(--text-14);
+  font-size: var(--text-15);
+  font-weight: var(--weight-strong);
   color: var(--text-secondary);
   text-decoration: none;
   padding: var(--space-3) 0;

@@ -1,0 +1,17 @@
+/* Sky, level 1.
+ * Roles read: --sky-far, --sky-hor, --sky-near, --sky-top
+ * Page: design/kit/sky.html. Script: design/system/sky.js
+ * The picture. Until the script has painted, and for good where it cannot, the same colours stand
+ * as a gradient: a sky, a far ridge and a near one.
+ */
+.wf-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(var(--sky-top), var(--sky-hor) 52%, var(--sky-far) 54%, var(--sky-near) 82%);
+}
+.wf-sky.on {
+  background: none;
+}

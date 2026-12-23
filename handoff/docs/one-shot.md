@@ -38,9 +38,9 @@ WORDS
 
 THE FILES
 - Flat in design/. Every state is a file of its own: <screen>-<state>.html. The base state has no suffix. Common ones: -loading for anything that runs, -error, -empty; otherwise one plain word. A second screen inside a node takes its own word before the state: reset-password-request, reset-password-request-error.
-- Copy the head, robots included, the empty panel and strip and the scripts at the end from the nearest screen of the same node.
+- Copy the head, robots included, the theme script in it, the empty panel and the script at the end from the nearest screen of the same node.
 - Where an IA node and the coloured screens disagree about the shell, the bar, the footer or the layout, the screens and U1 to U12 are right.
-- No grey file is made in wireframes/: that folder is frozen. The row in design/_nav.js says grey: false, so the strip builds no link to an original.
+- No grey file is made in wireframes/: that folder is frozen. The row in design/_nav.js says grey: false, so the panel builds no link to an original.
 - Link the feature from the screens it is reached from, and back.
 
 REGISTER, OR THE SCREEN EXISTS ONLY ON DISK

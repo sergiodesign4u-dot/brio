@@ -7,16 +7,14 @@
   <title>Upgrade - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen" inert>
@@ -35,18 +33,20 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content" aria-hidden="true">
-      <header>
+    <main class="wf-content full" id="content" aria-hidden="true">
+      <header class="wf-part">
         <p class="wf-eyebrow">Owner</p>
         <h1>Invite your owner</h1>
         <p class="wf-lead">Enter your owner's email. The owner dashboard is a paid feature, so on the Free plan you will turn it on before the invite sends.</p>
       </header>
-      <div class="wf-card wf-col">
-        <div class="wf-field">
-          <span class="k">Owner email</span>
-          <input class="wf-input" type="email" value="marcus@acme.co" readonly>
+      <div class="wf-part near">
+        <div class="wf-card wf-col">
+          <div class="wf-field">
+            <span class="k">Owner email</span>
+            <input class="wf-input" type="email" value="marcus@acme.co" readonly>
+          </div>
+          <div class="wf-strip2">Your owner sees aggregate only, never individual data.</div>
         </div>
-        <div class="wf-strip2">Your owner sees aggregate only, never individual data.</div>
       </div>
     </main>
 
@@ -82,28 +82,29 @@
 
       <div class="wf-field">
         <label class="k" for="seats">Seats (your team size)</label>
-        <input class="wf-input" id="seats" type="number" value="10" min="1">
+        <input class="wf-input" id="seats" type="number" value="18" min="1">
+        <p class="wf-micro">Free covers up to 10 people. Your team has 18.</p>
       </div>
 
       <div class="price-total">
-        <span class="wf-micro">10 seats &times; $5, billed monthly</span>
-        <span class="big">$50 / month</span>
+        <span class="wf-micro">18 seats &times; $5, billed monthly</span>
+        <span class="big">$90 / month</span>
       </div>
 
       <fieldset>
         <legend class="wf-card-h">Payment</legend>
         <div class="wf-field">
           <label class="k" for="card">Card number</label>
-          <input class="wf-input" id="card" inputmode="numeric" placeholder="1234 1234 1234 1234">
+          <input class="wf-input" id="card" autocomplete="cc-number" inputmode="numeric" placeholder="1234 1234 1234 1234">
         </div>
         <div class="pay-row">
           <div class="wf-field">
             <label class="k" for="exp">Expiry</label>
-            <input class="wf-input" id="exp" placeholder="MM / YY">
+            <input class="wf-input" id="exp" autocomplete="cc-exp" placeholder="MM / YY">
           </div>
           <div class="wf-field">
             <label class="k" for="cvc">Security code</label>
-            <input class="wf-input" id="cvc" inputmode="numeric" placeholder="CVC">
+            <input class="wf-input" id="cvc" autocomplete="cc-csc" inputmode="numeric" placeholder="CVC">
           </div>
         </div>
       </fieldset>
@@ -112,17 +113,10 @@
         <a class="wf-btn solid block" href="invite-owner-sent.html">Upgrade now</a>
         <a class="wf-btn block" href="share-owner.html">Stay on Free</a>
       </div>
-      <p class="wf-micro">If the <a href="payment-failed.html">card is declined</a>, you will not be charged and can try again.</p>
     </div>
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Upgrade 7.2, Default';
-</script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 </body>
 </html>

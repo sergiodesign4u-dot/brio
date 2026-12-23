@@ -7,16 +7,14 @@
   <title>Questions - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -28,33 +26,29 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-narrow">
-        <p class="wf-eyebrow" aria-live="polite">Question 1 of 1</p>
-        <h1 id="q1-label">How has work felt this week?</h1>
-
-        <form>
-          <fieldset aria-labelledby="q1-label">
-            <label class="wf-radio"><input type="radio" name="q1" value="rough"> Rough</label>
-            <label class="wf-radio"><input type="radio" name="q1" value="okay"> Okay</label>
-            <label class="wf-radio"><input type="radio" name="q1" value="good"> Good</label>
+    <main class="wf-content full" id="content">
+      <div class="wf-stage tall" data-sky="steady" data-score="7">
+        <canvas class="wf-sky" data-mode="side" aria-hidden="true"></canvas>
+        <form class="wf-ask">
+          <p class="wf-eyebrow" aria-live="polite">Question 1 of 1</p>
+          <h1 class="giant" id="q1-label">How has work felt this week?</h1>
+          <fieldset class="wf-answers" aria-labelledby="q1-label">
+            <label class="wf-answer" data-answer="dip" data-height="5.6"><input type="radio" name="q1" value="rough"><span class="wf-mark dip" aria-hidden="true"></span>Rough</label>
+            <label class="wf-answer" data-answer="steady" data-height="6.2"><input type="radio" name="q1" value="okay"><span class="wf-mark low" aria-hidden="true"></span>Okay</label>
+            <label class="wf-answer" data-answer="steady" data-height="8.2"><input type="radio" name="q1" value="good"><span class="wf-mark high" aria-hidden="true"></span>Good</label>
           </fieldset>
-          <a class="wf-btn solid block" href="checkin-questions-loading.html">Send answers</a>
+          <button class="wf-btn solid" type="button" id="send-answers" disabled>Send answers</button>
         </form>
-
-        <p class="wf-strip2">Your answer joins a team aggregate. A score appears only after the check-in closes, and only if at least 5 people answered. There is no live count.</p>
+        <div class="low">
+          <p>Your answer joins a team aggregate. A score appears only after the check-in closes, and only if at least 5 people answered. There is no live count.</p>
+        </div>
       </div>
     </main>
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Check-in 10.2 Questions';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

@@ -45,6 +45,7 @@ window.NAV = [
     children: [
       { label: 'Directions', page: 'design/concept/directions.html', done: true },
       { label: 'Concept', page: 'design/concept/concept.html', done: true },
+      { label: 'Redesign, Horizon', page: 'design/concept/redesign.html', done: true },
     ],
   },
 

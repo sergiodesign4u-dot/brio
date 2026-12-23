@@ -13,7 +13,7 @@
 1. **Nav + header** (0.1 operator, Team active): H1 "Your team", subhead with team size. First screen on mobile.
 2. **Invite block**: the join link with a copy control, the join code, and an email-invite field. The primary way to grow the roster. Same invite mechanism as 3.2, shown here standalone.
 3. **Team size + participation**: the count invited and joined, and the participation rate as a share ("72% answered this cycle"), never who. Participation follows the D1 rule below.
-4. **Members list**: the invited members with name or email and a status (invited or joined), each with a resend or manage action (to 6.1). This is invite identity only, the people the operator chose to invite; it is never connected to check-in answers.
+4. **Members list**: the invited members with name or email and a status (invited or joined), each with a Manage action (to 6.1, where the invite is sent again). This is invite identity only, the people the operator chose to invite; it is never connected to check-in answers.
 5. **Privacy boundary callout**: the wall between roster identity and answer identity, stated plainly (see the dedicated section).
 6. **App shell footer** (minimal): privacy link (1.1) and help.
 
@@ -34,7 +34,7 @@ So the members list and the participation rate sit on the same page but are neve
 
 - **Default (has members):** invite block, participation share, members list with statuses.
 - **Empty (first run, no members):** just the invite block with "Invite your team to get started"; no list yet. Never a dead-end.
-- **Pending invites:** members show an invited status with a resend action (to 6.1).
+- **Pending invites:** members show an invited status with a Manage action (to 6.1).
 - **Open cycle (D1, no live count):** while a cycle is open, the participation area shows "results appear after the cycle closes" with no running tally, consistent with 4.4. The share appears only after the cycle closes at minimum-N.
 - **Loading:** skeleton invite block and list.
 - **Error:** "Could not load your team" with "Try again", plus a link to 4.0, never a dead-end (MS4).

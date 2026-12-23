@@ -158,7 +158,7 @@
       <li><strong>Minimal check-in top bar</strong>: the Brio mark and the company name ("for Acme"), no navigation and no account controls (the 10.0 chrome carried through).</li>
       <li><strong>Section heading</strong>: a plain-language title ("Before you answer"), the screen H1 for the document outline. The 0.3 component itself carries no H1, but the screen does.</li>
       <li><strong>The five claims</strong>: each an icon plus one plain sentence, in the employee variant, stacked on a phone. The body of the disclosure.</li>
-      <li><strong>"See exactly what your manager sees" expander</strong>: an employee-only disclosure that opens an aggregate-only mock (the exact owner view: a team number, a trend, a participation share, and a "cannot see" line). The promise shown, not just told. F2 DE2 recovery for the skeptical employee.</li>
+      <li><strong>"See exactly what your manager sees" expander</strong>: an employee-only disclosure that opens an aggregate-only mock (the exact owner view: a team score, a trend, a participation share, and a "cannot see" line), under a line that says what they see and that the manager also sees who was invited, never who answered. The promise shown, not just told. F2 DE2 recovery for the skeptical employee.</li>
       <li><strong>Continue</strong>: the primary action, to 10.2 Questions.</li>
       <li><strong>Leave</strong>: a quiet exit with no penalty; nothing has been asked or recorded yet.</li>
     </ol>
@@ -174,11 +174,11 @@
       <table>
         <thead><tr><th>Claim</th><th>Employee framing</th><th>Basis</th></tr></thead>
         <tbody>
-          <tr><td>1. Aggregate only</td><td>No one sees your individual response. No named list, no individual timeline.</td><td>Differentiator, Principle 1</td></tr>
+          <tr><td>1. Aggregate only</td><td>No one sees your individual response. No list of who answered, no individual timeline.</td><td>Differentiator, Principle 1</td></tr>
           <tr><td>2. Minimum-N of 5</td><td>Your answer joins an aggregate of at least 5, so no single response can be picked out.</td><td>Culture Amp indirect-ID protection</td></tr>
           <tr><td>3. No live count</td><td>No running count while the check-in is open, so no one can guess who answered when.</td><td>Founder decision D1</td></tr>
           <tr><td>4. Subscription as privacy</td><td>The owner pays for the team view, never for your answers.</td><td>Business model aligned to privacy</td></tr>
-          <tr><td>5. What the owner sees</td><td>Results appear only after the cycle closes, and only as a team number, trend, and participation share.</td><td>Item 4, E2</td></tr>
+          <tr><td>5. What the owner sees</td><td>Results appear only after the cycle closes, and only as a team score, trend, and participation share.</td><td>Item 4, E2</td></tr>
         </tbody>
       </table>
     </div>
@@ -200,11 +200,11 @@
             <div class="wf-checkbody">
               <div class="wf-secttitle">Before you answer</div>
               <div class="wf-sectsub">how your answer stays private</div>
-              <div class="wf-claim"><span class="ic">&#128274;</span><span class="ct"><b>No one sees your individual response.</b> Not your manager, not the owner. No named list, no individual timeline.</span></div>
+              <div class="wf-claim"><span class="ic">&#128274;</span><span class="ct"><b>No one sees your individual response.</b> Not your manager, not the owner. No list of who answered, no individual timeline.</span></div>
               <div class="wf-claim"><span class="ic">5+</span><span class="ct"><b>Your answer joins an aggregate of at least 5.</b> No single response can be picked out.</span></div>
               <div class="wf-claim"><span class="ic">&#8709;</span><span class="ct"><b>No running count while the check-in is open.</b> No one can guess who answered when.</span></div>
               <div class="wf-claim"><span class="ic">&#9633;</span><span class="ct"><b>The owner pays for the team view,</b> never for your answers.</span></div>
-              <div class="wf-claim"><span class="ic">&#9202;</span><span class="ct"><b>Results appear only after the cycle closes,</b> and only as a team number.</span></div>
+              <div class="wf-claim"><span class="ic">&#9202;</span><span class="ct"><b>Results appear only after the cycle closes,</b> and only as a team score.</span></div>
               <button class="wf-exp"><span>See exactly what your manager sees</span><span class="car">&#9662;</span></button>
               <div class="wf-b solid block wf-cta">Continue</div>
               <a class="wf-link wf-leave">Leave, no answer recorded</a>
@@ -288,11 +288,11 @@
             <div class="wf-checkbody" style="padding:20px 22px;">
               <div class="wf-secttitle" style="font-size:18px;">Before you answer</div>
               <div class="wf-sectsub">how your answer stays private</div>
-              <div class="wf-claim"><span class="ic">&#128274;</span><span class="ct"><b>No one sees your individual response.</b> Not your manager, not the owner. No named list, no individual timeline.</span></div>
+              <div class="wf-claim"><span class="ic">&#128274;</span><span class="ct"><b>No one sees your individual response.</b> Not your manager, not the owner. No list of who answered, no individual timeline.</span></div>
               <div class="wf-claim"><span class="ic">5+</span><span class="ct"><b>Your answer joins an aggregate of at least 5,</b> so no single response can be picked out.</span></div>
               <div class="wf-claim"><span class="ic">&#8709;</span><span class="ct"><b>No running count while the check-in is open,</b> so no one can guess who answered when.</span></div>
               <div class="wf-claim"><span class="ic">&#9633;</span><span class="ct"><b>The owner pays for the team view,</b> never for your answers.</span></div>
-              <div class="wf-claim"><span class="ic">&#9202;</span><span class="ct"><b>Results appear only after the cycle closes,</b> and only as a team number, trend, and participation share.</span></div>
+              <div class="wf-claim"><span class="ic">&#9202;</span><span class="ct"><b>Results appear only after the cycle closes,</b> and only as a team score, trend, and participation share.</span></div>
               <button class="wf-exp"><span>See exactly what your manager sees</span><span class="car">&#9662;</span></button>
               <div class="wf-b solid block wf-cta" style="max-width:200px; margin-left:auto; margin-right:auto;">Continue</div>
               <a class="wf-link wf-leave">Leave, no answer recorded</a>
@@ -313,7 +313,7 @@
         <thead><tr><th>State</th><th>What shows</th><th>Action</th></tr></thead>
         <tbody>
           <tr><td>Default</td><td>the five claims, the expander collapsed</td><td>Continue (to 10.2) / Leave (no penalty)</td></tr>
-          <tr><td>Expanded (employee)</td><td>the aggregate-only owner view (team number, trend, participation share) plus an explicit "cannot see" line</td><td>collapse, or Continue</td></tr>
+          <tr><td>Expanded (employee)</td><td>the aggregate-only owner view (team score, trend, participation share) plus an explicit "cannot see" line</td><td>collapse, or Continue</td></tr>
           <tr><td>Below minimum-N</td><td>claim 5 replaced by "results need at least 5 people"; no live count still enforced</td><td>Continue / Leave</td></tr>
         </tbody>
       </table>

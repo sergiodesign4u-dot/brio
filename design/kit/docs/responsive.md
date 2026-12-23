@@ -25,7 +25,7 @@ Read top down. Take the first way that works; a breakpoint is the last resort an
 
 | Token | Value | What changes at it | Why exactly here | Audit rows | Replaces |
 |---|---|---|---|---|---|
-| `--bp-shell-wide` | `45rem` (720px at the default root) | The shell changes form: the four app tabs leave the bottom bar for the app bar, the public header shows its links, the auth form gets its proof panel | The auth form column is (width - 2 x 20px padding - 40px gap) / 2; below 45rem it drops under 20rem, the width the same form has on a 360px phone. Measured: the operator app bar in its wide form needs 466px, the public app bar 467px, so the header alone would allow a lower number. The shell follows the narrowest content that breaks and changes once, not twice | 2.0, 2.1 (split auth); every operator and public node (the shell) | 640, 720, 760 |
+| `--bp-shell-wide` | `45rem` (720px at the default root) | The shell changes form: the four app tabs leave the bottom bar for the app bar, the public header shows its links | The auth form column is (width - 2 x 20px padding - 40px gap) / 2; below 45rem it drops under 20rem, the width the same form has on a 360px phone. Measured: the operator app bar in its wide form needs 466px, the public app bar 467px, so the header alone would allow a lower number. The shell follows the narrowest content that breaks and changes once, not twice | 2.0, 2.1 (split auth); every operator and public node (the shell) | 640, 720, 760 |
 
 **One breakpoint, not two, said out loud.** The audit found no screen of "new behaviour" and one change of the shell. Every other width `@media` in the system (16 of the 21 at the census; the shell held the other 5, merged into 3 at step 3) moves to fluid or container at step 4. A second breakpoint would be a token nobody reads.
 
@@ -84,6 +84,8 @@ Three thresholds in all, 30rem, 42.5rem and 45rem, each tied to a screen width t
 
 **The stand narrows the place above 900px; the product does not.** The coloured screens in `design/*.html` carry the portfolio's roadmap rail (`/_nav.css`): a top bar under 900px, a 220px rail from 900px that pushes the page. From 900px the place drops by 220px, so the blocks measured on it step back for a while: the content grid is one column from 900 to about 940px, the hero from 900 to about 980px, then two again (measured on 4.0 Dashboard: place 840 at 880px, 640 at 900px). The shell does not move, because it answers the window. This is the chrome of the presentation, not the product, and the product has no rail; it is recorded here so nobody fixes the components for it (critique C12).
 
+**Added with Horizon:** Answer, three in a row over 35rem; Part of a page, heading beside its content over 42.5rem; Stage, the score and the meaning side by side over 60rem, the actions under them; the wide Program ground, land beside the words over 42.5rem. The word, a giant line and a lone number follow their place with `cqi`, and the word also follows the height of the window.
+
 ## The shell
 
 The shell is the header, the carrier of top-level navigation and the page container. Its wide form is not drawn here; it follows from the navigation model of stage 03a (`ia/docs/sitemap.md`, "Global navigation"), which this stage reads and does not revise.
@@ -102,7 +104,7 @@ The shell is the header, the carrier of top-level navigation and the page contai
 |---|---|---|---|
 | Operator | Brand and Settings in the app bar; the four tabs in the bottom tab bar | The four tabs in the app bar; the bottom tab bar is `display: none`, so it leaves the accessibility tree and the tab order too | `components/appbar.css`, `components/tabbar.css` |
 | Public | Brand, Log in, Start free; every other link lives in the footer | Pricing, Security, Help join the header | `components/appbar.css` |
-| Auth (split auth, 2.0) | One column: the form alone | The form beside the proof panel | `components/auth.css` |
+| Auth (split auth, 2.0) | A strip of sky over the form | The picture beside the form, over 42.5rem of place (Horizon) | `components/auth.css` |
 | Owner, employee, wizard | No navigation by design (03a: "employee surface = no nav") | Unchanged: the content column grows to its container | none |
 | Public footer (added at step 4, round 3) | Four link columns two by two | One row of four | `components/public-footer.css` |
 

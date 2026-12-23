@@ -12,7 +12,7 @@
 
 1. **Public nav** (0.1 pre-auth variant): the Brio mark, marketing links (Pricing, Security active, About), Log in, and Start free. No job tabs.
 2. **Hero**: H1 "Your team's answers stay private", a one-line subhead, and the primary Start free CTA. The LCP is the heading text.
-3. **How the aggregate-only model works**: a plain, three-step explanation (your answer joins an aggregate, results appear only above a minimum of 5, the owner sees a team number and a trend, never an individual). A small non-image diagram.
+3. **How the aggregate-only model works**: a plain, three-step explanation (your answer joins an aggregate, results appear only above a minimum of 5, the owner sees a team score and a trend, never an individual). A small non-image diagram.
 4. **The five claims (public framing)**: the canonical 0.3 spine, fuller and third-person: aggregate only; minimum-N of 5; no live count; subscription as privacy; and what the owner can and cannot see.
 5. **What the owner can and cannot see**: the can and cannot panel, public framing (the same wf-see and wf-seerow used at 7.0, 8.2, 9.0).
 6. **Privacy questions (FAQ)**: real questions and answers (can my manager see my answer, what about a small team, do you sell data), marked up as an FAQ. This is the crawlable trust content and the FAQPage schema source.

@@ -53,12 +53,13 @@ Contact is indexed. Copy is ready; the support email and the exact response-time
 - **open graph:** og:title, og:description, og:type=website, og:url, og:image [? asset at Concept]
 - **twitter:** `summary_large_image`
 
-**B. Heading structure** (exactly one H1, then H2s in block order)
+**B. Heading structure** (exactly one H1, then H2s in block order; the cards beside the form are H3, each said once)
 - **H1:** `Get in touch`
 - **H2:** Check Help first
 - **H2:** Send us a message
-- **H2:** Email us directly
-- **H2:** When we reply
+- **H3:** Email us directly
+- **H3:** When we reply
+- **H3:** A note on privacy
 - **H2:** Start free in five minutes
 
 **C. Ready SEO text**

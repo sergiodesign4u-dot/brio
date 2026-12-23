@@ -1,0 +1,101 @@
+/* Story, level 3.
+ * Roles read: --bg-deep, --text-deep, --text-primary
+ * Page: design/kit/story.html
+ * Two parts of the home page, 0.0. The week: the picture stays, the steps pass over it, and each
+ * step sets the weather. The horizon: what is seen stands in the sky, what no one sees is under
+ * the ground.
+ */
+.wf-story.wf-stage {
+  display: block;
+  overflow: visible;
+  padding: 0;
+}
+.wf-story > .wf-sky {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100lvh;   /* the largest window: Safari hides its bar on the way down, and no strip of ground may show */
+}
+.wf-story > ol {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin-top: -100lvh;
+}
+.wf-story li {
+  min-height: 100svh;
+  padding: 12svh var(--space-stage-x) 0;
+}
+.wf-story li > p:first-child {
+  font-size: var(--text-20);
+  font-weight: var(--weight-strong);
+}
+.wf-story .giant {
+  max-width: none;
+  margin: var(--space-2) 0 var(--space-5);
+}
+.wf-story li > p:last-child {
+  font-size: var(--text-20);
+  max-width: 32em;
+}
+/* Safari on a phone paints the strip under its floating bar with the ground of what is pinned there. */
+.wf-story > .wf-sky.on {
+  background: var(--sky-near);
+}
+/* With the script a step is seen only while it is told, so its words never cross the dark ridge. */
+.wf-story.on li > * {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-enter);   /* link: the step belongs to the sky that comes with it */
+}
+.wf-story.on li.on > * {
+  opacity: 1;
+}
+.wf-above.wf-stage {
+  display: block;
+  min-height: clamp(42.5rem, 72cqi, 66rem);
+  padding: var(--space-8) var(--space-stage-x);
+  --sky-ground: var(--bg-deep);
+}
+.wf-below {
+  background: var(--bg-deep);
+  color: var(--text-deep);
+  --text-primary: var(--text-deep);
+  --line-control: var(--text-deep);
+  --line-hover: var(--text-deep);
+  --color-focus: var(--text-deep);
+  --bg-action: var(--text-deep);
+  --text-on-action: var(--plum-900);
+  padding: 0 var(--space-stage-x) var(--space-8);
+}
+.wf-below > .wf-btns {
+  margin-top: var(--space-6);
+}
+.wf-above ul,
+.wf-below ul {
+  list-style: none;
+  margin-top: var(--space-5);
+}
+.wf-above li,
+.wf-below li {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.4cqi, 4.75rem);
+  font-weight: var(--weight-display);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+.wf-screen .wf-above h2,
+.wf-screen .wf-below h2 {
+  font-size: var(--text-section);
+  letter-spacing: -.04em;
+  margin-bottom: var(--space-2);
+}
+.wf-above p,
+.wf-below p {
+  font-size: var(--text-20);
+}
+.wf-below a {
+  color: var(--text-deep);
+}
+.wf-part + .wf-story {
+  margin-top: var(--space-8);
+}

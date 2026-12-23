@@ -7,16 +7,14 @@
   <title>Programs - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -35,35 +33,26 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
-        <p class="wf-eyebrow">Programs</p>
+    <main class="wf-content full" id="content">
+      <header class="wf-part">
         <h1>Programs</h1>
-        <p class="wf-lead">Pick a program. Brio runs it and reads the team pulse for you.</p>
+        <p class="wf-lead">No active program yet. Start with the one Brio recommends for your size. You can switch later.</p>
       </header>
-
-      <section aria-label="No active program yet">
-        <div class="wf-state">
-          <div class="n">No active program yet</div>
-          <p class="sub">Start with the one Brio recommends for your size. You can always browse the four categories and switch later.</p>
-          <div class="wf-btns">
-            <a class="wf-btn solid" href="program-detail.html">Start with Steady Weeks</a>
+      <section class="wf-part near" aria-label="Recommended for your size">
+        <div class="wf-ground wide" data-sky="steady-weeks">
+          <canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas>
+          <div>
+            <div class="badges"><span class="wf-tag">Recommended for your size</span></div>
+            <h2>Steady Weeks</h2>
+            <p>Mental health. A gentle weekly pulse on how the team is really doing. You get a plain-language read; no individual answers are ever shown to anyone.</p>
+            <p>Weekly check-in, 1 question, runs continuously.</p>
+            <div class="wf-btns"><a class="wf-btn solid" href="program-detail-draft.html">Start with Steady Weeks</a></div>
           </div>
         </div>
+        
       </section>
-
-      <section aria-label="Recommended for your size">
-        <article class="wf-progcard">
-          <span class="wf-tag">Recommended for your size</span>
-          <div class="cat">Mental health</div>
-          <div class="title">Steady Weeks</div>
-          <div class="meta">Weekly check-in, 1 question, runs continuously</div>
-          <p class="desc">A gentle weekly pulse on how the team is really doing. You get a plain-language read; no individual answers are ever shown to anyone.</p>
-          <div class="wf-btns"><a class="wf-btn solid" href="program-detail.html">Select</a></div>
-        </article>
-      </section>
-
-      <section aria-label="Browse by category">
+      <section class="wf-part" aria-label="Program library">
+        <h2>Three more to choose from</h2>
         <div class="pg-facets" role="group" aria-label="Filter by category">
           <button class="wf-tag on" type="button" aria-pressed="true">All</button>
           <button class="wf-tag" type="button" aria-pressed="false">Mental health</button>
@@ -71,31 +60,12 @@
           <button class="wf-tag" type="button" aria-pressed="false">Financial</button>
           <button class="wf-tag" type="button" aria-pressed="false">Social</button>
         </div>
-        <div class="pg-grid">
-          <article class="wf-progcard">
-            <div class="cat">Physical</div>
-            <div class="title">Move More</div>
-            <div class="meta">Weekly check-in, 1 question</div>
-            <p class="desc">Small movement goals the team shares in aggregate. Encouragement, never a leaderboard.</p>
-            <div class="wf-btns"><a class="wf-btn" href="program-detail.html">Select</a></div>
-          </article>
-          <article class="wf-progcard">
-            <div class="cat">Financial</div>
-            <div class="title">Money Calm</div>
-            <div class="meta">Weekly check-in, 1 question</div>
-            <p class="desc">A low-pressure read on how settled the team feels about money stress this week.</p>
-            <div class="wf-btns"><a class="wf-btn" href="program-detail.html">Select</a></div>
-          </article>
-          <article class="wf-progcard">
-            <div class="cat">Social</div>
-            <div class="title">Team Ties</div>
-            <div class="meta">Weekly check-in, 1 question</div>
-            <p class="desc">A sense of how connected people feel to the team, reported as a share, never as who.</p>
-            <div class="wf-btns"><a class="wf-btn" href="program-detail.html">Select</a></div>
-          </article>
-        </div>
+        <ul class="wf-grounds">
+          <li class="wf-ground" data-sky="move-more"><canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas><h3>Move More</h3><p>Physical. Small movement goals the team shares in aggregate. Encouragement, never a leaderboard.</p><p>Weekly check-in, 1 question.</p><div class="wf-btns"><a class="wf-btn" href="program-detail-draft-move.html" aria-label="Select, Move More">Select</a></div></li>
+          <li class="wf-ground" data-sky="money-calm"><canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas><h3>Money Calm</h3><p>Financial. A low-pressure read on how settled the team feels about money stress this week.</p><p>Weekly check-in, 1 question.</p><div class="wf-btns"><a class="wf-btn" href="program-detail-draft-money.html" aria-label="Select, Money Calm">Select</a></div></li>
+          <li class="wf-ground" data-sky="team-ties"><canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas><h3>Team Ties</h3><p>Social. A sense of how connected people feel to the team, reported as a share, never as who.</p><p>Weekly check-in, 1 question.</p><div class="wf-btns"><a class="wf-btn" href="program-detail-draft-ties.html" aria-label="Select, Team Ties">Select</a></div></li>
+        </ul>
       </section>
-    
     </main>
 
     <footer class="wf-appfoot" id="wf-appfoot">
@@ -114,13 +84,8 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Programs 5.0, no results';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

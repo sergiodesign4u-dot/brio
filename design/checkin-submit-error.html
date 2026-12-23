@@ -7,16 +7,14 @@
   <title>Answer not sent - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -28,29 +26,31 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-narrow">
-        <div class="wf-badge warn" aria-hidden="true">!</div>
-        <h1>We could not send your answers</h1>
-        <p class="wf-lead">This looks like a connection problem, or something on our side. It was not anything you did.</p>
-
-        <p class="wf-strip2">Your answers are saved on this screen. Nothing was lost, and you will not have to answer again.</p>
-        <p><span class="wf-saved">Answers saved</span></p>
-
-        <a class="wf-btn solid block" href="checkin-questions.html">Try again</a>
-        <p class="wf-micro">Still not working? Wait a moment, then try again. Your answers stay saved, so you can come back to this link.</p>
-      </div>
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="open" aria-label="Answers not sent">
+        <canvas class="wf-sky" data-mode="own" data-seed="6" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <h1 class="giant">We could not send your answers</h1>
+          <div class="means">
+            <p>This looks like a connection problem, or something on our side. It was not anything you did.</p>
+            <p><span class="wf-saved">Answers saved</span></p>
+            <p>Your answers are saved on this screen. Nothing was lost, and you will not have to answer again.</p>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="checkin-questions-loading.html">Try again</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="If it does not work">
+        <h2>Still not working?</h2>
+        <p class="wf-lead">Wait a moment, then try again. Your answers stay saved, so you can come back to this link.</p>
+      </section>
     </main>
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Check-in 10.6 Submit error';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

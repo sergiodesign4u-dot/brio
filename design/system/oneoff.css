@@ -17,10 +17,8 @@
 }
 .wf-pill {
   display: inline-block;
-  font-size: var(--text-11);
+  font-size: var(--text-12);
   font-weight: var(--weight-strong);
-  letter-spacing: .06em;
-  text-transform: uppercase;
   color: var(--text-secondary);
   border: var(--line-1) solid var(--line-control);
   border-radius: var(--radius-full);
@@ -37,8 +35,6 @@
 .wf-seepanel .st {
   font-size: var(--text-13);
   font-weight: var(--weight-strong);
-  letter-spacing: .06em;
-  text-transform: uppercase;
   color: var(--text-secondary);
 }
 .wf-seepanel .wf-see-row + .st {
@@ -140,7 +136,7 @@
   display: block;
   width: 36%;
   height: 100%;
-  background: var(--bg-action);
+  background: var(--bg-mark);
 }
 /* 9.2 Monthly owner digest, an email */
 .email-wrap {
@@ -254,4 +250,9 @@ html:has(.cookie-banner) {
   color: var(--text-secondary);
   max-width: var(--container-text);
   margin-bottom: var(--space-4);
+}
+/* 9.2 the share of answers under the picture, and the promise under the share */
+.email-body > .wf-stage + .wf-metric,
+.email-body > .wf-micro + .wf-strip2 {
+  margin-top: var(--space-5);
 }

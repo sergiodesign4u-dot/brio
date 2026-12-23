@@ -8,19 +8,19 @@
 
 **URL / slug:** `/app/programs/:slug/check-in` (setup nested under the program), operator app. **Breadcrumbs:** `Programs / [program name] / Check-in`. Back returns to 5.1.
 
-**Reached from:** 5.1 Program detail (Finish setup when draft, Edit check-in when active); onboarding may route through it for the first program. **Forward:** 4.1 Team pulse detail (Save then see where results will appear); back to 5.1.
+**Reached from:** 5.1 Program detail (Finish setup when draft, Edit check-in when active); onboarding may route through it for the first program. **Forward:** 5.1, which says the change is saved (Save); 4.0 Dashboard or 4.1 Team pulse detail with an open week (Save and activate); back to 5.1.
 
 ### Content blocks (mobile-first priority)
 
 1. **Nav + header** (0.1 operator, Programs active): H1 "Set up the check-in", subhead naming the program. Back to 5.1. First screen on mobile.
-2. **Question picker**: a short curated list for the program's category; the operator selects 1 to 3, with a live "N of 3 selected" counter. Each selected question carries a type control, emoji or slider. Curated, not free-text authoring (that keeps the employee check-in low-effort and consistent). This is the item 3 / J4 surface.
-3. **Cadence**: weekly in the MVP (the free tier is weekly, one question). Shown as a fixed weekly cadence with an optional send day; heavier cadences are deferred [?].
+2. **Question picker**: a short curated list for the program's category; the operator selects 1 to 3, with a live "N of 3 selected" counter. Each selected question carries a type control, word scale or slider. Curated, not free-text authoring (that keeps the employee check-in low-effort and consistent). This is the item 3 / J4 surface.
+3. **Cadence**: weekly in the MVP (the free tier is weekly, one question). Shown as a fixed weekly cadence, with the days said in words and not chosen: the check-in goes out every Monday and closes at the end of Friday. The first one goes out when the program starts. A choice of the day and heavier cadences are deferred [?].
 4. **Privacy mechanics (D1), the key block**: two fixed, non-configurable statements, phrased plainly, not toggles.
    - **Minimum-N of 5:** "A score appears only after the check-in closes, and only if at least 5 people answered." Protects against identifying anyone in a small team.
    - **No live count:** "While a cycle is open, no one, not you and not the team, sees a running count of who has answered." Closes the small-team timing-inference vector (founder decision D1, June 2026, research/strategy.md Section 5).
    These are structural, so they are stated, not offered as settings (Design Principle 1: privacy is not a switch you can turn off).
 5. **Employee preview**: a small preview of what the team will see, a short near-anonymous check-in under 30 seconds with the privacy note before the first question (links to the 10.x employee surface and the 0.3 employee variant). Reinforces J3 and the trust that drives honest answers.
-6. **Save band**: the primary button says what it does. For an active program it is "Save" and the changes apply from the next cycle. For a draft or an ended program it is "Save and activate" and it starts the program; then to 4.1 Team pulse detail (where results will appear), or back to 5.1.
+6. **Save band**: the primary button says what it does. For an active program it is "Save": the changes apply from the next cycle, and 5.1 opens and says so. For a draft or an ended program it is "Save and activate": it starts the program, the first check-in goes out at once from Monday to Thursday and on the next Monday after a start on a Friday or at the weekend (D-44), and the open week is shown on 4.0 (a draft) or 4.1 (an ended program). Back to 5.1 is the second way.
 7. **App shell footer** (minimal): privacy link (1.1) and help.
 
 ### Components used
@@ -38,7 +38,7 @@
 
 ### Primary CTA
 
-Save the check-in to 4.1 Team pulse detail (where results appear once minimum-N is met); back to 5.1 as the secondary path.
+Save the check-in, to 5.1 with "Saved. Applies from the next cycle."; or Save and activate, to the open week on 4.0 or 4.1. Back to 5.1 as the secondary path.
 
 ### Adaptive (mobile-first)
 

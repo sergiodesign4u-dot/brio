@@ -16,7 +16,7 @@ This is a clickable product, not an application: no data, no API, no router. Eve
 
 ## Find your way
 
-**How it behaves.** Steps, states, errors and validation of every flow, with a source on each row, and the two questions nobody has answered yet: [handoff/docs/behaviour.md](handoff/docs/behaviour.md).
+**How it behaves.** Steps, states, errors and validation of every flow, with a source on each row, and the three questions nobody has answered yet: [handoff/docs/behaviour.md](handoff/docs/behaviour.md).
 
 **What a screen is made of.** Screen to components to tokens to text, and the reverse list, which says what moves when a token changes: [handoff/docs/map.md](handoff/docs/map.md). It is generated, so do not edit it.
 
@@ -48,6 +48,14 @@ The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [A
 
 ## Status
 
+**The new look, Horizon, is on the branch `horizon` (23 December 2026). The live site stays on v1.0.** The look and its reasons: `design/concept/redesign.html`, D-43 to D-45.
+
+- **Done:** the design system carries it, and 84 of 115 pages stand on it (0.0, 1.0, 2.x, 3.x, 4.x, 5.0, 5.1, 6.0, 7.x, 9.x, 10.x). The user accepted batches 1 and 2.
+- **Waits for the user:** batch 3 (owner screens, check-in, way in), with the owner digest moved from June to July (D-45).
+- **Next:** batch 4, the other 31 pages: settings and plans, check-in setup, about, help, contact, legal, privacy, errors, cookies, the home of a logged-in person. Then audit round 3 and the new screens of round 2 (`design/kit/audit-rounds.html`).
+- **Needs a yes:** removing the components no screen wears any more (Pulse card, Spark, Program card, Alert banner), and moving `horizon` to `main`, which publishes it.
+- **Known:** on an iPhone the bar of Safari is white at the start of the week story on 0.0; the category filter of 5.0 does nothing.
+
 *This table and the flags in `/_nav.js` are the only places that hold status. How each stage went is on its page.*
 
 | Stage | Status | Page |
@@ -67,7 +75,7 @@ The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [A
 | Rollout | Done | [The product](https://sergiodesign4u-dot.github.io/brio/design/index.html), [Summary](https://sergiodesign4u-dot.github.io/brio/design/kit/pixel-proof.html#stage-12) |
 | Handoff | Done | [Hand-off](https://sergiodesign4u-dot.github.io/brio/handoff/handoff.html) |
 
-**Never checked:** Safari, a real iPhone, a screen reader. The Privacy Policy is a draft with no legal review.
+**Never checked:** a real iPhone, a screen reader. Safari was seen only in the iPhone simulator, on the main screens of Horizon. The Privacy Policy is a draft with no legal review.
 
 ## Licence
 

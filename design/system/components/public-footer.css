@@ -41,8 +41,6 @@
 .wf-foot-col h2 {   /* h2 since stage 12 step 7: under an h1 with no h2 on the page an h3 skipped a level */
   font-size: var(--text-13);
   font-weight: var(--weight-strong);
-  text-transform: uppercase;
-  letter-spacing: .06em;
   color: var(--text-secondary);
   margin-bottom: var(--space-3);
 }
@@ -57,4 +55,8 @@
 }
 .wf-foot-col a:hover {
   color: var(--text-hover);
+}
+.wf-screen:has(> main.full) > .wf-pubfoot > .wf-pubfoot-inner {
+  max-width: none;
+  padding-inline: var(--space-stage-x);
 }

@@ -24,7 +24,7 @@
   height: var(--size-icon-sm);
   border: var(--line-1) solid var(--line-control);
   border-radius: var(--radius-full);
-  font-size: var(--text-11);
+  font-size: var(--text-12);
   font-weight: var(--weight-strong);
   line-height: var(--leading-tight);
 }

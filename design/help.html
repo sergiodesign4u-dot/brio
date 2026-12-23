@@ -8,23 +8,21 @@
   <title>Brio Help center: setup, privacy, billing | Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
     <a class="wf-skip" href="#content">Skip to content</a>
     <nav class="wf-appbar" aria-label="Brio">
       <div class="wf-appbar-inner">
-        <span class="wf-brand">Brio</span>
+        <span><a class="wf-navlink" href="index.html"><span class="wf-brand">Brio</span></a></span>
         <div class="wf-navlinks">
           <a class="wf-navlink" href="pricing.html">Pricing</a>
           <a class="wf-navlink" href="security-privacy.html">Security</a>
@@ -64,8 +62,9 @@
           </div>
           <div class="wf-list" role="list">
             <div class="wf-list-row qa" role="listitem"><span class="q">How do I get started with Brio?</span><span class="a">Sign up, tell us your company size, and Brio pre-selects a first program for you; setup takes about five minutes.</span></div>
-            <div class="wf-list-row qa" role="listitem"><span class="q">How do I invite my team?</span><span class="a">From the Team tab, share an invite link or a join code; people can take their first check-in without creating an account.</span></div>
-            <div class="wf-list-row qa" role="listitem"><span class="q">How long does a check-in take?</span><span class="a">Under 30 seconds, one to three quick questions, with no account needed the first time.</span></div>
+            <div class="wf-list-row qa" role="listitem"><span class="q">How do I invite my team?</span><span class="a">From the Team tab, share an invite link or a join code. No account is needed to answer.</span></div>
+            <div class="wf-list-row qa" role="listitem"><span class="q">How long does a check-in take?</span><span class="a">Under 30 seconds, one to three quick questions. No account is needed.</span></div>
+            <div class="wf-list-row qa" role="listitem"><span class="q">Do employees need an account?</span><span class="a">No. They open the check-in from the link or with a join code, and no account is needed.</span></div>
           </div>
         </section>
 
@@ -75,8 +74,8 @@
             <h2>Privacy and your data</h2>
           </div>
           <div class="wf-list" role="list">
-            <div class="wf-list-row qa" role="listitem"><span class="q">Can my manager see my answer?</span><span class="a">No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered.</span></div>
-            <div class="wf-list-row qa" role="listitem"><span class="q">What does the owner actually see?</span><span class="a">The team score, its trend, and how many people answered. Never a name and never an answer.</span></div>
+            <div class="wf-list-row qa" role="listitem"><span class="q">Can my manager see my answer?</span><span class="a">No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered. Your manager also sees who was invited, never who answered.</span></div>
+            <div class="wf-list-row qa" role="listitem"><span class="q">What does the owner actually see?</span><span class="a">The team score, its trend, and the share of the team that answered. Never a name and never an answer.</span></div>
             <div class="wf-list-row qa" role="listitem"><span class="q">What if my team is small?</span><span class="a">If fewer than 5 answer, no results are shown at all, so no one can be singled out.</span></div>
             <div class="wf-list-row qa" role="listitem"><span class="q">Do you sell my data?</span><span class="a">No. Individual data is never shown or sold; the subscription pays for the aggregate.</span></div>
           </div>
@@ -92,7 +91,7 @@
             <div class="wf-list-row qa" role="listitem"><span class="q">Is there a free plan?</span><span class="a">Yes. The free plan covers up to 10 people with one active program and a basic weekly check-in.</span></div>
             <div class="wf-list-row qa" role="listitem"><span class="q">What counts as a seat?</span><span class="a">Each person on your team roster is one seat.</span></div>
             <div class="wf-list-row qa" role="listitem"><span class="q">What do I get when I upgrade?</span><span class="a">Paid plans add the full program library, trends, and the owner dashboard; pricing is per seat.</span></div>
-            <div class="wf-list-row qa" role="listitem"><span class="q">Can I change or cancel anytime?</span><span class="a">Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. With a larger team, new check-ins stop until it fits. Changes take effect from the next billing cycle.</span></div>
+            <div class="wf-list-row qa" role="listitem"><span class="q">Can I change or cancel anytime?</span><span class="a">Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. With a larger team, new check-ins stop until it fits. Moving from Free to a paid plan is charged at once. Other changes take effect from the next billing cycle.</span></div>
           </div>
           <p class="wf-micro">See the full breakdown on <a href="pricing.html">pricing</a>.</p>
         </section>
@@ -142,13 +141,7 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Help 1.4, Default';
-</script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

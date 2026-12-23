@@ -7,23 +7,21 @@
   <title>Toast - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
     <a class="wf-skip" href="#content">Skip to content</a>
     <nav class="wf-appbar" aria-label="Brio">
       <div class="wf-appbar-inner">
-        <span class="wf-brand">Brio</span>
+        <span><a class="wf-navlink" href="index.html"><span class="wf-brand">Brio</span></a></span>
         <div class="wf-navlinks">
           <a class="wf-navlink" href="pricing.html">Pricing</a>
           <a class="wf-navlink" href="security-privacy.html">Security</a>
@@ -76,7 +74,6 @@
             <div class="msg">
               <p class="t">Program ended</p>
             </div>
-            <button class="wf-btn" type="button">Undo</button>
             <button class="fb-x" type="button" aria-label="Dismiss, Program ended">&#215;</button>
           </div>
         </div>
@@ -93,7 +90,7 @@
         <p class="fb-note">Blocking and modal, until dismissed. For decisions and confirmations, such as ending a program, upgrading, or cookie consent.</p>
         <div class="wf-dialog" role="dialog" aria-modal="false" aria-labelledby="d-title">
           <h2 id="d-title">End this program?</h2>
-          <p>Ending Steady Weeks stops all future check-ins. Past aggregate results stay available on the team pulse. This does not change anyone's privacy; no individual answers are ever revealed.</p>
+          <p>Ending Steady Weeks stops all future check-ins. A check-in that is already open still runs to its close, and gives a score if at least 5 people answered. Past aggregate results stay available on the team pulse. This does not change anyone's privacy; no individual answers are ever revealed.</p>
           <div class="wf-btns end">
             <button class="wf-btn" type="button">Keep running</button>
             <button class="wf-btn solid" type="button">End program</button>
@@ -141,13 +138,7 @@
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Toast 11.4, Default';
-</script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

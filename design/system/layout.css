@@ -153,3 +153,88 @@
 .wf-content > .wf-grid + h2 {
   margin-top: var(--space-6);
 }
+/* Horizon. A part of a page under a sky: the heading on the left, what it names on the right. The
+ * ground is one plain surface, so space and a rule tell the parts apart, not a box. */
+.wf-part {
+  padding: var(--space-8) var(--space-stage-x) 0;
+}
+.wf-part:last-child {
+  padding-bottom: var(--space-8);
+}
+.wf-stage + .wf-part {
+  padding-top: var(--space-7);
+}
+.wf-screen .wf-part h2 {
+  font-size: var(--text-section);
+  line-height: var(--leading-heading);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.wf-screen .wf-part > h2 {
+  max-width: 14em;
+  margin-bottom: var(--space-6);
+}
+.wf-part .wf-lead {
+  font-size: var(--text-20);
+  color: var(--text-primary);
+}
+.wf-part .wf-lead:last-child {
+  margin-bottom: 0;
+}
+.wf-part.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) clamp(1.75rem, 5cqi, 5.625rem);
+}
+@container (width > 42.5rem) {
+  .wf-part.two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+.wf-part.two .wf-field:last-child {
+  margin-bottom: 0;
+}
+/* a link alone on its line is as tall as a finger needs */
+.wf-part p > a:only-child {
+  display: inline-block;
+  padding-block: var(--space-2);
+}
+.wf-part .huge {   /* one number that stands alone */
+  font-family: var(--font-display);
+  font-size: var(--text-huge);
+  font-weight: var(--weight-display);
+  letter-spacing: -.06em;
+  line-height: var(--leading-word);
+  margin-bottom: var(--space-3);
+}
+.wf-part .price {
+  font-family: var(--font-display);
+  font-size: var(--text-24);
+  font-weight: var(--weight-display);
+  letter-spacing: -.03em;
+}
+.wf-part.near {   /* a block that belongs to the heading above it */
+  padding-top: var(--space-6);
+}
+.wf-part > .wf-btns,
+.wf-part > figure + .wf-btns {
+  margin-top: var(--space-5);
+}
+.wf-part > :where(.wf-grounds, .wf-ground, .wf-plans, figure) + .wf-micro,
+.wf-part figure > figcaption {
+  margin-top: var(--space-4);
+}
+.wf-part > .pg-facets {
+  margin-bottom: var(--space-5);
+}
+.wf-grounds > .wf-card {   /* a row of cards that wait, 5.0 */
+  margin: 0;
+}
+.wf-screen .wf-part .wf-card h2 {   /* a card inside a part keeps the heading of a card, 7.1 */
+  font-size: var(--text-20);
+  letter-spacing: -.02em;
+}
+.wf-part form + .wf-micro {   /* the line under a form keeps the left edge of its part, 10.0 */
+  text-align: start;
+  margin-inline: 0;
+}

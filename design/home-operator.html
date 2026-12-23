@@ -8,23 +8,21 @@
   <title>Home - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
     <a class="wf-skip" href="#content">Skip to content</a>
     <nav class="wf-appbar" aria-label="Brio">
       <div class="wf-appbar-inner">
-        <span class="wf-brand">Brio</span>
+        <span><a class="wf-navlink" href="home-operator.html" aria-current="page"><span class="wf-brand">Brio</span></a></span>
         <div class="wf-navlinks">
           <a class="wf-navlink" href="pricing.html">Pricing</a>
           <a class="wf-navlink" href="security-privacy.html">Security</a>
@@ -52,7 +50,7 @@
           <h2>How Brio works</h2>
           <div class="wf-grid3">
             <div class="wf-card"><h3 class="wf-card-h">1. Pick a program</h3><p class="wf-body">Brio recommends a first program by your team size. You launch it, you do not build it.</p></div>
-            <div class="wf-card"><h3 class="wf-card-h">2. The team checks in</h3><p class="wf-body">A weekly check-in takes under 30 seconds. No account is needed for the first one.</p></div>
+            <div class="wf-card"><h3 class="wf-card-h">2. The team checks in</h3><p class="wf-body">A weekly check-in takes under 30 seconds. No account is needed.</p></div>
             <div class="wf-card"><h3 class="wf-card-h">3. You read the pulse</h3><p class="wf-body">A plain-language score, what it means, and one next step. Aggregate only, never who.</p></div>
           </div>
         </section>
@@ -111,13 +109,7 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Home 0.0, Returning operator';
-</script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

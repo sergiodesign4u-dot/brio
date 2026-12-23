@@ -7,16 +7,14 @@
   <title>Team - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen" inert>
@@ -35,40 +33,51 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
-        <p class="wf-eyebrow">Team</p>
+    <main class="wf-content full" id="content">
+      <header class="wf-stage band" data-sky="steady">
+        <canvas class="wf-sky" data-mode="band" data-seed="11" aria-hidden="true"></canvas>
         <h1>Your team</h1>
       </header>
-
-      <div class="wf-grid">
-        <section aria-label="Invite your team">
-          <div class="wf-card">
-            <h2>Invite your team</h2>
-            <div class="wf-field">
-              <label class="k" for="join-link">Join link</label>
-              <div class="wf-copy">
-                <input class="wf-input" value="brio.app/join/steady-otter" readonly id="join-link">
-                <button class="wf-btn" type="button">Copy</button>
-              </div>
+      <section class="wf-part two" aria-label="Invite your team">
+        <h2>Invite your team</h2>
+        <div>
+          <div class="wf-field">
+            <label class="k" for="join-link">Join link</label>
+            <div class="wf-copy">
+              <input class="wf-input" value="brio.app/join/steady-otter" readonly id="join-link">
+              <button class="wf-btn" type="button">Copy</button>
             </div>
-            <p class="wf-micro">Or share the join code: <strong>STEADY-OTTER</strong></p>
           </div>
-        </section>
-        <aside aria-label="Participation">
-          <div class="wf-card">
-            <h2>Participation</h2>
-            <p class="wf-metric">72% <span>of 18 answered last cycle</span></p>
+          <p class="wf-body">Or share the join code: <strong>STEADY-OTTER</strong></p>
+          <div class="wf-field">
+            <label class="k" for="invite-email">Invite by email</label>
+            <div class="wf-copy">
+              <input class="wf-input" type="email" placeholder="name@company.com" id="invite-email">
+              <button class="wf-btn solid" type="button">Send invites</button>
+            </div>
           </div>
-        </aside>
-      </div>
-
-      <h2>Members</h2>
-      <div class="wf-list" role="list">
-        <div class="wf-list-row" role="listitem"><span class="who">Yemi O. <small>yemi@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-manage.html" aria-label="Manage, Yemi O.">Manage</a></div>
-        <div class="wf-list-row" role="listitem"><span class="who">Dev P. <small>dev@acme.co</small></span><span class="wf-status">Invited</span><a class="wf-rowlink" href="team-roster-manage.html" aria-label="Resend, Dev P.">Resend</a></div>
-      </div>
-    
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Members">
+        <div>
+          <h2>18 people</h2>
+          <p class="wf-body">The roster is who you invited. It is never linked to who answered what.</p>
+        </div>
+        <div class="wf-list" role="list">
+            <div class="wf-list-row" role="listitem"><span class="who">Yemi O. <small>yemi@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-manage.html" aria-label="Manage, Yemi O.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Sam K. <small>sam@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-manage.html" aria-label="Manage, Sam K.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Ana R. <small>ana@acme.co</small></span><span class="wf-status on">Active</span><a class="wf-rowlink" href="team-roster-manage.html" aria-label="Manage, Ana R.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Dev P. <small>dev@acme.co</small></span><span class="wf-status">Invited</span><a class="wf-rowlink" href="team-roster-manage.html" aria-label="Manage invite, Dev P.">Manage</a></div>
+            <div class="wf-list-row" role="listitem"><span class="who">14 more team members</span><span class="wf-status on">Active</span><span class="wf-micro">identity used for the invite only</span></div>
+          </div>
+      </section>
+      <section class="wf-part two" aria-label="Participation">
+        <h2>Took part</h2>
+        <div>
+          <p class="huge">72%</p>
+          <p class="wf-lead">of 18 answered last cycle. A share, never who. You never see individual answers.</p>
+        </div>
+      </section>
     </main>
 
     <footer class="wf-appfoot" id="wf-appfoot">
@@ -89,7 +98,7 @@
     <h2 id="manage-title">Manage invite</h2>
     <p class="wf-micro">Dev P. - dev@acme.co - Invited</p>
     <div class="wf-btns">
-      <button class="wf-btn solid block" type="button">Resend invite</button>
+      <button class="wf-btn solid block" type="button">Resend</button>
       <button class="wf-btn block" type="button">Copy join link</button>
       <button class="wf-btn block" type="button">Regenerate code</button>
       <button class="wf-btn block" type="button">Revoke invite</button>
@@ -101,13 +110,8 @@
 </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Team 6.0, manage';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

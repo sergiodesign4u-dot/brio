@@ -63,6 +63,14 @@
 
 **Switch is renamed to Document switch, and the exception it entered under does not apply to it.** Stage 07 listed it as a form control with states "on, off". The product has no toggle switch anywhere. `.wf-switch` is the row of pill links on `legal.html` that navigates between the three legal documents, with `.on` marking the current one. It is a real interactive component and it stays, as a segmented navigation. The row is corrected rather than deleted, and the reason is recorded rather than edited away. *(That was stage 08. It left at stage 12, step 6: see the end of this file.)*
 
+*Added with Horizon, D-43. None of them has a grey original.*
+
+| # | Component | Axes and values | Grey screens | Colour screens | Photo | Motion |
+|---|---|---|---|---|---|---|
+| 43 | **Sky** `.wf-sky` | **mode**: ten compositions. **weather**: steady, dip, open, four programs; day, night | 0 | 6 | no | status |
+| 44 | **Ridge** `.wf-ridge` | a closed week, `open` | 0 | 2 | no | none: no state |
+| 45 | **Week mark** `.wf-mark` | steady, `high`, `low`, `dip`, `open` | 0 | 1 | no | none: no state |
+
 ## Level 2, molecules
 
 *Contain atoms and no molecules. 9 components.*
@@ -86,6 +94,14 @@
 
 The privacy strip on 42 of 99 screens is the most repeated component in the product after the button and the card. That is the mechanism made visible, and it is why it is a component rather than a paragraph.
 
+*Added with Horizon, D-43. None of them has a grey original.*
+
+| # | Component | Axes and values | Grey screens | Colour screens | Photo | Motion |
+|---|---|---|---|---|---|---|
+| 46 | **Answer** `.wf-answer` | **state**: rest, chosen, focus | 0 | 1 | no | answer, through the sky |
+| 47 | **Program ground** `.wf-ground` | **shape**: card, wide; four lands | 0 | 11 | no | none: no state |
+| 50 | **Seats** `.wf-seats` | **state**: rest, moved, focus | 0 | 2 | no | none |
+
 ## Level 3, organisms
 
 *Contain molecules, or are the frame a screen stands in. Inside the level, the ones that contain no other organism come first. 12 components.*
@@ -98,7 +114,7 @@ The privacy strip on 42 of 99 screens is the most repeated component in the prod
 | 29 | **Proof disclosure** `.wf-see` | **state**: closed, open | 1 (4 until stage 11, which counted a plain panel and two row classes) | 1 | no | answer, link |
 | 30 | **Dialog** `.wf-overlay` plus `.wf-dialog` | **emphasis**: default, danger. **state**: open, closed (stage 11). Merged at stage 07 from six: log in, upgrade, end program, delete account, manage roster, cookie consent | 7 | 6 | no | link |
 | 31 | **Hero** `.wf-hero` | **content**: copy only, copy plus visual `.wf-hero-grid` | 12 | 12 | **yes** |none: no job for an entrance |
-| 32 | **Split auth** `.wf-auth-grid` | one form: the form beside a brand panel with three proof lines. Under 45rem (720px) the panel is not shown, so signing up stays one fast column (stage 10; until then under 760px) | 2 | 6 | **yes** |none: comes with the breakpoint |
+| 32 | **Split** `.wf-split` | **sky**: steady, open. A picture beside one short form; a strip on top of it in a narrow place (Horizon; until then Split auth, a form beside a panel of proof lines) | 2 | 24 | no |none: not interactive |
 | 33 | **App bar** `.wf-appbar` | **shell**: operator, employee, wizard, auth, public, owner. **state**: current tab | 97 | 97 | no | answer |
 | 34 | **Bottom tab bar** `.wf-tabbar` | one form, mobile only. **state**: current tab | 49 | 49 | no |none: no hover |
 | 35 | **App footer** `.wf-appfoot` | one form | 49 | 49 | no | answer |
@@ -108,6 +124,13 @@ The privacy strip on 42 of 99 screens is the most repeated component in the prod
 **Form is a composition, not a styled component.** It is on 30 screens and it carries no rules of its own: a form in this product is a stack of fields plus one action, and every value in it belongs to the field, the input and the button.
 
 ---
+
+*Added with Horizon, D-43. None of them has a grey original.*
+
+| # | Component | Axes and values | Grey screens | Colour screens | Photo | Motion |
+|---|---|---|---|---|---|---|
+| 48 | **Stage** `.wf-stage` | default, `band`, `tall`, `wf-last`; the week inside it (`.wf-say`) | 0 | 6 | no | none: no state |
+| 49 | **Story** `.wf-story` | the week, the horizon (`.wf-above`, `.wf-below`) | 0 | 1 | no | link |
 
 ## Axis values that occur exactly once in the whole product
 
@@ -224,6 +247,14 @@ Nothing is deferred to the backlog from this list. The backlog at step 6 collect
 
 | Component | Level | css | Page | Grey | Colour | At width (stage 10) |
 |---|---|---|---|---|---|---|
+| Sky | 1 | `components/sky.css` | `sky.html` | 0, Horizon | 78 | fills its stage |
+| Ridge | 1 | `components/ridge.css` | `ridge.html` | 0, Horizon | 13 | fluid |
+| Week mark | 1 | `components/mark.css` | `mark.html` | 0, Horizon | 1 | does not adapt |
+| Answer | 2 | `components/answer.css` | `answer.html` | 0, Horizon | 1 | container: three in a row over 35rem |
+| Program ground | 2 | `components/ground.css` | `ground.html` | 0, Horizon | 12 | fluid grid |
+| Seats | 2 | `components/seats.css` | `seats.html` | 0, Horizon | 2 | fluid |
+| Stage | 3 | `components/stage.css` | `stage.html` | 0, Horizon | 67 | container: score and meaning side by side over 60rem |
+| Story | 3 | `components/story.css` | `story.html` | 0, Horizon | 1 | fluid |
 | Button | 1 | `components/button.css` | `button.html` | 85 | all | does not adapt: the placer sets its width |
 | Checkbox | 1 | `components/checkbox.css` | `checkbox.html` | 3 | all | does not adapt |
 | Chip | 1 | `components/chip.css` | `chip.html` | 10 | all | does not adapt: the row wraps in `.wf-tags` |
@@ -257,7 +288,7 @@ Nothing is deferred to the backlog from this list. The backlog at step 6 collect
 | List | 3 | `components/list.css` | `list.html` | 19 | all | does not adapt: takes the place |
 | Proof disclosure | 3 | `components/disclosure.css` | `disclosure.html` | 1 | all | does not adapt |
 | Public footer | 3 | `components/public-footer.css` | `public-footer.html` | 16 | all | shell: four columns from 45rem, two by two under it |
-| Split auth | 3 | `components/auth.css` | `auth.html` | 6 | all | shell: proof panel beside the form from 45rem |
+| Split | 3 | `components/auth.css` | `auth.html` | 24 | all | container: two sides over 42.5rem |
 | State block | 3 | `components/state.css` | `state.html` | 17 | all | container: the sentence stops at 46ch |
 | System block | 3 | `components/system-block.css` | `system-block.html` | 2 | all | does not adapt |
 | Cannot line | 1 | `components/cannot.css` | `cannot.html` | 2 | all | does not adapt |

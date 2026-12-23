@@ -14,8 +14,9 @@
 2. **Heading**: a warm, final-step line ("Invite your team").
 3. **Invite block**: the join link with a copy control, the join code, and an email-invite field. The same in-node invite element as 6.0 Team roster.
 4. **Privacy note**: the roster wall, condensed, "The people you invite are never linked to who answered a check-in" (0.3 condensed). This is the trust message right where the operator first shares Brio with the team.
-5. **Finish action**: Finish and go to your dashboard (to 4.0), the primary. Inviting is not required to finish.
-6. **Invite later**: a secondary way to finish without inviting now (still to 4.0); the team can be invited from 6.0 any time.
+5. **Limit of Free**: one line that Free covers up to 10 people, and that with a larger team new check-ins stop until it fits or the plan is a paid one.
+6. **Finish action**: Finish and go to your dashboard (to 4.0), the primary. Inviting is not required to finish.
+7. **Invite later**: a secondary way to finish without inviting now (still to 4.0); the team can be invited from 6.0 any time.
 
 ### Components used
 

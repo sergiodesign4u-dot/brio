@@ -27,7 +27,7 @@ The 8.0 Settings shell chrome (app chrome and the section pane), the auth input 
 - **Editing a field:** Save enabled on change; a lightweight saved confirmation; errors keep the entered value, never a dead-end.
 - **Change email (pending verification):** a note that the new email must be confirmed (reuses the 2.2 pattern); the old email stays active until verified.
 - **Delete confirm (0.5 dialog):** the destructive confirm, stating what is erased and requiring an explicit confirmation; Cancel is the always-present safe exit (close, Esc, and scrim all dismiss without deleting); the full 0.5 a11y contract applies.
-- **Deleting / deleted:** a brief working state, then sign-out and erasure; the account cannot be recovered, stated plainly.
+- **Deleting / deleted:** a brief working state, then sign-out and erasure; the account cannot be recovered, stated plainly. It ends on 2.1, which says that the account and the company data are deleted (`design/login-deleted.html`).
 - **Guest / Owner:** redirect to 2.1 Log in / 9.0 Owner dashboard.
 
 ### Primary CTA

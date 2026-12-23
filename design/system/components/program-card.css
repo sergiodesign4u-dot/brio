@@ -12,8 +12,6 @@
 .wf-progcard .cat {
   font-size: var(--text-13);
   font-weight: var(--weight-strong);
-  letter-spacing: .06em;
-  text-transform: uppercase;
   color: var(--text-secondary);
   margin-bottom: var(--space-2);
 }

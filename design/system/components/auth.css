@@ -1,59 +1,54 @@
-/* Split auth, level 3.
- * Roles read: --glyph-action, --text-primary
+/* Split, level 3.
+ * Roles read: none of its own; the stage and the form bring theirs
  * Page: design/kit/auth.html
- * Stands on 6 of the 99 screens in the product: login, login-error, login-loading, signup, signup-error, signup-loading
+ * A picture on one side and one short task on the other: log in, sign up, a new password, the first
+ * steps. The form stands on paper, never on the sky. In a narrow place the picture is a strip on
+ * top and its line is not shown: the task is the first thing a phone reads.
  */
-.wf-auth-grid {
+.wf-split {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-7);
-  align-items: center;
-  max-width: var(--size-auth);
-  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: calc(100svh - var(--size-appbar));
 }
-.wf-auth-brand {
-  display: none;   /* the narrow auth shell is one fast column, the form alone */
-  flex-direction: column;
-  gap: var(--space-4);
+.wf-split > .wf-stage {
+  min-height: 8.5rem;
+  padding: var(--space-7) var(--space-stage-x);
 }
-.wf-auth-proof {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  font-size: var(--text-15);
-  color: var(--text-primary);
+.wf-split > .wf-stage .giant {
+  display: var(--split-line, none);   /* the split decides, below: inside the stage a query would measure the stage */
 }
-/* The proof row strips the plate off the icon slot and leaves the glyph. That part
- * of this override is real and is kept.
- * What is NOT here any more is the pair of width and height it also declared. Those
- * two were dead in the flat kit: .wf-ico.sm carries the same specificity and stood
- * later in the file, so 40px won and 20px never applied. Under the level order of
- * index.css this file loads after the atoms, and the dead pair would have come alive
- * and silently shrunk the slot. A rule that only worked by accident of position is
- * not a decision, so what shipped is what stays. */
-.wf-auth-proof .wf-ico {
-  background: none;
+.wf-split > .wf-narrow {
+  width: 100%;
+  padding: var(--space-6) var(--space-5) var(--space-7);
 }
-.wf-auth-proof .wf-ico::before {
-  width: var(--size-icon);
-  height: var(--size-icon);
-  color: var(--glyph-action);
-  background-color: currentColor;
-  -webkit-mask-image: var(--icon-shield);
-  mask-image: var(--icon-shield);
-}
-/* THE AUTH SHELL, stage 10. Split auth is the wide form of the auth shell, so its
-   query is a shell query and reads the one registry value, 45rem = --bp-shell-wide.
-   This is where that number comes from: the form column is
-   (width - 2 x 20px padding - 40px gap) / 2, and below 45rem it would drop under
-   20rem, the width the same form has on a 360px phone. It switched at 760px until
-   stage 10; between 720 and 760 the proof panel now shows, named in
-   design/kit/docs/responsive.md. */
-@media (min-width: 45rem) {
-  .wf-auth-grid {
-    grid-template-columns: 1fr 1fr;
+/* The place decides, not the window: over the threshold of the content grid there is room for both. */
+@container (width > 42.5rem) {
+  .wf-split {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
   }
-  .wf-auth-brand {
-    display: flex;
+  .wf-split > .wf-stage {
+    --split-line: block;
   }
+  .wf-split > .wf-narrow {
+    align-self: center;
+    padding-block: var(--space-7);
+  }
+}
+/* one reading line down the left edge, as on every screen of Horizon */
+.wf-split > .wf-narrow > form ~ .wf-micro,
+.wf-split > .wf-narrow > form + p:has(> a.wf-micro),
+.wf-split > .wf-narrow > .wf-btn.block + p:has(> a.wf-micro) {
+  text-align: start;
+  margin-inline: 0;
+}
+.wf-split .wf-lead {
+  font-size: var(--text-16);
+}
+.wf-split .wf-narrow > .wf-micro + .wf-btn {
+  margin-top: var(--space-5);
+}
+.wf-split .wf-narrow > .wf-btn + .wf-micro {
+  margin-top: var(--space-4);
 }

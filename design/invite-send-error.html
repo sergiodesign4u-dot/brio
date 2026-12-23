@@ -7,16 +7,14 @@
   <title>Some invites did not send - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -28,23 +26,28 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-narrow">
+    <main class="wf-content full" id="content">
+      <div class="wf-split">
+        <div class="wf-stage" data-sky="open">
+          <canvas class="wf-sky" data-mode="split" data-seed="6" aria-hidden="true"></canvas>
+          <p class="giant">A score needs at least 5 answers.</p>
+        </div>
+        <div class="wf-narrow">
         <p class="wf-eyebrow">Step 3 of 3</p>
         <h1>Some invites did not send</h1>
         <p class="wf-lead">Two of three email invites failed, usually a mistyped address. Your join link and code still work, so this never blocks you.</p>
 
         <form>
-          <label class="wf-field">
-            <span class="k">Email 1</span>
-            <input class="wf-input" type="text" inputmode="email" value="dev@company,com" aria-invalid="true" autocomplete="off">
-            <span class="wf-err" role="alert">Looks mistyped</span>
-          </label>
-          <label class="wf-field">
-            <span class="k">Email 2</span>
-            <input class="wf-input" type="text" inputmode="email" value="ana@compnay.com" aria-invalid="true" autocomplete="off">
-            <span class="wf-err" role="alert">Could not deliver</span>
-          </label>
+          <div class="wf-field">
+            <label class="k" for="inv-1">Email 1</label>
+            <input class="wf-input" id="inv-1" aria-describedby="inv-1-err" type="text" inputmode="email" value="dev@company,com" aria-invalid="true" autocomplete="off">
+            <span class="wf-err" id="inv-1-err" role="alert">Looks mistyped</span>
+          </div>
+          <div class="wf-field">
+            <label class="k" for="inv-2">Email 2</label>
+            <input class="wf-input" id="inv-2" aria-describedby="inv-2-err" type="text" inputmode="email" value="ana@compnay.com" aria-invalid="true" autocomplete="off">
+            <span class="wf-err" id="inv-2-err" role="alert">Could not deliver</span>
+          </div>
           <div class="wf-btns">
             <a class="wf-btn solid" href="onboarding-invite-loading.html">Try again on the failed ones</a>
             <a class="wf-btn" href="onboarding-invite.html">Skip for now</a>
@@ -59,18 +62,14 @@
           </div>
           <p class="wf-micro">Join code: <strong>STEADY-OTTER</strong></p>
         </div>
+        </div>
       </div>
     </main>
   </div>
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Invite-send error 3.3, Error shown';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 </body>
 </html>

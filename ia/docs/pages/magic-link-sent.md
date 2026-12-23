@@ -12,7 +12,7 @@
 
 1. **Pre-auth header**: the Brio mark and a "Back to log in" link (a reduced 0.1 variant, no job tabs).
 2. **Confirmation mark and heading**: a simple black-and-white confirmation badge and "Check your email". Calm, done, not alarming.
-3. **Body with the target address**: "We sent a link to you@company.com. Open it to continue." Showing the address lets the operator catch a typo immediately.
+3. **Body with the target address**: "Check you@company.com for a link from Brio. Open it to continue." It does not say that an account exists (D-42). Showing the address lets the operator catch a typo immediately.
 4. **Open-mail hint**: a helper line or button to open the mail app, plus the link's expiry ("The link expires in about 15 minutes"), so expectations are set before it lapses to 2.3.
 5. **Resend**: "Didn't get it? Resend", with a short cooldown to prevent spamming, and a "Use a different email" path back to the requesting page (2.0 or 2.1).
 

@@ -8,23 +8,21 @@
   <title>How Brio keeps team wellbeing private | Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
     <a class="wf-skip" href="#content">Skip to content</a>
     <nav class="wf-appbar" aria-label="Brio">
       <div class="wf-appbar-inner">
-        <span class="wf-brand">Brio</span>
+        <span><a class="wf-navlink" href="index.html"><span class="wf-brand">Brio</span></a></span>
         <div class="wf-navlinks">
           <a class="wf-navlink" href="pricing.html">Pricing</a>
           <a class="wf-navlink" href="security-privacy.html" aria-current="page">Security</a>
@@ -59,7 +57,7 @@
           <div class="wf-grid3">
             <div class="wf-card"><span class="wf-ico" aria-hidden="true"></span><h3 class="wf-card-h">You answer</h3><p class="wf-body">Your name is never shown with your answer, and the answer joins a team aggregate.</p></div>
             <div class="wf-card"><span class="wf-ico" aria-hidden="true"></span><h3 class="wf-card-h">It aggregates</h3><p class="wf-body">A score appears only after the check-in closes, and only if at least 5 people answered, so no one stands out.</p></div>
-            <div class="wf-card"><span class="wf-ico" aria-hidden="true"></span><h3 class="wf-card-h">The owner reads</h3><p class="wf-body">The owner sees a team number and a trend, never an individual.</p></div>
+            <div class="wf-card"><span class="wf-ico" aria-hidden="true"></span><h3 class="wf-card-h">The owner reads</h3><p class="wf-body">The owner sees a team score and a trend, never an individual.</p></div>
           </div>
           <p class="wf-micro">If fewer than 5 people answer, no results are shown at all. On a small team, that is the point: no one can be singled out.</p>
         </section>
@@ -80,7 +78,7 @@
           <div class="wf-seepanel">
             <div class="st">Can see</div>
             <div class="wf-see-row"><span class="mk" aria-hidden="true">+</span><span>The team wellbeing score and its trend</span></div>
-            <div class="wf-see-row"><span class="mk" aria-hidden="true">+</span><span>How many people answered</span></div>
+            <div class="wf-see-row"><span class="mk" aria-hidden="true">+</span><span>The share of the team that answered</span></div>
             <div class="st">Cannot see</div>
             <div class="wf-see-row no"><span class="mk" aria-hidden="true">&#215;</span><span>Any individual response, name, or who answered</span></div>
             <div class="wf-see-row no"><span class="mk" aria-hidden="true">&#215;</span><span>Any group smaller than 5</span></div>
@@ -90,7 +88,7 @@
         <section id="faq" aria-label="Privacy questions">
           <h2>Privacy questions</h2>
           <div class="wf-list" role="list">
-            <div class="wf-list-row qa" role="listitem"><div class="q">Can my manager see my answer?</div><div class="a">No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered.</div></div>
+            <div class="wf-list-row qa" role="listitem"><div class="q">Can my manager see my answer?</div><div class="a">No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered. Your manager also sees who was invited, never who answered.</div></div>
             <div class="wf-list-row qa" role="listitem"><div class="q">What if my team is small?</div><div class="a">If fewer than 5 answer, no results are shown at all, so no one can be singled out.</div></div>
             <div class="wf-list-row qa" role="listitem"><div class="q">Do you sell my data?</div><div class="a">No. Individual data is never shown or sold; the subscription pays for the aggregate.</div></div>
           </div>
@@ -136,13 +134,7 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Security and privacy 1.1, Default';
-</script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

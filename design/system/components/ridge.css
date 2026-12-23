@@ -1,0 +1,56 @@
+/* Ridge, level 1.
+ * Roles read: --text-deep
+ * Page: design/kit/ridge.html
+ * The last five check-ins as text. sky.js draws the ridge through these numbers and puts each one
+ * under its own point; without the script they stand in a row, and nothing is lost.
+ */
+.wf-ridge {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  list-style: none;
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+.wf-ridge li {
+  color: var(--text-deep);
+  font-size: min(var(--text-13), 6cqi);   /* doubled text on a phone: five weeks still stand side by side */
+  font-weight: var(--weight-strong);
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+.wf-ridge b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-16), 2cqi, 1.875rem);
+  font-weight: var(--weight-display);
+}
+.wf-ridge.on {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+.wf-ridge.on li {
+  position: absolute;
+  transform: translateX(-50%);
+  padding-top: var(--space-3);
+}
+.wf-ridge.on li:not(.open)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-full);
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.wf-ridge .open {   /* a week that is not closed stands in the fog: the ink of the page, no point */
+  color: var(--text-primary);
+  white-space: normal;   /* "No score" takes two lines on a phone and stays inside the fog */
+  width: min(5.5em, 18cqi);
+}

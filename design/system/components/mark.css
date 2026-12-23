@@ -1,0 +1,15 @@
+/* Week mark, level 1.
+ * Roles read: none, the colours are inside the picture, one for every state
+ * Page: design/kit/mark.html
+ * A week as a stamp: a sun, a ridge and the weather. Always beside a word, never instead of it.
+ */
+.wf-mark {
+  flex: none;
+  width: var(--size-mark);
+  height: var(--size-mark);
+  background: var(--mark-steady) center / contain no-repeat;
+}
+.wf-mark.high { background-image: var(--mark-high); }
+.wf-mark.low  { background-image: var(--mark-low); }
+.wf-mark.dip  { background-image: var(--mark-dip); }
+.wf-mark.open { background-image: var(--mark-open); }

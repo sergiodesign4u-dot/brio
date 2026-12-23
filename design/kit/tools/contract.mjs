@@ -1,13 +1,13 @@
 /* The mechanical half of the rollout contract (stage 12): what a screen file may not hold.
  *   node design/kit/tools/contract.mjs [design/file.html ...]   no argument reads every coloured screen; exit 1 on a defect
- * Not judged: attributes inside an inline <svg>, and the skeleton (fonts, _proto.css, _nav.css, scripts). */
+ * Not judged: attributes inside an inline <svg>, and the skeleton (fonts, _proto.css, scripts). */
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, screens } from './_lib.mjs';
 const css = [], walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.css') && css.push(path.join(d, e.name)));
 walk(path.join(ROOT, 'design/system'));
 const known = new Set(css.flatMap(f => [...fs.readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\([^)]*\)/g, '').matchAll(/\.([a-zA-Z][\w-]*)/g)].map(m => m[1])));
-const SHEETS = ['system/index.css', '_proto.css', '../_nav.css'];
+const SHEETS = ['system/index.css', '_proto.css'];
 const files = process.argv.slice(2).length ? process.argv.slice(2) : screens();
 let bad = 0; const say = (f, m) => { bad++; console.log(`${f}: ${m}`); };
 for (const f of files) {
@@ -24,7 +24,7 @@ for (const f of files) {
   if (!/name="viewport"/.test(t)) say(f, 'no viewport');
   if (!/<html lang="en"/.test(t)) say(f, 'lang');
   if ((body.match(/<h1\b/g) || []).length !== 1) say(f, 'h1 is not one (U1)');
-  for (const id of ['sidebar', 'dz-strip']) if (!t.includes(`id="${id}"`)) say(f, `no #${id}`);
+  for (const id of ['ds-panel']) if (!t.includes(`id="${id}"`)) say(f, `no #${id}`);
 }
 console.log(`${files.length} files, ${known.size} classes known, ${bad} defects`);
 process.exit(bad ? 1 : 0);

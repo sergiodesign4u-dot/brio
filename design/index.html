@@ -8,23 +8,21 @@
 <title>Employee wellbeing for teams with no HR | Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
     <a class="wf-skip" href="#content">Skip to content</a>
     <nav class="wf-appbar" id="wf-appbar" aria-label="Brio">
       <div class="wf-appbar-inner">
-        <span class="wf-brand">Brio</span>
+        <span><a class="wf-navlink" href="index.html" aria-current="page"><span class="wf-brand">Brio</span></a></span>
         <div class="wf-navlinks">
           <a class="wf-navlink" href="pricing.html">Pricing</a>
           <a class="wf-navlink" href="security-privacy.html">Security</a>
@@ -36,76 +34,167 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-mkt">
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="steady" aria-label="Introduction">
+        <canvas class="wf-sky" data-mode="hero" aria-hidden="true"></canvas>
+        <p class="wf-eyebrow">Employee wellbeing for teams with no HR</p>
+        <h1 class="giant">See how the team is, not who said it.</h1>
+        <div class="low row">
+          <p>Brio runs a weekly check-in for small companies with no HR team. Every answer sinks into one landscape, and that is all anyone can see.</p>
+          <div class="wf-btns">
+            <a class="wf-btn solid" href="signup.html">Start free</a>
+            <a class="wf-btn" href="security-privacy.html">See how privacy works</a>
+          </div>
+        </div>
+      </section>
 
-        <section class="wf-hero" aria-label="Introduction">
-          <div class="wf-hero-grid">
-            <div>
-              <p class="wf-eyebrow">Employee wellbeing, without surveillance</p>
-              <h1>Employee wellbeing for teams with no HR</h1>
-              <p class="wf-lead">Brio is employee wellbeing software for small companies with no HR team. Whoever got handed people work gets a guided way to run real programs, and the owner gets an honest team read. Individual answers are never shown to anyone.</p>
-              <div class="wf-btns">
-                <a class="wf-btn solid" href="signup.html">Start free</a>
-                <a class="wf-btn" href="security-privacy.html">See how privacy works</a>
+      <section class="wf-part two" aria-label="What Brio does">
+        <h2>One question a week. One honest word back.</h2>
+        <p class="wf-lead">You do not need an HR background. Brio recommends a first program, sends the question, reads the answers as a group, and tells you what to do next.</p>
+      </section>
+      <section class="wf-part near" aria-label="What you get on Friday">
+        <figure>
+          <div class="wf-stage framed" data-sky="steady">
+            <canvas class="wf-sky" data-mode="chart" aria-hidden="true"></canvas>
+            <div class="wf-say">
+              <p class="wk">Your team pulse, week of Aug 3</p>
+              <p class="word">Steady</p>
+              <div class="means">
+                <p class="wf-metric">7.4 <span>out of 10, up 0.1 from last week</span></p>
+                <p>The team is holding steady this week, in line with last.</p>
               </div>
-              <p class="wf-micro">No credit card. Free for up to 10 people.</p>
             </div>
-            <div class="wf-media shot"><img src="visuals/product-dashboard.jpg" alt="The Brio dashboard: the team pulse, the read and the next step"></div>
+            <ol class="wf-ridge" aria-label="Last five check-ins">
+          <li><b>7.7</b> Jul 6</li>
+          <li><b>7.2</b> Jul 13</li>
+          <li><b>7.5</b> Jul 20</li>
+          <li><b>7.3</b> Jul 27</li>
+          <li><b>7.4</b> Aug 3</li>
+        </ol>
           </div>
-        </section>
+          <figcaption class="wf-micro">An example of what you see when a week closes: a word, a score, and the last five weeks.</figcaption>
+        </figure>
+        <div class="wf-btns"><a class="wf-btn solid" href="signup.html">Start free</a><span class="wf-micro">Set up in under 5 minutes. No credit card.</span></div>
+      </section>
 
-        <section id="how" aria-label="How Brio works">
-          <h2>How Brio works</h2>
-          <div class="wf-grid3">
-            <div class="wf-card"><span class="wf-ico" aria-hidden="true"></span><h3 class="wf-card-h">1. Pick a program</h3><p class="wf-body">Brio recommends a first program by your team size. You launch it, you do not build it.</p></div>
-            <div class="wf-card"><span class="wf-ico" aria-hidden="true"></span><h3 class="wf-card-h">2. The team checks in</h3><p class="wf-body">A weekly check-in takes under 30 seconds. No account is needed for the first one.</p></div>
-            <div class="wf-card"><span class="wf-ico" aria-hidden="true"></span><h3 class="wf-card-h">3. You read the pulse</h3><p class="wf-body">A plain-language score, what it means, and one next step. Aggregate only, never who.</p></div>
+      <section class="wf-stage wf-story" id="how" data-sky="steady" aria-label="How Brio works">
+        <canvas class="wf-sky" data-mode="story" aria-hidden="true"></canvas>
+        <h2 class="wf-sr">How a week works</h2>
+        <ol>
+          <li data-step="steady">
+            <p>Monday</p>
+            <h3 class="giant">The question goes out.</h3>
+            <p>The team answers from a link in under 30 seconds. No account is needed.</p>
+          </li>
+          <li data-step="open">
+            <p>Until Friday</p>
+            <h3 class="giant">Only fog.</h3>
+            <p>There is no live count, for you or for the owner. No one can work out who answered.</p>
+          </li>
+          <li data-step="steady">
+            <p>After Friday</p>
+            <h3 class="giant">The fog lifts.</h3>
+            <p>You get a word, a score, and what it means. It takes at least 5 answers. Under that, the fog stays.</p>
+          </li>
+          <li data-step="dip">
+            <p>In a hard week</p>
+            <h3 class="giant">You see the weather turn.</h3>
+            <p>Brio tells you the team is dipping and gives you a message you can send to everyone.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="privacy" aria-label="Privacy">
+        <div class="wf-stage wf-above" data-sky="steady">
+          <canvas class="wf-sky" data-mode="split" data-seed="4" aria-hidden="true"></canvas>
+          <h2>Above the horizon</h2>
+          <p>What you and the owner see.</p>
+          <ul>
+            <li>The team score</li>
+            <li>Its trend</li>
+            <li>The share that answered</li>
+          </ul>
+        </div>
+        <div class="wf-below">
+          <h2>Under the ground</h2>
+          <p>What no one sees, on any plan. <a href="security-privacy.html">See exactly what the owner can and cannot see</a>.</p>
+          <ul>
+            <li>A name beside an answer</li>
+            <li>A single answer</li>
+            <li>Any group smaller than 5</li>
+          </ul>
+          <div class="wf-btns"><a class="wf-btn solid" href="signup.html">Start free</a></div>
+        </div>
+      </section>
+
+      <section class="wf-part" id="programs" aria-label="Programs">
+        <h2>Start with one program. Each has its own ground.</h2>
+        <ul class="wf-grounds">
+          <li class="wf-ground" data-sky="steady-weeks"><canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas><h3>Steady Weeks</h3><p>Mental health. A gentle weekly pulse on how the team is really doing.</p><div class="wf-btns"><a class="wf-btn solid" href="signup.html">Start with Steady Weeks</a></div></li>
+          <li class="wf-ground" data-sky="move-more"><canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas><h3>Move More</h3><p>Physical. Small movement goals the team shares. Encouragement, never a leaderboard.</p><div class="wf-btns"><a class="wf-btn" href="signup.html">Start with Move More</a></div></li>
+          <li class="wf-ground" data-sky="money-calm"><canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas><h3>Money Calm</h3><p>Financial. A low-pressure read on how settled the team feels about money.</p><div class="wf-btns"><a class="wf-btn" href="signup.html">Start with Money Calm</a></div></li>
+          <li class="wf-ground" data-sky="team-ties"><canvas class="wf-sky" data-mode="prog" aria-hidden="true"></canvas><h3>Team Ties</h3><p>Social. A sense of how connected people feel to the team.</p><div class="wf-btns"><a class="wf-btn" href="signup.html">Start with Team Ties</a></div></li>
+        </ul>
+        <p class="wf-micro">Every plan starts with one program. Starter and Growth open all four.</p>
+      </section>
+
+      <section class="wf-part" id="pricing" aria-label="Pricing">
+        <h2>Start free, upgrade when you are ready</h2>
+        <div class="wf-seats">
+          <label for="seats">How many people are on your team?</label>
+          <output for="seats">18</output>
+          <input type="range" id="seats" min="5" max="200" value="18">
+        </div>
+        <div class="wf-plans">
+          <div class="wf-plan" data-rate="0">
+            <div class="ph"><h3 class="pn">Free</h3></div>
+            <div class="pp"><b>$0</b> <span>/ month</span></div>
+            <p class="tot">Covers up to 10 people, your team has 18</p>
+            <div class="pcta"><a class="wf-btn block" href="signup.html">Start free</a></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Up to 10 people</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>One program, weekly check-in</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Aggregate score for the operator</span></div>
+            <div class="prow no"><span class="mk">&#215;</span><span>No owner dashboard</span></div>
           </div>
-        </section>
-
-        <section id="privacy" aria-label="Privacy">
-          <h2>Your team's privacy is the product</h2>
-          <div class="wf-grid">
-            <div>
-              <div class="wf-strip2">Aggregate only. Brio never shows any individual's answers, to you or to the owner. A score appears only after the check-in closes, and only if at least 5 people answered. There is no live count. <a href="security-privacy.html">See exactly what the owner can and cannot see</a>.</div>
-            </div>
-            <div class="wf-media"><img src="visuals/product-owner-view.jpg" alt="What the owner sees: a team score and its trend"></div>
+          <div class="wf-plan rec" data-rate="5">
+            <div class="ph"><h3 class="pn">Starter</h3><span class="wf-tag on">Fits your team</span></div>
+            <div class="pp"><b>$5</b> <span>/ seat / month</span></div>
+            <p class="tot">$90 a month for 18 people</p>
+            <div class="pcta"><a class="wf-btn solid block" href="signup.html">Choose Starter</a></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Up to 50 people</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Full program library and trends</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Owner dashboard, aggregate only</span></div>
           </div>
-        </section>
-
-        <section id="programs" aria-label="Programs">
-          <h2>Programs for every kind of wellbeing</h2>
-          <div class="wf-grid4">
-            <div class="wf-card"><span class="wf-ico round" aria-hidden="true"></span><h3 class="wf-card-h">Mental health</h3></div>
-            <div class="wf-card"><span class="wf-ico round" aria-hidden="true"></span><h3 class="wf-card-h">Physical</h3></div>
-            <div class="wf-card"><span class="wf-ico round" aria-hidden="true"></span><h3 class="wf-card-h">Financial</h3></div>
-            <div class="wf-card"><span class="wf-ico round" aria-hidden="true"></span><h3 class="wf-card-h">Social</h3></div>
+          <div class="wf-plan" data-rate="9">
+            <div class="ph"><h3 class="pn">Growth</h3></div>
+            <div class="pp"><b>$9</b> <span>/ seat / month</span></div>
+            <p class="tot">$162 a month for 18 people</p>
+            <div class="pcta"><a class="wf-btn block" href="signup.html">Choose Growth</a></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Made for 51 to 200+ people, open to any team size</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Multi-team aggregation</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Advanced trend analytics</span></div>
+            <div class="prow"><span class="mk">&#10003;</span><span>Integrations and priority support</span></div>
           </div>
-        </section>
+        </div>
+        <p class="wf-micro">Pricing is per seat and billed monthly. The owner does not take a seat.</p>
+        <p><a href="pricing.html">See pricing</a></p>
+      </section>
 
-        <section id="pricing" aria-label="Pricing">
-          <h2>Start free, upgrade when you are ready</h2>
-          <p class="wf-body">Free for up to 10 people. Paid plans add the owner dashboard and the full program library. <a href="pricing.html">See pricing</a>.</p>
-        </section>
+      <section class="wf-part two" id="faq" aria-label="Questions people ask">
+        <h2>Questions people ask</h2>
+        <div class="wf-list">
+          <div class="wf-list-row"><span class="who">Can my manager see my answer?</span><a class="wf-rowlink" href="help.html#privacy" aria-label="Read, Can my manager see my answer?">Read</a></div>
+          <div class="wf-list-row"><span class="who">Do employees need an account?</span><a class="wf-rowlink" href="help.html#setup" aria-label="Read, Do employees need an account?">Read</a></div>
+          <div class="wf-list-row"><span class="who">What does the owner actually see?</span><a class="wf-rowlink" href="help.html#privacy" aria-label="Read, What does the owner actually see?">Read</a></div>
+        </div>
+      </section>
 
-        <section id="faq" aria-label="Questions people ask">
-          <h2>Questions people ask</h2>
-          <div class="wf-list">
-            <div class="wf-list-row"><span class="who">Can my manager see my answer?</span><a class="wf-rowlink" href="help.html#privacy">Read</a></div>
-            <div class="wf-list-row"><span class="who">Do employees need an account?</span><a class="wf-rowlink" href="help.html#setup">Read</a></div>
-            <div class="wf-list-row"><span class="who">What does the owner actually see?</span><a class="wf-rowlink" href="help.html#privacy">Read</a></div>
-          </div>
-        </section>
-
-        <section class="wf-cta-final" aria-label="Get started">
-          <h2>Start in five minutes</h2>
-          <p class="wf-body">No credit card. Free for up to 10 people.</p>
-          <a class="wf-btn solid" href="signup.html">Start free</a>
-        </section>
-
-      </div>
-    
+      <section class="wf-stage wf-last" data-sky="steady" data-night aria-label="Get started">
+        <canvas class="wf-sky" data-mode="own" data-seed="7" aria-hidden="true"></canvas>
+        <h2 class="giant">Look up on Friday.</h2>
+        <p>No credit card. Free for up to 10 people.</p>
+        <div class="wf-btns"><a class="wf-btn solid" href="signup.html">Start free</a></div>
+      </section>
     </main>
 
     <footer class="wf-pubfoot" id="wf-appfoot">
@@ -139,11 +228,8 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

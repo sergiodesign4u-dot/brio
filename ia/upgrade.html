@@ -139,8 +139,8 @@
     <ol>
       <li><strong>Dialog title and close</strong>: "Upgrade to Starter" with a close control. Close equals Stay on Free: a no-charge exit.</li>
       <li><strong>Tier</strong>: the Starter tier and the line that matters here, the owner dashboard is included (0.6 tiers).</li>
-      <li><strong>Seats</strong>: prefilled from the current team size, with the per-seat price. Per-seat pricing, so seats drive the total.</li>
-      <li><strong>Price</strong>: the computed monthly total (seats times per-seat), billed monthly. Pricing is a hypothesis, benchmarked.</li>
+      <li><strong>Seats</strong>: prefilled from the current team size (18 in the product), with the per-seat price. Per-seat pricing, so seats drive the total. Under the field one line says that Free covers up to 10 people and how many the team has.</li>
+      <li><strong>Price</strong>: the computed monthly total (seats times per-seat, 18 x $5 = $90 in the product), billed monthly. Pricing is a hypothesis, benchmarked.</li>
       <li><strong>Payment</strong>: a card block (card number, expiry, security code). The structural place for the payment-provider element.</li>
       <li><strong>Primary and recoverable exit</strong>: "Upgrade now" (pay) as the primary; "Stay on Free" as the always-present exit back to 7.0. On failure, to 7.3.</li>
     </ol>
@@ -190,9 +190,9 @@
                 <div class="tn">Starter</div>
                 <div class="ti">Full pulse and trends, plus the owner dashboard (aggregate only).</div>
               </div>
-              <div class="wf-line"><span>Seats <span class="sub">from your team size</span></span><span class="wf-seats"><span class="wf-step">-</span><span>12</span><span class="wf-step">+</span></span></div>
+              <div class="wf-line"><span>Seats <span class="sub">from your team size</span></span><span class="wf-seats"><span class="wf-step">-</span><span>18</span><span class="wf-step">+</span></span></div>
               <div class="wf-line"><span>Per seat <span class="sub">billed monthly</span></span><span>$5 / mo <span class="hyp">Hyp</span></span></div>
-              <div class="wf-total"><span class="wf-plain">Total</span><span class="amt">$60 / mo</span></div>
+              <div class="wf-total"><span class="wf-plain">Total</span><span class="amt">$90 / mo</span></div>
               <div class="wf-lbl">Card number</div>
               <div class="wf-input">1234 1234 1234 1234</div>
               <div class="wf-pay" style="margin-top:8px;">
@@ -215,8 +215,8 @@
             <div class="grab"></div>
             <div class="mtitle" style="display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:700;margin-bottom:12px;">Upgrade to Starter <span class="x" style="margin-left:auto;color:#9a9a9a;border:1px solid #444;border-radius:4px;width:20px;height:20px;text-align:center;line-height:18px;font-size:12px;">x</span></div>
             <div class="wf-tier"><div class="tn">Starter</div><div class="ti">Owner dashboard (aggregate only) included.</div></div>
-            <div class="wf-line"><span>Seats</span><span class="wf-seats"><span class="wf-step">-</span><span>12</span><span class="wf-step">+</span></span></div>
-            <div class="wf-total"><span class="wf-plain"><span class="wf-bnum">4</span>Total</span><span class="amt">$60 / mo <span class="hyp">Hyp</span></span></div>
+            <div class="wf-line"><span>Seats</span><span class="wf-seats"><span class="wf-step">-</span><span>18</span><span class="wf-step">+</span></span></div>
+            <div class="wf-total"><span class="wf-plain"><span class="wf-bnum">4</span>Total</span><span class="amt">$90 / mo <span class="hyp">Hyp</span></span></div>
             <div class="wf-lbl">Card</div>
             <div class="wf-input">1234 1234 1234 1234</div>
             <span class="wf-b solid block" style="margin-top:12px;">Upgrade now</span>

@@ -1,0 +1,177 @@
+/* Stage, level 3.
+ * Roles read: --bg-action, --bg-deep, --text-deep, --text-on-action, --text-primary
+ * Page: design/kit/stage.html
+ * The top of a screen: a sky, and what the screen says. The bar of the page lies on it. The state
+ * is data-sky on the stage, and every role inside it takes the ink of that weather (tokens.css),
+ * so a button, a link or a field needs no rule of its own here.
+ */
+.wf-stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;   /* the word, a giant line and the row under it follow the stage, not the window */
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-primary);
+  padding: var(--size-appbar) var(--space-stage-x) var(--space-7);
+}
+.wf-stage h1 {
+  margin: 0;
+}
+.wf-stage .wf-btn:not(.solid) {
+  background: none;
+}
+/* band: the head of a working page. The sky says where you are, and gets out of the way. */
+.wf-stage.band {
+  min-height: clamp(15.5rem, 11rem + 18cqi, 22.5rem);
+}
+/* tall: the picture carries the read, so it takes the first screen. */
+.wf-stage.tall {
+  min-height: clamp(42rem, 100svh, 62rem);
+}
+/* With a ridge the words take the upper part and the chart the lower one, whatever the words are:
+ * the stage grows until both fit, so a button never lies on a point. */
+.wf-stage:has(> .wf-ridge) {
+  display: grid;
+  grid-template-rows: 54fr 46fr;
+  padding-bottom: 0;
+}
+/* The week, 4.0: a line that names it, the word, and what it means. The ridge below is the chart. */
+.wf-say .wk {
+  font-family: var(--font-body);
+  font-size: var(--text-16);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-lead);
+  letter-spacing: 0;
+}
+.wf-say .wk a {   /* the way back is a target, 24px and more */
+  position: relative;   /* above the box of the giant line under it */
+  z-index: 1;
+  display: inline-block;
+  padding-block: var(--space-2);
+  margin-block: calc(-1 * var(--space-2));
+}
+.wf-say .word {
+  overflow-wrap: anywhere;   /* wider letters break the word, they do not cut it */
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-word);
+  line-height: var(--leading-word);
+  letter-spacing: -.06em;
+  margin: 0 0 .17em -.04em;
+}
+.wf-say .word.long {
+  font-size: var(--text-word-long);
+}
+.wf-say .means {
+  display: grid;
+  gap: var(--space-3) var(--space-7);
+  align-items: center;
+}
+.wf-say .means > p:not(.wf-metric) {
+  font-size: var(--text-16);
+  max-width: 27em;
+}
+.wf-stage .wf-eyebrow {
+  font-size: var(--text-16);
+  margin-bottom: var(--space-2);
+}
+.wf-say .wf-metric {
+  font-size: var(--text-32);
+  font-weight: var(--weight-display);
+}
+.wf-say .wf-metric span {
+  font-size: var(--text-16);
+}
+.wf-say .means .wf-btns {
+  align-items: center;
+}
+/* One reading line down the left edge: the word, the number, what it means, and right under the
+ * sentence the step it asks for. The actions never drift to the far side of the picture. */
+.wf-say .means .wf-btns {
+  margin-top: var(--space-2);
+}
+@container (width > 60rem) {
+  .wf-say .means:has(> .wf-metric) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .wf-say .means .wf-btns {
+    grid-column: 1 / -1;
+  }
+  .wf-say .means > p:not(.wf-metric) {
+    max-width: 34em;
+  }
+}
+.wf-stage:has(> .wf-ridge) > .wf-say {   /* room between the last action and the first point */
+  padding-bottom: var(--space-5);
+}
+.wf-say .giant {
+  margin-bottom: var(--space-5);
+}
+.wf-say .wf-skel {
+  margin-block: var(--space-4);
+}
+/* framed: the product shown inside a page that sells it, 0.0. */
+.wf-stage.framed {
+  min-height: clamp(38rem, 52cqi, 48rem);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-6) 0;
+}
+/* A giant heading, 0.0 and 10.2. */
+.wf-stage .giant,
+.wf-story .giant {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-giant);
+  line-height: .92;
+  letter-spacing: -.055em;
+  max-width: 7.5em;
+  text-wrap: balance;
+}
+/* What lies on the near ridge: it is dark in every weather but fog, so the ink is the light one. */
+.wf-stage .low {
+  margin-top: auto;
+  color: var(--text-deep);
+  --text-primary: var(--text-deep);
+  --text-secondary: var(--text-deep);
+  --text-hover: var(--text-deep);
+  --line-control: var(--text-deep);
+  --line-hover: var(--text-deep);
+  --color-focus: var(--text-deep);
+  --bg-action: var(--text-deep);
+  --text-on-action: var(--plum-900);
+}
+.wf-stage .low p {
+  max-width: 27em;
+}
+.wf-stage .low.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-7);
+  padding-bottom: var(--space-6);
+}
+/* The last stage of a public page: the night, one line and one action. */
+.wf-stage.wf-last {
+  min-height: clamp(34rem, 80svh, 52rem);
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+}
+.wf-last > p {
+  font-size: var(--text-20);
+  margin: var(--space-5) 0;
+}
+.wf-ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  justify-items: start;
+  padding-bottom: var(--space-7);
+}
+.wf-ask > .wf-answers {
+  width: 100%;
+}
+.wf-ask > .wf-eyebrow {
+  margin: 0;
+}

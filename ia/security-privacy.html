@@ -156,7 +156,7 @@
     <ol>
       <li><strong>Public nav</strong> (0.1 pre-auth): the Brio mark, marketing links (Pricing, Security active, About), Log in, Start free. No job tabs.</li>
       <li><strong>Hero</strong>: H1 "Your team's answers stay private", a subhead, and Start free. The LCP is the heading text.</li>
-      <li><strong>How the aggregate-only model works</strong>: a plain three-step explanation (your answer joins an aggregate, results appear only above a minimum of 5, the owner sees a team number, never an individual).</li>
+      <li><strong>How the aggregate-only model works</strong>: a plain three-step explanation (your answer joins an aggregate, results appear only above a minimum of 5, the owner sees a team score, never an individual).</li>
       <li><strong>The five claims (public framing)</strong>: the canonical 0.3 spine, fuller and third-person.</li>
       <li><strong>What the owner can and cannot see</strong>: the can and cannot panel (the same wf-see and wf-seerow used at 7.0, 8.2, 9.0).</li>
       <li><strong>Privacy questions (FAQ)</strong>: real questions and answers, marked up as an FAQ (the FAQPage schema source).</li>
@@ -188,7 +188,7 @@
               <div class="wf-arrow">&#8594;</div>
               <div class="wf-step"><div class="sn">Aggregate</div><div class="stx">It joins at least 5 others, so no one stands out</div></div>
               <div class="wf-arrow">&#8594;</div>
-              <div class="wf-step"><div class="sn">Owner</div><div class="stx">Sees a team number and trend, never a person</div></div>
+              <div class="wf-step"><div class="sn">Owner</div><div class="stx">Sees a team score and trend, never a person</div></div>
             </div>
           </div>
           <div class="wf-sec">
@@ -204,7 +204,7 @@
             <div class="wf-see">
               <div class="st">Can see</div>
               <div class="wf-seerow"><span class="mk">+</span><span>The team wellbeing score and its trend</span></div>
-              <div class="wf-seerow"><span class="mk">+</span><span>How many people took part</span></div>
+              <div class="wf-seerow"><span class="mk">+</span><span>The share of the team that answered</span></div>
               <div class="st" style="margin-top:10px;">Cannot see</div>
               <div class="wf-seerow no"><span class="mk">x</span><span>Any individual response, name, or who answered</span></div>
               <div class="wf-seerow no"><span class="mk">x</span><span>Any group smaller than 5</span></div>
@@ -213,7 +213,7 @@
           <div class="wf-sec">
             <div class="lbl">6 &middot; privacy FAQ (FAQPage schema source)</div>
             <div class="wf-faq">
-              <div class="wf-faqrow"><div class="wf-faqq">Can my manager see my answer?</div><div class="wf-faqa">No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered.</div></div>
+              <div class="wf-faqrow"><div class="wf-faqq">Can my manager see my answer?</div><div class="wf-faqa">No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered. Your manager also sees who was invited, never who answered.</div></div>
               <div class="wf-faqrow"><div class="wf-faqq">What if my team is small?</div><div class="wf-faqa">If fewer than 5 answer, no results are shown at all, so no one can be singled out.</div></div>
               <div class="wf-faqrow"><div class="wf-faqq">Do you sell my data?</div><div class="wf-faqa">No. Individual data is never shown or sold; the subscription pays for the aggregate.</div></div>
             </div>
@@ -235,7 +235,7 @@
               <div class="wf-flow" style="flex-direction:column;">
                 <div class="wf-step"><div class="sn">You</div><div class="stx">Answer anonymously</div></div>
                 <div class="wf-step"><div class="sn">Aggregate</div><div class="stx">Joins 5+ others</div></div>
-                <div class="wf-step"><div class="sn">Owner</div><div class="stx">Sees a team number only</div></div>
+                <div class="wf-step"><div class="sn">Owner</div><div class="stx">Sees a team score only</div></div>
               </div>
             </div>
             <div class="wf-sec">

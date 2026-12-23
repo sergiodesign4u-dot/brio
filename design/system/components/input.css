@@ -7,12 +7,13 @@
   display: block;
   width: 100%;
   font: inherit;
-  font-size: var(--text-15);
+  font-size: var(--text-16);
   background: var(--bg-control);
   color: var(--text-primary);
   border: var(--line-1) solid var(--line-control);
   border-radius: var(--radius-md);
-  padding: var(--space-3) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  min-height: var(--size-button);
   transition: border-color var(--dur-fast) var(--ease-standard);   /* answer. The ring appears at once, the edge follows */
 }
 .wf-input::placeholder {
@@ -52,5 +53,6 @@
 /* Stage 12, critique of batches 3 and 4. The error was said only by the small line under the
  * field. The edge now says which fields it is about; under focus the focus edge wins. */
 .wf-input[aria-invalid="true"]:not(:focus-visible) {
+  background: var(--bg-alert-soft);
   border-color: var(--line-alert);
 }

@@ -58,22 +58,23 @@ img {
 .wf-screen h1 {
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-display);
   line-height: var(--leading-heading);
-  letter-spacing: -.02em;
-  margin-bottom: var(--space-2);   /* 4px until stage 12: the lead stuck to the heading, ordered by the user */
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;   /* a long word at 200% text breaks, the page does not scroll sideways */
+  margin-bottom: var(--space-3);   /* 4px until stage 12: the lead stuck to the heading, ordered by the user */
 }
 .wf-screen h2 {
   font-family: var(--font-display);
-  font-size: var(--text-15);
-  font-weight: var(--weight-strong);
+  font-size: var(--text-20);
+  font-weight: var(--weight-display);
+  letter-spacing: -.02em;
   margin: 0 0 var(--space-3);
 }
 .wf-eyebrow {
   font-size: var(--text-13);
   font-weight: var(--weight-strong);
-  letter-spacing: .06em;
-  text-transform: uppercase;
   color: var(--text-secondary);
   margin-bottom: var(--space-1);
 }
@@ -135,8 +136,10 @@ a:focus-visible {
 .wf-mkt h2 {
   font-family: var(--font-display);
   font-size: var(--text-section);
-  font-weight: var(--weight-strong);
-  letter-spacing: -.02em;
+  font-weight: var(--weight-display);
+  line-height: var(--leading-heading);
+  letter-spacing: -.04em;
+  text-wrap: balance;
   margin-bottom: var(--space-4);
 }
 .wf-body {
@@ -175,4 +178,10 @@ a:focus-visible {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+/* Horizon. A screen with a sky runs from edge to edge: the column lets go of its measure and its
+ * padding, and each part under the sky takes its own side space (layout.css, .wf-part). */
+.wf-content.full {
+  max-width: none;
+  padding: 0;
 }

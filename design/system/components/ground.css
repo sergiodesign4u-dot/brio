@@ -1,0 +1,100 @@
+/* Program ground, level 2.
+ * Roles read: --sky-ground, --text-deep
+ * Page: design/kit/ground.html
+ * A program has a land of its own: hills, mountains, water, peaks. The picture is on top, and the
+ * words stand on its ground, so they never lie on the picture.
+ */
+.wf-grounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-col-min), 100%), 1fr));
+  gap: var(--grid-gap);
+  list-style: none;
+}
+.wf-ground {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--sky-ground);
+  color: var(--text-deep);
+  --text-primary: var(--text-deep);
+  --text-secondary: var(--text-deep);
+  --text-hover: var(--text-deep);
+  --line-control: var(--text-deep);
+  --line-hover: var(--text-deep);
+  --color-focus: var(--text-deep);
+  --bg-action: var(--text-deep);
+  --text-on-action: var(--plum-900);
+  padding: 0 var(--space-5) var(--space-5);
+}
+.wf-ground .wf-sky {
+  position: static;
+  z-index: auto;
+  width: calc(100% + 2 * var(--space-5));
+  height: clamp(12.5rem, 20cqi, 18.75rem);
+  margin: 0 calc(-1 * var(--space-5)) var(--space-1);
+  flex: none;
+}
+.wf-ground .wf-btn:not(.solid),
+.wf-ground .wf-status,
+.wf-ground .wf-tag {
+  background: none;
+}
+/* the actions of a row of grounds stand on one line, whatever the length of the words */
+.wf-ground > .wf-btns {
+  margin-top: auto;
+  padding-top: var(--space-5);
+}
+.wf-ground .badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.wf-ground h1,
+.wf-screen .wf-part .wf-ground h2,
+.wf-ground h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.6cqi, 2.5rem);
+  font-weight: var(--weight-display);
+  letter-spacing: -.045em;
+  line-height: var(--leading-tight);
+}
+.wf-ground p {
+  font-size: var(--text-16);
+  line-height: var(--leading-lead);
+  margin-top: var(--space-2);
+}
+/* wide: one program that leads, 5.0, or the head of its own page, 5.1. The words are on the left,
+ * the land is on the right, and in a narrow place the land goes back on top. */
+.wf-ground.wide h1,
+.wf-screen .wf-part .wf-ground.wide h2 {
+  font-size: var(--text-section);
+}
+.wf-ground.wide p {
+  max-width: 34em;
+}
+@container (width > 42.5rem) {
+  .wf-ground.wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    min-height: 26rem;
+    padding: 0 0 0 var(--space-6);
+  }
+  .wf-ground.wide > .wf-sky {
+    order: 2;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .wf-ground.wide > div {
+    align-self: center;
+    padding-block: var(--space-6);
+  }
+}
+.wf-ground.wide .wf-btns {
+  margin-top: var(--space-5);
+}

@@ -7,16 +7,14 @@
   <title>Monthly owner digest - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -32,29 +30,31 @@
       <article class="email-wrap" aria-label="Monthly owner digest email">
         <div class="email-head">
           <p class="from">Brio &lt;wellbeing@brio.app&gt;</p>
-          <h1>Your Acme team wellbeing, June</h1>
+          <h1>Your Acme team wellbeing, July</h1>
         </div>
 
         <div class="email-body">
-          <div class="wf-pulse">
-            <div class="read">Steady</div>
-            <p class="wf-metric">7.4 <span>out of 10</span></p>
-            <p class="interp">The team score is in line with recent cycles.</p>
-          </div>
-
-          <div class="wf-card">
-            <h2>Trend</h2>
-            <div class="wf-spark" aria-hidden="true">
-              <span class="bar h55"></span><span class="bar h58"></span><span class="bar hi h56"></span><span class="bar hi h57"></span>
+          <div class="wf-stage framed" data-sky="steady">
+            <canvas class="wf-sky" data-mode="chart" aria-hidden="true"></canvas>
+            <div class="wf-say">
+              <p class="wk">Team wellbeing, July</p>
+              <p class="word">Steady</p>
+              <div class="means">
+                <p class="wf-metric">7.4 <span>out of 10, up from 6.5 in June</span></p>
+                <p>The team held steady through July.</p>
+              </div>
             </div>
-            <p class="wf-micro">In line with last month</p>
+            <ol class="wf-ridge" aria-label="Last five check-ins">
+          <li><b>6.5</b> Jun 29</li>
+          <li><b>7.7</b> Jul 6</li>
+          <li><b>7.2</b> Jul 13</li>
+          <li><b>7.5</b> Jul 20</li>
+          <li><b>7.3</b> Jul 27</li>
+        </ol>
           </div>
 
-          <div class="wf-card">
-            <h2>Participation</h2>
-            <p class="wf-metric">72% <span>of the team answered</span></p>
-            <p class="wf-micro">A share of the team, never who.</p>
-          </div>
+          <p class="wf-metric">72% <span>of the team answered</span></p>
+          <p class="wf-micro">A share of the team, never who.</p>
 
           <div class="wf-strip2">You only ever see the team aggregate, never individual data.</div>
 
@@ -77,12 +77,7 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Monthly owner digest 9.2, Default';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 </body>
 </html>

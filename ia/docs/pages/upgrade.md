@@ -12,8 +12,8 @@
 
 1. **Dialog title and close**: "Upgrade to Starter" with a close control. The close is the same as Stay on Free: a no-charge exit.
 2. **Tier**: the Starter tier and the one line that matters here, the owner dashboard is included (0.6 tiers). This is the tier that unlocks owner visibility.
-3. **Seats**: the number of seats, prefilled from the current team size, with the per-seat price. Per-seat pricing, so seats drive the total.
-4. **Price**: the computed monthly total (seats times per-seat price), billed monthly. Pricing is a hypothesis [?], benchmarked.
+3. **Seats**: the number of seats, prefilled from the current team size (18 in the product), with the per-seat price. Per-seat pricing, so seats drive the total. Under the field one line says that Free covers up to 10 people and how many the team has.
+4. **Price**: the computed monthly total (seats times per-seat price, 18 x $5 = $90 in the product), billed monthly. Pricing is a hypothesis [?], benchmarked.
 5. **Payment**: a card block (card number, expiry, security code). In production this is a payment-provider element; here it is the structural place for it.
 6. **Primary and recoverable exit**: "Upgrade now" (pay) as the primary; "Stay on Free" as the always-present recoverable exit back to 7.0. On failure the dialog routes to 7.3.
 

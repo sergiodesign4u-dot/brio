@@ -7,16 +7,14 @@
   <title>First program - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -28,15 +26,17 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-narrow">
+    <main class="wf-content full" id="content">
+      <div class="wf-split">
+        <div class="wf-stage" data-sky="open">
+          <canvas class="wf-sky" data-mode="split" data-seed="6" aria-hidden="true"></canvas>
+          <p class="giant">Set up in under 5 minutes.</p>
+        </div>
+        <div class="wf-narrow">
         <p class="wf-eyebrow"><a href="onboarding-company.html">Back</a> / Step 2 of 3</p>
         <h1>Pick your first program</h1>
-
-        <div class="wf-state">
-          <div class="n">Could not pick one automatically</div>
-          <p class="sub">Pick your first program. Brio still marks the ones that fit a team of 10 to 24.</p>
-          <a class="wf-btn solid" href="program-library.html">Browse programs</a>
+        <p class="wf-lead">Could not pick one automatically. Brio still marks the ones that fit a team of 10 to 24.</p>
+        <a class="wf-btn solid block" href="program-library.html">Browse programs</a>
         </div>
       </div>
     </main>
@@ -44,12 +44,7 @@
 
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'First program confirm 3.1, Pre-select failed';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 </body>
 </html>

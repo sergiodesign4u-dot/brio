@@ -1,87 +1,104 @@
 /* Prototype chrome, and deliberately NOT part of design/system/.
- * The coloured screens carry a design-only navigator strip outside .wf-screen, and
- * the roadmap rail pushes the page over on wide viewports. Neither is the product.
- * Shipping them inside the system package would hand anyone who took the package
- * the prototype furniture along with it, so they live here, beside the screens that
- * carry them, and design/*.html loads this file next to system/index.css.
+ * The coloured screens carry one navigation, the panel of design/_nav.js, outside .wf-screen.
+ * It is not the product. Shipping it inside the system package would hand anyone who took the
+ * package the prototype furniture along with it, so it lives here, beside the screens.
+ *
+ * It keeps its own values, named --ds-*, and stays dark in both themes: the theme switch in it
+ * belongs to the screen. No role of the product is read here, so a redesign cannot move it.
  */
-.dz-strip {
-  position: sticky;
-  top: var(--size-rail-bar);
-  z-index: 40;   /* the shared roadmap bar is fixed above it on mobile */
-  display: flex;
-  flex-wrap: nowrap;   /* stage 12: one scrolling line, or the strip outgrows the screen it sits on */
-  overflow-x: auto;
-  white-space: nowrap;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  background: var(--bg-surface);
-  border-bottom: var(--line-1) solid var(--line-control);
-  font-size: var(--text-12);
-}
-.dz-strip .dz-id {
-  font-family: var(--font-display);
-  font-weight: var(--weight-strong);
-  letter-spacing: -.01em;
-  margin-right: var(--space-2);
-}
-.dz-strip > * {
-  flex: none;
-}
-.dz-strip a {
-  color: var(--text-secondary);
-  text-decoration: none;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-full);
-  border: var(--line-1) solid transparent;
-}
-.dz-strip a:hover {
-  color: var(--text-hover);
-  border-color: var(--line-control);
-}
-.dz-strip a.on {
-  color: var(--text-primary);
-  background: var(--bg-accent-soft);
-  font-weight: var(--weight-strong);
-}
-.dz-strip .dz-group {
-  font-weight: var(--weight-strong);
-}
-.dz-strip .dz-out {
-  border: var(--line-1) solid var(--line-control);
-}
-.dz-strip .dz-out:first-of-type {
-  margin-left: auto;
-}
-@media (max-width: 700px) {
-  .dz-strip .dz-out {
-    margin-left: 0;
-  }
-}
-body {
-  padding-top: var(--size-rail-bar);
-}
-@media (min-width: 900px) {
-  body {
-    padding-top: 0;
-    padding-left: var(--size-rail);
-  }
-}
-@media (min-width: 900px) {
-  .dz-strip {
-    top: 0;
-  }
+:root {
+  --ds-w: 252px;
+  --ds-w-shut: 44px;
+  --ds-bg: #0d0f12;
+  --ds-bg-on: #1a1e25;
+  --ds-bg-here: #16283f;
+  --ds-line: #252a33;
+  --ds-ink: #e8eaf0;
+  --ds-ink-2: #9a9fac;
+  --ds-accent: #4f9cf9;
+  --ds-face: Inter, system-ui, sans-serif;
 }
 
-/* the theme switch of the prototype strip (stage 08). Prototype chrome: the product
-   itself has no such control, the switch exists so the dark half of every role can be
-   walked on real screens rather than only on the stand. */
-.dz-strip .dz-theme {
-  margin-left: auto; cursor: pointer; font-family: inherit;
-  font-size: var(--text-12); color: var(--text-primary); background: var(--bg-control);
-  border: var(--line-1) solid var(--line-control); border-radius: var(--radius-full);
-  padding: var(--space-1) var(--space-3);
+.ds-panel {
+  display: flex; flex-direction: column;
+  background: var(--ds-bg); color: var(--ds-ink-2); color-scheme: dark;
+  border-bottom: 1px solid var(--ds-line);
+  font: 400 12.5px/1.45 var(--ds-face);
 }
-.dz-strip .dz-theme:hover { border-color: var(--line-hover); }
-.dz-strip .dz-theme:focus-visible { outline: var(--line-2) solid var(--color-focus); outline-offset: var(--space-hair); }
+.ds-panel a { color: inherit; text-decoration: none; }
+.ds-panel :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: -2px; }
+.ds-strip { display: none; }
+
+.ds-fold, .ds-hub, .ds-theme {
+  display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 11px;
+  font: 500 12px/1 var(--ds-face); color: var(--ds-ink-2);
+  background: none; border: 1px solid var(--ds-line); border-radius: 6px; cursor: pointer;
+}
+.ds-fold { width: 30px; padding: 0; font-size: 14px; }
+.ds-theme { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+.ds-fold:hover, .ds-hub:hover, .ds-theme:hover { color: var(--ds-ink); background: var(--ds-bg-on); }
+
+.ds-head { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; }
+.ds-badge, .ds-group-t, .ds-tree summary {
+  font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+}
+.ds-badge { color: var(--ds-accent); }
+.ds-now { width: 100%; margin: 0; color: var(--ds-ink); font-weight: 600; }
+.ds-node { flex: none; min-width: 28px; font-size: 10.5px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ds-ink-2); }
+.ds-now .ds-node { margin-right: 6px; }
+.ds-now-state { margin-left: 8px; font-size: 11.5px; font-weight: 400; color: var(--ds-ink-2); }
+
+.ds-tree { border-top: 1px solid var(--ds-line); }
+.ds-tree summary { padding: 9px 12px; cursor: pointer; }
+.ds-tree nav { max-height: 60vh; overflow-y: auto; padding: 0 8px 16px; }
+.ds-group { margin-bottom: 8px; }
+.ds-group-t { padding: 8px 8px 4px; }
+.ds-link { display: flex; align-items: baseline; gap: 8px; padding: 5px 8px; border-radius: 5px; }
+.ds-count { margin-left: auto; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.ds-states { list-style: none; margin: 1px 0 6px; padding: 0; }
+.ds-state { display: block; padding: 4px 8px 4px 44px; font-size: 11.5px; border-radius: 5px; }
+.ds-link:hover, .ds-state:hover { color: var(--ds-ink); background: var(--ds-bg-on); }
+.ds-panel .ds-link.is-current { color: var(--ds-ink); background: var(--ds-bg-on); font-weight: 600; }
+.ds-panel .ds-state.is-current, .ds-panel .ds-link[aria-current] { color: var(--ds-ink); background: var(--ds-bg-here); font-weight: 600; }
+
+.ds-out { flex: none; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 12px; border-top: 1px solid var(--ds-line); font-size: 11.5px; }
+.ds-out .ds-group-t { width: 100%; padding: 0; }
+.ds-out a { padding: 3px 0; }
+.ds-out a:hover { color: var(--ds-ink); }
+
+@media (max-width: 899.98px) {
+  .ds-head { min-height: 82px; align-content: center; }
+  .ds-fold-in { display: none; }
+  .ds-tree:not([open]) ~ .ds-out { display: none; }
+}
+
+@media (min-width: 900px) {
+  body:has(> .ds-panel) { padding-left: var(--ds-w); }
+  .ds-panel {
+    position: fixed; inset: 0 auto 0 0; z-index: 100; width: var(--ds-w);
+    border-bottom: 0; border-right: 1px solid var(--ds-line);
+  }
+  .ds-head { position: relative; padding: 14px 12px 12px; }
+  .ds-fold-in { margin-left: auto; }
+  .ds-badge { width: 100%; margin-top: 4px; }
+  .ds-now { margin-top: -4px; }
+  .ds-now-state { display: block; margin: 2px 0 0; }
+  .ds-tree { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #555b68 transparent; }
+  .ds-tree summary { display: none; }
+  .ds-tree nav { max-height: none; overflow: visible; padding: 10px 8px 20px; }
+  .ds-out { flex-direction: column; gap: 2px; }
+
+  [data-panel="closed"] body:has(> .ds-panel) { padding-left: var(--ds-w-shut); }
+  [data-panel="closed"] .ds-panel { width: var(--ds-w-shut); }
+  [data-panel="closed"] .ds-panel > :not(.ds-strip) { display: none; }
+  [data-panel="closed"] .ds-strip { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; padding: 14px 0; }
+  .ds-strip .ds-theme { width: 30px; padding: 0; font-size: 0; }
+  .ds-strip .ds-theme::before { content: ""; width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+  .ds-strip-name { min-height: 0; margin-top: 8px; writing-mode: vertical-rl; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* the hub, overview.html, keeps the roadmap rail of the project */
+body:has(> #sidebar) { padding-top: var(--size-rail-bar); }
+@media (min-width: 900px) {
+  body:has(> #sidebar) { padding-top: 0; padding-left: var(--size-rail); }
+}

@@ -8,7 +8,7 @@
 
 **Type and shell:** a dialog rendered by 0.5 (the canonical modal shell), so it inherits the 0.5 accessibility contract. Not a page; noindex, no URL of its own, no SEO block.
 
-**Opened from:** the Manage or Resend action on a member row in 6.0 Team roster. **On close:** focus returns to the row control that opened it (0.5 contract). **Returns to:** 6.0.
+**Opened from:** the Manage action on a member row in 6.0 Team roster. **On close:** focus returns to the row control that opened it (0.5 contract). **Returns to:** 6.0.
 
 ### Dialog content blocks
 
@@ -19,7 +19,7 @@
 
 ### Variants
 
-- **Pending invite (status invited):** actions are Resend invite, Copy invite link, and Revoke invite (destructive). Revoke uses an inline confirm step inside the same dialog, not a second stacked modal.
+- **Pending invite (status invited):** actions are Resend, Copy invite link, and Revoke invite (destructive). Revoke uses an inline confirm step inside the same dialog, not a second stacked modal.
 - **Joined member (status joined):** action is Remove from team (destructive, inline confirm). Copy and resend do not apply.
 
 ### Components used
@@ -41,7 +41,7 @@ Managing or revoking an invite is roster-identity administration, which is allow
 
 ### Primary action
 
-Resend invite (pending) is the primary; Revoke or Remove is the destructive secondary, always behind an inline confirm.
+Resend (pending) is the primary; Revoke or Remove is the destructive secondary, always behind an inline confirm.
 
 ### Accessibility contract (from 0.5)
 

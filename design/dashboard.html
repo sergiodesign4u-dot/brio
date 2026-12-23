@@ -7,16 +7,14 @@
   <title>Dashboard - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -35,41 +33,51 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
-        <p class="wf-eyebrow">Welcome back, Priya</p>
-        <h1>Your team pulse</h1>
-      </header>
-
-      <div class="wf-grid">
-        <section aria-label="Team pulse and next step">
-          <div class="wf-pulse">
-            <div class="read">Steady</div>
-            <p class="interp">The team is holding steady this week, in line with last.</p>
-            <div class="act-lbl">Suggested next step</div>
-            <a class="wf-btn solid" href="share-owner.html">Share with your owner</a>
-          </div>
-          <div class="wf-btns">
-            <a class="wf-btn" href="team-pulse.html">View full pulse</a>
-            <a class="wf-btn" href="program-library.html">Browse programs</a>
-          </div>
-        </section>
-
-        <aside aria-label="Trend, participation and privacy">
-          <div class="wf-card">
-            <h2>This week</h2>
-            <div class="wf-spark" aria-hidden="true">
-              <span class="bar h60"></span><span class="bar h55"></span><span class="bar h58"></span><span class="bar hi h56"></span><span class="bar hi h57"></span>
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="steady" aria-label="Team pulse and next step">
+        <canvas class="wf-sky" data-mode="chart" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <h1 class="wk">Your team pulse, week of Aug 3</h1>
+          <p class="word">Steady</p>
+          <div class="means">
+            <p class="wf-metric">7.4 <span>out of 10, up 0.1 from last week</span></p>
+            <p>The team is holding steady this week, in line with last. Nothing needs fixing, so the next step is to show your owner.</p>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="share-owner.html">Share with your owner</a>
+              <a class="wf-btn" href="team-pulse.html">View full pulse</a>
             </div>
-            <p class="wf-metric">72% <span>of the team answered</span></p>
-            <p class="wf-micro">Holding steady over the last five cycles. Aggregate only, never who.</p>
           </div>
-          <div class="wf-card">
-            <div class="wf-strip2">Aggregate only. You never see who answered.</div>
-            <a class="wf-micro" href="security-privacy.html">What your owner can and cannot see</a>
-          </div>
-        </aside>
-      </div>
+        </div>
+        <ol class="wf-ridge" aria-label="Last five check-ins">
+          <li><b>7.7</b> Jul 6</li>
+          <li><b>7.2</b> Jul 13</li>
+          <li><b>7.5</b> Jul 20</li>
+          <li><b>7.3</b> Jul 27</li>
+          <li><b>7.4</b> Aug 3</li>
+        </ol>
+      </section>
+
+      <section class="wf-part two" aria-label="Participation">
+        <h2>Took part</h2>
+        <div>
+          <p class="huge">72%</p>
+          <p class="wf-lead">of the team answered. Holding steady over the last five cycles. Aggregate only, never who.</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Program">
+        <h2>Running now</h2>
+        <div class="wf-list">
+          <div class="wf-list-row"><span class="who">Steady Weeks <small>One question, sent on Monday, closed at the end of Friday</small></span><a class="wf-rowlink" href="program-detail.html" aria-label="Manage, Steady Weeks">Manage</a></div>
+          <div class="wf-list-row"><span class="who">Program library</span><a class="wf-rowlink" href="program-library.html">Browse programs</a></div>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Privacy">
+        <h2>What your owner sees</h2>
+        <div>
+          <p class="wf-lead">Aggregate only. You never see who answered, and neither does your owner.</p>
+          <p><a href="settings-privacy.html">What your owner can and cannot see</a></p>
+        </div>
+      </section>
     </main>
 
     <footer class="wf-appfoot" id="wf-appfoot">
@@ -87,13 +95,8 @@
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Dashboard 4.0, Score ready';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

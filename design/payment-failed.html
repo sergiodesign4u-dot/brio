@@ -7,16 +7,14 @@
   <title>Payment failed - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen" inert>
@@ -35,18 +33,20 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content" aria-hidden="true">
-      <header>
+    <main class="wf-content full" id="content" aria-hidden="true">
+      <header class="wf-part">
         <p class="wf-eyebrow">Owner</p>
         <h1>Invite your owner</h1>
         <p class="wf-lead">Enter your owner's email. The owner dashboard is a paid feature, so on the Free plan you will turn it on before the invite sends.</p>
       </header>
-      <div class="wf-card wf-col">
-        <div class="wf-field">
-          <span class="k">Owner email</span>
-          <input class="wf-input" type="email" value="marcus@acme.co" readonly>
+      <div class="wf-part near">
+        <div class="wf-card wf-col">
+          <div class="wf-field">
+            <span class="k">Owner email</span>
+            <input class="wf-input" type="email" value="marcus@acme.co" readonly>
+          </div>
+          <div class="wf-strip2">Your owner sees aggregate only, never individual data.</div>
         </div>
-        <div class="wf-strip2">Your owner sees aggregate only, never individual data.</div>
       </div>
     </main>
 
@@ -72,7 +72,7 @@
 
       <div class="wf-badge warn" aria-hidden="true">!</div>
       <p>Your card was declined.</p>
-      <p class="wf-micro">You have not been charged, and your team stays on the Free plan.</p>
+      <p class="wf-micro">You have not been charged, and your team stays on the Free plan. The invite was not sent.</p>
 
       <div class="wf-btns stack">
         <a class="wf-btn solid block" href="upgrade.html">Try again</a>
@@ -82,12 +82,6 @@
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Payment failed 7.3, Payment failed';
-</script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 </body>
 </html>

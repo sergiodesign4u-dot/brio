@@ -12,7 +12,7 @@
 
 1. **Section context**: inside the app chrome, "Settings / Plan"; on mobile a back to the Settings index.
 2. **Current tier card**: which plan the account is on (Free, Starter, or Growth), the per-seat price (flagged a hypothesis), the billing cadence, and the next renewal date. The plain answer to "what am I paying and when".
-3. **Seats and usage**: how many seats are used of the plan's limit (for example, 8 of 50), tied to team size, with a simple usage bar. This is the honest read that drives an upgrade before the limit is hit.
+3. **Seats and usage**: how many seats are used of the plan's limit (for example, 18 of 50), tied to team size, with a simple usage bar. This is the honest read that drives an upgrade before the limit is hit.
 4. **Change plan**: the primary action. From Free it opens 7.2 Upgrade or paywall; from a paid plan it opens the change of plan dialog (the same 0.5 modal) to upgrade, or to downgrade. Below it, the tier comparison (the 0.6 tiers via the 7.1 plan cards) with the current plan marked and a per-tier action.
 5. **Invoices**: a list of past charges (date, amount as a hypothesis, download), so the operator has a billing record. Download is a stub at wireframe level.
 

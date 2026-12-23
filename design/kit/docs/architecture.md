@@ -127,6 +127,15 @@ They are listed rather than hidden, and the moment a second screen picks one of 
 
 ---
 
+## Skies
+
+*Added with Horizon, D-43.*
+
+- The weather of a screen is `data-sky` on its stage. The colours are in `tokens.css`, the drawing is in `design/system/sky.js`, and a screen with a sky links that script. It is the one script of the system.
+- On a stage the ink roles are redefined for the weather, and the bar of the page follows its stage. A component on a stage needs no rule of its own.
+- One stage at the top of a working page. The home page has four, because it tells a story.
+- A sky is never the only sign of a state, and never stands behind a form, a table or a paragraph.
+
 ## Contribution to the system
 
 **Anything new appears first in `design/system/`, then on a screen, never the other way round.** A screen is assembled from the system and carries no style of its own, so whatever a screen needs and the system lacks is an order for the system, not an exception on the screen. Six kinds of new thing, six addresses:

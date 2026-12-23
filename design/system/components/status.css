@@ -1,35 +1,48 @@
-/* Status pill, level 1.
- * Roles read: --bg-control, --line-action, --line-control, --text-primary, --text-secondary
+/* Status, level 1.
+ * Roles read: --bg-mark, --color-focus, --line-control, --opacity-disabled, --switch-off, --switch-on, --text-primary
  * Page: design/kit/status.html
- * Stands on 16 of the 99 screens in the product: cookie-consent-manage, program-detail, program-detail-draft, program-detail-end, program-detail-ended, program-library and 10 more
+ * Horizon: a dot and a word. Full: it holds now. A ring: it waits. The word is the state, the dot
+ * only repeats it, so colour is never the only sign.
  */
 .wf-status {
   display: inline-flex;
   align-items: center;
-  font-size: var(--text-13);
-  color: var(--text-secondary);
-  border: var(--line-1) solid var(--line-control);
-  border-radius: var(--radius-full);
-  padding: var(--space-1) var(--space-3);
+  gap: var(--space-2);
+  font-size: var(--text-15);
+  font-weight: var(--weight-strong);
+  color: var(--text-primary);
   white-space: nowrap;
 }
-.wf-status.on {
-  color: var(--text-primary);
-  border-color: var(--line-action);
+.wf-status::before {
+  content: "";
+  flex: none;
+  width: var(--space-3);
+  height: var(--space-3);
+  border: var(--line-2) solid var(--line-control);
+  border-radius: var(--radius-full);
 }
-/* The switch, stage 12 (backlog M1, the user's decision). A Status pill that is a
- * button with role="switch": the word On or Off is the state, the border confirms
- * it, so colour is never the only sign. The answers are those of the Chip. The
- * hit area is 44px tall without changing the look. */
+.wf-status.on::before {
+  border-color: var(--bg-mark);
+  background: var(--bg-mark);
+}
+/* The switch: a button with role="switch". A small horizon: the sun is up, or it is behind the
+ * hill. The word On or Off stands beside it. The hit area is 44px. */
 button.wf-status {
-  background: var(--bg-control);
+  border: 0;
+  background: none;
   cursor: pointer;
   font-family: inherit;
   position: relative;
-  transition: border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);   /* answer */
 }
-button.wf-status:not(.on):hover {
-  border-color: var(--line-hover);
+button.wf-status::before {
+  width: var(--size-switch-w);
+  height: var(--size-switch-h);
+  border: 0;
+  border-radius: 0;
+  background: var(--switch-off) center / contain no-repeat;
+}
+button.wf-status.on::before {
+  background: var(--switch-on) center / contain no-repeat;
 }
 button.wf-status:focus-visible {
   outline: var(--line-2) solid var(--color-focus);
@@ -42,9 +55,11 @@ button.wf-status:disabled {
 button.wf-status::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   top: 50%;
   height: var(--size-touch);
   transform: translateY(-50%);
+}
+@media (forced-colors: active) {
+  .wf-status.on::before { background: CanvasText; }
 }

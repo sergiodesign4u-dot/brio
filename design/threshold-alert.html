@@ -7,16 +7,14 @@
   <title>Threshold alert - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -35,54 +33,60 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
-        <p class="wf-eyebrow"><a href="dashboard.html">Dashboard</a> / Alert</p>
-        <h1>What changed</h1>
-      </header>
-
-      <div class="wf-alert" role="status">
-        <span class="tag">Alert</span>
-        <span>The team pulse has dropped. Here is what changed and one step to take.</span>
-      </div>
-
-      <div class="wf-grid">
-        <section aria-label="What dropped and what it means">
-          <div class="wf-card">
-            <h2>What dropped</h2>
-            <p class="wf-metric">Steady to Dipping <span>over the last two cycles</span></p>
-            <div class="wf-spark" aria-hidden="true">
-              <span class="bar h56"></span><span class="bar h55"></span><span class="bar h60"></span><span class="bar h52"></span><span class="bar hi h48"></span><span class="bar hi h32"></span>
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="dip" aria-label="What dropped and what it means">
+        <canvas class="wf-sky" data-mode="chart" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <p class="wk"><a href="dashboard.html">Dashboard</a> / Alert</p>
+          <h1 class="word long">What changed</h1>
+          <div class="means">
+            <p class="wf-metric">5.9 <span>out of 10, down from 7.3 two weeks ago</span></p>
+            <p>The team went from Steady to Dipping over the last two cycles. A short, warm message to the whole team usually helps.</p>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="#message">Go to the message</a>
+              <a class="wf-btn" href="team-pulse.html">View full pulse</a>
             </div>
-            <p class="wf-micro">Aggregate only, never who. A team-level move, not a read on any one person.</p>
           </div>
-
-          <div class="wf-card">
-            <h2>What this means</h2>
-            <p class="wf-lead">The team is dipping as a group this fortnight. This is a prompt to check in with everyone, not a read on any individual, and it is not a diagnosis of anyone. Acting early is the point: a short, warm message to the whole team usually helps.</p>
+        </div>
+        <ol class="wf-ridge" aria-label="Last five check-ins">
+          <li><b>7.5</b> Jul 6</li>
+          <li><b>7.2</b> Jul 13</li>
+          <li><b>7.3</b> Jul 20</li>
+          <li><b>6.7</b> Jul 27</li>
+          <li><b>5.9</b> Aug 3</li>
+        </ol>
+      </section>
+      <section class="wf-part two" id="message" aria-label="Do this next">
+        <h2>Do this next</h2>
+        <div>
+          <label class="wf-field">
+            <span class="k">A message you can send to the whole team</span>
+            <textarea class="wf-textarea" rows="6" readonly>Hi everyone. The last two weeks look heavier than usual for the team. I am checking in with all of us, not with anyone in particular. If something would make your week easier, tell me. You do not have to explain why.</textarea>
+          </label>
+          <div class="wf-btns"><button class="wf-btn solid" type="button">Copy message</button></div>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="What this means">
+        <h2>What this means</h2>
+        <div>
+          <p class="wf-lead">The team is dipping as a group this fortnight. This is a prompt to check in with everyone, not a read on any individual, and it is not a diagnosis of anyone.</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Where it comes from">
+        <h2>Where it comes from</h2>
+        <div>
+          <div class="wf-list">
+            <div class="wf-list-row"><span class="who">Steady Weeks <small>Your weekly Mental health check-in</small></span><a class="wf-rowlink" href="program-detail.html" aria-label="Manage, Steady Weeks">Manage</a></div>
           </div>
-        </section>
-
-        <aside aria-label="Do this next">
-          <div class="wf-card">
-            <h2>Do this next</h2>
-            <label class="wf-field">
-              <span class="k">A message you can send to the whole team</span>
-              <textarea class="wf-textarea" rows="8" readonly>Hi everyone. The last two weeks look heavier than usual for the team. I am checking in with all of us, not with anyone in particular. If something would make your week easier, tell me. You do not have to explain why.</textarea>
-            </label>
-            <div class="wf-btns stack">
-              <button class="wf-btn solid block" type="button">Copy message</button>
-              <a class="wf-btn block" href="program-detail.html">See the program that feeds this</a>
-              <a class="wf-btn block" href="team-pulse.html">View full pulse</a>
-            </div>
-            <p class="wf-micro">This alert comes from <a href="program-detail.html">Steady Weeks</a>, your weekly Mental health check-in.</p>
-          </div>
-          <div class="wf-card">
-            <div class="wf-strip2">This alert never names or points at an individual. It reports a team-level move only.</div>
-            <a class="wf-micro" href="security-privacy.html">What your owner can and cannot see</a>
-          </div>
-        </aside>
-      </div>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Privacy">
+        <h2>What this alert never does</h2>
+        <div>
+          <p class="wf-lead">This alert never names or points at an individual. It reports a team-level move only.</p>
+          <p><a href="settings-privacy.html">What your owner can and cannot see</a></p>
+        </div>
+      </section>
     </main>
 
     <footer class="wf-appfoot">
@@ -101,12 +105,7 @@
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Threshold alert 4.2, Active alert';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 </body>
 </html>

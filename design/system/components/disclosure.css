@@ -61,6 +61,10 @@
     opacity: 0;
   }
 }
+.wf-see .see-body .wf-stage {   /* the picture ends in the colour of the box it stands in */
+  --sky-ground: var(--bg-recessed);
+  margin-bottom: var(--space-4);
+}
 .wf-see .see-body .wf-card {
   margin-bottom: 0;
 }

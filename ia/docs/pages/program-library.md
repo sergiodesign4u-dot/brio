@@ -35,7 +35,7 @@ A listing page adds three planks to the per-page template (0.0). Program library
 
 - **Guest (not authenticated):** the page is behind auth. A guest hitting `/app/programs` is redirected to 2.1 Log in, then returned here. Not a public state.
 - **Operator, first run (empty):** no program picked yet, so the grid area shows 5.3 empty with the recommended shortcut. Never a dead-end.
-- **Operator, active (default):** recommended pinned first, then the library grid; cards for programs the operator runs show status badges.
+- **Operator, active (default):** recommended pinned first, then the library grid; cards for programs the operator runs show status badges. One program runs at a time, and a line in the card of the running one says so.
 - **Loading:** the grid renders 0.4 skeleton cards until the library resolves.
 - **Error:** if the library fails to load, show a short "Could not load programs, retry" with a retry control and a link back to 4.0 Dashboard, never a bare dead-end (MS4).
 - **Owner role:** Programs is an operator surface; an owner who lands here is sent to 9.0 Owner dashboard. Owners do not manage programs.
@@ -49,7 +49,7 @@ A listing page adds three planks to the per-page template (0.0). Program library
 
 ### Primary CTA
 
-Pick the recommended program (the pinned card's Select / Confirm) to 5.1 Program detail. Secondary: browse by category, or Select any other card, also to 5.1.
+Pick the recommended program (the pinned card's Select / Confirm) to 5.1 Program detail. Secondary: browse by category, or Select any other card, to the 5.1 of that program. While a program runs, a line in its card says that one program runs at a time and which one to end first (D-39.7).
 
 ### Adaptive (mobile-first)
 

@@ -27,6 +27,7 @@ A minimal owner header (a distinct chrome, not the operator 0.1 nav), the pulse 
 - **9.3 Owner score-not-ready empty (minimum-N not met):** the score area is replaced by "a score appears after a cycle closes with at least 5 answers" (it never appears during an open cycle), with no link to a digest, with no individual data and no partial number; the 9.1 privacy section still shows. This is the owner-facing expression of D1 and milestone MS2.
 - **Trending down (honest signal):** the same structure with a plainly worded drop ("Team wellbeing has dropped this month"), never softened into a vanity metric.
 - **Re-entry from the 9.2 digest:** the same page, reached from the monthly email link.
+- **Preview for the operator:** `design/owner-dashboard-preview.html`, opened from 7.1 after the invite is sent. The same read, named a preview, with "Back to dashboard" in the header and no link to the digest.
 - **Access ended:** if the operator revoked owner access or downgraded, a plain "your access to this dashboard has ended" message, with no data shown.
 
 ### Primary CTA

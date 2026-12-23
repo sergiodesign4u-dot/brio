@@ -10,12 +10,17 @@ import { open, screens, load, pool } from '../../design/kit/tools/_lib.mjs';
 const [mode, out] = process.argv.slice(2), b = await open();
 if (!['contrast', 'focus', 'zoom', 'structure'].includes(mode)) { console.error('usage: a11y.mjs contrast|focus|zoom|structure [out.json]'); process.exit(2); }
 const lib = () => {
-  document.querySelector('#sidebar')?.remove(); document.querySelector('#dz-strip')?.remove();
+  document.querySelector('#ds-panel')?.remove();
   document.documentElement.style.scrollBehavior = 'auto'; // the smooth scroll would be read half way
   const n = s => { const v = (s.match(/-?[\d.]+(e-?\d+)?/g) || []).map(Number); if (/^color\(/.test(s)) return [v[0] * 255, v[1] * 255, v[2] * 255, v[3] ?? 1]; return [v[0] || 0, v[1] || 0, v[2] || 0, v[3] ?? 1]; };
   const over = (a, c) => { const k = a[3] + c[3] * (1 - a[3]); return k ? [0, 1, 2].map(i => (a[i] * a[3] + c[i] * c[3] * (1 - a[3])) / k).concat(k) : [0, 0, 0, 0]; };
   const lum = c => { const f = c.slice(0, 3).map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
-  const ground = e => { let c = [0, 0, 0, 0]; for (; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage !== 'none' && !/url\(/.test(s.backgroundImage)) c.grad = true; c = over(c, n(s.backgroundColor)); if (c[3] > .999) break; } return over(c, [255, 255, 255, 1]); };
+  /* A sky is a picture, so its ground is read from its colours: the upper half against the top and the
+   * horizon, the lower half against the near ridge. Text over the picture itself is measured from pixels. */
+  const hex = v => { v = v.trim().slice(1); return [0, 2, 4].map(i => parseInt(v.substr(i, 2), 16)).concat(1); };
+  const ground = (e, ink) => { let c = [0, 0, 0, 0]; const r = e.getBoundingClientRect(), fog = e.closest('.wf-ridge .open'); for (; e; e = e.parentElement) { const s = getComputedStyle(e);
+    const st = e.matches('.wf-stage') ? e : e.matches('.wf-appbar') && e.parentElement.querySelector(':scope > main > .wf-stage');
+    if (st) { const b = st.getBoundingClientRect(), q = getComputedStyle(st), low = (r.top + r.height / 2 - b.top) / b.height > .6; return over(c, hex(q.getPropertyValue(fog ? '--sky-haze' : low ? '--sky-near' : '--sky-hor'))); } if (s.backgroundImage !== 'none' && !/url\(/.test(s.backgroundImage)) c.grad = true; c = over(c, n(s.backgroundColor)); if (c[3] > .999) break; } return over(c, [255, 255, 255, 1]); };
   const ratio = (f, g) => { const x = lum(over(f, g)), y = lum(g); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
   const dim = e => { let o = 1; for (; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; };
   const name = e => e.tagName.toLowerCase() + (e.classList[0] ? '.' + [...e.classList].join('.') : '');

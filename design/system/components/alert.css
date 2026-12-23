@@ -26,10 +26,8 @@
   mask: var(--icon-warning) center / contain no-repeat;
 }
 .wf-alert .tag {
-  font-size: var(--text-11);
+  font-size: var(--text-12);
   font-weight: var(--weight-strong);
-  letter-spacing: .06em;
-  text-transform: uppercase;
   color: var(--text-alert);
   border: var(--line-1) solid currentColor;
   border-radius: var(--radius-sm);

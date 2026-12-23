@@ -8,7 +8,7 @@ const b = await open(), jobs = screens().flatMap(s => [360, 1280].map(w => [s, w
 const rows = await pool(b, jobs, async (page, [s, w]) => {
   await load(page, b.url(s), w);
   return page.evaluate(([s, w]) => {
-    const own = e => !e.closest('#sidebar, #dz-strip');
+    const own = e => !e.closest('#ds-panel');
     const all = [...document.querySelectorAll('body *:not(script)')].filter(own), used = new Set(all.flatMap(e => [...e.classList]));
     const known = new Set(), dead = [], walk = (rules, from) => { for (const r of rules) {
       if (r.styleSheet) walk(r.styleSheet.cssRules, r.href);

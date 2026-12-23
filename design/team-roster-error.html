@@ -7,16 +7,14 @@
   <title>Team - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -35,19 +33,18 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
-        <p class="wf-eyebrow">Team</p>
-        <h1>Your team</h1>
-      </header>
-
-      <section aria-label="Could not load your team">
-        <div class="wf-state">
-          <div class="n">Could not load your team</div>
-          <p class="sub">Something went wrong on our side. Your roster is safe. Try again, or go back to your dashboard.</p>
-          <div class="wf-btns">
-            <a class="wf-btn solid" href="team-roster.html">Try again</a>
-            <a class="wf-btn" href="dashboard.html">Back to dashboard</a>
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="open" aria-label="Could not load your team">
+        <canvas class="wf-sky" data-mode="own" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <h1 class="wk">Your team</h1>
+          <p class="giant">Could not load your team</p>
+          <div class="means">
+            <p>Something went wrong on our side. Your roster is safe. Try again, or go back to your dashboard.</p>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="team-roster.html">Try again</a>
+              <a class="wf-btn" href="dashboard.html">Back to dashboard</a>
+            </div>
           </div>
         </div>
       </section>
@@ -68,13 +65,8 @@
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Team 6.0, Error';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 
 </body>
 </html>

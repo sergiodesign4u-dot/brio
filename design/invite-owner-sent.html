@@ -7,16 +7,14 @@
   <title>Invite owner - Brio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="system/index.css">
   <link rel="stylesheet" href="_proto.css">
-  <link rel="stylesheet" href="../_nav.css">
+  <script src="_theme.js"></script>
 </head>
 <body>
 
-<aside id="sidebar"></aside>
-
-<nav id="dz-strip"></nav>
+<aside class="ds-panel" id="ds-panel"></aside>
 
 <div>
   <div class="wf-screen">
@@ -35,21 +33,22 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-narrow">
-        <header>
-          <div class="wf-badge ok" aria-hidden="true">&#10003;</div>
-          <p class="wf-eyebrow">Owner</p>
-          <h1>Invite sent</h1>
-          <p class="wf-lead">Starter is on, $50 / month for 10 seats. The invite went to marcus@acme.co. Your owner sees a team-level signal only, never any individual's answers.</p>
-        </header>
-
-        <div class="wf-btns stack">
-          <a class="wf-btn solid block" href="dashboard.html">Back to dashboard</a>
-          <a class="wf-btn block" href="owner-dashboard.html">Open the owner dashboard</a>
-          <a class="wf-btn block" href="owner-digest.html">Preview the monthly digest they receive</a>
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="steady" aria-label="Invite sent">
+        <canvas class="wf-sky" data-mode="own" data-seed="6" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <p class="wk">Owner</p>
+          <h1 class="giant">Invite sent</h1>
+          <div class="means">
+            <p>Starter is on, $90 / month for 18 seats. The invite went to marcus@acme.co. Your owner sees a team-level signal only, never any individual's answers.</p>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="dashboard.html">Back to dashboard</a>
+              <a class="wf-btn" href="owner-dashboard-preview.html">Preview the owner dashboard</a>
+              <a class="wf-btn" href="owner-digest.html">Preview the monthly digest they receive</a>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
     </main>
 
     <footer class="wf-appfoot" id="wf-appfoot">
@@ -67,12 +66,7 @@
   </div>
 </div>
 
-<script>
-  window.NAV_BASE = '../';
-  window.NAV_ACTIVE = 'design/overview.html';
-  window.NAV_ACTIVE_LABEL = 'Invite owner 7.1, Sent';
-</script>
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
-<script src="../_nav.js"></script>
 </body>
 </html>
