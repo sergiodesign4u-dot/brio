@@ -33,34 +33,38 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
+    <main class="wf-content full" id="content">
+      <header class="wf-part">
         <p class="wf-eyebrow"><a href="settings.html">Settings</a></p>
         <h1>Notifications</h1>
-        <p class="wf-lead">Decide what Brio sends.</p>
-        <p class="wf-micro">Channel: email.</p>
       </header>
-
-      <div class="wf-list wf-col lg" role="list" aria-label="Notification settings">
-        <div class="wf-list-row" role="listitem">
-          <span class="who">Check-in reminders <small>A gentle nudge so the team completes the check-in. Weekly, sent Mondays.</small></span>
-          <button class="wf-status on" type="button" role="switch" aria-checked="true" aria-label="Check-in reminders">On</button>
+      <div class="wf-part two near">
+        <div>
+          <p class="wf-lead">Decide what Brio sends.</p>
+          <p class="wf-micro">Channel: email.</p>
         </div>
-        <div class="wf-list-row" role="listitem">
-          <span class="who">Weekly team digest, to you <small>Your weekly summary of the team pulse.</small></span>
-          <button class="wf-status on" type="button" role="switch" aria-checked="true" aria-label="Weekly team digest, to you">On</button>
-        </div>
-        <div class="wf-list-row" role="listitem">
-          <span class="who">Monthly owner digest <small>The monthly email Marcus receives, aggregate only.</small></span>
-          <button class="wf-status on" type="button" role="switch" aria-checked="true" aria-label="Monthly owner digest">On</button>
-        </div>
-        <div class="wf-list-row" role="listitem">
-          <span class="who">Threshold alert <small>Emails you when the team pulse drops meaningfully.</small></span>
-          <button class="wf-status on" type="button" role="switch" aria-checked="true" aria-label="Threshold alert">On</button>
+        <div>
+          <div class="wf-list" role="list" aria-label="Notification settings">
+            <div class="wf-list-row" role="listitem">
+              <span class="who">Check-in reminders <small>A gentle nudge so the team completes the check-in. Weekly, sent Mondays.</small></span>
+              <button class="wf-status on" type="button" role="switch" aria-checked="true" aria-label="Check-in reminders"><span class="sw" aria-hidden="true"><i></i></span>On</button>
+            </div>
+            <div class="wf-list-row" role="listitem">
+              <span class="who">Weekly team digest, to you <small>Your weekly summary of the team pulse.</small></span>
+              <button class="wf-status on" type="button" role="switch" aria-checked="true" aria-label="Weekly team digest, to you"><span class="sw" aria-hidden="true"><i></i></span>On</button>
+            </div>
+            <div class="wf-list-row" role="listitem">
+              <span class="who">Monthly owner digest <small>The monthly email Marcus receives, aggregate only.</small></span>
+              <button class="wf-status on" type="button" role="switch" aria-checked="true" aria-label="Monthly owner digest"><span class="sw" aria-hidden="true"><i></i></span>On</button>
+            </div>
+            <div class="wf-list-row" role="listitem">
+              <span class="who">Threshold alert <small>Emails you when the team pulse drops meaningfully.</small></span>
+              <button class="wf-status on" type="button" role="switch" aria-checked="true" aria-label="Threshold alert"><span class="sw" aria-hidden="true"><i></i></span>On</button>
+            </div>
+          </div>
+          <p class="wf-micro">Notifications never include individual data, only aggregate results.</p>
         </div>
       </div>
-
-      <div class="wf-strip2 wf-col lg">Notifications never include individual data, only aggregate results.</div>
     </main>
 
     <footer class="wf-appfoot" id="wf-appfoot">
@@ -79,5 +83,6 @@
 </div>
 
 <script src="_nav.js"></script>
+<script src="system/controls.js"></script>
 </body>
 </html>

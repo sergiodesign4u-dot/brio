@@ -41,8 +41,12 @@ fieldset.ci-set > legend {
   font-size: var(--text-15);
 }
 .ci-q .ci-type {
-  width: auto;
-  font-size: var(--text-13);
+  width: auto;   /* beside its question it is a smaller field: as tall as a finger, its text as large as the question */
+  min-width: 9.5rem;
+  min-height: var(--size-touch);
+  padding-block: var(--space-2);
+  padding-left: var(--space-3);
+  font-size: var(--text-15);
 }
 .ci-q input[type="checkbox"] {
   flex: none;
@@ -60,4 +64,10 @@ fieldset.ci-set > legend {
   top: 50%;
   height: max(100%, var(--size-touch));
   transform: translateY(-50%);
+}
+/* In a part of a page the heading stands beside the set, so the set needs neither a legend nor a frame, 5.2 */
+.wf-part fieldset.ci-set {
+  border: 0;
+  padding: 0;
+  background: none;
 }

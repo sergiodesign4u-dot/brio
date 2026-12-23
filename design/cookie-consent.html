@@ -33,14 +33,24 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-mkt">
-        <section class="wf-hero" aria-label="Introduction">
-          <p class="wf-eyebrow">Employee wellbeing, without surveillance</p>
-          <h1>Employee wellbeing for teams with no HR</h1>
-          <p class="wf-lead">Brio gives whoever got handed people work a guided way to run real wellbeing, and gives the owner an honest read of how the team is doing. Individual answers are never shown to anyone.</p>
-        </section>
-      </div>
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="steady" aria-label="Introduction">
+        <canvas class="wf-sky" data-mode="hero" aria-hidden="true"></canvas>
+        <p class="wf-eyebrow">Employee wellbeing for teams with no HR</p>
+        <h1 class="giant">See how the team is, not who said it.</h1>
+        <div class="low row">
+          <p>Brio runs a weekly check-in for small companies with no HR team. Every answer sinks into one landscape, and that is all anyone can see.</p>
+          <div class="wf-btns">
+            <a class="wf-btn solid" href="signup.html">Start free</a>
+            <a class="wf-btn" href="security-privacy.html">See how privacy works</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wf-part two" aria-label="What Brio does">
+        <h2>One question a week. One honest word back.</h2>
+        <p class="wf-lead">You do not need an HR background. Brio recommends a first program, sends the question, reads the answers as a group, and tells you what to do next.</p>
+      </section>
     </main>
 
     <footer class="wf-pubfoot">
@@ -83,6 +93,7 @@
   </div>
 </aside>
 
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
 
 </body>

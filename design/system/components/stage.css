@@ -36,6 +36,13 @@
   grid-template-rows: 54fr 46fr;
   padding-bottom: 0;
 }
+/* clear, 500 and maintenance: words of any length and no ridge. The lower part belongs to the hills. In a short
+ * window the stage grows, so the last line never runs down onto the dark ones. */
+.wf-stage.tall.clear {
+  display: grid;
+  grid-template-rows: 58fr 42fr;
+  padding-bottom: 0;
+}
 /* The week, 4.0: a line that names it, the word, and what it means. The ridge below is the chart. */
 .wf-say .wk {
   font-family: var(--font-body);

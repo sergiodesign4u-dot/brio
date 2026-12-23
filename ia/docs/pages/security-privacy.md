@@ -34,8 +34,8 @@ Start free, to 2.0 Sign up, at the hero and the CTA band. The secondary path is 
 
 ### Adaptive (mobile-first)
 
-- **Mobile, base 360px:** the hero, then the how-it-works steps stacked, the five claims, the can and cannot panel as two stacked blocks, the FAQ, and the CTA band, then the footer as accordions. Single column.
-- **Desktop, 900px and up:** the how-it-works is a three-step row; the can and cannot panel is side by side; the FAQ is a wider list.
+- **Mobile, base 360px:** the hero, then the how-it-works steps stacked, the can and cannot panel as sky over ground, the five claims, the FAQ, and the CTA band, then the footer as accordions. Single column.
+- **Desktop, 900px and up:** the how-it-works is a three-step row; the can and cannot panel keeps the sky above and the ground below (D-46); the FAQ is a wider list.
 
 ### SEO block A to E (indexed)
 
@@ -53,8 +53,8 @@ Security and privacy is indexed and is the canonical public source of the five c
 **B. Heading structure** (exactly one H1, then H2s in block order)
 - **H1:** `Your team's answers stay private`
 - **H2:** How the aggregate-only model works
-- **H2:** The five things we promise
 - **H2:** What the owner can and cannot see
+- **H2:** The five things we promise
 - **H2:** Privacy questions
 - **H2:** Start free in five minutes
 

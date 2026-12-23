@@ -16,34 +16,33 @@
 
 <aside class="ds-panel" id="ds-panel"></aside>
 
-<main id="content">
+<div>
   <div class="wf-screen">
-    <div class="wf-sys">
-      <header class="wf-sys-head">
-        <span class="wf-brand">Brio</span>
-      </header>
+    <header class="wf-appbar">
+      <div class="wf-appbar-inner"><span class="wf-brand">Brio</span></div>
+    </header>
 
-      <div class="wf-sys-body">
-        <div class="wf-narrow">
-          <p class="wf-errcode" aria-hidden="true">500</p>
-          <h1>Something went wrong</h1>
-          <p class="wf-lead">This is on our side, not you.</p>
-
-          <div class="wf-strip2">
-            We have been notified and are looking into it. If you were saving something, check it after you try again.
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall clear" data-sky="open" aria-label="Server error">
+        <canvas class="wf-sky" data-mode="own" data-seed="6" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <p class="wk" aria-hidden="true">500</p>
+          <h1 class="giant">Something went wrong</h1>
+          <div class="means">
+            <p>This is on our side, not you. We have been notified and are looking into it. If you were saving something, check it after you try again.</p>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="server-error.html">Try again</a>
+              <a class="wf-btn" href="index.html">Go to homepage</a>
+            </div>
+            <p>Need help? <a href="contact.html">Contact support</a>.</p>
           </div>
-
-          <div class="wf-btns">
-            <a class="wf-btn solid" href="server-error.html">Try again</a>
-            <a class="wf-btn" href="index.html">Go to homepage</a>
-          </div>
-          <p class="wf-micro">Need help? <a href="contact.html">Contact support</a>.</p>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   </div>
-</main>
+</div>
 
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
 
 </body>

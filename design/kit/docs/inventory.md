@@ -114,7 +114,7 @@ The privacy strip on 42 of 99 screens is the most repeated component in the prod
 | 29 | **Proof disclosure** `.wf-see` | **state**: closed, open | 1 (4 until stage 11, which counted a plain panel and two row classes) | 1 | no | answer, link |
 | 30 | **Dialog** `.wf-overlay` plus `.wf-dialog` | **emphasis**: default, danger. **state**: open, closed (stage 11). Merged at stage 07 from six: log in, upgrade, end program, delete account, manage roster, cookie consent | 7 | 6 | no | link |
 | 31 | **Hero** `.wf-hero` | **content**: copy only, copy plus visual `.wf-hero-grid` | 12 | 12 | **yes** |none: no job for an entrance |
-| 32 | **Split** `.wf-split` | **sky**: steady, open. A picture beside one short form; a strip on top of it in a narrow place (Horizon; until then Split auth, a form beside a panel of proof lines) | 2 | 24 | no |none: not interactive |
+| 32 | **Split** `.wf-split` | **sky**: steady, open. A picture beside one short form; a strip on top of it in a narrow place (Horizon; until then Split auth, a form beside a panel of proof lines) | 2 | 26 | no |none: not interactive |
 | 33 | **App bar** `.wf-appbar` | **shell**: operator, employee, wizard, auth, public, owner. **state**: current tab | 97 | 97 | no | answer |
 | 34 | **Bottom tab bar** `.wf-tabbar` | one form, mobile only. **state**: current tab | 49 | 49 | no |none: no hover |
 | 35 | **App footer** `.wf-appfoot` | one form | 49 | 49 | no | answer |
@@ -247,13 +247,13 @@ Nothing is deferred to the backlog from this list. The backlog at step 6 collect
 
 | Component | Level | css | Page | Grey | Colour | At width (stage 10) |
 |---|---|---|---|---|---|---|
-| Sky | 1 | `components/sky.css` | `sky.html` | 0, Horizon | 78 | fills its stage |
+| Sky | 1 | `components/sky.css` | `sky.html` | 0, Horizon | 92 | fills its stage |
 | Ridge | 1 | `components/ridge.css` | `ridge.html` | 0, Horizon | 13 | fluid |
 | Week mark | 1 | `components/mark.css` | `mark.html` | 0, Horizon | 1 | does not adapt |
 | Answer | 2 | `components/answer.css` | `answer.html` | 0, Horizon | 1 | container: three in a row over 35rem |
-| Program ground | 2 | `components/ground.css` | `ground.html` | 0, Horizon | 12 | fluid grid |
+| Program ground | 2 | `components/ground.css` | `ground.html` | 0, Horizon | 14 | fluid grid |
 | Seats | 2 | `components/seats.css` | `seats.html` | 0, Horizon | 2 | fluid |
-| Stage | 3 | `components/stage.css` | `stage.html` | 0, Horizon | 67 | container: score and meaning side by side over 60rem |
+| Stage | 3 | `components/stage.css` | `stage.html` | 0, Horizon | 81 | container: score and meaning side by side over 60rem |
 | Story | 3 | `components/story.css` | `story.html` | 0, Horizon | 1 | fluid |
 | Button | 1 | `components/button.css` | `button.html` | 85 | all | does not adapt: the placer sets its width |
 | Checkbox | 1 | `components/checkbox.css` | `checkbox.html` | 3 | all | does not adapt |

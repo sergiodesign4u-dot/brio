@@ -34,19 +34,22 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-narrow">
-        <div class="wf-state">
-          <h1 class="n">Message sent</h1>
-          <p class="sub">We will reply to your email, usually within about one business day.</p>
+    <main class="wf-content full" id="content">
+      <div class="wf-split">
+        <div class="wf-stage" data-sky="steady">
+          <canvas class="wf-sky" data-mode="split" data-seed="9" aria-hidden="true"></canvas>
+          <p class="giant">You see the team. Never a person.</p>
+        </div>
+        <div class="wf-narrow">
+          <h1>Message sent</h1>
+          <p class="wf-lead">We will reply to your email, usually within about one business day.</p>
           <div class="wf-btns">
             <a class="wf-btn solid" href="help.html">Browse Help</a>
             <a class="wf-btn" href="index.html">Back to home</a>
           </div>
+          <p class="wf-micro">Need to add something? <a href="contact.html">Send another message</a>.</p>
         </div>
-        <p class="wf-micro">Need to add something? <a href="contact.html">Send another message</a>.</p>
       </div>
-    
     </main>
 
     <footer class="wf-pubfoot" id="wf-appfoot">
@@ -80,6 +83,7 @@
 
 </div>
 
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
 
 </body>

@@ -40,19 +40,6 @@
 .wf-seepanel .wf-see-row + .st {
   margin-top: var(--space-5);
 }
-/* 1.4 Help: one glyph a group, in the order of the grid of three */
-#setup .wf-ico::before {
-  -webkit-mask-image: var(--icon-grid);
-  mask-image: var(--icon-grid);
-}
-#privacy .wf-beside .wf-ico::before {
-  -webkit-mask-image: var(--icon-lock);
-  mask-image: var(--icon-lock);
-}
-#billing .wf-ico::before {
-  -webkit-mask-image: var(--icon-chart);
-  mask-image: var(--icon-chart);
-}
 /* 1.5 Segment landing */
 .wf-links {
   display: flex;
@@ -191,6 +178,9 @@
 }
 html:has(.cookie-banner) {
   scroll-padding-bottom: calc(3 * var(--grid-col-min) / 2);   /* a link reached with Tab scrolls clear of the banner, 298px high at 360 */
+}
+html:has(.cookie-banner) .wf-stage.tall {   /* the first screen ends where the banner starts, so its action is not covered */
+  min-height: clamp(36rem, 100svh - 6rem, 62rem);
 }
 .cookie-banner-inner {
   max-width: var(--container-page);

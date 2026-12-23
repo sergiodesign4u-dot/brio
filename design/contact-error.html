@@ -34,40 +34,44 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-mkt">
-
-        <section class="wf-hero" aria-label="Introduction">
-          <p class="wf-eyebrow">Contact and support</p>
-          <h1>Get in touch</h1>
-          <p class="wf-lead">Have a question about Brio? Many answers are in Help. If you still need us, send a message or email support directly, and we will reply to your email, usually within one business day.</p>
-        </section>
-
-        <section class="wf-col" aria-label="Send us a message">
-            <h2>Send us a message</h2>
-            <form>
-              <p class="wf-err" role="alert">Could not send. Please try again, or email us directly at <a href="mailto:support@brio.example">support@brio.example</a>.</p>
-              <label class="wf-field">
-                <span class="k">Your name</span>
-                <input class="wf-input" type="text" name="name" value="Priya" autocomplete="name">
-              </label>
-              <label class="wf-field">
-                <span class="k">Email</span>
-                <input class="wf-input" type="email" name="email" value="priya@acme.co" autocomplete="email">
-              </label>
-              <label class="wf-field">
-                <span class="k">Message</span>
-                <textarea class="wf-input wf-textarea" name="message">How do I invite my team?</textarea>
-              </label>
-              <div class="wf-btns">
-                <a class="wf-btn solid" href="contact-sent.html">Try again</a>
-                <a class="wf-btn" href="mailto:support@brio.example">Email us directly</a>
-              </div>
-              <p class="wf-micro">Your message is kept as you wrote it.</p>
-            </form>
-        </section>
-
-      </div>
+    <main class="wf-content full" id="content">
+      <header class="wf-stage band" data-sky="steady" aria-label="Introduction">
+        <canvas class="wf-sky" data-mode="own" data-seed="9" aria-hidden="true"></canvas>
+        <h1>Get in touch</h1>
+      </header>
+      <section class="wf-part two" aria-label="Send us a message">
+        <h2>Send us a message</h2>
+        <div>
+          <div class="wf-col">
+          <form>
+            <p class="wf-err" role="alert">Could not send. Please try again, or email us directly at <a href="mailto:support@brio.example">support@brio.example</a>.</p>
+            <label class="wf-field">
+              <span class="k">Your name</span>
+              <input class="wf-input" type="text" name="name" value="Priya" autocomplete="name">
+            </label>
+            <label class="wf-field">
+              <span class="k">Email</span>
+              <input class="wf-input" type="email" name="email" value="priya@acme.co" autocomplete="email">
+            </label>
+            <label class="wf-field">
+              <span class="k">Message</span>
+              <textarea class="wf-input wf-textarea" name="message">How do I invite my team?</textarea>
+            </label>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="contact-sent.html">Try again</a>
+              <a class="wf-btn" href="mailto:support@brio.example">Email us directly</a>
+            </div>
+            <p class="wf-micro">Your message is kept as you wrote it.</p>
+          </form>
+          </div>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Check Help first">
+        <h2>Check Help first</h2>
+        <div>
+          <p class="wf-lead">Have a question about Brio? Many answers are in <a href="help.html">Help</a>. If you still need us, send a message or email support directly, and we will reply to your email, usually within one business day.</p>
+        </div>
+      </section>
     </main>
 
     <footer class="wf-pubfoot">
@@ -101,6 +105,7 @@
 
 </div>
 
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
 
 </body>

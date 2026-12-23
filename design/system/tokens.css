@@ -359,8 +359,11 @@
   --opacity-disabled: .5;
   /* pictures that cannot read var(): the value of a role is written into them, once per theme */
   --glyph-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F526E' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9L12 15L18 9'/%3E%3C/svg%3E");
-  --switch-on:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 34'%3E%3CclipPath id='c'%3E%3Crect width='60' height='34' rx='10'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%23FF5C3D' d='M0 0h60v34H0z'/%3E%3Ccircle cx='43' cy='13' r='9.5' fill='%23FFE9A8'/%3E%3Cpath fill='%231B0A2E' d='M0 27c12-6 22-5 33-2s18 2 27-2v11H0z'/%3E%3C/g%3E%3Crect x='.75' y='.75' width='58.5' height='32.5' rx='9.250' fill='none' stroke='%231B0A2E' stroke-width='1.500'/%3E%3C/svg%3E");
-  --switch-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 34'%3E%3CclipPath id='c'%3E%3Crect width='60' height='34' rx='10'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%23E4DEE8' d='M0 0h60v34H0z'/%3E%3Ccircle cx='20' cy='25' r='9.5' fill='%23857892'/%3E%3Cpath fill='%235F526E' d='M0 27c12-6 22-5 33-2s18 2 27-2v11H0z'/%3E%3C/g%3E%3Crect x='.75' y='.75' width='58.5' height='32.5' rx='9.250' fill='none' stroke='%23857892' stroke-width='1.500'/%3E%3C/svg%3E");
+  /* The switch, a small horizon: on, and off is the same land without its light. */
+  --switch-sky: var(--sun-500);    --switch-sky-off: var(--plum-200);
+  --switch-sun: var(--glow-200);   --switch-sun-off: var(--plum-500);
+  --switch-hill: var(--plum-900);  --switch-hill-off: var(--plum-600);
+  --switch-line: var(--plum-900);  --switch-line-off: var(--plum-500);
 }
 
 [data-theme="dark"] {
@@ -394,8 +397,10 @@
   --bg-overlay:  var(--black-a60);
   --opacity-disabled: .55;
   --glyph-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B9A9C4' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9L12 15L18 9'/%3E%3C/svg%3E");
-  --switch-on:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 34'%3E%3CclipPath id='c'%3E%3Crect width='60' height='34' rx='10'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%23FF5C3D' d='M0 0h60v34H0z'/%3E%3Ccircle cx='43' cy='13' r='9.5' fill='%23FFE9A8'/%3E%3Cpath fill='%231B0A2E' d='M0 27c12-6 22-5 33-2s18 2 27-2v11H0z'/%3E%3C/g%3E%3Crect x='.75' y='.75' width='58.5' height='32.5' rx='9.250' fill='none' stroke='%23FF7A5C' stroke-width='1.500'/%3E%3C/svg%3E");
-  --switch-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 34'%3E%3CclipPath id='c'%3E%3Crect width='60' height='34' rx='10'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%232A1E40' d='M0 0h60v34H0z'/%3E%3Ccircle cx='20' cy='25' r='9.5' fill='%238D7CA3'/%3E%3Cpath fill='%23120A24' d='M0 27c12-6 22-5 33-2s18 2 27-2v11H0z'/%3E%3C/g%3E%3Crect x='.75' y='.75' width='58.5' height='32.5' rx='9.250' fill='none' stroke='%238D7CA3' stroke-width='1.500'/%3E%3C/svg%3E");
+  --switch-sky: var(--sun-500);    --switch-sky-off: var(--plum-750);
+  --switch-sun: var(--glow-200);   --switch-sun-off: var(--plum-450);
+  --switch-hill: var(--plum-900);  --switch-hill-off: var(--plum-950);
+  --switch-line: var(--sun-400);   --switch-line-off: var(--plum-450);
 }
 
 /* ==================================================================

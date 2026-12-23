@@ -2074,3 +2074,34 @@ The grey screen is the source: it passed the voice pass (the user's decision, st
 | share-owner.html | Acme Co. - Owner view |
 | share-owner.html | 7.4 out of 10 |
 | checkin-entry.html | It takes under 30 seconds, and no account is needed. Your name is never shown with your answers. No named responses, no individual timeline. |
+
+### Horizon, the fourth batch
+
+*D-46, 23 December 2026. Strings of these files that are new or reworded. What is not listed is said as before, though a sentence may stand in another place: on 0.0 for a logged-in person, 1.3, 1.5 and 1.8 the hero keeps one short sentence and the rest of it opens the first section.*
+
+| File | String |
+|---|---|
+| home-operator.html, home-owner.html, cookie-consent.html, cookie-consent-manage.html | See how the team is, not who said it. |
+| home-operator.html | Steady Weeks |
+| home-operator.html | Mental health. A gentle weekly pulse on how the team is really doing. |
+| home-operator.html | Move More |
+| home-operator.html | Physical. Small movement goals the team shares. Encouragement, never a leaderboard. |
+| home-operator.html | Money Calm |
+| home-operator.html | Financial. A low-pressure read on how settled the team feels about money. |
+| home-operator.html | Team Ties |
+| home-operator.html | Social. A sense of how connected people feel to the team. |
+| home-operator.html | Browse programs |
+| contact.html | Other ways to reach us |
+| contact-sent.html | You see the team. Never a person. |
+| contact-error.html | Check Help first |
+| security-privacy.html | 5 What the owner sees. A team score, a trend, and participation, listed in full above. |
+| segment-landing.html | Start with Steady Weeks |
+| cookie-consent.html, cookie-consent-manage.html | Brio runs a weekly check-in for small companies with no HR team. Every answer sinks into one landscape, and that is all anyone can see. |
+| cookie-consent.html, cookie-consent-manage.html | Start free See how privacy works |
+| cookie-consent.html, cookie-consent-manage.html | One question a week. One honest word back. |
+| cookie-consent.html, cookie-consent-manage.html | You do not need an HR background. Brio recommends a first program, sends the question, reads the answers as a group, and tells you what to do next. |
+| settings-account.html, settings-account-delete.html | Account details |
+| check-in-setup-loading.html | Questions, pick 1 to 3 |
+| check-in-setup-loading.html | Cadence |
+
+Gone with the old look: "Employee wellbeing, without surveillance" and its paragraph behind the cookie banner (the banner now stands over 0.0 as it is), the eyebrows "Help center" and "Contact and support", which repeated the H1, and "Employee wellbeing for teams with no HR" on the home of a logged-in person, where the greeting stands.

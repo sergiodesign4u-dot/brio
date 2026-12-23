@@ -33,47 +33,39 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
+    <main class="wf-content full" id="content">
+      <header class="wf-part">
         <p class="wf-eyebrow"><a href="program-library.html">Programs</a> / <a href="program-detail.html">Steady Weeks</a> / Check-in</p>
         <h1>Set up the check-in</h1>
         <p class="wf-lead">For Steady Weeks. Pick 1 to 3 questions the team answers each week, in under 30 seconds.</p>
       </header>
-
-      <div class="wf-grid" aria-busy="true">
-        <section aria-label="Saving the check-in">
-          <div class="wf-card">
-            <div class="wf-skel w40"></div>
-            <div class="wf-skel"></div>
-            <div class="wf-skel w70"></div>
-            <div class="wf-skel"></div>
-            <div class="wf-skel w70"></div>
-          </div>
-          <div class="wf-card">
-            <div class="wf-skel w40"></div>
-            <div class="wf-skel w50"></div>
-          </div>
-        </section>
-        <aside aria-label="Saving">
-          <div class="wf-card">
-            <div class="wf-skel w50"></div>
-            <div class="wf-skel"></div>
-            <div class="wf-skel w70"></div>
-          </div>
-          <div class="wf-card">
-            <div class="wf-skel w40"></div>
-            <div class="wf-skel tall"></div>
-          </div>
-        </aside>
-      </div>
-
-      <div class="wf-card">
-        <div class="wf-btns">
-          <button class="wf-btn solid" type="button" disabled>Saving...</button>
-          <a class="wf-btn" href="program-detail.html">Back to program</a>
+      <section class="wf-part two" aria-busy="true" aria-label="Questions, pick 1 to 3">
+        <h2>Questions, pick 1 to 3</h2>
+        <div>
+          <div class="wf-skel w40"></div>
+          <div class="wf-skel"></div>
+          <div class="wf-skel w70"></div>
+          <div class="wf-skel"></div>
+          <div class="wf-skel w70"></div>
         </div>
-        <p class="wf-micro" role="status">Applying your check-in. This takes a moment.</p>
-      </div>
+      </section>
+      <section class="wf-part two" aria-busy="true" aria-label="Cadence">
+        <h2>Cadence</h2>
+        <div>
+          <div class="wf-skel w40"></div>
+          <div class="wf-skel w50"></div>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Saving">
+        <div></div>
+        <div>
+          <div class="wf-btns">
+            <button class="wf-btn solid" type="button" disabled>Saving...</button>
+            <a class="wf-btn" href="program-detail.html">Back to program</a>
+          </div>
+          <p class="wf-micro" role="status">Applying your check-in. This takes a moment.</p>
+        </div>
+      </section>
     </main>
 
     <footer class="wf-appfoot" id="wf-appfoot">

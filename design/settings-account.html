@@ -33,52 +33,57 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
+    <main class="wf-content full" id="content">
+      <header class="wf-part">
         <p class="wf-eyebrow"><a href="settings.html">Settings</a></p>
         <h1>Account</h1>
       </header>
-
-      <form class="wf-col" aria-label="Account details">
-        <div class="wf-field">
-          <label class="k" for="acct-name">Name</label>
-          <div class="wf-copy">
-            <input class="wf-input" id="acct-name" value="Priya Nair">
-            <button class="wf-btn" type="button" aria-label="Save name">Save</button>
+      <section class="wf-part two" aria-label="Account details">
+        <h2>Account details</h2>
+        <div>
+          <div class="wf-col">
+            <form>
+              <div class="wf-field">
+                <label class="k" for="acct-name">Name</label>
+                <div class="wf-copy">
+                  <input class="wf-input" id="acct-name" value="Priya Nair">
+                  <button class="wf-btn" type="button" aria-label="Save name">Save</button>
+                </div>
+              </div>
+              <div class="wf-field">
+                <label class="k" for="acct-email">Email</label>
+                <div class="wf-copy">
+                  <input class="wf-input" id="acct-email" type="email" value="priya@acme.co" readonly>
+                  <button class="wf-btn" type="button" aria-label="Change email">Change</button>
+                </div>
+                <p class="wf-micro">A new email must be confirmed before it takes effect, so a typo cannot lock you out.</p>
+              </div>
+              <div class="wf-field">
+                <label class="k" for="acct-pass">Password</label>
+                <div class="wf-copy">
+                  <input class="wf-input" id="acct-pass" type="password" value="password" readonly aria-label="Password">
+                  <button class="wf-btn" type="button" aria-label="Change password">Change</button>
+                </div>
+              </div>
+            </form>
+            <div class="wf-list" role="list">
+              <div class="wf-list-row" role="listitem">
+                <span class="who">Log in with a magic link <small>Passwordless email log-in.</small></span>
+                <button class="wf-status on" type="button" role="switch" aria-checked="true" aria-label="Log in with a magic link"><span class="sw" aria-hidden="true"><i></i></span>On</button>
+              </div>
+            </div>
+            <div class="wf-btns"><a class="wf-btn" href="login.html">Log out</a></div>
           </div>
         </div>
-        <div class="wf-field">
-          <label class="k" for="acct-email">Email</label>
-          <div class="wf-copy">
-            <input class="wf-input" id="acct-email" type="email" value="priya@acme.co" readonly>
-            <button class="wf-btn" type="button" aria-label="Change email">Change</button>
-          </div>
-          <p class="wf-micro">A new email must be confirmed before it takes effect, so a typo cannot lock you out.</p>
-        </div>
-        <div class="wf-field">
-          <label class="k" for="acct-pass">Password</label>
-          <div class="wf-copy">
-            <input class="wf-input" id="acct-pass" type="password" value="password" readonly aria-label="Password">
-            <button class="wf-btn" type="button" aria-label="Change password">Change</button>
-          </div>
-        </div>
-      </form>
-
-      <div class="wf-list wf-col" role="list">
-        <div class="wf-list-row" role="listitem">
-          <span class="who">Log in with a magic link <small>Passwordless email log-in.</small></span>
-          <button class="wf-status on" type="button" role="switch" aria-checked="true" aria-label="Log in with a magic link">On</button>
-        </div>
-      </div>
-
-      <div class="wf-btns wf-col">
-        <a class="wf-btn block" href="login.html">Log out</a>
-      </div>
-
-      <section class="wf-danger wf-col" aria-label="Delete account">
+      </section>
+      <section class="wf-part two" aria-label="Delete account">
         <h2>Delete account</h2>
-        <p class="wf-micro">Permanently erase your account and your company's data. This cannot be undone (GDPR erasure).</p>
-        <a class="wf-btn" href="settings-account-delete.html">Delete account</a>
+        <div>
+          <div class="wf-danger wf-col">
+            <p class="wf-body">Permanently erase your account and your company's data. This cannot be undone (GDPR erasure).</p>
+            <div class="wf-btns"><a class="wf-btn" href="settings-account-delete.html">Delete account</a></div>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -98,5 +103,6 @@
 </div>
 
 <script src="_nav.js"></script>
+<script src="system/controls.js"></script>
 </body>
 </html>

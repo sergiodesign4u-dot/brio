@@ -33,88 +33,89 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
+    <main class="wf-content full" id="content">
+      <header class="wf-part">
         <p class="wf-eyebrow"><a href="program-library.html">Programs</a> / <a href="program-detail.html">Steady Weeks</a> / Check-in</p>
         <h1>Set up the check-in</h1>
         <p class="wf-lead">For Steady Weeks. Pick 1 to 3 questions the team answers each week, in under 30 seconds.</p>
       </header>
-
       <form>
-        <div class="wf-grid">
-          <section aria-label="Questions and cadence">
-            <fieldset class="ci-set">
-              <legend>Questions, pick 1 to 3</legend>
-              <p class="ci-count" aria-live="polite">1 of 3 selected</p>
-
-              <div class="ci-q">
-                <input type="checkbox" id="q1" checked>
-                <label class="qt" for="q1">How has work felt this week?</label>
-                <select class="wf-input ci-type" aria-label="Answer type for question 1">
-                  <option>Word scale</option>
-                  <option>Slider</option>
-                </select>
-              </div>
-              <div class="ci-q">
-                <input type="checkbox" id="q2">
-                <label class="qt" for="q2">How manageable was your workload?</label>
-                <select class="wf-input ci-type" aria-label="Answer type for question 2">
-                  <option>Slider</option>
-                  <option>Word scale</option>
-                </select>
-              </div>
-              <div class="ci-q">
-                <input type="checkbox" id="q3">
-                <label class="qt" for="q3">Did you feel supported this week?</label>
-                <select class="wf-input ci-type" aria-label="Answer type for question 3">
-                  <option>Word scale</option>
-                  <option>Slider</option>
-                </select>
-              </div>
-              <div class="ci-q">
-                <input type="checkbox" id="q4">
-                <label class="qt" for="q4">How connected did you feel to the team?</label>
-                <select class="wf-input ci-type" aria-label="Answer type for question 4">
-                  <option>Word scale</option>
-                  <option>Slider</option>
-                </select>
-              </div>
-              <p class="wf-micro">You can pick up to 3. A fourth is blocked to keep the check-in under 30 seconds.</p>
-            </fieldset>
-
-            <fieldset class="ci-set">
-              <legend>Cadence</legend>
-              <div role="radiogroup" aria-label="Cadence">
-                <label class="wf-radio"><input type="radio" name="cadence" checked> Weekly</label>
-              </div>
-              <p class="wf-micro">Weekly in the current plan. Heavier cadences come later.</p>
-              <p class="wf-body">The check-in goes out every Monday and closes at the end of Friday.</p>
-            </fieldset>
-          </section>
-
-          <aside aria-label="Privacy and preview">
-            <div class="wf-card ci-priv">
-              <h2>How privacy stays protected</h2>
-              <p><span class="wf-tag">Always on</span>A score appears only after the check-in closes, and only if at least 5 people answered.</p>
-              <p><span class="wf-tag">Always on</span>While a cycle is open, no one, not you and not the team, sees a live count of who has answered.</p>
-              <p class="wf-micro">These are built in, not settings. Privacy is not a switch you can turn off.</p>
+      <section class="wf-part two" aria-label="Questions, pick 1 to 3">
+        <h2 id="ci-q-h">Questions, pick 1 to 3</h2>
+        <div>
+          <fieldset class="ci-set" aria-labelledby="ci-q-h">
+            <p class="ci-count" aria-live="polite">1 of 3 selected</p>
+          
+            <div class="ci-q">
+              <input type="checkbox" id="q1" checked>
+              <label class="qt" for="q1">How has work felt this week?</label>
+              <select class="wf-input ci-type" aria-label="Answer type for question 1">
+                <option>Word scale</option>
+                <option>Slider</option>
+              </select>
             </div>
-
-            <div class="wf-card">
-              <h2>What the team sees</h2>
-              <div class="wf-strip2">Your name is never shown with your answers. 1 question, under 30 seconds, with the privacy note before the first question.</div>
-              <a class="wf-micro" href="checkin-privacy.html">Preview the employee check-in</a>
+            <div class="ci-q">
+              <input type="checkbox" id="q2">
+              <label class="qt" for="q2">How manageable was your workload?</label>
+              <select class="wf-input ci-type" aria-label="Answer type for question 2">
+                <option>Slider</option>
+                <option>Word scale</option>
+              </select>
             </div>
-          </aside>
+            <div class="ci-q">
+              <input type="checkbox" id="q3">
+              <label class="qt" for="q3">Did you feel supported this week?</label>
+              <select class="wf-input ci-type" aria-label="Answer type for question 3">
+                <option>Word scale</option>
+                <option>Slider</option>
+              </select>
+            </div>
+            <div class="ci-q">
+              <input type="checkbox" id="q4">
+              <label class="qt" for="q4">How connected did you feel to the team?</label>
+              <select class="wf-input ci-type" aria-label="Answer type for question 4">
+                <option>Word scale</option>
+                <option>Slider</option>
+              </select>
+            </div>
+            <p class="wf-micro">You can pick up to 3. A fourth is blocked to keep the check-in under 30 seconds.</p>
+          </fieldset>
         </div>
-
-        <div class="wf-card">
+      </section>
+      <section class="wf-part two" aria-label="Cadence">
+        <h2 id="ci-c-h">Cadence</h2>
+        <div>
+          <fieldset class="ci-set" aria-labelledby="ci-c-h">
+            <div role="radiogroup" aria-label="Cadence">
+              <label class="wf-radio"><input type="radio" name="cadence" checked> Weekly</label>
+            </div>
+            <p class="wf-micro">Weekly in the current plan. Heavier cadences come later.</p>
+            <p class="wf-body">The check-in goes out every Monday and closes at the end of Friday.</p>
+          </fieldset>
           <div class="wf-btns">
             <a class="wf-btn solid" href="program-detail-saved.html">Save</a>
             <a class="wf-btn" href="program-detail.html">Back to program</a>
           </div>
           <p class="wf-micro">Your changes apply from the next cycle, not the open one.</p>
         </div>
+      </section>
+      <section class="wf-part two" aria-label="How privacy stays protected">
+        <h2>How privacy stays protected</h2>
+        <div>
+          <div class="ci-priv">
+            <p><span class="wf-tag">Always on</span>A score appears only after the check-in closes, and only if at least 5 people answered.</p>
+            <p><span class="wf-tag">Always on</span>While a cycle is open, no one, not you and not the team, sees a live count of who has answered.</p>
+            <p class="wf-micro">These are built in, not settings. Privacy is not a switch you can turn off.</p>
+          </div>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="What the team sees">
+        <h2>What the team sees</h2>
+        <div>
+          <p class="wf-lead">Your name is never shown with your answers. 1 question, under 30 seconds, with the privacy note before the first question.</p>
+          <p><a href="checkin-privacy.html">Preview the employee check-in</a></p>
+        </div>
+      </section>
       </form>
     </main>
 

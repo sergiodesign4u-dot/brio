@@ -34,45 +34,48 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-mkt">
-
-        <section class="wf-hero" aria-label="Introduction">
-          <p class="wf-eyebrow">About Brio</p>
-          <h1>Wellbeing without surveillance</h1>
-          <p class="wf-lead">Brio exists because small companies get handed people work with no HR and no playbook. We build employee wellbeing software a non-expert can run, and it never shows an individual answer to anyone. Wellbeing should never mean watching people.</p>
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall" data-sky="steady" aria-label="Introduction">
+        <canvas class="wf-sky" data-mode="hero" data-seed="3" aria-hidden="true"></canvas>
+        <p class="wf-eyebrow">About Brio</p>
+        <h1 class="giant">Wellbeing without surveillance</h1>
+        <div class="low row">
+          <p>Wellbeing should never mean watching people.</p>
           <div class="wf-btns">
             <a class="wf-btn solid" href="signup.html">Start free</a>
             <a class="wf-btn" href="contact.html">Get in touch</a>
           </div>
-        </section>
-
-        <section id="mission" aria-label="Our mission">
-          <h2>Our mission</h2>
-          <p class="wf-body">Small companies get handed people work with no HR and no training. Someone becomes responsible for wellbeing overnight, an office manager, an ops lead, or the founder. Brio gives that person a guided way to run real wellbeing, and gives the business an honest read of how the team is doing, without ever watching a single individual. The privacy boundary is not a feature we added; it is the belief the whole product is built on.</p>
-        </section>
-
-        <section id="believe" aria-label="What we believe">
-          <h2>What we believe</h2>
-          <div class="wf-grid3">
-            <div class="wf-card"><h3 class="wf-card-h">Privacy is the product</h3><p class="wf-body">The operator and owner never see named individuals. Aggregation is structural, not a setting you can switch off.</p></div>
-            <div class="wf-card"><h3 class="wf-card-h">Make the non-expert competent</h3><p class="wf-body">Every step says what to do next, confirms it was done right, and shows that it mattered. No HR jargon.</p></div>
-            <div class="wf-card"><h3 class="wf-card-h">Honest signals over flattering ones</h3><p class="wf-body">The owner gets an honest read of how the team is doing, not a vanity metric. If things trend down, the product says so plainly.</p></div>
+        </div>
+      </section>
+      <section class="wf-part two" id="mission" aria-label="Our mission">
+        <h2>Our mission</h2>
+        <div>
+          <p class="wf-lead">Brio exists because small companies get handed people work with no HR and no playbook. We build employee wellbeing software a non-expert can run, and it never shows an individual answer to anyone.</p>
+          <p class="wf-lead">Small companies get handed people work with no HR and no training. Someone becomes responsible for wellbeing overnight, an office manager, an ops lead, or the founder. Brio gives that person a guided way to run real wellbeing, and gives the business an honest read of how the team is doing, without ever watching a single individual. The privacy boundary is not a feature we added; it is the belief the whole product is built on.</p>
+        </div>
+      </section>
+      <section class="wf-part two" id="believe" aria-label="What we believe">
+        <h2>What we believe</h2>
+        <div>
+          <div class="wf-list points" role="list">
+            <div class="wf-list-row qa" role="listitem"><span class="q">Privacy is the product</span><span class="a">The operator and owner never see named individuals. Aggregation is structural, not a setting you can switch off.</span></div>
+            <div class="wf-list-row qa" role="listitem"><span class="q">Make the non-expert competent</span><span class="a">Every step says what to do next, confirms it was done right, and shows that it mattered. No HR jargon.</span></div>
+            <div class="wf-list-row qa" role="listitem"><span class="q">Honest signals over flattering ones</span><span class="a">The owner gets an honest read of how the team is doing, not a vanity metric. If things trend down, the product says so plainly.</span></div>
           </div>
-        </section>
-
-        <section id="contact" aria-label="Get in touch">
-          <h2>Get in touch</h2>
-          <p class="wf-body">Questions about Brio, or about the privacy model? <a href="contact.html">Get in touch</a>, or read <a href="security-privacy.html">how privacy works</a>.</p>
-        </section>
-
-        <section class="wf-cta-final" aria-label="Get started">
-          <h2>Start free in five minutes</h2>
-          <p class="wf-body">No credit card. Free for up to 10 people.</p>
-          <a class="wf-btn solid" href="signup.html">Start free</a>
-        </section>
-
-      </div>
+        </div>
+      </section>
+      <section class="wf-part two" id="contact" aria-label="Get in touch">
+        <h2>Get in touch</h2>
+        <div>
+          <p class="wf-lead">Questions about Brio, or about the privacy model? <a href="contact.html">Get in touch</a>, or read <a href="security-privacy.html">how privacy works</a>.</p>
+        </div>
+      </section>
+      <section class="wf-stage wf-last" data-sky="steady" data-night aria-label="Get started">
+        <canvas class="wf-sky" data-mode="own" data-seed="7" aria-hidden="true"></canvas>
+        <h2 class="giant">Start free in five minutes</h2>
+        <p>No credit card. Free for up to 10 people.</p>
+        <div class="wf-btns"><a class="wf-btn solid" href="signup.html">Start free</a></div>
+      </section>
     </main>
 
     <footer class="wf-pubfoot">
@@ -105,6 +108,7 @@
 
 </div>
 
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
 
 </body>

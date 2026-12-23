@@ -57,6 +57,7 @@ Contact is indexed. Copy is ready; the support email and the exact response-time
 - **H1:** `Get in touch`
 - **H2:** Check Help first
 - **H2:** Send us a message
+- **H2:** Other ways to reach us
 - **H3:** Email us directly
 - **H3:** When we reply
 - **H3:** A note on privacy

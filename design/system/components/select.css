@@ -1,5 +1,5 @@
 /* Select, level 1.
- * Roles read: --glyph-select
+ * Roles read: --bg-accent-soft, --bg-mark, --bg-surface, --glyph-select, --line-control, --text-primary
  * Page: design/kit/select.html
  * Stands on 2 of the 99 screens in the product: check-in-setup, check-in-setup-error
  */
@@ -10,4 +10,63 @@ select.wf-input {
   background-position: right var(--space-3) center;
   background-size: var(--size-icon-sm);
   padding-right: var(--space-icon-inset);
+}
+/* The open list. The select stays native: the keyboard, the screen reader and the phone keep their own
+ * way, and a browser that cannot style the list shows the one of the system. */
+@supports (appearance: base-select) {
+  select.wf-input,
+  select.wf-input::picker(select) {
+    appearance: base-select;
+  }
+  select.wf-input {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  select.wf-input::picker-icon {   /* the chevron is the glyph above */
+    display: none;
+  }
+  select.wf-input::picker(select) {
+    position-area: block-end span-inline-start;   /* under the field, by its right edge; over it when there is no room */
+    position-try-order: normal;
+    position-try-fallbacks: flip-block;
+    margin: var(--space-1) 0;
+    padding: var(--space-1);
+    border: var(--line-1) solid var(--line-control);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: inherit;
+    transition: opacity var(--dur-fast) var(--ease-enter), transform var(--dur-fast) var(--ease-enter);
+  }
+  @starting-style {
+    select.wf-input:open::picker(select) {
+      opacity: 0;
+      transform: translateY(calc(-1 * var(--space-1)));
+    }
+  }
+  select.wf-input option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-touch);
+    padding: 0 var(--space-3);
+    border-radius: var(--space-2);
+    cursor: pointer;
+    outline: 0;
+  }
+  select.wf-input option:is(:hover, :focus-visible) {
+    background: var(--bg-accent-soft);
+  }
+  select.wf-input option:checked {
+    font-weight: var(--weight-strong);
+  }
+  select.wf-input option::checkmark {   /* the dot of a status: this one holds now */
+    content: "";
+    flex: none;
+    width: var(--space-2);
+    height: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--bg-mark);
+  }
 }

@@ -62,7 +62,7 @@ Atoms: 17 = 7 that move + 10 that stand still on purpose.
 |---|---|---|---|---|---|---|
 | Button | hover, focus, disabled | MOVES | border, under the pointer | answer | `border-color` 150ms | the solid one has no hover to move |
 | Input | focus, disabled | MOVES | border, on focus | answer | `border-color` 150ms | ring at once |
-| Select | focus, from Input | MOVES | border, on focus | answer | `border-color` 150ms | inherited, no rule of its own |
+| Select | focus, from Input; the list opens | MOVES | border on focus; the list fades in and comes down 4px | answer | `border-color`, `opacity`, `transform` 150ms | the list moves only where the browser lets it be styled (D-47) |
 | Checkbox | focus, checked, disabled | STILL |  |  | `all` 0s | the only state of ours is the ring, and it appears at once. The tick is drawn by the browser |
 | Radio option | hover, checked, focus | MOVES | border, under the pointer and when chosen | answer | `border-color` 150ms | the inset line and the ring at once |
 | Chip | selected, hover, focus | MOVES | fill, border, ink | answer | `background-color, border-color, color` 150ms | hover and focus built at this step |
@@ -134,7 +134,7 @@ With less motion a sky is one still frame, and a change of weather is at once. O
 
 | Component | States it has | Verdict | What moves | Job | Token |
 |---|---|---|---|---|---|
-| Status pill as a switch | on, off, hover, focus, disabled | MOVES | border and ink | answer | `--dur-fast` |
+| Status pill as a switch | on, off, hover, focus, disabled | MOVES | the sun (transform), its rays (opacity, transform), sky, hill and edge (colour) | answer | `--dur-slow`, the rays fade in `--dur-base`: the sun rises and sets, and 150ms would be a jump (D-47) |
 | Toast | open, closed; Dismiss: hover, focus | MOVES | opacity and 12px; Dismiss: ink | link; answer | `--dur-base`; `--dur-fast` |
 | Requirements list | met, not met | still | | | at once: it answers typing |
 | See row, Plan card, Question set | none of their own | still | | | |

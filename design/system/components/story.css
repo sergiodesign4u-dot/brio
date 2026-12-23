@@ -89,6 +89,9 @@
   letter-spacing: -.04em;
   margin-bottom: var(--space-2);
 }
+.wf-screen .wf-above h2 {   /* on a phone it takes two lines, 1.5 */
+  line-height: var(--leading-heading);
+}
 .wf-above p,
 .wf-below p {
   font-size: var(--text-20);

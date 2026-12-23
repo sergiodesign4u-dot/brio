@@ -16,32 +16,33 @@
 
 <aside class="ds-panel" id="ds-panel"></aside>
 
-<main id="content">
+<div>
   <div class="wf-screen">
-    <div class="wf-sys">
-      <header class="wf-sys-head">
-        <span class="wf-brand">Brio</span>
-      </header>
+    <header class="wf-appbar">
+      <div class="wf-appbar-inner"><span class="wf-brand">Brio</span></div>
+    </header>
 
-      <div class="wf-sys-body">
-        <div class="wf-narrow">
-          <p><span class="wf-pill">Scheduled maintenance</span></p>
-          <h1>Brio is down for planned maintenance</h1>
-          <p class="wf-lead">There is nothing you need to do. Try again after the time below.</p>
-
-          <p><span class="wf-eta">Expected back by about 14:00 UTC</span></p>
-
-          <div class="wf-btns">
-            <a class="wf-btn solid" href="maintenance.html">Try again</a>
+    <main class="wf-content full" id="content">
+      <section class="wf-stage tall clear" data-sky="open" aria-label="Scheduled maintenance">
+        <canvas class="wf-sky" data-mode="own" data-seed="6" aria-hidden="true"></canvas>
+        <div class="wf-say">
+          <p class="wk">Scheduled maintenance</p>
+          <h1 class="giant">Brio is down for planned maintenance</h1>
+          <div class="means">
+            <p>There is nothing you need to do. Try again after the time below.</p>
+            <p><strong>Expected back by about 14:00 UTC</strong></p>
+            <div class="wf-btns">
+              <a class="wf-btn solid" href="maintenance.html">Try again</a>
+            </div>
+            <p>Follow live status at status.brio.app.</p>
           </div>
-          <p class="wf-micro">Follow live status at status.brio.app.</p>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   </div>
+</div>
 
-</main>
-
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
 
 </body>

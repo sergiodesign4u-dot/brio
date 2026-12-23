@@ -33,56 +33,57 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <header>
+    <main class="wf-content full" id="content">
+      <header class="wf-part">
         <p class="wf-eyebrow"><a href="settings.html">Settings</a></p>
         <h1>Plan</h1>
       </header>
-
-      <div class="wf-grid">
-        <section aria-label="Current plan and usage">
-          <div class="wf-card">
-            <p class="wf-eyebrow">Current plan</p>
-            <p class="wf-metric">Starter</p>
-            <p>$5 / seat / month, billed monthly</p>
-            <p role="status">Growth starts on Aug 12, 2026: $162 / month for 18 seats. Until then your team stays on Starter.</p>
-          </div>
-          <div class="wf-card">
-            <h2>Seats and usage</h2>
-            <p class="wf-metric">18 of 50 <span>seats used</span></p>
-            <div class="wf-usebar" role="img" aria-label="18 of 50 seats used"><span class="w36"></span></div>
-            <p class="wf-micro">Tied to your team size. If you reach 50, Brio prompts you to change plan and your check-ins keep running.</p>
-          </div>
-          <a class="wf-btn block" href="settings-plan.html">Cancel the change to Growth</a>
-        </section>
-
-        <aside aria-label="Compare plans">
-          <div class="wf-card">
-            <h2>Compare plans</h2>
-            <div class="wf-list" role="list">
-              <div class="wf-list-row" role="listitem">
-                <span class="who">Free <small>Up to 10 seats. No owner dashboard.</small></span>
-                <a class="wf-rowlink" href="settings-plan-downgrade.html" aria-label="Change to Free">Change</a>
-              </div>
-              <div class="wf-list-row" role="listitem">
-                <span class="who">Starter <small>$5 / seat, up to 50. Owner dashboard, full pulse.</small></span>
-                <span class="wf-status on">Current</span>
-              </div>
-              <div class="wf-list-row" role="listitem">
-                <span class="who">Growth <small>$9 / seat, made for 51 to 200+, open to any team size. Multi-team, integrations.</small></span>
-                <span class="wf-status">From Aug 12</span>
-              </div>
+      <section class="wf-part two" aria-label="Current plan">
+        <h2>Current plan</h2>
+        <div>
+          <p class="huge">Starter</p>
+          <p class="wf-lead">$5 / seat / month, billed monthly</p>
+          <p class="wf-lead" role="status">Growth starts on Aug 12, 2026: $162 / month for 18 seats. Until then your team stays on Starter.</p>
+          <div class="wf-btns"><a class="wf-btn" href="settings-plan.html">Cancel the change to Growth</a></div>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Seats and usage">
+        <h2>Seats and usage</h2>
+        <div>
+          <p class="wf-metric">18 of 50 <span>seats used</span></p>
+          <div class="wf-usebar" role="img" aria-label="18 of 50 seats used"><span class="w36"></span></div>
+          <p class="wf-micro">Tied to your team size. If you reach 50, Brio prompts you to change plan and your check-ins keep running.</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Compare plans">
+        <h2>Compare plans</h2>
+        <div>
+          <div class="wf-list" role="list">
+            <div class="wf-list-row" role="listitem">
+              <span class="who">Free <small>Up to 10 seats. No owner dashboard.</small></span>
+              <a class="wf-rowlink" href="settings-plan-downgrade.html" aria-label="Change to Free">Change</a>
             </div>
-            <p class="wf-micro">To cancel your paid plan, change to Free. You can do this at any time.</p>
+            <div class="wf-list-row" role="listitem">
+              <span class="who">Starter <small>$5 / seat, up to 50. Owner dashboard, full pulse.</small></span>
+              <span class="wf-status on">Current</span>
+            </div>
+            <div class="wf-list-row" role="listitem">
+              <span class="who">Growth <small>$9 / seat, made for 51 to 200+, open to any team size. Multi-team, integrations.</small></span>
+              <span class="wf-status">From Aug 12</span>
+            </div>
           </div>
-        </aside>
-      </div>
-
-      <h2>Invoices</h2>
-      <div class="wf-list wf-col lg" role="list">
-        <div class="wf-list-row" role="listitem"><span class="who">Jul 12, 2026 <small>Starter, 18 seats</small></span><span class="wf-micro">$90.00</span><button class="wf-rowlink" type="button" aria-label="Download, Jul 12, 2026">Download</button></div>
-        <div class="wf-list-row" role="listitem"><span class="who">Jun 12, 2026 <small>Starter, 17 seats</small></span><span class="wf-micro">$85.00</span><button class="wf-rowlink" type="button" aria-label="Download, Jun 12, 2026">Download</button></div>
-      </div>
+          <p class="wf-micro">To cancel your paid plan, change to Free. You can do this at any time.</p>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Invoices">
+        <h2>Invoices</h2>
+        <div>
+          <div class="wf-list" role="list">
+            <div class="wf-list-row" role="listitem"><span class="who">Jul 12, 2026 <small>Starter, 18 seats</small></span><span class="wf-micro">$90.00</span><button class="wf-rowlink" type="button" aria-label="Download, Jul 12, 2026">Download</button></div>
+            <div class="wf-list-row" role="listitem"><span class="who">Jun 12, 2026 <small>Starter, 17 seats</small></span><span class="wf-micro">$85.00</span><button class="wf-rowlink" type="button" aria-label="Download, Jun 12, 2026">Download</button></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="wf-appfoot" id="wf-appfoot">

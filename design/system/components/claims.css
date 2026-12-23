@@ -62,3 +62,8 @@
 .wf-card > .wf-claim:last-child {
   padding-bottom: 0;
 }
+/* on plain ground the row is part of a List and keeps the left edge of its part, 1.1 and 8.2 */
+.wf-list > .wf-claim {
+  padding-inline: 0;
+  font-size: var(--text-16);
+}

@@ -34,45 +34,37 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-mkt">
-
-        <section class="wf-hero" aria-label="Introduction">
-          <div class="wf-hero-grid">
-            <div>
-              <p class="wf-eyebrow">Help center</p>
-              <h1>How can we help?</h1>
-              <p class="wf-lead">The Brio help center answers the questions operators ask most: how to set up your first program and invite your team, how the aggregate-only privacy model protects individual answers, and how plans and billing work. Search for a topic, or browse the groups below. If you are still stuck, contact support and we will reply to your email, usually within one business day.</p>
-              <form class="wf-copy" role="search">
-                <label class="wf-field">
-                  <span class="k wf-sr">Search help</span>
-                  <input class="wf-input" type="search" name="q" placeholder="Search help">
-                </label>
-                <button class="wf-btn" type="submit">Search</button>
-              </form>
-            </div>
-            <div class="wf-media shot"><img src="visuals/product-dashboard.jpg" alt="The Brio dashboard: the team pulse, the read and the next step"></div>
-          </div>
-        </section>
-
-        <section id="setup" aria-label="Setting up Brio">
-          <div class="wf-beside">
-            <span class="wf-ico sm" aria-hidden="true"></span>
-            <h2>Setting up Brio</h2>
-          </div>
+    <main class="wf-content full" id="content">
+      <header class="wf-stage band" data-sky="steady" aria-label="Introduction">
+        <canvas class="wf-sky" data-mode="own" data-seed="5" aria-hidden="true"></canvas>
+        <h1>How can we help?</h1>
+      </header>
+      <section class="wf-part" aria-label="Search help">
+        <div class="wf-col lg">
+          <p class="wf-lead">The Brio help center answers the questions operators ask most: how to set up your first program and invite your team, how the aggregate-only privacy model protects individual answers, and how plans and billing work. Search for a topic, or browse the groups below. If you are still stuck, contact support and we will reply to your email, usually within one business day.</p>
+          <form class="wf-copy" role="search">
+            <label class="wf-field">
+              <span class="k wf-sr">Search help</span>
+              <input class="wf-input" type="search" name="q" placeholder="Search help">
+            </label>
+            <button class="wf-btn" type="submit">Search</button>
+          </form>
+        </div>
+      </section>
+      <section class="wf-part two" id="setup" aria-label="Setting up Brio">
+        <h2>Setting up Brio</h2>
+        <div>
           <div class="wf-list" role="list">
             <div class="wf-list-row qa" role="listitem"><span class="q">How do I get started with Brio?</span><span class="a">Sign up, tell us your company size, and Brio pre-selects a first program for you; setup takes about five minutes.</span></div>
             <div class="wf-list-row qa" role="listitem"><span class="q">How do I invite my team?</span><span class="a">From the Team tab, share an invite link or a join code. No account is needed to answer.</span></div>
             <div class="wf-list-row qa" role="listitem"><span class="q">How long does a check-in take?</span><span class="a">Under 30 seconds, one to three quick questions. No account is needed.</span></div>
             <div class="wf-list-row qa" role="listitem"><span class="q">Do employees need an account?</span><span class="a">No. They open the check-in from the link or with a join code, and no account is needed.</span></div>
           </div>
-        </section>
-
-        <section id="privacy" aria-label="Privacy and your data">
-          <div class="wf-beside">
-            <span class="wf-ico sm" aria-hidden="true"></span>
-            <h2>Privacy and your data</h2>
-          </div>
+        </div>
+      </section>
+      <section class="wf-part two" id="privacy" aria-label="Privacy and your data">
+        <h2>Privacy and your data</h2>
+        <div>
           <div class="wf-list" role="list">
             <div class="wf-list-row qa" role="listitem"><span class="q">Can my manager see my answer?</span><span class="a">No. Answers are only ever shown as a team aggregate, after the check-in closes, and only if at least 5 people answered. Your manager also sees who was invited, never who answered.</span></div>
             <div class="wf-list-row qa" role="listitem"><span class="q">What does the owner actually see?</span><span class="a">The team score, its trend, and the share of the team that answered. Never a name and never an answer.</span></div>
@@ -80,13 +72,11 @@
             <div class="wf-list-row qa" role="listitem"><span class="q">Do you sell my data?</span><span class="a">No. Individual data is never shown or sold; the subscription pays for the aggregate.</span></div>
           </div>
           <p class="wf-micro">Read the full explainer on <a href="security-privacy.html">how privacy works</a>.</p>
-        </section>
-
-        <section id="billing" aria-label="Plans and billing">
-          <div class="wf-beside">
-            <span class="wf-ico sm" aria-hidden="true"></span>
-            <h2>Plans and billing</h2>
-          </div>
+        </div>
+      </section>
+      <section class="wf-part two" id="billing" aria-label="Plans and billing">
+        <h2>Plans and billing</h2>
+        <div>
           <div class="wf-list" role="list">
             <div class="wf-list-row qa" role="listitem"><span class="q">Is there a free plan?</span><span class="a">Yes. The free plan covers up to 10 people with one active program and a basic weekly check-in.</span></div>
             <div class="wf-list-row qa" role="listitem"><span class="q">What counts as a seat?</span><span class="a">Each person on your team roster is one seat.</span></div>
@@ -94,20 +84,21 @@
             <div class="wf-list-row qa" role="listitem"><span class="q">Can I change or cancel anytime?</span><span class="a">Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. With a larger team, new check-ins stop until it fits. Moving from Free to a paid plan is charged at once. Other changes take effect from the next billing cycle.</span></div>
           </div>
           <p class="wf-micro">See the full breakdown on <a href="pricing.html">pricing</a>.</p>
-        </section>
-
-        <section id="contact" aria-label="Still need help?">
-          <h2>Still need help?</h2>
-          <div class="wf-strip2">Did not find your answer? <a href="contact.html">Contact support</a> and we will reply to your email, usually within one business day.</div>
-        </section>
-
-        <section class="wf-cta-final" aria-label="Get started">
-          <h2>Start free in five minutes</h2>
-          <p class="wf-body">No credit card. Free for up to 10 people.</p>
-          <a class="wf-btn solid" href="signup.html">Start free</a>
-        </section>
-
-      </div>
+        </div>
+      </section>
+      <section class="wf-part two" id="contact" aria-label="Still need help?">
+        <h2>Still need help?</h2>
+        <div>
+          <p class="wf-lead">Did not find your answer? Contact support and we will reply to your email, usually within one business day.</p>
+          <div class="wf-btns"><a class="wf-btn" href="contact.html">Contact support</a></div>
+        </div>
+      </section>
+      <section class="wf-stage wf-last" data-sky="steady" data-night aria-label="Get started">
+        <canvas class="wf-sky" data-mode="own" data-seed="7" aria-hidden="true"></canvas>
+        <h2 class="giant">Start free in five minutes</h2>
+        <p>No credit card. Free for up to 10 people.</p>
+        <div class="wf-btns"><a class="wf-btn solid" href="signup.html">Start free</a></div>
+      </section>
     </main>
 
     <footer class="wf-pubfoot">
@@ -141,6 +132,7 @@
 
 </div>
 
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
 
 </body>

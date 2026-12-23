@@ -1,5 +1,5 @@
 /* Status, level 1.
- * Roles read: --bg-mark, --color-focus, --line-control, --opacity-disabled, --switch-off, --switch-on, --text-primary
+ * Roles read: --bg-mark, --color-focus, --line-control, --opacity-disabled, --switch-*, --text-primary
  * Page: design/kit/status.html
  * Horizon: a dot and a word. Full: it holds now. A ring: it waits. The word is the state, the dot
  * only repeats it, so colour is never the only sign.
@@ -25,24 +25,94 @@
   border-color: var(--bg-mark);
   background: var(--bg-mark);
 }
-/* The switch: a button with role="switch". A small horizon: the sun is up, or it is behind the
- * hill. The word On or Off stands beside it. The hit area is 44px. */
+/* The switch: a button with role="switch". A small horizon: the sun stands behind the hill in the
+ * middle, or it has set. The word On or Off stands beside it. The hit area is 44px.
+ * Markup: <button class="wf-status on" role="switch" ...><span class="sw" aria-hidden="true"><i></i></span>On</button>
+ * controls.js turns it. Hover shows what is there: a set sun looks over the hill, a risen one
+ * puts out its rays. */
 button.wf-status {
   border: 0;
   background: none;
   cursor: pointer;
   font-family: inherit;
   position: relative;
+  min-width: calc(var(--size-switch-w) + var(--space-2) + 1.75em);   /* On and Off take the same room, so the switch stays put */
 }
 button.wf-status::before {
+  content: none;
+}
+.wf-status .sw {
+  position: relative;
+  flex: none;
+  overflow: hidden;
   width: var(--size-switch-w);
   height: var(--size-switch-h);
-  border: 0;
-  border-radius: 0;
-  background: var(--switch-off) center / contain no-repeat;
+  border: var(--line-2) solid var(--switch-line-off);
+  border-radius: var(--radius-md);
+  background: var(--switch-sky-off);
+  transition: background-color var(--dur-slow) var(--ease-standard), border-color var(--dur-slow) var(--ease-standard);
 }
-button.wf-status.on::before {
-  background: var(--switch-on) center / contain no-repeat;
+.wf-status .sw::after {   /* the hill, in front of the sun */
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--line-1));   /* no hairline of sky under the hill */
+  background: var(--switch-hill-off);
+  clip-path: polygon(0 82%, 12% 79%, 24% 73%, 35% 66%, 44% 62%, 50% 61%, 56% 62%, 65% 66%, 76% 73%, 88% 79%, 100% 82%, 100% 100%, 0 100%);
+  transition: background-color var(--dur-slow) var(--ease-standard);
+}
+.wf-status .sw i {   /* the sun: its rays, and the disc over them */
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: var(--space-5);
+  height: var(--space-5);
+  margin: calc(var(--space-5) / -2);
+  transform: translateY(90%);
+  transition: transform var(--dur-slow) var(--ease-enter);
+}
+.wf-status .sw i::before,
+.wf-status .sw i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+}
+.wf-status .sw i::before {
+  inset: -45%;
+  background: repeating-conic-gradient(var(--switch-sun) 0 10deg, transparent 10deg 30deg);
+  opacity: 0;
+  transform: rotate(-30deg);
+  transition: opacity var(--dur-base) var(--ease-standard), transform var(--dur-slow) var(--ease-enter);
+}
+.wf-status .sw i::after {
+  background: var(--switch-sun-off);
+  border: var(--line-2) solid var(--switch-sky-off);   /* a gap between the disc and its rays */
+  background-clip: padding-box;
+  inset: calc(-1 * var(--line-2));
+  transition: background-color var(--dur-slow) var(--ease-standard), border-color var(--dur-slow) var(--ease-standard);
+}
+.wf-status.on .sw {
+  border-color: var(--switch-line);
+  background: var(--switch-sky);
+}
+.wf-status.on .sw::after {
+  background: var(--switch-hill);
+}
+.wf-status.on .sw i {
+  transform: none;
+}
+.wf-status.on .sw i::after {
+  border-color: var(--switch-sky);
+  background-color: var(--switch-sun);
+}
+@media (hover: hover) {
+  button.wf-status:hover:not(:disabled, .on) .sw i {
+    transform: translateY(38%);
+  }
+  button.wf-status.on:hover:not(:disabled) .sw i::before {
+    opacity: 1;
+    transform: none;
+  }
 }
 button.wf-status:focus-visible {
   outline: var(--line-2) solid var(--color-focus);
@@ -62,4 +132,5 @@ button.wf-status::after {
 }
 @media (forced-colors: active) {
   .wf-status.on::before { background: CanvasText; }
+  .wf-status .sw { forced-color-adjust: none; }
 }

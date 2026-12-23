@@ -450,9 +450,35 @@ Five components entered: Requirements list, See row, Plan card, Question set, To
 
 ## D-45 - Horizon on the owner screens, the check-in, and the way in
 
-**The batch was approved by the user on 23 December 2026.** The choices inside it were made while building and wait for the user on screen.
+**The batch was approved by the user on 23 December 2026.** The choices inside it were made while building; the user accepted them on 23 December 2026.
 
 1. **A short task stands in a Split:** the picture on one side, the form on paper on the other. Log in, sign up, a new password, steps 1 and 3 of the setup. On a phone the picture is a strip and its line is not shown.
 2. **An employee meets fog, before the question and after it.** The week is open, so a sunset there would say how the team is before anyone has answered. 10.2 keeps its own sky, which follows the answer.
 3. **The owner reads the same picture as the operator:** the word, the score, five weeks as a ridge. The bars of the old chart are gone from every screen.
 4. **The digest is for July, not June.** The weeks of June on 4.1 average 6.5 and those of July 7.4, so "June, 7.4, in line with last month" contradicted the product's own data. It now reads "up from 6.5 in June". This replaces the caption agreed at stage 12.
+
+## D-46 - Horizon on the last 31 pages
+
+**The user asked for the batch on 23 December 2026. The choices inside it were made while building; the user accepted them on 23 December 2026.** With it all 115 pages stand on Horizon.
+
+1. **A page that sells or explains the promise opens with the sky** (the home of a logged-in person, 1.3, 1.5, 1.8). The sentence on the ground is one short sentence, because a long one climbs onto the sun and cannot be read at 360. The rest of the old lead opens the first section; no word was lost.
+2. **A page people come to with a question has a strip of sky** (1.4, 1.7), and one they come to work on has none: settings, plans, legal, check-in setup, the feedback reference.
+3. **Something broken is fog, not rain** (404, 500, maintenance). Rain says the team dips, and an error says nothing about the team.
+4. **1.5 draws what the owner can and cannot see** as sky and ground, as 0.0 does, in place of the screenshot of the old dashboard. The picture moved above the five promises.
+5. **Save on the check-in setup stands under Cadence**, the last thing a person sets, and not after two blocks about privacy (D-44: an action stands under what it acts on).
+6. **The cookie banner stands over the real 0.0**, not over a home page of its own that nobody else sees.
+7. **Twelve parts of the system are now worn by no screen:** Pulse card, Spark, Program card, Alert banner, State, Hero, Media, Icon slot, Error code, System block, and the patterns Closing CTA and Feature section (counted by `census.mjs`). They are kept until the user decides.
+8. **One heading of an accepted page moved:** "Above the horizon" on 0.0 has the line height of a heading, 14px less at 360 and 23px at 1280, because 1.5 has two lines there. The computed-style diff finds nothing else on the 84 earlier pages.
+
+Rejected: a sky on settings and plans, because there it would have to say how the team is on a page that is not about the team.
+
+## D-47 - The switch rises and sets, and the select has a list of its own
+
+**Asked by the user on 23 December 2026, on screen, and accepted the same day.**
+
+1. **The sun of the switch stands in the middle, behind the hill.** On, it has risen; off, it has set and the land has lost its light. A press moves it between the two. Hover on a set sun lets it look over the hill; hover on a risen one puts out its rays. The word On or Off stays beside it, so colour and picture are never the only sign.
+2. **The switch turns now.** `design/system/controls.js` answers for every `button[role="switch"]`. Before, it only showed a state.
+3. **The answer type on 5.2 is a smaller field:** 44px high and text of 15px, in place of 52px and 13px.
+4. **The open list wears the system** through `appearance: base-select`. The select stays native, so the keyboard, the screen reader and the phone keep working. A browser without this property shows the list of its own system.
+
+Rejected: a list drawn in script, because it would have to rebuild the keyboard and the screen reader for two options.

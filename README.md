@@ -48,12 +48,11 @@ The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [A
 
 ## Status
 
-**The new look, Horizon, is on the branch `horizon` (23 December 2026). The live site stays on v1.0.** The look and its reasons: `design/concept/redesign.html`, D-43 to D-45.
+**The new look, Horizon, is on the branch `horizon` (23 December 2026). The live site stays on v1.0.** The look and its reasons: `design/concept/redesign.html`, D-43 to D-47.
 
-- **Done:** the design system carries it, and 84 of 115 pages stand on it (0.0, 1.0, 2.x, 3.x, 4.x, 5.0, 5.1, 6.0, 7.x, 9.x, 10.x). The user accepted batches 1 and 2.
-- **Waits for the user:** batch 3 (owner screens, check-in, way in), with the owner digest moved from June to July (D-45).
-- **Next:** batch 4, the other 31 pages: settings and plans, check-in setup, about, help, contact, legal, privacy, errors, cookies, the home of a logged-in person. Then audit round 3 and the new screens of round 2 (`design/kit/audit-rounds.html`).
-- **Needs a yes:** removing the components no screen wears any more (Pulse card, Spark, Program card, Alert banner), and moving `horizon` to `main`, which publishes it.
+- **Done:** the design system carries it, and all 115 pages stand on it. The user accepted all four batches and the new switch and select.
+- **Next:** audit round 3 and the new screens of round 2 (`design/kit/audit-rounds.html`).
+- **Needs a yes:** moving `horizon` to `main`, which publishes it.
 - **Known:** on an iPhone the bar of Safari is white at the start of the week story on 0.0; the category filter of 5.0 does nothing.
 
 *This table and the flags in `/_nav.js` are the only places that hold status. How each stage went is on its page.*

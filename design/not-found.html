@@ -33,32 +33,34 @@
       </div>
     </nav>
 
-    <main class="wf-content" id="content">
-      <div class="wf-narrow">
+    <main class="wf-content full" id="content">
+      <div class="wf-split">
+        <div class="wf-stage" data-sky="open">
+          <canvas class="wf-sky" data-mode="split" data-seed="6" aria-hidden="true"></canvas>
+          <p class="giant" aria-hidden="true">404</p>
+        </div>
+        <div class="wf-narrow">
+          <h1>Page not found</h1>
+          <p class="wf-lead">The page may have moved, or the link may be wrong.</p>
 
-        <p class="wf-errcode" aria-hidden="true">404</p>
-        <h1>Page not found</h1>
-        <p class="wf-lead">The page may have moved, or the link may be wrong.</p>
+          <form action="help.html" method="get" role="search" aria-label="Search Brio help">
+            <div class="wf-copy">
+              <label class="wf-field" for="q">
+                <span class="k">Search Brio help</span>
+                <input class="wf-input" id="q" name="q" type="search" placeholder="Search help and pages">
+              </label>
+              <button class="wf-btn solid" type="submit">Search</button>
+            </div>
+          </form>
 
-        <form action="help.html" method="get" role="search" aria-label="Search Brio help">
-          <div class="wf-copy">
-            <label class="wf-field" for="q">
-              <span class="k">Search Brio help</span>
-              <input class="wf-input" id="q" name="q" type="search" placeholder="Search help and pages">
-            </label>
-            <button class="wf-btn solid" type="submit">Search</button>
-          </div>
-        </form>
-
-        <nav class="wf-btns" aria-label="Quick links">
-          <a class="wf-btn" href="index.html">Home</a>
-          <a class="wf-btn" href="help.html">Help</a>
-          <a class="wf-btn" href="pricing.html">Pricing</a>
-          <a class="wf-btn" href="security-privacy.html">Security and privacy</a>
-        </nav>
-
-        <p class="wf-micro">Still cannot find it? <a href="contact.html">Contact support</a>.</p>
-
+          <nav class="wf-btns" aria-label="Quick links">
+            <a class="wf-btn" href="index.html">Home</a>
+            <a class="wf-btn" href="help.html">Help</a>
+            <a class="wf-btn" href="pricing.html">Pricing</a>
+            <a class="wf-btn" href="security-privacy.html">Security and privacy</a>
+          </nav>
+          <p class="wf-micro">Still cannot find it? <a href="contact.html">Contact support</a>.</p>
+        </div>
       </div>
     </main>
 
@@ -91,6 +93,7 @@
   </div>
 </div>
 
+<script src="system/sky.js"></script>
 <script src="_nav.js"></script>
 
 </body>
