@@ -58,6 +58,7 @@ window.DESIGN_NAV = {
       { f: 'onboarding-program-error.html',   s: 'Program, pre-select failed' },
       { f: 'onboarding-library.html', s: 'Program, choose another', grey: false },
       { f: 'onboarding-invite.html',          s: 'Invite 3.2' },
+      { f: 'onboarding-invite-sent.html', s: 'Invite, sent', grey: false },
       { f: 'onboarding-invite-loading.html',  s: 'Invite, sending' },
       { f: 'invite-send-error.html',          s: 'Invites not sent 3.3' },
     ] },
@@ -70,6 +71,7 @@ window.DESIGN_NAV = {
       { f: 'dashboard-first.html', s: 'First week', grey: false },
       { f: 'dashboard-first-noinvite.html', s: 'First week, nobody invited', grey: false },
       { f: 'dashboard-shared.html', s: 'Owner has access', grey: false },
+      { f: 'dashboard-free.html', s: 'On Free, no trend', grey: false },
       { f: 'dashboard-loading.html',     s: 'Loading' },
       { f: 'dashboard-error.html',       s: 'Error' },
       { f: 'team-pulse.html',            s: 'Team pulse 4.1' },
@@ -79,6 +81,7 @@ window.DESIGN_NAV = {
       { f: 'team-pulse-error.html',      s: 'Pulse, error' },
       { f: 'team-pulse-nodata.html',     s: 'Pulse, first run' },
       { f: 'team-pulse-dip.html', s: 'Pulse, dipping', grey: false },
+      { f: 'team-pulse-free.html', s: 'Pulse, on Free', grey: false },
       { f: 'threshold-alert.html',       s: 'Alert 4.2' },
       { f: 'threshold-alert-error.html', s: 'Alert, error' },
       { f: 'threshold-alert-loading.html', s: 'Alert, loading' },
@@ -101,10 +104,12 @@ window.DESIGN_NAV = {
       { f: 'check-in-setup.html',          s: 'Check-in setup 5.2' },
       { f: 'check-in-setup-error.html',    s: 'Setup, save failed' },
       { f: 'check-in-setup-loading.html',  s: 'Setup, saving' },
+      { f: 'checkin-preview.html', s: 'Setup, preview of the check-in', grey: false },
       { f: 'team-roster.html',           s: 'Team 6.0' },
       { f: 'team-roster-empty.html',     s: 'Team, no members' },
       { f: 'team-roster-pending.html',   s: 'Team, invites out' },
       { f: 'team-roster-open.html',      s: 'Team, cycle open' },
+      { f: 'team-roster-sent.html', s: 'Team, invite sent', grey: false },
       { f: 'team-roster-loading.html',   s: 'Team, loading' },
       { f: 'team-roster-error.html',     s: 'Team, error' },
       { f: 'team-roster-manage.html',    s: 'Team, manage' },
@@ -143,6 +148,7 @@ window.DESIGN_NAV = {
       { f: 'owner-digest.html',          s: 'Monthly digest 9.2' },
       { f: 'owner-digest-dip.html', s: 'Digest, dipping team', grey: false },
       { f: 'owner-digest-preview.html', s: 'Digest, preview for the operator', grey: false },
+      { f: 'owner-email.html', s: 'Digest, email settings', grey: false },
     ] },
     { label: 'System', screens: [
       { f: 'not-found.html',             s: 'Not found 11.0' },
@@ -155,6 +161,7 @@ window.DESIGN_NAV = {
     { label: 'Employee', screens: [
       { f: 'checkin-entry.html',            s: 'Entry 10.0' },
       { f: 'checkin-privacy.html',          s: 'Before you answer 10.1' },
+      { f: 'checkin-left.html', s: 'Left without answering', grey: false },
       { f: 'checkin-questions.html',        s: 'Questions 10.2' },
       { f: 'checkin-questions-loading.html', s: 'Sending' },
       { f: 'checkin-complete.html',         s: 'Done 10.3' },
@@ -473,6 +480,72 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
         count6.scrollIntoView({ block: 'center' });
       }
     }
+  }
+
+  /* 3.2 and 6.0: an invite says where it went, and a wrong address is told under the field (audit R26). */
+  var to = document.getElementById('invite-email');
+  if (to) {
+    var send6 = to.parentNode.querySelector('.wf-btn'), tell = function (cls, role, text) {
+      var old = to.closest('.wf-field').querySelector('.wf-err, [role="status"]');
+      if (old) old.remove();
+      var m = el('p', cls, text); m.setAttribute('role', role); m.id = 'invite-say'; to.parentNode.after(m);
+    };
+    var post6 = function (e) {
+      e.preventDefault();
+      var a = to.value.trim();
+      if (!a || !to.validity.valid) {
+        tell('wf-err', 'alert', 'Enter a work email, like name@company.com.');
+        to.setAttribute('aria-invalid', 'true'); to.setAttribute('aria-describedby', 'invite-say'); to.focus();
+        return;
+      }
+      to.removeAttribute('aria-invalid'); to.removeAttribute('aria-describedby');
+      tell('wf-body', 'status', 'The invite went to ' + a + '.');
+      var all = document.querySelector('[aria-label="Members"] .wf-list'), h = document.querySelector('[aria-label="Members"] h2');
+      if (all && h) {
+        var r = el('div', 'wf-list-row'); r.setAttribute('role', 'listitem');
+        r.append(el('span', 'who', a), el('span', 'wf-status', 'Invited'));
+        all.prepend(r);
+        h.textContent = h.textContent.replace(/^\d+/, function (x) { return +x + 1; });
+      }
+      to.value = '';
+    };
+    send6.addEventListener('click', post6);
+    to.addEventListener('keydown', function (e) { if (e.key === 'Enter') post6(e); });
+  }
+
+  /* 2.0: the plan chosen on the price page is named (audit R29). */
+  var plan = /[?&]plan=(starter|growth)\b/.exec(location.search);
+  if (plan && current && current.s.f === 'signup.html') {
+    var chose = el('p', 'wf-body', plan[1] === 'starter' ? 'You chose Starter, $5 / seat / month. ' : 'You chose Growth, $9 / seat / month. ');
+    chose.append('Setup starts on Free, and you upgrade in Settings when you are ready.');
+    document.querySelector('.wf-narrow .wf-lead').after(chose);
+  }
+
+  /* 2.2 asked for at sign up: the link opens setup, not the dashboard (audit R25). */
+  if (current && current.s.f === 'magic-link-sent.html' && /[?&]signup\b/.test(location.search)) {
+    var on22 = document.querySelector('.wf-narrow a[href="dashboard.html"]');
+    on22.setAttribute('href', 'onboarding-company.html');
+    on22.parentNode.firstChild.data = 'Opened the link already? Continue to ';
+    on22.textContent = 'setup';
+    document.querySelector('.wf-narrow a[href="login.html"]').setAttribute('href', 'signup.html');
+    document.querySelectorAll('.wf-appbar a[href="login.html"]').forEach(function (a) { a.setAttribute('href', 'signup.html'); a.textContent = 'Back to sign up'; });
+  }
+
+  /* 5.2, the preview: the way back is the page it was opened from (audit R62). */
+  if (current && current.s.f === 'checkin-preview.html' && /[?&]privacy\b/.test(location.search)) {
+    var out52 = document.querySelector('.wf-ask .wf-btn');
+    out52.setAttribute('href', 'settings-privacy.html'); out52.textContent = 'Back to Privacy center';
+  }
+
+  /* 9.2: Unsubscribe turns the digest off at once, and the page says so (audit R28). */
+  var digest = document.getElementById('digest');
+  if (digest) {
+    var say92 = function () {
+      document.getElementById('digest-say').textContent = digest.getAttribute('aria-checked') === 'true'
+        ? 'The next digest comes at the start of September.' : 'You are unsubscribed. The digest stops now, and the dashboard stays open to you.';
+    };
+    digest.addEventListener('change', say92);
+    if (/[?&]off\b/.test(location.search)) { digest.setAttribute('aria-checked', 'false'); digest.classList.remove('on'); digest.lastChild.data = 'Off'; say92(); }
   }
 
   /* 2.2 asked for by an owner: the address and the way on are theirs (audit R101). */

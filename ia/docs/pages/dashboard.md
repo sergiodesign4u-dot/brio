@@ -59,3 +59,5 @@ Dashboard is inside the operator app, an authenticated per-account view. It is n
 ## Canonical reuse and next
 
 Dashboard reuses 0.1 and 0.3 (condensed) and invents nothing global; the pulse card, trend spark, and threshold-alert banner are thin in-node dashboard elements. It hosts two registered states, 4.3 pre-minimum-N and 4.4 cycle-open, where D1 becomes visible. Next: 4.1 Team pulse detail (the full read behind the card: score and number, trend over time, participation, interpretation and next action), then 4.2 Threshold alert detail.
+
+*Updated 23 December 2026 (D-52).* On Free: the last score, no trend (`design/dashboard-free.html`).

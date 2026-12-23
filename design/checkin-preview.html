@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Preview of the check-in - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <script src="_theme.js"></script>
+</head>
+<body>
+
+<aside class="ds-panel" id="ds-panel"></aside>
+
+<div>
+  <div class="wf-screen">
+    <nav class="wf-appbar" id="wf-appbar" aria-label="Brio">
+      <div class="wf-appbar-inner">
+        <span class="wf-brand">Brio</span>
+        <span class="sp"></span>
+        <span class="wf-step">Your name is never shown</span>
+      </div>
+    </nav>
+
+    <main class="wf-content full" id="content">
+      <div class="wf-stage tall" data-sky="open">
+        <canvas class="wf-sky" data-mode="side" aria-hidden="true"></canvas>
+        <form class="wf-ask">
+          <p class="wf-eyebrow" aria-live="polite">Preview, nothing is sent. Question 1 of 1</p>
+          <h1 class="giant" id="q1-label">How has work felt this week?</h1>
+          <fieldset class="wf-answers" aria-labelledby="q1-label">
+            <label class="wf-answer" data-answer="dip" data-height="5.6"><input type="radio" name="q1" value="rough"><span class="wf-mark dip" aria-hidden="true"></span>Rough</label>
+            <label class="wf-answer" data-answer="steady" data-height="6.2"><input type="radio" name="q1" value="okay"><span class="wf-mark low" aria-hidden="true"></span>Okay</label>
+            <label class="wf-answer" data-answer="steady" data-height="8.2"><input type="radio" name="q1" value="good"><span class="wf-mark high" aria-hidden="true"></span>Good</label>
+          </fieldset>
+          <a class="wf-btn solid" href="check-in-setup.html">Back to check-in setup</a>
+        </form>
+      </div>
+      <section class="wf-part two" aria-label="What they read first">
+        <h2>What they read first</h2>
+        <div>
+          <p class="wf-lead">No one sees your answer, not your manager and not the owner. It joins the answers of at least 5 people, and only the team score is ever shown.</p>
+          <p class="wf-micro">Under it, five promises say how the answer is protected. The team can leave without answering.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="system/sky.js"></script>
+<script src="_nav.js"></script>
+
+</body>
+</html>

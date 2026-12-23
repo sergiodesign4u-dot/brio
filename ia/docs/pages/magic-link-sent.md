@@ -51,3 +51,5 @@ Magic-link sent is a transient, transactional state reached only after a request
 ## Canonical reuse and next
 
 Magic-link sent reuses the auth-page shell from 2.0 and a reduced 0.1; it invents nothing global, and one state serves all three request paths (sign-up magic link, log-in magic link, password reset). It is deliberately a small, honest waiting screen: the forward action is the email link, and an expired link routes cleanly to 2.3. Next in cluster 2: 2.3 Invalid or expired link (the error partner of this state), which closes cluster 2.
+
+*Updated 23 December 2026 (D-52).* Asked for at sign up, the link opens 3.0 and the way back is 2.0.

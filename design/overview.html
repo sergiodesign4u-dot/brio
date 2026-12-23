@@ -43,7 +43,7 @@ body { padding-top: var(--size-rail-bar); }
 .o-screens span .o-dot { background: var(--line-control); }
 .o-meter { height: 8px; border-radius: var(--radius-full); background: var(--line-hairline); overflow: hidden; margin-top: var(--space-4); }
 .o-meter i { display: block; height: 100%; background: var(--bg-action); }
-.o-fill { width: 100%; }   /* 133 of 133 state pages, the number and not a rounding of it */
+.o-fill { width: 100%; }   /* 140 of 140 state pages, the number and not a rounding of it */
 .o-foot p + p { margin-top: var(--space-2); }
 .o-foot { margin-top: 72px; padding-top: var(--space-5); border-top: 1px solid var(--line-control); font-size: var(--text-13); color: var(--text-secondary); }
 </style>
@@ -58,9 +58,9 @@ body { padding-top: var(--size-rail-bar); }
   <header class="o-head">
     <p class="o-label">Stage 07, UI and Visual</p>
     <h1>The product in colour</h1>
-    <p class="o-lede">The whole product: 47 screens with their states, 133 pages, assembled from one system rather than drawn. The sample came first at stage 07; the rest was dressed at stage 12, in eight batches. Six states of 8.1 Plan and four of 2.4 Reset password came after it.</p>
+    <p class="o-lede">The whole product: 47 screens with their states, 140 pages, assembled from one system rather than drawn. The sample came first at stage 07; the rest was dressed at stage 12, in eight batches. Six states of 8.1 Plan and four of 2.4 Reset password came after it.</p>
     <div class="o-meter" aria-hidden="true"><i class="o-fill"></i></div>
-    <p class="o-note"><b>133 of 133 state pages are in colour</b>, across 47 of 47 screens. The bar above is that number and not a rounding of it.</p>
+    <p class="o-note"><b>140 of 140 state pages are in colour</b>, across 47 of 47 screens. The bar above is that number and not a rounding of it.</p>
   </header>
 
   <section class="o-sec" id="kit">
@@ -101,6 +101,7 @@ body { padding-top: var(--size-rail-bar); }
         <a href="about.html"><i class="o-dot"></i>About 1.2</a>
         <a href="segment-landing.html"><i class="o-dot"></i>Segment landing 1.5</a>
         <a href="login.html"><i class="o-dot"></i>Log in 2.1, three states</a>
+        <a href="login-owner.html"><i class="o-dot"></i>Log in, owner</a>
         <a href="magic-link-sent.html"><i class="o-dot"></i>Link sent 2.2</a>
         <a href="link-expired.html"><i class="o-dot"></i>Link expired 2.3</a>
         <a href="reset-password-request.html"><i class="o-dot"></i>Reset request 2.4, four states</a>
@@ -109,13 +110,14 @@ body { padding-top: var(--size-rail-bar); }
     </div>
 
     <div class="o-group">
-      <h3>Operator <span class="o-count">79 of 79 state pages in colour</span></h3>
+      <h3>Operator <span class="o-count">85 of 85 state pages in colour</span></h3>
       <div class="o-screens">
         <a href="dashboard.html"><i class="o-dot"></i>Dashboard 4.0</a>
         <a href="dashboard-open.html"><i class="o-dot"></i>Cycle open</a>
         <a href="dashboard-first.html"><i class="o-dot"></i>First week</a>
         <a href="dashboard-first-noinvite.html"><i class="o-dot"></i>First week, nobody invited</a>
         <a href="dashboard-shared.html"><i class="o-dot"></i>Owner has access</a>
+        <a href="dashboard-free.html"><i class="o-dot"></i>On Free, no trend</a>
         <a href="dashboard-empty.html"><i class="o-dot"></i>Pre-minimum-N</a>
         <a href="dashboard-noprogram.html"><i class="o-dot"></i>No program</a>
         <a href="dashboard-alert.html"><i class="o-dot"></i>Threshold alert</a>
@@ -123,6 +125,7 @@ body { padding-top: var(--size-rail-bar); }
         <a href="dashboard-error.html"><i class="o-dot"></i>Error</a>
         <a href="team-pulse.html"><i class="o-dot"></i>Team pulse 4.1, six states</a>
         <a href="team-pulse-dip.html"><i class="o-dot"></i>Pulse, dipping</a>
+        <a href="team-pulse-free.html"><i class="o-dot"></i>Pulse, on Free</a>
         <a href="threshold-alert.html"><i class="o-dot"></i>Threshold alert 4.2, four states</a>
         <a href="program-library.html"><i class="o-dot"></i>Programs 5.0</a>
         <a href="program-library-empty.html"><i class="o-dot"></i>Programs, no results</a>
@@ -131,14 +134,18 @@ body { padding-top: var(--size-rail-bar); }
         <a href="team-roster-revoke.html"><i class="o-dot"></i>Team, revoke an invite</a>
         <a href="team-roster-member.html"><i class="o-dot"></i>Team, manage a member</a>
         <a href="team-roster-remove.html"><i class="o-dot"></i>Team, remove a member</a>
+        <a href="team-roster-sent.html"><i class="o-dot"></i>Team, invite sent</a>
         <a href="share-owner.html"><i class="o-dot"></i>Owner 7.0</a>
         <a href="share-owner-dip.html"><i class="o-dot"></i>Owner, dipping team</a>
         <a href="share-owner-access.html"><i class="o-dot"></i>Owner has access</a>
         <a href="share-owner-revoke.html"><i class="o-dot"></i>Owner, revoke dialog</a>
         <a href="onboarding-company.html"><i class="o-dot"></i>Setup 3.0 to 3.3, nine states</a>
+        <a href="onboarding-library.html"><i class="o-dot"></i>Setup, library of programs</a>
+        <a href="onboarding-invite-sent.html"><i class="o-dot"></i>Setup, invites sent</a>
         <a href="program-library-error.html"><i class="o-dot"></i>Programs, error and loading</a>
         <a href="program-detail.html"><i class="o-dot"></i>Program detail 5.1, seven states</a>
         <a href="check-in-setup.html"><i class="o-dot"></i>Check-in setup 5.2, three states</a>
+        <a href="checkin-preview.html"><i class="o-dot"></i>Check-in, preview that sends nothing</a>
         <a href="team-roster-empty.html"><i class="o-dot"></i>Team 6.0, five more states</a>
         <a href="invite-owner.html"><i class="o-dot"></i>Invite owner, upgrade and payment 7.1 to 7.3, four pages</a>
         <a href="settings.html"><i class="o-dot"></i>Settings 8.0 to 8.4, six pages</a>
@@ -148,10 +155,11 @@ body { padding-top: var(--size-rail-bar); }
     </div>
 
     <div class="o-group">
-      <h3>Employee <span class="o-count">8 of 8 state pages in colour</span></h3>
+      <h3>Employee <span class="o-count">9 of 9 state pages in colour</span></h3>
       <div class="o-screens">
         <a href="checkin-entry.html"><i class="o-dot"></i>Entry 10.0</a>
         <a href="checkin-privacy.html"><i class="o-dot"></i>Before you answer 10.1</a>
+        <a href="checkin-left.html"><i class="o-dot"></i>Left without answering</a>
         <a href="checkin-questions.html"><i class="o-dot"></i>Questions 10.2</a>
         <a href="checkin-questions-loading.html"><i class="o-dot"></i>Sending</a>
         <a href="checkin-complete.html"><i class="o-dot"></i>Done 10.3</a>
@@ -163,7 +171,7 @@ body { padding-top: var(--size-rail-bar); }
     </div>
 
     <div class="o-group">
-      <h3>Owner and system <span class="o-count">15 of 15 state pages in colour</span></h3>
+      <h3>Owner and system <span class="o-count">16 of 16 state pages in colour</span></h3>
       <div class="o-screens">
         <a href="owner-dashboard.html"><i class="o-dot"></i>Owner dashboard 9.0 and digest 9.2, three pages</a>
         <a href="owner-invite.html"><i class="o-dot"></i>Owner, invite email</a>
@@ -171,6 +179,7 @@ body { padding-top: var(--size-rail-bar); }
         <a href="owner-dashboard-dip.html"><i class="o-dot"></i>Owner, dipping team</a>
         <a href="owner-digest-dip.html"><i class="o-dot"></i>Digest, dipping team</a>
         <a href="owner-digest-preview.html"><i class="o-dot"></i>Digest, preview for the operator</a>
+        <a href="owner-email.html"><i class="o-dot"></i>Digest, email settings</a>
         <a href="not-found.html"><i class="o-dot"></i>Not found 11.0</a>
         <a href="server-error.html"><i class="o-dot"></i>Server error 11.1</a>
         <a href="maintenance.html"><i class="o-dot"></i>Maintenance 11.2</a>

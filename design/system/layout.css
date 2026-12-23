@@ -115,6 +115,10 @@
 :where(.wf-part.two > div:first-child:has(> h2)) > :where(p) + :where(p) {
   margin-top: var(--space-3);
 }
+/* what was done, said under the field or the list it belongs to: 3.2, 6.0, 9.2 */
+:where(.wf-copy, .wf-list) + :where(.wf-body) {
+  margin-top: var(--space-3);
+}
 /* a word beside a button, 1.0 */
 :where(.wf-btns) > :where(span.wf-micro) {
   align-self: center;

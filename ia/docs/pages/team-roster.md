@@ -59,3 +59,5 @@ Team roster is inside the operator app, an authenticated per-account view. It is
 ## Canonical reuse and next
 
 Team roster reuses 0.1, 0.3, and 0.5 (via 6.1) and invents nothing global; the invite block and members list are thin in-node elements. It respects the D1 no-live-count rule for participation and keeps roster identity and answer identity strictly separate. Next: 6.1 Resend or manage invite (the small 0.5 dialog behind the manage action), then cluster 3, the onboarding wizard (3.0 to 3.3).
+
+*Updated 23 December 2026 (D-52).* After sending, the page says to which address the invite went, and the person is listed as Invited.

@@ -57,3 +57,5 @@ Pre-Q1 disclosure is a private, token-gated employee surface. It is not indexed 
 ## Canonical reuse and next
 
 Pre-Q1 disclosure is the trust gate of the whole product: the differentiator (aggregate-only privacy) rendered as the last thing the employee reads before answering, with the "see exactly what your manager sees" expander turning the promise into something shown rather than told. It renders the canonical 0.3 component (employee variant) and reuses the 9.0 pulse-read mock; it invents nothing global. This is where H2 (honest participation at or above 65%) is won or lost. Next in cluster 10: 10.2 Questions (1 to 3, word scale or slider, under 30 seconds), then 10.3 thank-you, and the 10.4 expired / 10.5 already-submitted / 10.6 submit-error states.
+
+*Updated 23 December 2026 (D-52).* Leaving opens `design/checkin-left.html`.

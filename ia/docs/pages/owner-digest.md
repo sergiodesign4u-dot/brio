@@ -50,3 +50,5 @@ The digest is an email; email is not crawled. The view-in-browser version is a p
 ## Canonical reuse and next
 
 Monthly owner digest reuses the pulse read from 9.0 and a condensed 0.3 privacy line; it invents nothing global and delivers the same aggregate-only read to the inbox. It is the owner's monthly habit (W1): the value arrives, honest and under two minutes, with one link to the full dashboard. This node closes cluster 9 Owner surface (9.0 Owner dashboard with 9.1 and 9.3, 9.2 Monthly owner digest). Next cluster in the Step 5 build order: cluster 10 Employee check-in (the near-anonymous, under-30-second linear flow: 10.0 through 10.6, including the pre-Q1 disclosure and the expired and already-submitted states).
+
+*Updated 23 December 2026 (D-52).* "Email settings" and "Unsubscribe" open `design/owner-email.html`.

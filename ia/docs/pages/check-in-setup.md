@@ -55,3 +55,5 @@ Check-in setup is inside the operator app, an authenticated per-account view. It
 ## Canonical reuse and next
 
 Check-in setup reuses 0.1, 0.3, and 0.6 and invents nothing global; the question picker and cadence control are thin page-specific form controls. This page closes the Programs cluster (5.0 to 5.3) and is where D1's privacy mechanics first appear in the UI. Next: cluster 4, the Dashboard and pulse (4.0 Dashboard, then 4.1 Team pulse detail), where those mechanics pay off as the aggregate signal.
+
+*Updated 23 December 2026 (D-52).* The preview is `design/checkin-preview.html`: labelled, it sends nothing.

@@ -2157,3 +2157,17 @@ Gone with the old look: "Employee wellbeing, without surveillance" and its parag
 | login-owner.html | You are logged out. To come back, ask for a link. / Email me a link / Log in with a password instead |
 | owner-dashboard.html, -empty, -dip | Aggregate only / Log out |
 | contact.html | Enter your name. / Enter an email we can reply to, like you@company.com. / Write your message. |
+
+### The last screens of the audit
+
+*D-52, 23 December 2026. Strings that are new or reworded.*
+
+| File | String |
+|---|---|
+| checkin-preview.html | Preview, nothing is sent. Question 1 of 1 / Back to check-in setup / Back to Privacy center / What they read first / Under it, five promises say how the answer is protected. The team can leave without answering. |
+| onboarding-invite.html, team-roster.html | The invite went to {email}. / Enter a work email, like name@company.com. |
+| dashboard-free.html, team-pulse-free.html | The team is steady this week. / Free shows the score of the last check-in. Starter adds the trend: every week beside the ones before it, and the owner dashboard. / Upgrade to Starter / View team pulse |
+| owner-email.html | Email settings / Monthly digest. One email a month: the score, its trend, and what it means. / The next digest comes at the start of September. / You are unsubscribed. The digest stops now, and the dashboard stays open to you. |
+| signup.html, from a plan | You chose Starter, $5 / seat / month. / You chose Growth, $9 / seat / month. / Setup starts on Free, and you upgrade in Settings when you are ready. |
+| magic-link-sent.html, from sign up | Opened the link already? Continue to setup. / Back to sign up |
+| checkin-left.html | You can close this tab. No answer was recorded, and no one is told that you left. The check-in stays open until the end of Friday. / Back to the check-in |

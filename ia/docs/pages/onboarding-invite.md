@@ -50,3 +50,5 @@ Invite team is a transactional, authenticated wizard step. It is not indexed and
 ## Canonical reuse and next
 
 Invite team reuses 0.3, the in-node invite element from 6.0, and the wizard shell; it invents nothing global. Finishing here completes the main flow F1 and hands off to the Dashboard. Next: 3.3 Invite-send error (the state behind a failed send), which closes cluster 3.
+
+*Updated 23 December 2026 (D-52).* After sending, the page says to which address the invite went.

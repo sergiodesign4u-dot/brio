@@ -105,6 +105,7 @@ No account, no navigation: the token in the link is the access. The whole path i
 | 1 | 10.0 `checkin-entry.html` | open the link and start, or enter the join code | 10.1 | `design/checkin-entry.html`; `checkin-entry.md` |
 | 2 | 10.1 `checkin-privacy.html` | read how the answer is protected; open what the manager sees (component disclosure) | stays, then 10.2 | `design/checkin-privacy.html`; `flows.md` |
 | 2a | 10.1 | leave without answering | nothing is recorded | `design/checkin-privacy.html` |
+| 2b | 10.1 | after leaving | `checkin-left.html`: the tab can be closed; a way back while the check-in is open | `design/checkin-left.html`; D-52 |
 | 3 | 10.2 `checkin-questions.html` | answer one to three questions, send; the button waits, disabled, until there is an answer | `checkin-questions-loading.html` | `design/checkin-questions.html`; `checkin-questions.md` |
 | 4 | 10.2 sending | none | 10.3, or 10.6 when it fails | `design/checkin-questions-loading.html`; `flows.md` |
 | 5 | 10.3 `checkin-complete.html` | none, the tab can be closed | the end; the employee is never shown a score | `design/checkin-complete.html`; `checkin-complete.md` |
@@ -226,6 +227,12 @@ Nodes no flow passes through, and whose behaviour cannot be read from the look.
 |---|---|---|
 | 2.1 Log in | one message for a wrong pair, both fields marked, never which of the two is wrong; success to 4.0 | `design/login-error.html`; `login.md` |
 | 2.2 Link sent | sending again waits one minute, then says it was sent; **no screen** for either | `magic-link-sent.md`; D-39 |
+| 2.2 Link sent, from sign up | the link opens 3.0, and the way back is 2.0 | `design/magic-link-sent.html`; D-52 |
+| 2.0 Sign up, from a plan | the plan chosen on 1.0 or 0.0 is named; the account starts on Free and nothing is charged | `design/signup.html`; D-52 |
+| 3.2, 6.0 An invite | sent, the page says to which address, and 6.0 lists the person as Invited | `design/onboarding-invite-sent.html`, `design/team-roster-sent.html`; D-52 |
+| 4.0, 4.1 On Free | the score of the last check-in, no trend and no comparison with last week | `design/dashboard-free.html`, `design/team-pulse-free.html`; D-52 |
+| 5.2, 8.2 Preview of the check-in | labelled, answers can be pressed, nothing is sent or recorded | `design/checkin-preview.html`; D-52 |
+| 9.2 Email settings | "Unsubscribe" stops the digest at once and the page says so; the same switch turns it on again; the access to 9.0 does not change | `design/owner-email.html`; D-52 |
 | 2.3 Link expired | the stale magic link; a new one is asked for at 2.1. A stale reset link has a state of its own on 2.4 and leads to the reset request | `design/link-expired.html`, `design/reset-password-error.html` |
 | 2.4 Reset, the request | "Forgot password?" on 2.1 opens it, and so does "Request a new link" on a stale reset link; an email already typed on 2.1 is filled in, can be edited and never stands in the URL; it is checked on submit; sent, the same sentence is said for every address, with or without an account; the way forward is the link in the email. A new link cancels the older one. A sending that fails keeps the form, **no screen**, mc: reset-password-request.html, "Sending failed". Sending again follows the row of 2.2, **no screen** for the wait | `design/reset-password-request.html`, `design/reset-password-request-error.html`, `design/reset-password-request-loading.html`, `design/reset-password-request-sent.html`; `reset-password.md`, `login.md`, `magic-link-sent.md`; D-39, D-42 |
 | 2.4 Reset | the requirements are ticked while typing; success logs other devices out and leads to 2.1 | `design/reset-password.html`, `design/reset-password-success.html`; `reset-password.md` |

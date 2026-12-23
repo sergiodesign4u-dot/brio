@@ -538,3 +538,17 @@ Seven new pages. The product is 133 pages.
 8. **A removed person leaves the number of paid seats from the next invoice.**
 
 Open, for a lawyer before launch: a removed person cannot ask for their own past answers to be erased, because Brio cannot tell which are theirs, while the rules of the project say that an individual response must stay deletable (GDPR).
+
+## D-52 - The last screens of the audit
+
+**23 December 2026** (audit R24 to R30, R62). The user agreed to build them as the next batch, and accepted the choices below on 24 December 2026.
+
+1. **The preview of a check-in is a page of its own.** It says "Preview, nothing is sent", its answers can be pressed, and its only button leads back to 5.2, or to 8.2 when it was opened there.
+2. **A link asked for at sign up opens setup.** The one asked for at log in opens 4.0.
+3. **3.2 and 6.0 say where the invite went,** under the field, and the person joins the list as Invited. A wrong address is told in the same place.
+4. **Free shows the score of the last check-in and no trend.** The comparison with last week is a part of the trend, so it is not shown either. A payment that fails and is given up leads to this dashboard.
+5. **"Unsubscribe" stops the monthly digest at once** and says so. The same page turns it on again. The dashboard stays open to the owner. In the preview for the operator the two links of the letter are plain text, because these settings belong to the owner.
+6. **The plan chosen on the price page is named at sign up.** The account still starts on Free, and nothing is charged there.
+7. **Leaving 10.1 opens "You can close this tab".** Nothing is recorded, no one is told, and there is a way back while the check-in is open.
+
+Seven new pages. The product is 140 pages, and no row of the audit waits for a screen.

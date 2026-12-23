@@ -54,3 +54,5 @@ Team pulse detail is inside the operator app, an authenticated per-account view.
 ## Canonical reuse and next
 
 Team pulse detail reuses 0.1 and 0.3 and invents nothing global; the score read, trend, and participation are the same in-node elements as 4.0, shown in full. It carries the minimum-N state (D1) in the detail view. Next: 4.2 Threshold alert detail (what dropped, a plain-language reading, a suggested next action, and a link to the relevant program), which closes cluster 4.
+
+*Updated 23 December 2026 (D-52).* On Free: the last score, no trend (`design/team-pulse-free.html`).

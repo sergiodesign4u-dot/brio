@@ -118,7 +118,7 @@ Of R31 to R42, which Horizon was to close: solved R31, R34, R36, R38, R40; partl
 
 | # | Weight | Screen | Found by | What is wrong | Proposal | Why it is open |
 |---|---|---|---|---|---|---|
-| R62 | low | 8.2 | UX | "What your team sees" opens the real check-in and can be sent | The preview from R24 | Waits for the screen of R24, which does not exist yet |
+| R62 | low | 8.2 | UX | "What your team sees" opens the real check-in and can be sent | The preview from R24 | Built with R24, D-52 |
 
 ## Needs a new screen or your decision
 
@@ -128,13 +128,13 @@ Of R31 to R42, which Horizon was to close: solved R31, R34, R36, R38, R40; partl
 | R21 | high | 3.1 | UX | "Browse programs" leaves onboarding and nothing leads back | Built, D-51: a library inside setup |
 | R22 | high | 6.0 | UX | "Remove from team" does not exist, although the move to Free asks for a smaller team | Built, D-51: manage and remove, the full list |
 | R23 | high | 6.0 | UX, partly a guess | Nothing says what turns "Invited" into "Active". If answering does, the list shows who answered | Built, D-51: the status changes on Mondays and does not depend on an answer |
-| R24 | medium | 5.2 | UX | The preview of a check-in looks like a real one and can be sent | A labelled preview that sends nothing |
-| R25 | medium | 2.2 | UX | Signing up by link skips onboarding | A version of the screen for sign-up |
-| R26 | medium | 3.2, 6.0 | UX | Invites are sent with no confirmation | A "sent" state |
-| R27 | medium | 4.0, 4.1 | UX | The trend is sold on Starter and is already visible before the upgrade | A Free view without the trend |
-| R28 | medium | 9.2 | UX | "Unsubscribe" opens the dashboard | A small page of email settings |
-| R29 | medium | 2.0 | UX | The plan chosen on the price page is lost at sign-up | A line that names the plan |
-| R30 | low | 10.1 | UX | "Leave" returns the employee to the invitation | A state "You can close this tab" |
+| R24 | medium | 5.2 | UX | The preview of a check-in looks like a real one and can be sent | Built, D-52: the preview is labelled and sends nothing |
+| R25 | medium | 2.2 | UX | Signing up by link skips onboarding | Built, D-52: the link asked for at sign up opens setup |
+| R26 | medium | 3.2, 6.0 | UX | Invites are sent with no confirmation | Built, D-52: the page says where the invite went |
+| R27 | medium | 4.0, 4.1 | UX | The trend is sold on Starter and is already visible before the upgrade | Built, D-52: Free shows the last score and no trend |
+| R28 | medium | 9.2 | UX | "Unsubscribe" opens the dashboard | Built, D-52: a page of email settings |
+| R29 | medium | 2.0 | UX | The plan chosen on the price page is lost at sign-up | Built, D-52: sign up names the chosen plan |
+| R30 | low | 10.1 | UX | "Leave" returns the employee to the invitation | Built, D-52: a page that says the tab can be closed |
 
 ## Goes into the redesign
 
