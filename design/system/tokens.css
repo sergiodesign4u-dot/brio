@@ -43,6 +43,7 @@
   --plum-600:  #5F526E;   /* the same plum, secondary ink */
   --plum-500:  #857892;   /* the boundary of a control */
   --plum-200:  #DDD6E3;   /* hairline */
+  --night-600: #3D4F94;   /* the night sky of the switch: the far ridge of the rain */
   --sun-600:   #DB3F1C;   /* the sun where it has to be read as a line or a glyph on white */
   --sun-500:   #FF5C3D;   /* the sun itself, a fill */
   --sun-100:   #FFE1D6;   /* the sun as a soft plate */
@@ -250,11 +251,13 @@
                           smallest step that reads as another speed beside it */
   --dur-slow: 320ms;   /* link, a large element: the dialog arrives, the only one in the
                           product. Origin: inventory, the same step up again */
-  --dur-loop: 1600ms;  /* status: one way of the skeleton pulse, and nothing else. The
+  --dur-loop: 1600ms;  /* status: one way of the skeleton pulse; and the stars and rays
+                          of the switch while the pointer is over it (D-50). The
                           fourth duration, decided by the user at step 1, because a loop
                           is a rhythm and not a speed. A slow breath, not a blink */
   --ease-standard: cubic-bezier(.4, 0, .2, 1);  /* answers, and the loop, which runs there and back */
   --ease-enter:    cubic-bezier(0, 0, .2, 1);   /* arrival: quick start, long settle. No overshoot: Brio is calm (voice.md) */
+  --ease-even:     linear;   /* a turn that never stops, the rays of the switch: any other curve would limp (D-50) */
   --ease-exit:     cubic-bezier(.4, 0, 1, 1);   /* departure: the reverse */
   --move-md: .75rem;   /* 12px. How far the dialog rises as it arrives. Origin: reference
                           C2, half of its 24px, because the register is quiet. There is no
@@ -349,11 +352,11 @@
   --opacity-disabled: .5;
   /* pictures that cannot read var(): the value of a role is written into them, once per theme */
   --glyph-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F526E' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9L12 15L18 9'/%3E%3C/svg%3E");
-  /* The switch, a small horizon: on, and off is the same land without its light. */
-  --switch-sky: var(--sun-500);    --switch-sky-off: var(--plum-200);
-  --switch-sun: var(--glow-200);   --switch-sun-off: var(--plum-500);
-  --switch-hill: var(--plum-900);  --switch-hill-off: var(--plum-600);
-  --switch-line: var(--plum-900);  --switch-line-off: var(--plum-500);
+  /* The switch, a small horizon: on is the day, off is the night. */
+  --switch-sky: var(--sun-500);    --switch-sky-off: var(--night-600);
+  --switch-sun: var(--glow-200);   --switch-moon: var(--cream-50);   --switch-star: var(--glow-200);
+  --switch-hill: var(--plum-900);  --switch-hill-off: var(--plum-900);
+  --switch-line: var(--plum-900);  --switch-line-off: var(--plum-900);
 }
 
 [data-theme="dark"] {
@@ -386,9 +389,9 @@
   --bg-overlay:  var(--black-a60);
   --opacity-disabled: .55;
   --glyph-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B9A9C4' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9L12 15L18 9'/%3E%3C/svg%3E");
-  --switch-sky: var(--sun-500);    --switch-sky-off: var(--plum-750);
-  --switch-sun: var(--glow-200);   --switch-sun-off: var(--plum-450);
-  --switch-hill: var(--plum-900);  --switch-hill-off: var(--plum-950);
+  --switch-sky: var(--sun-500);    --switch-sky-off: var(--night-600);
+  --switch-sun: var(--glow-200);   --switch-moon: var(--cream-50);   --switch-star: var(--glow-200);
+  --switch-hill: var(--plum-900);  --switch-hill-off: var(--plum-900);
   --switch-line: var(--sun-400);   --switch-line-off: var(--plum-450);
 }
 

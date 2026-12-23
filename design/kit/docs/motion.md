@@ -136,7 +136,7 @@ With less motion a sky is one still frame, and a change of weather is at once. O
 
 | Component | States it has | Verdict | What moves | Job | Token |
 |---|---|---|---|---|---|
-| Status pill as a switch | on, off, hover, focus, disabled | MOVES | the sun (transform), its rays (opacity, transform), sky, hill and edge (colour) | answer | `--dur-slow`, the rays fade in `--dur-base`: the sun rises and sets, and 150ms would be a jump (D-47) |
+| Status pill as a switch | on, off, hover, focus, disabled | MOVES | the disc and its shade (transform, opacity), the stars (opacity, transform), sky and edge (colour); under the pointer the stars twinkle and the rays turn, a loop | answer | `--dur-slow` for the way from the moon to the sun: 150ms would be a jump (D-47). The loop reads `--dur-loop`, asked for by the user, only while the pointer is there, stopped under less motion (D-50) |
 | Toast | open, closed; Dismiss: hover, focus | MOVES | opacity and 12px; Dismiss: ink | link; answer | `--dur-base`; `--dur-fast` |
 | Requirements list | met, not met | still | | | at once: it answers typing |
 | See row, Plan card, Question set | none of their own | still | | | |

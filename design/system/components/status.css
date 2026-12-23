@@ -25,11 +25,12 @@
   border-color: var(--bg-mark);
   background: var(--bg-mark);
 }
-/* The switch: a button with role="switch". A small horizon: the sun stands behind the hill in the
- * middle, or it has set. The word On or Off stands beside it. The hit area is 44px.
- * Markup: <button class="wf-status on" role="switch" ...><span class="sw" aria-hidden="true"><i></i></span>On</button>
- * controls.js turns it. Hover shows what is there: a set sun looks over the hill, a risen one
- * puts out its rays. */
+/* The switch: a button with role="switch". A small horizon: the sun by day on the right, the moon
+ * and the stars by night on the left. The moon travels behind the hill and becomes the sun. The word
+ * On or Off stands beside it. The hit area is 44px.
+ * Markup: <button class="wf-status on" role="switch" ...><span class="sw" aria-hidden="true"><b></b><i><b></b></i></span>On</button>
+ * .sw > b the stars, i the disc, i > b the shade that makes it a moon.
+ * controls.js turns it. While the pointer is over it the stars twinkle and the rays turn. */
 button.wf-status {
   border: 0;
   background: none;
@@ -60,36 +61,69 @@ button.wf-status::before {
   clip-path: polygon(0 82%, 12% 79%, 24% 73%, 35% 66%, 44% 62%, 50% 61%, 56% 62%, 65% 66%, 76% 73%, 88% 79%, 100% 82%, 100% 100%, 0 100%);
   transition: background-color var(--dur-slow) var(--ease-standard);
 }
-.wf-status .sw i {   /* the sun: its rays, and the disc over them */
+.wf-status .sw > b {   /* the night: two still stars, and two that twinkle */
   position: absolute;
-  left: 50%;
-  top: 54%;
+  inset: 0;
+  background:
+    radial-gradient(circle at 58% 48%, var(--switch-star) var(--line-1), transparent var(--line-2)),
+    radial-gradient(circle at 91% 17%, var(--switch-star) var(--line-1), transparent var(--line-2));
+  transition: opacity var(--dur-slow) var(--ease-standard), transform var(--dur-slow) var(--ease-standard);
+}
+.wf-status .sw > b::before,
+.wf-status .sw > b::after {
+  content: "";
+  position: absolute;
+  left: 62%;
+  top: 8%;
+  width: var(--space-2);
+  height: var(--space-2);
+  background: var(--switch-star);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: wf-switch-star calc(var(--dur-loop) / 2) var(--ease-standard) infinite alternate paused;
+}
+.wf-status .sw > b::after {
+  left: 74%;
+  top: 28%;
+  width: var(--space-3);
+  height: var(--space-3);
+  animation-delay: calc(var(--dur-loop) / -2);   /* one dims while the other lights up */
+}
+.wf-status .sw i {   /* the place of the disc: the moon on the left, the sun on the right */
+  position: absolute;
+  left: 25%;
+  top: 46%;
   width: var(--space-5);
   height: var(--space-5);
   margin: calc(var(--space-5) / -2);
-  transform: translateY(90%);
-  transition: transform var(--dur-slow) var(--ease-enter);
+  transition: transform var(--dur-slow) var(--ease-standard);
 }
 .wf-status .sw i::before,
-.wf-status .sw i::after {
+.wf-status .sw i::after,
+.wf-status .sw i > b {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: var(--radius-full);
 }
-.wf-status .sw i::before {
+.wf-status .sw i::before {   /* the rays */
   inset: -45%;
   background: repeating-conic-gradient(var(--switch-sun) 0 10deg, transparent 10deg 30deg);
   opacity: 0;
-  transform: rotate(-30deg);
-  transition: opacity var(--dur-base) var(--ease-standard), transform var(--dur-slow) var(--ease-enter);
+  transition: opacity var(--dur-base) var(--ease-standard);
+  animation: wf-switch-rays var(--dur-loop) var(--ease-even) infinite paused;
 }
 .wf-status .sw i::after {
-  background: var(--switch-sun-off);
+  background: var(--switch-moon);
   border: var(--line-2) solid var(--switch-sky-off);   /* a gap between the disc and its rays */
   background-clip: padding-box;
   inset: calc(-1 * var(--line-2));
   transition: background-color var(--dur-slow) var(--ease-standard), border-color var(--dur-slow) var(--ease-standard);
+}
+.wf-status .sw i > b {   /* the shade: it lies over the disc in the colour of the night */
+  z-index: 1;
+  background: var(--switch-sky-off);
+  transform: translate(38%, -22%);
+  transition: transform var(--dur-base) var(--ease-standard), opacity var(--dur-base) var(--ease-standard);
 }
 .wf-status.on .sw {
   border-color: var(--switch-line);
@@ -98,20 +132,41 @@ button.wf-status::before {
 .wf-status.on .sw::after {
   background: var(--switch-hill);
 }
+.wf-status.on .sw > b {
+  opacity: 0;
+  transform: translateY(-40%);
+}
 .wf-status.on .sw i {
-  transform: none;
+  transform: translateX(calc(var(--size-switch-w) * .46)) rotate(90deg);
+}
+.wf-status.on .sw i > b {
+  opacity: 0;
+  transform: translate(90%, -60%) scale(.4);
 }
 .wf-status.on .sw i::after {
   border-color: var(--switch-sky);
   background-color: var(--switch-sun);
 }
+@keyframes wf-switch-star {
+  from { opacity: 1; transform: none; }
+  to { opacity: .35; transform: scale(.6); }
+}
+@keyframes wf-switch-rays {   /* one step of the pattern, so the turn has no seam */
+  to { transform: rotate(30deg); }
+}
 @media (hover: hover) {
-  button.wf-status:hover:not(:disabled, .on) .sw i {
-    transform: translateY(38%);
+  button.wf-status:hover:not(:disabled) .sw :is(b, i)::before,
+  button.wf-status:hover:not(:disabled) .sw > b::after {
+    animation-play-state: running;
   }
   button.wf-status.on:hover:not(:disabled) .sw i::before {
     opacity: 1;
-    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {   /* a loop is stopped, not shortened: the stars and the rays stay still */
+  .wf-status .sw :is(b, i)::before,
+  .wf-status .sw > b::after {
+    animation: none;
   }
 }
 button.wf-status:focus-visible {

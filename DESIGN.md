@@ -324,7 +324,7 @@ Each entry is what the code actually does today on `design/dashboard.html`, its 
 - **Stage, Sky, Ridge.** The top of a screen. The ridge runs through the scores of five weeks, which stand in the markup as text. Pages: `design/kit/stage.html`, `sky.html`, `ridge.html`.
 - **Action button.** Solid in the ink of the ridge, `--glow-200` at night, 12px radius, 52px high, one per screen. The outline button has a boundary of 4.12 and more. The ring of focus is never removed.
 - **Card.** The ground, 20px radius, one hairline. On a screen with a sky the parts of a page are told by space and not by cards.
-- **Status and switch.** A dot and a word. The switch is a small horizon: the sun is up, or it is behind the hill, and On or Off is written beside it.
+- **Status and switch.** A dot and a word. The switch is a small horizon: the sun on the right by day, the moon and stars on the left by night, and On or Off is written beside it (D-50).
 - **Privacy strip.** Paper inside a white card, 8px radius, a shield drawn from a CSS mask in the action colour, text at `--size-ui`. It carries the mechanism sentence and it repeats on almost every screen. Origin: attribute A2, voice P2.
 - **Outcome badge.** A circle in the soft accent with an ink glyph, 44px at 360 growing to 56px at 520 (one fluid token since stage 10). There is no green here. Origin: voice P3, decision D-16.
 - **Form field.** Label at `--size-label` in ink, input with an 8px radius and a `--color-line-strong` border, hint in muted under it. The focus ring is the action colour. The radio option is a full-width row; the chosen one takes the action colour on its border. Origin: attribute A1 and the wireframe structure.

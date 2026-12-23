@@ -496,7 +496,7 @@ Rejected: keeping the parts "for later", because git keeps them.
 
 ## D-49 - Audit round 3: what was fixed, and the first screens of a hard week
 
-**The user accepted the recommendations of round 3 on 23 December 2026.** The findings are R67 to R103 in `design/kit/docs/audit-rounds.md`; the choices below were made while building and wait for the user on screen.
+**The user accepted the recommendations of round 3 on 23 December 2026.** The findings are R67 to R103 in `design/kit/docs/audit-rounds.md`; the choices below were made while building, and the user accepted them the same day.
 
 1. **The ridge has a floor.** The lowest number and its date always stand above the ground, and on a phone above the tab bar. A wide range is pressed, never cut.
 2. **An open week keeps its past weeks** on 4.0, as on 4.1. Plain fog is left for "nothing here yet": the first week, no program, an error.
@@ -512,3 +512,11 @@ Rejected: keeping the parts "for later", because git keeps them.
 12. **New pages, 11:** a dipping team on 4.1, 7.0, 9.0 and 9.2; the owner with access on 4.0 and 7.0, and revoking it; the first week, with and without invites; the plan on Free; the digest as a preview. The product is 126 pages.
 
 Rejected: a link for the status address of 11.2, because the domain is not ours.
+
+## D-50 - The switch is day and night
+
+**Asked by the user on 23 December 2026, on screen.** It replaces point 1 of D-47: off, the switch had lost its light and read as disabled.
+
+1. **On, the sun stands on the right. Off, the moon stands on the left, with stars.** Both are full colour and wear the same edge, so neither looks switched off for good. A press moves the disc behind the hill, and the moon becomes the sun on the way.
+2. **Under the pointer it lives:** the stars twinkle, the rays turn, for as long as the pointer is there. This is the second loop of the product, after the skeleton. It reads `--dur-loop` and a new curve, `--ease-even`.
+3. **At rest nothing moves,** because four switches that move for ever beside a text make it hard to read. A touch screen has no pointer, so there only the press moves. Less motion stops the loop.
