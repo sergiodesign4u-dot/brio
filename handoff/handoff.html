@@ -97,7 +97,7 @@
 <section id="left-out">
 <h2>Left out on purpose</h2>
 <p><a href="https://github.com/sergiodesign4u-dot/brio/blob/main/design/kit/docs/backlog.md"><code>design/kit/docs/backlog.md</code></a> holds what is known and not done, each row with its reason and who closes it. A gap that is listed there is a decision, not an oversight.</p>
-<ul><li><strong>States with no screen</strong> are marked &quot;no screen&quot; in Behaviour. Build them by their node.</li><li><strong>Terms of Service and a Cookie Policy are not written.</strong> The Privacy Policy is a draft with no legal review.</li><li><strong>Storage, backups, encryption, access and the lawful basis are not decided,</strong> and the product stays silent about them.</li><li><strong>A screen reader, Safari and a real iPhone were never tried.</strong></li></ul>
+<ul><li><strong>States with no screen</strong> are marked &quot;no screen&quot; in Behaviour. Build them by their node.</li><li><strong>Terms of Service and a Cookie Policy are not written.</strong> The Privacy Policy is a draft with no legal review.</li><li><strong>Storage, backups, encryption, access and the lawful basis are not decided,</strong> and the product stays silent about them.</li><li><strong>A screen reader was never tried.</strong> On a real iPhone only the home page was seen; twelve main screens passed in the iPhone simulator (D-53).</li></ul>
 </section>
 <section id="behaviour">
 <h2>Behaviour</h2>
@@ -697,7 +697,7 @@
 <tr><td>Card fields say what they are to autofill</td><td><a href="../design/upgrade.html"><code>design/upgrade.html</code></a></td><td>look for <code>autocomplete</code> on the card fields</td><td>absent (WCAG 1.3.5)</td><td>debt, H6</td></tr></tbody></table></div>
 <h3 id="h-never-run">Never run</h3>
 <div class="tbl" tabindex="0" role="region" aria-label="Table 30: Item, How to check, Status"><table><thead><tr><th>Item</th><th>How to check</th><th>Status</th></tr></thead><tbody><tr><td>A screen reader reads the main flow</td><td>VoiceOver on macOS: <a href="../design/checkin-entry.html"><code>design/checkin-entry.html</code></a> to <a href="../design/checkin-complete.html"><code>design/checkin-complete.html</code></a>, then <a href="../design/dashboard.html"><code>design/dashboard.html</code></a></td><td>debt, H10</td></tr>
-<tr><td>Safari and a real iPhone</td><td>the same path in Safari and on a phone, with the keyboard open over a field</td><td>debt, H10</td></tr></tbody></table></div>
+<tr><td>Safari and a real iPhone</td><td>the same path in Safari and on a phone, with the keyboard open over a field. Done so far: the home page on a real iPhone, by the user, and twelve main screens in the simulator (D-53)</td><td>debt, H10</td></tr></tbody></table></div>
 <h3 id="h-for-whoever-builds-the-application">For whoever builds the application</h3>
 <p>The prototype shows a state as a separate document, so a change of state is a page load. In the application the same change happens in place, and has to be said: a loading sentence in a live region, focus on the first wrong field (D-39), focus into a dialog and back to its opener.</p>
 <h3 id="h-roll-call-2">Roll call</h3>

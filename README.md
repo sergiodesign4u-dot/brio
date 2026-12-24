@@ -51,7 +51,7 @@ The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [A
 **The new look, Horizon, is live (published on 23 December 2026).** The look and its reasons: `design/concept/redesign.html`, D-43 to D-54. The version before it is the tag `v1.0`.
 
 - **Done:** the design system carries it, and all 140 pages stand on it. The user accepted all of them (D-49 to D-52).
-- **Next:** a check on a real iPhone (the simulator passed, D-53) and with a screen reader, and a lawyer for the texts (`handoff/docs/behaviour.md`, D-51).
+- **Next:** the First Test with live teams (section 8 of `research/docs/lean-ux-canvas.md`; a detailed plan is drafted and waits for the user, nothing has been run), a pass with a screen reader, the check-in and the dashboard on a real iPhone, and a lawyer for the texts (`handoff/docs/behaviour.md`, D-51).
 
 *This table and the flags in `/_nav.js` are the only places that hold status. How each stage went is on its page.*
 
@@ -72,7 +72,7 @@ The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [A
 | Rollout | Done | [The product](https://sergiodesign4u-dot.github.io/brio/design/index.html), [Summary](https://sergiodesign4u-dot.github.io/brio/design/kit/pixel-proof.html#stage-12) |
 | Handoff | Done | [Hand-off](https://sergiodesign4u-dot.github.io/brio/handoff/handoff.html) |
 
-**Never checked:** a real iPhone, a screen reader. Safari was seen only in the iPhone simulator, on the main screens of Horizon. The Privacy Policy is a draft with no legal review.
+**Never checked:** a screen reader. On a real iPhone the user looked at the home page (24 December 2026); the other main screens were seen only in the iPhone simulator. The Privacy Policy is a draft with no legal review.
 
 ## Licence
 

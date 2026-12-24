@@ -59,4 +59,4 @@ While there is no answer: follow `docs/decisions.md`, then the flows, then the n
 - **States with no screen** are marked "no screen" in Behaviour. Build them by their node.
 - **Terms of Service and a Cookie Policy are not written.** The Privacy Policy is a draft with no legal review.
 - **Storage, backups, encryption, access and the lawful basis are not decided,** and the product stays silent about them.
-- **A screen reader, Safari and a real iPhone were never tried.**
+- **A screen reader was never tried.** On a real iPhone only the home page was seen; twelve main screens passed in the iPhone simulator (D-53).
