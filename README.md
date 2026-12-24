@@ -51,7 +51,7 @@ The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [A
 **The new look, Horizon, is live (published on 23 December 2026).** The look and its reasons: `design/concept/redesign.html`, D-43 to D-54. The version before it is the tag `v1.0`.
 
 - **Done:** the design system carries it, and all 140 pages stand on it. The user accepted all of them (D-49 to D-52).
-- **Next:** the First Test with live teams (section 8 of `research/docs/lean-ux-canvas.md`; a detailed plan is drafted and waits for the user, nothing has been run), a pass with a screen reader, the check-in and the dashboard on a real iPhone, and a lawyer for the texts (`handoff/docs/behaviour.md`, D-51).
+- **Next:** the First Test with live teams (section 8 of `research/docs/lean-ux-canvas.md`; the plan is accepted and kept out of this repository until the test ends; nothing has been run), a pass with a screen reader, the check-in and the dashboard on a real iPhone, and a lawyer for the texts (`handoff/docs/behaviour.md`, D-51).
 
 *This table and the flags in `/_nav.js` are the only places that hold status. How each stage went is on its page.*
 
