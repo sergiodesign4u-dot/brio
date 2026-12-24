@@ -4,6 +4,7 @@ Brio is employee wellbeing that a small business can run without an HR team: the
 
 - **The product, every screen you can click:** https://sergiodesign4u-dot.github.io/brio/design/index.html
 - **The design system, every component with its states:** https://sergiodesign4u-dot.github.io/brio/design/kit/overview.html
+- **The case study:** https://serhiidesign.com/work/brio.html. Its brief, with facts, copy and pictures, is [case/case.html](https://sergiodesign4u-dot.github.io/brio/case/case.html)
 - **The repository:** https://github.com/sergiodesign4u-dot/brio
 
 Taking the project over? Open **[the hand-off page](https://sergiodesign4u-dot.github.io/brio/handoff/handoff.html)** first. It says where to start, what this package is and is not, and who decides.

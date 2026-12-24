@@ -7,6 +7,15 @@
   <meta name="author" content="Serhii Shevchenko">
   <link rel="canonical" href="https://sergiodesign4u-dot.github.io/brio/">
   <meta name="description" content="Brio: employee wellbeing for small businesses with no HR. The full design pipeline, stage by stage, from foundation research to handoff.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sergiodesign4u-dot.github.io/brio/">
+  <meta property="og:title" content="Brio, a product design case by Serhii Shevchenko">
+  <meta property="og:description" content="Employee wellbeing for small companies with no HR. The owner sees the team and never a person. 47 screens, a design system, and every stage of the work.">
+  <meta property="og:image" content="https://sergiodesign4u-dot.github.io/brio/case/media/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Brio home page: See how the team is, not who said it, over a sunset and hills">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./_nav.css">
   <style>
     :root {
@@ -43,6 +52,12 @@
     h1 { font-size: 34px; line-height: 1.2; margin: 12px 0 14px; letter-spacing: -0.02em; }
     .lede { color: var(--text-muted); max-width: 62ch; }
     .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .shot { display: block; margin-top: 28px; }
+    .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); }
+    .go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .go a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .go a:first-child { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .go a:hover { border-color: var(--text-muted); }
     .pill { font-size: 12px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 100px; color: var(--text-muted); }
 
     section { padding: 32px 0; border-bottom: 1px solid var(--border); }
@@ -102,8 +117,15 @@
       <span class="pill">Responsive web SaaS</span>
       <span class="pill">10 to 200 employees, no HR</span>
       <span class="pill">Aggregate only, minimum of 5</span>
+      <span class="pill">47 screens, 140 pages</span>
       <span class="pill">13 stages</span>
     </div>
+    <div class="go">
+      <a href="design/index.html">Open the product</a>
+      <a href="https://serhiidesign.com/work/brio.html">Read the case</a>
+      <a href="design/kit/overview.html">Design system</a>
+    </div>
+    <a class="shot" href="design/dashboard.html"><img src="case/media/dashboard.webp" width="2000" height="1250" alt="The Brio dashboard in a steady week: the word Steady over a sunset, a score of 7.4, and five weeks on the line of the hills"></a>
   </header>
 
   <section id="pipeline">
@@ -250,7 +272,7 @@
       <div class="num">12</div>
       <div>
         <div class="stage-name">Rollout <span class="status done">Done</span></div>
-        <div class="stage-note">The whole product in colour: 99 pages, 47 screens, every one assembled from the system.</div>
+        <div class="stage-note">The whole product in colour: 47 screens, every one assembled from the system. 99 pages at the end of this stage, 140 today.</div>
         <div class="links">
           <a href="design/index.html">The product</a>
           <a href="design/overview.html">Coverage map</a>
@@ -268,6 +290,17 @@
           <a href="handoff/handoff.html#map">Map</a>
           <a href="handoff/handoff.html#a11y">Accessibility</a>
           <a href="handoff/handoff.html#gaps">What was unclear</a>
+        </div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="num">+</div>
+      <div>
+        <div class="stage-name">Horizon, the look of today <span class="status done">Done</span></div>
+        <div class="stage-note">After v1.0 the look was replaced: the team is a landscape, sunset when it is steady, rain when it dips, fog while a week is open. 140 pages on 40 components and 5 patterns, after three rounds of audit. Numbers in the stages above are those of their time.</div>
+        <div class="links">
+          <a href="design/concept/redesign.html">Why it looks like this</a>
+          <a href="design/kit/audit-rounds.html">Audit</a>
         </div>
       </div>
     </div>
