@@ -30,3 +30,7 @@ cover it.
 
 6. NAMES. Culture Amp, Gusto, Headspace, Workleap and other product names are
    trademarks of their owners. Brio has no link with these companies.
+
+7. GSAP 3.15.1 with ScrollTrigger and SplitText, by GreenSock. A copy stands in
+   design/system/vendor/, unchanged. Only the home page loads it (D-54).
+   Standard license, no charge: https://gsap.com/standard-license
