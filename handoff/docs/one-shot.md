@@ -16,7 +16,7 @@ READ FIRST, IN THIS ORDER
 4. handoff/docs/map.md: find the nearest screens of the same type and take the same components and patterns.
 5. Those screens in design/, and design/kit/<component>.html for each component you use: "When to use it" and Constraints.
 6. design/kit/docs/rollout.md, "Subagent contract": landmarks, the skeleton of the file, links, one solid button, open dialog, loading, errors, forbidden. Skip what it says about grey originals: that ended with the roll-out.
-7. design/kit/docs/architecture.md, Usage rules U1 to U12. design/kit/docs/responsive.md and motion.md for the components you use.
+7. design/kit/docs/architecture.md, Usage rules, every row of the table; the retired ones are named under it. design/kit/docs/responsive.md and motion.md for the components you use.
 8. voice/docs/voice.md, and the rows of the nearest screens in voice/docs/microcopy.md.
 
 TWO STEPS, NEVER ONE
@@ -39,9 +39,9 @@ WORDS
 THE FILES
 - Flat in design/. Every state is a file of its own: <screen>-<state>.html. The base state has no suffix. Common ones: -loading for anything that runs, -error, -empty; otherwise one plain word. A second screen inside a node takes its own word before the state: reset-password-request, reset-password-request-error.
 - Copy the head, robots included, the theme script in it, the empty panel and the script at the end from the nearest screen of the same node.
-- Where an IA node and the coloured screens disagree about the shell, the bar, the footer or the layout, the screens and U1 to U12 are right.
-- No grey file is made in wireframes/: that folder is frozen. The row in design/_nav.js says grey: false, so the panel builds no link to an original.
-- Link the feature from the screens it is reached from, and back.
+- Where an IA node and the coloured screens disagree about the shell, the bar, the footer or the layout, the screens and the usage rules are right.
+- No grey file is made in wireframes/: that folder is frozen. The row in design/_nav.js says grey: false: drawn straight in colour. A coloured screen never links to wireframes/ (D-55).
+- Link the feature from the screens it is reached from, and back. A tab or a way back leads to the state the person is in; the prototype keeps that memory in design/_nav.js.
 
 REGISTER, OR THE SCREEN EXISTS ONLY ON DISK
 1. design/_nav.js: a row for each file, in its group.

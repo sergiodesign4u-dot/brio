@@ -78,8 +78,12 @@
   text-align: center;
   margin-inline: auto;
 }
-/* A form in a dialog, 7.2: its actions stay in view while the fields pass under them. */
-.wf-dialog:has(> fieldset) > .wf-btns:last-child {
+/* The field that takes the focus stops above those actions: two buttons, the gap and the padding. */
+.wf-dialog:has(> fieldset, > .wf-field) {
+  scroll-padding-bottom: calc(2 * var(--size-touch) + 3 * var(--space-4) + var(--space-6));
+}
+/* A form in a dialog, 7.2 and 8.4: its actions stay in view while the fields pass under them. */
+.wf-dialog:has(> fieldset, > .wf-field) > .wf-btns:last-child {
   position: sticky;
   bottom: calc(-1 * var(--space-6));
   z-index: 1;

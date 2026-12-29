@@ -12,7 +12,7 @@
 
 1. **Public nav** (0.1 pre-auth variant): the Brio mark, a few marketing links (Pricing, Security, About), Log in, and a Start free CTA. No job tabs (this is pre-auth).
 2. **Hero**: H1 "Simple pricing for team wellbeing", a one-line subhead, and the primary Start free CTA. The LCP is the heading text, not an image.
-3. **Compare plans**: the three tiers (Free, Starter, Growth) as cards, using the 0.6 tiers and the 7.1 plan cards; Starter is marked recommended. Since stage 12 the prices carry no hypothesis flag on the screen; they are still a hypothesis. Each tier has its own CTA.
+3. **Compare plans**: the three tiers (Free, Starter, Growth) as cards, using the 0.6 tiers and the 7.1 plan cards; Starter is marked recommended. Every plan may choose any of the four programs, one at a time, with 1 to 3 questions, so neither is listed as a paid benefit (D-55). Since stage 12 the prices carry no hypothesis flag on the screen; they are still a hypothesis. Each tier has its own CTA.
 4. **Why the owner dashboard is paid**: a short callout that Free gives the operator the aggregate, and the owner dashboard (the proof-of-value surface) is the paid unlock (item 8).
 5. **Your team's answers stay private**: the subscription-as-privacy note, public framing (the subscription pays for the aggregate; individual answers are never shown or sold). This is 0.3 claim 4, made public.
 6. **Pricing questions (FAQ teaser)**: a few common questions with a link to 1.4 Help / FAQ.
@@ -61,7 +61,7 @@ Pricing is indexed. Copy is ready, not "fill later"; final query volumes are def
 - **H2:** Start free in five minutes
 
 **C. Ready SEO text**
-> Simple, transparent pricing for employee wellbeing, per seat. Start free for up to 10 people with one program and a weekly check-in. Upgrade for the full program library, trends, and the owner dashboard. No demo and no sales call.
+> Simple, transparent pricing for employee wellbeing, per seat. Start free for up to 10 people with one program and a weekly check-in. Upgrade for trends and the owner dashboard. No demo and no sales call.
 
 **D. Structured data (schema.org)**
 - `Product` (or `SoftwareApplication`, name Brio) with `Offer` entries: Free (price 0), Starter (price hypothesis, priceCurrency USD), Growth (price hypothesis); `AggregateOffer` lowPrice 0

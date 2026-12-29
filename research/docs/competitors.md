@@ -11,7 +11,7 @@
 | Name | Type | Why in this group | What to study |
 |------|------|-------------------|---------------|
 | Wellable | Employee wellness platform | Curated programs, challenges, rewards for SMB-to-enterprise. Direct overlap with Brio's program engine. 25-user minimum. | Privacy architecture (explicit documentation), pricing model, operator vs. owner dashboard split |
-| Nivati | Mental health + EAP replacement | Expanded to <100-employee small businesses (Sept 2024). Therapy + content dual track. Closest audience overlap. | SMB pivot execution, privacy handling (HIPAA context), sales motion friction |
+| Nivati | Mental health + EAP replacement | Expanded to <100-employee small businesses (Sept 2024). Therapy + content dual track. Closest audience overlap. Claims 54% platform engagement against a 4% EAP average: its own figure, not independent (nivati.com/platform, visited June 2026). | SMB pivot execution, privacy handling (HIPAA context), sales motion friction |
 | Vantage Fit | Gamified activity challenge platform | Step challenges, leaderboards, point rewards. Global enterprise but published pricing and direct feature overlap with challenge mechanic. | Leaderboard vs. privacy tension, pricing structure, wearable dependency problem |
 | Woliba | All-in-one wellness + recognition + surveys | Explicitly targets 20+ employee SMBs. MAU pricing model. AI burnout detection. Closest to Brio's aggregate signal concept - but with privacy gaps. | Burnout-signal admin visibility (privacy gap), consolidation pitch, MAU pricing mechanics |
 

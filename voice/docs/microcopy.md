@@ -8,6 +8,7 @@
 
 - **Language.** The product ships in English (every wireframe is `lang="en"`), so the strings below, the dictionary, and the rewrite are all in English. These are real interface lines, not descriptions of them. Internal rubric and notes are in English too. No em dash anywhere in this file: commas, periods, or a spaced hyphen.
 - **Source.** Text was read verbatim from the 99 screen and state files in `wireframes/` (the hub `index.html` is not a product screen and is excluded). The shared app shell (top nav, tab bar, footer, wizard step, role banners) is injected by `wireframes/_nav.js`, so it is captured once in Section A and not repeated under every screen.
+- **Which row counts.** When two tables name the same place, the later one is what the screen says (D-55). The rows before it are history, and so are the "was" columns.
 - **Type** is one of: heading, subhead, eyebrow, body, button, link, field-label, placeholder, helper, state-message, metric, legal, list-item, nav-pill, status-badge, program-name, program-desc, pulse-read, interpretation, act-label, privacy-strip, privacy-disclosure, question, scale-label, danger-confirm, meta-description.
 - **Note** carries: `UGC` (user content or illustrative identity, not rewritten, see Section D), `illustrative` (a stand-in number or record, style is ours but the value is fake), `placeholder-attr` (greyed hint text authored by the product), `pending` (prototype stub awaiting final copy), or a short divergence hint.
 
@@ -629,7 +630,7 @@
 | dashboard-empty.html | State | button | Edit check-in | stage 12, was Nudge the team |
 | dashboard-empty.html | State | link | Invite the team | quiet, to 6.0 |
 | dashboard-open.html | State | state-message | This cycle is open | |
-| dashboard-open.html | State | state-message | It closes at the end of Friday, and results appear after that. There is no live count, for anyone, so no one can work out who answered or when. | the send day is always Monday |
+| dashboard-open.html | State | state-message | It closes at the end of Friday, and the score appears after that. There is no live count, for anyone, so no one can work out who answered or when. | the send day is always Monday |
 | dashboard-open.html | State | button | See your programs | divergence: vs "Programs" / "Browse programs" |
 | dashboard-error.html | State | state-message | Could not load your pulse | |
 | dashboard-error.html | State | state-message | Something went wrong on our side. Your team data is safe. Try again, or head to your programs in the meantime. | reassurance pattern |
@@ -642,7 +643,6 @@
 | dashboard-alert.html | Banner | state-message | Wellbeing dipped this week. | |
 | dashboard-alert.html | Banner | button | See what changed | |
 | dashboard-alert.html | Pulse | pulse-read | Dipping | illustrative |
-| dashboard-alert.html | Pulse | interpretation | The team is down from last week. It is worth a look now, before it settles into a pattern. | |
 | dashboard-alert.html | Trend | helper | Participation held steady; the score is what dipped. Aggregate only, never who. | |
 
 #### 4.1 Team pulse detail (team-pulse.html + 5 states)
@@ -687,7 +687,6 @@
 | threshold-alert.html | Header | eyebrow | Dashboard / Alert | breadcrumb |
 | threshold-alert.html | Header | heading | What changed | H1 |
 | threshold-alert.html | Banner | status-badge | Alert | |
-| threshold-alert.html | Banner | state-message | The team pulse has dropped. Here is what changed and one step to take. | |
 | threshold-alert.html | What dropped | heading | What dropped | |
 | threshold-alert.html | What dropped | metric | Steady to Dipping over the last two cycles | illustrative |
 | threshold-alert.html | What dropped | helper | Aggregate only, never who. A team-level move, not a read on any one person. | |
@@ -746,7 +745,6 @@
 | program-library.html | Recommended | helper | One program runs at a time. To start another one, end Steady Weeks first. | in the card of the running program |
 | program-library-empty.html | State | state-message | No active program yet | dup of dashboard-noprogram |
 | program-library-empty.html | State | state-message | Start with the one we recommend for your size. You can always browse the four categories and switch later. | |
-| program-library-empty.html | State | button | Start with Steady Weeks | divergence: another start-a-program label |
 | program-library-error.html | State | state-message | Could not load programs | |
 | program-library-error.html | State | state-message | Something went wrong on our side. Your programs are safe. Try again, or go back to your dashboard. | |
 | program-library-error.html | State | button | Retry | |
@@ -914,7 +912,7 @@
 | Owner-view | subhead | What your owner will see | |
 | Owner-view | body | Steady | pulse-read |
 | Owner-view | metric | 7.4 out of 10, holding steady | illustrative |
-| Owner-view | body | Team wellbeing is steady this month. Your owner sees this read, the trend, and how much of the team answered. | |
+| Owner-view | body | Team wellbeing is steady this week. Your owner sees this read, the trend, and how much of the team answered. | |
 | Owner-view | metric | 72% of the team answered | illustrative |
 | Owner-view | helper | This is the owner's view. Aggregate only, never who. | |
 | Owner sees | subhead | Your owner sees | |
@@ -1117,7 +1115,7 @@
 | Toggle | toggle-label | Check-in reminders | helper "A gentle nudge so the team completes the check-in. Weekly, sent Mondays." |
 | Toggle | toggle-label | Weekly team digest, to you | helper "Your weekly summary of the team pulse." |
 | Toggle | toggle-label | Monthly owner digest | helper "The monthly email Marcus receives, aggregate only." (Marcus illustrative) |
-| Toggle | toggle-label | Threshold alert | helper "Emails you when the team pulse drops meaningfully." |
+| Toggle | toggle-label | Alert when the team dips | helper "Emails you when the team pulse drops meaningfully." |
 | Toggle | toggle-label | On | switch state, each row |
 | Footer | privacy-strip | Notifications never include individual data, only aggregate results. | |
 
@@ -1161,7 +1159,6 @@
 | State | Zone | Type | Text | Note |
 |-------|------|------|------|------|
 | owner-dashboard.html | Header | eyebrow | Acme Co. - Owner view | UGC (company name) |
-| owner-dashboard.html | Header | heading | Team wellbeing is steady this month | H1 |
 | owner-dashboard.html | Pulse | body | Steady | pulse-read |
 | owner-dashboard.html | Pulse | metric | 7.4 out of 10 | illustrative |
 | owner-dashboard.html | Pulse | body | The team score is in line with recent cycles. This is the whole team read, not any one person. | "read" |
@@ -1219,7 +1216,7 @@
 | Code form | field-label | Have a code instead? | |
 | Code form | field-label | Enter your join code | placeholder |
 | Code form | button | Continue | |
-| Help | helper | Link not working? If it has expired, ask whoever set up this check-in to resend it. | plain text, no link |
+| Help | helper | Link not working? If it has expired, the next check-in brings a new one. | plain text, no link |
 
 #### 10.1 Pre-Q1 privacy disclosure (checkin-privacy.html)
 
@@ -1280,11 +1277,10 @@
 |------|------|------|------|
 | Header | heading | This check-in link has expired | H1; cf 2.3 "This link has expired" |
 | Header | body | Check-in links are per cycle and expire when the cycle closes. Nothing personal is exposed, and nothing was recorded. | |
-| Privacy strip | privacy-disclosure | Ask your operator to resend the check-in link. You cannot mint a new link yourself, because your operator controls invites. | "operator" |
 | Code form | field-label | Have a fresh code? | |
 | Code form | field-label | Enter the new join code | placeholder |
 | Code form | button | Continue | |
-| Footer | helper | Not sure who to ask? Your operator is whoever shared this check-in with your team. | |
+| Footer | helper | Not sure who to ask? It is whoever set up this check-in for your team. | |
 
 #### 10.5 Already submitted (checkin-already.html)
 
@@ -1819,7 +1815,7 @@ The grey screen is the source: it passed the voice pass (the user's decision, st
 | dashboard-alert.html | What your owner can and cannot see |
 | dashboard-open.html | Your team pulse, week of Aug 3 |
 | dashboard-open.html | Open week |
-| dashboard-open.html | This cycle is open. It closes at the end of Friday, and results appear after that. There is no live count, for anyone, so no one can work out who answered or when. |
+| dashboard-open.html | This cycle is open. It closes at the end of Friday, and the score appears after that. There is no live count, for anyone, so no one can work out who answered or when. |
 | dashboard-open.html | Browse programs |
 | dashboard-open.html | What your owner sees |
 | dashboard-open.html | Aggregate only. You never see who answered, and neither does your owner. |
@@ -2058,7 +2054,7 @@ The grey screen is the source: it passed the voice pass (the user's decision, st
 | owner-dashboard-empty.html | The aggregate score, the trend, participation as a share, after a cycle closes with at least 5 answers. |
 | owner-dashboard-empty.html, owner-dashboard-preview.html, owner-dashboard.html | What you cannot see |
 | owner-dashboard-empty.html, owner-dashboard-preview.html, owner-dashboard.html | Individual responses, names, who answered, any drill-down, or any sub-group below 5. |
-| owner-dashboard-preview.html, owner-dashboard.html | Team wellbeing is steady this month, in line with recent cycles. This is the whole team read, not any one person. |
+| owner-dashboard-preview.html, owner-dashboard.html | Team wellbeing is steady this week, in line with recent weeks. This is the whole team read, not any one person. |
 | owner-dashboard-preview.html, owner-dashboard.html | Took part |
 | owner-dashboard-preview.html, owner-dashboard.html | of the team answered. A share of the team, never who. |
 | owner-dashboard-preview.html, owner-dashboard.html | The aggregate score, the trend, participation as a share. |
@@ -2171,3 +2167,47 @@ Gone with the old look: "Employee wellbeing, without surveillance" and its parag
 | signup.html, from a plan | You chose Starter, $5 / seat / month. / You chose Growth, $9 / seat / month. / Setup starts on Free, and you upgrade in Settings when you are ready. |
 | magic-link-sent.html, from sign up | Opened the link already? Continue to setup. / Back to sign up |
 | checkin-left.html | You can close this tab. No answer was recorded, and no one is told that you left. The check-in stays open until the end of Friday. / Back to the check-in |
+
+### The audit of 29 December 2026
+
+*D-55. Strings that are new or reworded, and strings the screens carried and this file had missed. A row with "in the prototype, by script" is written by `design/_nav.js`; in the application it is the same screen with other data.*
+
+| File | String |
+|---|---|
+| index.html | Every plan runs one program at a time, and you can choose any of the four. |
+| index.html, pricing.html | Full pulse with trends |
+| pricing.html | Simple, transparent pricing for employee wellbeing, per seat. Start free for up to 10 people with any one program and a weekly check-in. Upgrade for trends and the owner dashboard. No demo and no sales call. |
+| help.html | Paid plans add trends and the owner dashboard; pricing is per seat. |
+| segment-landing.html | Four programs, for mental, physical, financial, and social wellbeing, are open on every plan. One runs at a time. See pricing. |
+| home-owner.html | Dashboard |
+| signup-error.html | This email already has an account. Log in instead / Create account |
+| contact-sent.html | Message sent / What happens next |
+| onboarding-program-error.html | Your recommended program / Could not pick one automatically. Brio still marks the ones that fit a team of 10 to 24. / Browse programs |
+| dashboard-free.html | Your program |
+| dashboard-free.html, team-pulse-free.html | New check-ins wait. Your team has 18 people and Free covers up to 10, so they start again when it fits or you upgrade. |
+| team-pulse.html, team-pulse-dip.html, team-pulse-free.html | Team pulse out of 10, week of {date} |
+| team-pulse.html / team-pulse-dip.html / team-pulse-free.html | Steady, up 0.1 from last week / Dipping, down 0.8 from last week / Steady this week |
+| program-library.html, program-library-empty.html | Choose |
+| share-owner.html | Team wellbeing is steady this week. Your owner sees this read, the trend, and how much of the team answered. |
+| share-owner.html, share-owner-dip.html, on a paid plan, in the prototype, by script | Your plan includes the owner dashboard. |
+| invite-owner.html, on a paid plan, in the prototype, by script | Enter your owner's email. Your plan includes the owner dashboard, so there is nothing more to pay. / Send invite |
+| upgrade.html, to Growth, in the prototype, by script | Upgrade to Growth / Turns on the owner dashboard, the full pulse with trends, multi-team, and integrations, for a team of any size. You can leave without being charged. / {n} seats x $9, billed monthly |
+| settings-plan-free.html | Upgrade / 18 people on a plan for 10 / Starter covers up to 50 people, $90 / month for 18 seats. |
+| settings-plan.html, on Growth, in the prototype, by script | Growth / $9 / seat / month, billed monthly / Includes the owner dashboard. / {n} seats / Tied to your team size. |
+| settings-plan.html and its dialogs | 18 of 50 seats used |
+| settings-plan-confirm.html, -downgrade.html, -error.html, with a change planned, in the prototype, by script | Keep the change to {plan} |
+| settings-notifications.html | Alert when the team dips |
+| checkin-questions-loading.html | This takes a moment. It finishes on its own, and your answer is only recorded once. When it is sent, you see the confirmation. |
+| every Copy button | Copied, for two seconds, only when the text is on the clipboard |
+| reset-password.html | Show / Hide |
+| onboarding-invite-sent.html, team-roster-sent.html | The invite went to {email}. |
+| share-owner-access.html, share-owner-revoke.html | Owner, invited on {date} / Sent to the same address / The owner dashboard is part of Starter. See your plan. |
+| threshold-alert.html / threshold-alert-recovered.html | 5.9 out of 10, down from 7.3 two weeks ago / 7.3 out of 10, up from 5.9 on Aug 3 |
+| dashboard-first.html, dashboard-first-noinvite.html | Your team pulse, first week |
+| owner-email.html | Emails from Brio / For {email}. |
+| owner-invite.html | {name} runs wellbeing at {company}. |
+| owner-welcome.html | You see the team score, its trend, and what share of the team answered. |
+| checkin-privacy.html | No live count while the check-in is open. The owner sees the team score, the trend, and what share of the team answered. |
+| settings-privacy.html | You also see who was invited, never who answered / Any individual response, a name beside an answer, or who answered |
+| legal.html | Brio uses necessary cookies to run the site and keep you logged in. With your consent it also uses analytics cookies, to see how the site is used. It does not use advertising cookies. |
+| pricing.html, the card of Free for a logged-in operator, in the prototype, by script | See your plan |

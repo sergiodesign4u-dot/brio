@@ -126,10 +126,12 @@
       <span class="badge">Dialog (0.5)</span>
       <span class="badge privacy">Recoverable &middot; F3 DE3</span>
     </div>
-    <div class="crumb">IA / Detail Layer / Pages / Upgrade / paywall (7.2) &middot; modal over /app/owner/invite</div>
+    <div class="crumb">IA / Detail Layer / Pages / Upgrade / paywall (7.2) &middot; modal over the page of origin</div>
     <h1>Upgrade / paywall</h1>
-    <p class="hero-intro">Take the payment that unlocks the owner dashboard, in a focused modal over 7.1. The operator confirms the tier, sees the seats and the price from team size, enters payment, and upgrades. Because it is a paywall, "Stay on Free" is always present, so the operator is never trapped and never charged by surprise. A pure 0.5 Dialog instance; item 8 and the business model. Inside the operator app, so noindex. Source of truth: ia/docs/pages/upgrade.md.</p>
+    <p class="hero-intro">Take the payment for a paid plan, in a focused modal over the page that opened it (7.1, or 4.0, 4.1 and 8.1 on Free). The operator confirms the tier, sees the seats and the price from team size, enters payment, and upgrades. Because it is a paywall, "Stay on Free" is always present, so the operator is never trapped and never charged by surprise. A pure 0.5 Dialog instance; item 8 and the business model. Inside the operator app, so noindex. Source of truth: ia/docs/pages/upgrade.md.</p>
   </section>
+
+  <div class="callout"><strong>Updated after publication.</strong> 7.2 has three entries besides 7.1: 4.0, 4.1 and 8.1 on Free. Closing returns to the page of origin; after payment the paid page of origin opens, and "Invite sent" follows only after 7.1. Free to Growth is paid here at once. The drawings below show the entry from 7.1 (D-55).</div>
 
   <!-- Blocks -->
   <section id="blocks">
@@ -137,12 +139,12 @@
     <h2>Content blocks</h2>
     <p>Block 1 is the first thing in the dialog. Order reasoned from the 360px baseline up. The recoverable exit is always visible, never hidden.</p>
     <ol>
-      <li><strong>Dialog title and close</strong>: "Upgrade to Starter" with a close control. Close equals Stay on Free: a no-charge exit.</li>
-      <li><strong>Tier</strong>: the Starter tier and the line that matters here, the owner dashboard is included (0.6 tiers).</li>
+      <li><strong>Dialog title and close</strong>: "Upgrade to Starter" (or "Upgrade to Growth" from 8.1) with a close control. Close equals Stay on Free: a no-charge exit.</li>
+      <li><strong>Tier</strong>: the chosen tier, Starter or Growth, and the line that matters here, the owner dashboard is included (0.6 tiers).</li>
       <li><strong>Seats</strong>: prefilled from the current team size (18 in the product), with the per-seat price. Per-seat pricing, so seats drive the total. Under the field one line says that Free covers up to 10 people and how many the team has.</li>
       <li><strong>Price</strong>: the computed monthly total (seats times per-seat, 18 x $5 = $90 in the product), billed monthly. Pricing is a hypothesis, benchmarked.</li>
       <li><strong>Payment</strong>: a card block (card number, expiry, security code). The structural place for the payment-provider element.</li>
-      <li><strong>Primary and recoverable exit</strong>: "Upgrade now" (pay) as the primary; "Stay on Free" as the always-present exit back to 7.0. On failure, to 7.3.</li>
+      <li><strong>Primary and recoverable exit</strong>: "Upgrade now" (pay) as the primary; "Stay on Free" as the always-present exit back to the page of origin. On failure, to 7.3.</li>
     </ol>
     <p><strong>Components used:</strong> the canonical 0.5 Dialog / modal shell (scrim, centered modal on desktop, bottom sheet on mobile, full a11y contract), the 0.6 Starter tier, and standard payment inputs. No new global; this is a 0.5 instance, registered as a 0.5 consumer.</p>
   </section>
@@ -159,7 +161,7 @@
           <tr><td>Default</td><td>tier, seats (from team size), computed price, payment block</td><td>Upgrade now / Stay on Free</td></tr>
           <tr><td>Seats changed</td><td>the price total recomputes from the new seat count</td><td>-</td></tr>
           <tr><td>Processing payment</td><td>Upgrade now in-progress; inputs lock; exit stays available</td><td>-</td></tr>
-          <tr><td>Success</td><td>dialog closes, upgrade applied, invite proceeds</td><td>toward 9.0 Owner dashboard</td></tr>
+          <tr><td>Success</td><td>dialog closes, upgrade applied, the paid page of origin opens</td><td>"Invite sent" only after 7.1</td></tr>
           <tr><td>Failure</td><td>recoverable, not a hard stop</td><td>to 7.3 Payment failed</td></tr>
           <tr><td>Stay on Free / close / Esc / scrim</td><td>dismiss with no charge</td><td>to 7.0 (recoverable exit, F3 DE3)</td></tr>
         </tbody>
@@ -234,7 +236,7 @@
     <h2>SEO block (noindex)</h2>
     <p>Upgrade or paywall is a modal inside the authenticated operator app. It is not indexed and carries no schema. The in-app findability and dialog a11y rules still apply.</p>
     <div class="seo-block">
-      <div class="seo-row"><span class="seo-k">robots</span><span class="seo-v"><code>noindex, nofollow</code> (no standalone URL; a modal over 7.1)</span></div>
+      <div class="seo-row"><span class="seo-k">robots</span><span class="seo-v"><code>noindex, nofollow</code> (no standalone URL; a modal over the page of origin)</span></div>
       <div class="seo-row"><span class="seo-k">schema.org</span><span class="seo-v">none</span></div>
       <div class="seo-row"><span class="seo-k">hreflang / OG</span><span class="seo-v">none</span></div>
     </div>
@@ -245,12 +247,12 @@
       <li>the payment inputs are labelled; Upgrade now and Stay on Free are labelled controls</li>
       <li>the exit is reachable by keyboard (Esc) and pointer; tap targets at least 44px</li>
     </ul>
-    <div class="callout ok"><strong>An honest paywall.</strong> Upgrade or paywall is a pure 0.5 Dialog instance (registered as a 0.5 consumer) and reuses the 0.6 Starter tier; it invents nothing global. The price is shown before payment, the exit is always present, and a failure recovers to 7.3 rather than trapping. Next: <strong>7.3 Payment failed</strong> (the recoverable error state), which closes cluster 7.</div>
+    <div class="callout ok"><strong>An honest paywall.</strong> Upgrade or paywall is a pure 0.5 Dialog instance (registered as a 0.5 consumer) and reuses the 0.6 tiers; it invents nothing global. The price is shown before payment, the exit is always present, and a failure recovers to 7.3 rather than trapping. Next: <strong>7.3 Payment failed</strong> (the recoverable error state), which closes cluster 7.</div>
   </section>
 
   <footer>
     <p>Brio - Information Architecture, Detail Layer - Node 7.2 Upgrade / paywall - July 2026</p>
-    <p style="margin-top:4px;">A pure 0.5 Dialog instance: tier, seats from team size, the computed price shown before payment, a card block, and an always-present "Stay on Free" recoverable exit to 7.0; a failure recovers to 7.3. Pricing is a hypothesis. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/upgrade.md.</p>
+    <p style="margin-top:4px;">A pure 0.5 Dialog instance: tier, seats from team size, the computed price shown before payment, a card block, and an always-present "Stay on Free" recoverable exit to the page of origin; a failure recovers to 7.3. Pricing is a hypothesis. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/upgrade.md.</p>
     <p style="margin-top:8px;"><a href="https://github.com/sergiodesign4u-dot/brio">github.com/sergiodesign4u-dot/brio</a></p>
   </footer>
 

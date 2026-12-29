@@ -570,3 +570,20 @@ Seen in the same pass, nothing to fix: twelve main screens at the top, the keybo
 3. **Less motion: nothing runs,** and no letter is split. The two headings keep their whole text for a screen reader.
 4. **GSAP 3.15.1 lies in `design/system/vendor/`,** with ScrollTrigger and SplitText, 126 KB. Its licence costs nothing, commercial use included (https://gsap.com/standard-license).
 5. **The stars of every night sky stand at random.** The noise in `sky.js` repeated on whole numbers and put them in rows.
+
+## D-55 - The repairs of the audit of 29 December 2026
+
+**29 December 2026.** A full audit found 39 things, 30 that get in the way and 9 details; none harms a person or data. The user accepted the repairs and all eight recommendations. They amend D-49 and D-52 where they differ.
+
+1. **The coloured prototype never leads to the grey one.** The link "Grey original" left the panel. The grey screens keep their own section on the hub.
+2. **The state goes with the person.** A tab, a way back and a link of the settings lead to the page of the same week, plan, program and owner, not to the main state. The page that shows a state sets it; `design/_nav.js` keeps it for the session.
+3. **Starter is sold only to a company on Free.** On a paid plan 7.0 and 7.1 say that the owner dashboard is included, and the button is "Send invite".
+4. **Free to Growth is paid at once on 7.2,** like Free to Starter. A move between paid plans still waits for the next paid month.
+5. **7.2 returns to the page it was opened from,** paid or refused. Only from 7.1 does paying send an invite. There is a seat for every person on the team.
+6. **The library is no paid benefit.** Every plan runs one program at a time and may choose any of the four. Starter and Growth add trends and the owner dashboard. Rejected: closing three programs on Free, since every screen of the setup already lets a new company choose.
+7. **One to three questions on every plan.**
+8. **A screen that says nothing about the week stands under the night:** 6.0 and 6.1, `share-owner-access`, `share-owner-revoke`, `invite-owner-sent`. Sunset there said "steady" to a team that dips.
+9. **"Took part" stays as the heading** over the share of the team, and the dictionary follows.
+10. **Pictures no page shows are deleted;** git keeps them. The prompts of the old photographs stay in `design/visuals/README.md`.
+
+**Left as it is:** a payment given up on 7.3 leads to 4.0, as D-52 says.

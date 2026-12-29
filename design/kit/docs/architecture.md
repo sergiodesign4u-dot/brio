@@ -12,8 +12,8 @@ They are different ladders and confusing them is the most expensive mistake avai
 
 | Level | What it holds | Example |
 |---|---|---|
-| **primitive** | raw values, no opinion about purpose | `--blue-600: #346FEC`, `--space-4: 16px`, `--text-15: 15px` |
-| **semantic** | roles: why this colour is here and what surface it paints | `--bg-action: var(--blue-600)` |
+| **primitive** | raw values, no opinion about purpose | `--plum-900: #1B0A2E`, `--space-4: 1rem`, `--text-15: 0.9375rem` |
+| **semantic** | roles: why this colour is here and what surface it paints | `--bg-action: var(--plum-900)` |
 
 There is no component level as a layer. A component token is created point by point, only where a state lands on no existing role, and every one of them is argued for in writing. A blanket third level is not flexibility, it is a third set of names to rename through: changing the colour of a button would mean opening three files instead of one.
 
@@ -23,9 +23,11 @@ There is no component level as a layer. A component token is created point by po
 
 | Level | Rule | Count in Brio |
 |---|---|---|
-| **atoms** | contain no other component of the kit | 17 (16 at stage 08; the Cannot line joined at stage 09) |
-| **molecules** | contain atoms | 9 |
-| **organisms** | contain molecules, or are the frame a screen stands in | 12 |
+| **atoms** | contain no other component of the kit | 17 |
+| **molecules** | contain atoms | 12 |
+| **organisms** | contain molecules, or are the frame a screen stands in | 11 |
+
+Forty in all, counted from the `@import` lines of `index.css` on 29 December 2026.
 
 **Three is the ceiling.** An organism may contain another organism (the content grid holds a list), and there is no fourth rung for it. Inside the organisms, the ones that contain no other organism load first and the content grid loads last.
 
@@ -35,7 +37,7 @@ There is no component level as a layer. A component token is created point by po
 
 ## Why the order of `@import` is not alphabetical
 
-`@import` applies in the order written. Alphabetical order puts `dialog.css` before `field.css` and `alert.css` before `button.css`, which loads the composite above its own parts in the cascade. The first context fix then gets treated with `!important`, and a system carries that for years.
+`@import` applies in the order written. Alphabetical order puts `dialog.css` before `field.css` and `card.css` before `metric.css`, which loads the composite above its own parts in the cascade. The first context fix then gets treated with `!important`, and a system carries that for years.
 
 The order in `index.css` is tokens, base, layout, one-offs, then atoms, molecules, organisms. It is the level column of `docs/inventory.md`, in that order, and the two are the same order on purpose.
 
@@ -47,7 +49,7 @@ The order in `index.css` is tokens, base, layout, one-offs, then atoms, molecule
 
 | Folder | What is in it | Who loads it |
 |---|---|---|
-| `design/system/` | the code of the system: `tokens.css`, `base.css`, `layout.css`, `oneoff.css`, `index.css`, `components/*.css` | the product (`design/*.html`) and the stand |
+| `design/system/` | the code of the system: `tokens.css`, `base.css`, `layout.css`, `oneoff.css`, `index.css`, `components/*.css`, `patterns/*.css`, and three scripts: `sky.js`, `controls.js`, `home.js` with its libraries in `vendor/` | the product (`design/*.html`) and the stand |
 | `design/kit/` | the showcase: foundation pages, a page per component, the hub, `_nav.js`, `_page.css`, `docs/` | a person in a browser |
 
 `design/system/` can be lifted whole into another project: one `index.css` and the system travels. The stand does not go with it, because the stand exists only for working on the system.
@@ -93,7 +95,7 @@ The theme lives in `tokens.css` and nowhere else. A role is declared twice at th
 
 **The pair is not a mirror.** Contrast is measured against the opposite ground, so the dark half takes a different step of the ramp rather than the same primitive:
 
-- `--color-focus` takes a **lighter** blue in the dark theme, not the same blue.
+- `--color-focus` takes a **lighter** step of the sun in the dark theme, `--sun-400` and not `--sun-600`.
 - `--line-hover` has to move **away** from the resting control line, which means darker on light and lighter on dark.
 - `--bg-recessed` is **darker** than its card in the light theme and **lighter** than its card in the dark one, because sinking a surface means moving it away from the ground, and the ground moved.
 - `--bg-overlay` goes from an ink alpha to black, because an ink alpha over a dark page is invisible.
@@ -108,7 +110,7 @@ The theme lives in `tokens.css` and nowhere else. A role is declared twice at th
 
 **`focus-visible`, never `focus`.** The ring is for the person moving by keyboard and is in the way of the person who just clicked.
 
-**A state does not move the layout.** Hover and active change fill, ink and border colour. They do not shift the element, do not change its size, and do not add a border where there was none: a border appearing on hover pushes the neighbours by a pixel, and that is the interface twitching. Disabled is muted with opacity rather than repainted by hand.
+**A state does not move the layout.** Hover and active change fill, ink and border colour. They do not shift the neighbours, do not change the size of the element, and do not add a border where there was none: a border appearing on hover pushes the neighbours by a pixel, and that is the interface twitching. One movement is allowed, the Button, which rises 2px by `transform` and so pushes nothing (Horizon). Disabled is muted with opacity rather than repainted by hand.
 
 **Only an interactive component gets states.** A badge, a heading and a divider do not, and their pages say so in as many words. A hover on a badge is an invented role.
 
@@ -118,9 +120,24 @@ The theme lives in `tokens.css` and nowhere else. A role is declared twice at th
 
 ## The holding pen
 
-`design/system/oneoff.css` holds rules that stand on exactly one screen: the testimonial, the logo strip, the avatar, the maintenance pill, and the "answers saved" pill. The "what they never see" line left at stage 09 step 5 and is the Cannot line component now. None of them is a component, because the entry rule of the kit is two screens. They are not dead either: every one is on a real screen and cannot live there, because a screen carries no styles.
+`design/system/oneoff.css` holds rules that belong to one screen, its states included. None of them is a component, because the entry rule of the kit is two screens, and they cannot live on the screen, because a screen carries no styles.
 
-They are listed rather than hidden, and the moment a second screen picks one of them up it leaves the file and becomes a component with the full five. One is worth watching, because it carries the trust argument: `.wf-saved`, the "answers saved" pill.
+| Class | Where it stands | What it is |
+|---|---|---|
+| `.wf-saved` | 10.6 Submit error | the "answers saved" pill |
+| `.wf-links` | 1.5 Segment landing | a row of links |
+| `.wf-updated`, `.wf-toc`, `.wf-doc` | 1.6 Legal | the date, the contents, the text of a document |
+| `.wf-showrow` | 2.4 Reset password | a label with Show beside it |
+| `.ci-priv` | 5.2 Check-in setup and its error | the privacy card |
+| `.pay-row`, `.price-total` | 7.2 Upgrade | the card fields and the total |
+| `.wf-usebar` | 8.1 Plan, in its states | the bar of used seats |
+| `.email-*` | 9.2 the digest and the invite email | the frame of an email |
+| `.cookie-*` | 11.3 Cookie consent | the banner and its settings |
+| `.fb-note` | 11.4 Toast | a note under a section title |
+
+Three rules stand on no page today and wait to be deleted: `.wf-seepanel`, `.wf-pill` and `.wf-eta` (counted on 29 December 2026).
+
+The moment a second screen picks one of them up, it leaves the file and becomes a component with the full five. One is worth watching, because it carries the trust argument: `.wf-saved`.
 
 **Updated at stage 12.** The still grey one-offs entered `oneoff.css` before their screens; five classes became components (Requirements list, See row, Plan card, Question set, Toast) and the rest were merged into what exists. The rename map is in `rollout.md`.
 
@@ -131,10 +148,24 @@ They are listed rather than hidden, and the moment a second screen picks one of 
 
 *Added with Horizon, D-43.*
 
-- The weather of a screen is `data-sky` on its stage. The colours are in `tokens.css`, the drawing is in `design/system/sky.js`, and a screen with a sky links that script. It is the one script of the system.
+- The weather of a screen is `data-sky` on its stage. The colours are in `tokens.css`, the drawing is in `design/system/sky.js`, and a screen with a sky links that script.
 - On a stage the ink roles are redefined for the weather, and the bar of the page follows its stage. A component on a stage needs no rule of its own.
 - One stage at the top of a working page. The home page has four, because it tells a story.
 - A sky is never the only sign of a state, and never stands behind a form, a table or a paragraph.
+- A night sky that says nothing about the team stands where a page has no reading of the week: 6.0, 6.1, the owner's access and the invite sent (D-55).
+
+## The three scripts
+
+A screen links only the ones it needs, and stays whole without any of them.
+
+| File | What it does | Who links it | Without it |
+|---|---|---|---|
+| `sky.js` | draws every sky: reads the weather from `data-sky`, the colours from `tokens.css`, the ridge from the numbers in the markup. On 0.0 it changes the weather with the step of the Story | every screen with a Sky | the css gradient of `sky.css` |
+| `controls.js` | turns a switch: `aria-checked`, the look and the word beside it | the screens with a Status pill as a switch | the switch shows its state and does not turn |
+| `home.js` | the motion of the home page, told by the scroll (D-54). It needs GSAP from `vendor/` and `sky.js` | 0.0 and nothing else | the page stands still and nothing is missing |
+
+`design/_nav.js` is not one of them: it is the panel and the memory of the prototype.
+
 
 ## Contribution to the system
 
@@ -144,7 +175,7 @@ They are listed rather than hidden, and the moment a second screen picks one of 
 |---|---|
 | **A component** | `design/system/components/<name>.css`; a page `design/kit/<name>.html` with the five blocks (anatomy, variants, when to use it, the rule and the anti rule, states), every state in both themes; a row in `design/kit/_nav.js` **in the group of its own level**; a row in `design/kit/docs/inventory.md` **with the level**; an `@import` in `design/system/index.css` **in the group of its own level, never at the end of the file**. Missing any one of them, the component is not ready. The last two are named on purpose: once the system is built, appending a line at the end feels safe, and that is how the ladder of levels falls apart within a few months |
 | **A usage rule** | a row in Usage rules below, with "where it comes from" filled: counted on the grey screens, decided above, or caught by a critique on two screens or more; plus a "Constraints" block on the page of every component it names, linking back to the row. A rule that lives in somebody's head or in a chat does not fire next time |
-| **A composition** | on **three** grey screens or more (counted on `wireframes/`, never on the coloured sample): a file in `design/system/patterns/`, a page in `design/kit/`, a row in the Patterns group of the registry, an `@import` in `index.css` **after every component**, a row in the inventory. The same five, one rung higher, and still no style of its own. On **two** screens it stays markup and is listed as a candidate on `patterns.html` |
+| **A composition** | on **three** coloured screens or more (counted on `design/`, which holds the whole product: D-40): a file in `design/system/patterns/`, a page in `design/kit/`, a row in the Patterns group of the registry, an `@import` in `index.css` **after every component**, a row in the inventory. The same five, one rung higher, and still no style of its own. On **two** screens it stays markup and is listed as a candidate on `patterns.html` |
 | **A value** | `design/system/tokens.css` at its own level: a colour as a semantic role, a raw value as a primitive. A state token is declared in `:root` and in `[data-theme="dark"]` in the same edit |
 | **Adaptation to width** | in the system, at the lowest place that can hold it, and never in a screen file: a fluid value is a primitive in `tokens.css` (a `clamp()` in rem); a component that answers to its place uses `@container`, measured on the container its placer declares (`.wf-content` in `base.css`), with the threshold listed in `responsive.md`; a composition adapts once, in its pattern file; `@media` stands only in the shell (`appbar.css`, `tabbar.css`, `auth.css`, `public-footer.css`) and carries `45rem`, the literal value of `--bp-shell-wide`, because a media query cannot read a variable. **No `@media` in a screen file, ever**: twenty screens with twenty queries is the inline style of stage 04 again. Checked by grep, not by eye: `@media` in `design/*.html` returns nothing. Stage 10, `responsive.md` |
 | **A movement** | in the system, at the place that moves, and never in a screen file: a shared duration, curve or distance is a primitive in `tokens.css`; the movement of a component stands in its own css beside the state it answers; the movement of a composition stands in its pattern file. **No `transition`, `animation` or `@keyframes` in a screen file, ever.** It moves only between states that exist, reads `var()` and never a number, and names its properties one by one. A new duration is a decision of the user with a row in the inventory of `motion.md` |

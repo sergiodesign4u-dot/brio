@@ -62,7 +62,7 @@ Verdicts: **absent** (no answer in the repository), **elsewhere** (the answer ex
 | # | Question | Where it looked | Found by | Verdict | Step | What the check showed | Closed by |
 |---|---|---|---|---|---|---|---|
 | B1 | Where is a new state first drawn, now that `wireframes/` is frozen | CLAUDE.md, conventions.md, D-03, D-36, rollout.md | step 1 | on purpose | 5, 7 | intended: from the IA node straight into `design/`. Goes to `docs/decisions.md` | D-40.1 |
-| B2 | How a new composition becomes a pattern when no grey screens appear any more | architecture.md 138, CLAUDE.md, patterns.html | step 1 | absent | 5 | a decision of the user: count on the coloured product, which is whole now | D-40.2; the stand still says the old rule, `backlog.md` H11 |
+| B2 | How a new composition becomes a pattern when no grey screens appear any more | architecture.md 138, CLAUDE.md, patterns.html | step 1 | absent | 5 | a decision of the user: count on the coloured product, which is whole now | D-40.2; the stand says the new rule since 29 December 2026, `backlog.md` H11 closed |
 | B3 | The full list of places where a new coloured screen is registered | design/_nav.js 12, overview.html, rollout.md, motion.md | step 1 | absent | 7 | `design/_nav.js` says "one row", and `design/overview.html` carries its own row and counter by hand | `one-shot.md`, "REGISTER IT" |
 | B4 | The "Grey original" link of a screen that has no grey file | design/_nav.js 210 | step 1 | absent | 7 | the link is always built and would lead to a 404: a debt for `backlog.md`, the code is not touched here | `backlog.md` H3 |
 | B5 | Stack, API, database, data model | signup.md 22, research/, DESIGN.md | step 1 | absent | 5 | signup.md leans on a "tech-stack hypothesis" that is written nowhere | D-40.3; `signup.md` |
@@ -154,7 +154,7 @@ Another agent, another feature, four states of 2.4. No forbidden file in its log
 | F6 | The layout of a flow that crosses two nodes | the same line |
 | F7 | "We" in an old string, "Brio" in the rule | `one-shot.md`, WORDS; backlog H15 |
 | F8 | Which robots | `one-shot.md`, THE FILES |
-| F9 | A public footer in the node, none on the screen | `one-shot.md`: the screens and U1 to U12 are right |
+| F9 | A public footer in the node, none on the screen | `one-shot.md`: the screens and the usage rules are right |
 | F10 | Resend is active, the wait is not drawn | as meant: `behaviour.md`, "no screen" |
 | F11 | `ia/login.html` lagged behind | fixed in the node and its page |
 | F12 | `responsive.md` was not in the register list | `one-shot.md`, REGISTER; both rows filled |

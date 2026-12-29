@@ -6,6 +6,8 @@
 
 99 state pages in 47 nodes. 25 are in colour, 74 are left: 69 of the MVP and 5 marked LATER. No node is without a grey original. This table is also the only readable map from a screen to its IA node; stage 13 reads it too.
 
+*Those are the numbers of the day the stage began. Today the table holds 140 pages in the same 47 nodes: the 99, and 41 drawn straight in `design/` later. The 41 have no grey file and carry "after" in the last column (counted on 29 December 2026).*
+
 | Node | File, the same name in `wireframes/` and `design/` | State | IA node | Batch |
 |---|---|---|---|---|
 | 0.0 Home | `index.html` | Base (guest) | `ia/docs/pages/home.md` | in colour |
@@ -26,6 +28,8 @@
 | 2.1 Log in | `login.html` | Default | `ia/docs/pages/login.md` | 3 |
 | 2.1 Log in | `login-error.html` | Error | `ia/docs/pages/login.md` | 3 |
 | 2.1 Log in | `login-loading.html` | Loading | `ia/docs/pages/login.md` | 3 |
+| 2.1 Log in | `login-deleted.html` | After the account is deleted | `ia/docs/pages/login.md` | after |
+| 2.1 Log in | `login-owner.html` | The owner logged out | `ia/docs/pages/login.md` | after |
 | 2.2 Magic-link sent | `magic-link-sent.html` | Link sent | `ia/docs/pages/magic-link-sent.md` | 3 |
 | 2.3 Invalid or expired link | `link-expired.html` | Expired | `ia/docs/pages/link-expired.md` | 3 |
 | 2.4 Reset password | `reset-password-request.html` | Request | `ia/docs/pages/reset-password.md` | after |
@@ -42,8 +46,10 @@
 | 3.1 First program confirm | `onboarding-program.html` | Resolved | `ia/docs/pages/onboarding-program.md` | 2, in colour |
 | 3.1 First program confirm | `onboarding-program-loading.html` | Pre-select | `ia/docs/pages/onboarding-program.md` | 2, in colour |
 | 3.1 First program confirm | `onboarding-program-error.html` | Pre-select failed | `ia/docs/pages/onboarding-program.md` | 2, in colour |
+| 3.1 First program confirm | `onboarding-library.html` | Choose another program | `ia/docs/pages/onboarding-program.md` | after |
 | 3.2 Invite team | `onboarding-invite.html` | Default | `ia/docs/pages/onboarding-invite.md` | 2, in colour |
 | 3.2 Invite team | `onboarding-invite-loading.html` | Sending | `ia/docs/pages/onboarding-invite.md` | 2, in colour |
+| 3.2 Invite team | `onboarding-invite-sent.html` | Sent | `ia/docs/pages/onboarding-invite.md` | after |
 | 3.3 Invite-send error | `invite-send-error.html` | Error shown | `ia/docs/pages/invite-send-error.md` | 2, in colour |
 | 4.0 Dashboard | `dashboard.html` | Score ready | `ia/docs/pages/dashboard.md` | in colour |
 | 4.0 Dashboard | `dashboard-empty.html` | Pre-minimum-N | `ia/docs/pages/dashboard.md` | in colour |
@@ -52,12 +58,18 @@
 | 4.0 Dashboard | `dashboard-error.html` | Error | `ia/docs/pages/dashboard.md` | in colour |
 | 4.0 Dashboard | `dashboard-noprogram.html` | No program | `ia/docs/pages/dashboard.md` | in colour |
 | 4.0 Dashboard | `dashboard-alert.html` | Threshold alert | `ia/docs/pages/dashboard.md` | in colour |
+| 4.0 Dashboard | `dashboard-first.html` | First week | `ia/docs/pages/dashboard.md` | after |
+| 4.0 Dashboard | `dashboard-first-noinvite.html` | First week, nobody invited | `ia/docs/pages/dashboard.md` | after |
+| 4.0 Dashboard | `dashboard-shared.html` | Owner has access | `ia/docs/pages/dashboard.md` | after |
+| 4.0 Dashboard | `dashboard-free.html` | On Free, no trend | `ia/docs/pages/dashboard.md` | after |
 | 4.1 Team pulse detail | `team-pulse.html` | Default | `ia/docs/pages/team-pulse.md` | 1, in colour |
 | 4.1 Team pulse detail | `team-pulse-empty.html` | Minimum-N not met | `ia/docs/pages/team-pulse.md` | 1, in colour |
 | 4.1 Team pulse detail | `team-pulse-open.html` | Cycle open | `ia/docs/pages/team-pulse.md` | 1, in colour |
 | 4.1 Team pulse detail | `team-pulse-loading.html` | Loading | `ia/docs/pages/team-pulse.md` | 1, in colour |
 | 4.1 Team pulse detail | `team-pulse-error.html` | Error | `ia/docs/pages/team-pulse.md` | 1, in colour |
 | 4.1 Team pulse detail | `team-pulse-nodata.html` | First run | `ia/docs/pages/team-pulse.md` | 1, in colour |
+| 4.1 Team pulse detail | `team-pulse-dip.html` | Dipping | `ia/docs/pages/team-pulse.md` | after |
+| 4.1 Team pulse detail | `team-pulse-free.html` | On Free, no trend | `ia/docs/pages/team-pulse.md` | after |
 | 4.2 Threshold alert detail | `threshold-alert.html` | Default | `ia/docs/pages/threshold-alert.md` | 1, in colour |
 | 4.2 Threshold alert detail | `threshold-alert-error.html` | Error | `ia/docs/pages/threshold-alert.md` | 1, in colour |
 | 4.2 Threshold alert detail | `threshold-alert-loading.html` | Loading | `ia/docs/pages/threshold-alert.md` | 1, in colour |
@@ -67,7 +79,11 @@
 | 5.0 Program library | `program-library-error.html` | Error | `ia/docs/pages/program-library.md` | 4 |
 | 5.0 Program library | `program-library-loading.html` | Loading | `ia/docs/pages/program-library.md` | 4 |
 | 5.1 Program detail / manage | `program-detail.html` | Default | `ia/docs/pages/program-detail.md` | 4 |
+| 5.1 Program detail / manage | `program-detail-saved.html` | Change saved | `ia/docs/pages/program-detail.md` | after |
 | 5.1 Program detail / manage | `program-detail-draft.html` | Draft | `ia/docs/pages/program-detail.md` | 4 |
+| 5.1 Program detail / manage | `program-detail-draft-move.html` | Draft of Move More | `ia/docs/pages/program-detail.md` | after |
+| 5.1 Program detail / manage | `program-detail-draft-money.html` | Draft of Money Calm | `ia/docs/pages/program-detail.md` | after |
+| 5.1 Program detail / manage | `program-detail-draft-ties.html` | Draft of Team Ties | `ia/docs/pages/program-detail.md` | after |
 | 5.1 Program detail / manage | `program-detail-end.html` | End dialog | `ia/docs/pages/program-detail.md` | 4 |
 | 5.1 Program detail / manage | `program-detail-ended.html` | Ended | `ia/docs/pages/program-detail.md` | 4 |
 | 5.1 Program detail / manage | `program-detail-error.html` | Error | `ia/docs/pages/program-detail.md` | 4 |
@@ -76,20 +92,29 @@
 | 5.2 Check-in setup | `check-in-setup.html` | Default | `ia/docs/pages/check-in-setup.md` | 4 |
 | 5.2 Check-in setup | `check-in-setup-error.html` | Error | `ia/docs/pages/check-in-setup.md` | 4 |
 | 5.2 Check-in setup | `check-in-setup-loading.html` | Loading | `ia/docs/pages/check-in-setup.md` | 4 |
+| 5.2 Check-in setup | `checkin-preview.html` | Preview of the check-in | `ia/docs/pages/check-in-setup.md` | after |
 | 6.0 Team roster | `team-roster.html` | Has members | `ia/docs/pages/team-roster.md` | in colour |
 | 6.0 Team roster | `team-roster-empty.html` | No members | `ia/docs/pages/team-roster.md` | 5 |
 | 6.0 Team roster | `team-roster-pending.html` | Pending invites | `ia/docs/pages/team-roster.md` | 5 |
+| 6.0 Team roster | `team-roster-sent.html` | Invite sent | `ia/docs/pages/team-roster.md` | after |
 | 6.0 Team roster | `team-roster-open.html` | Open cycle | `ia/docs/pages/team-roster.md` | 5 |
 | 6.0 Team roster | `team-roster-loading.html` | Loading | `ia/docs/pages/team-roster.md` | 5 |
 | 6.0 Team roster | `team-roster-error.html` | Error | `ia/docs/pages/team-roster.md` | 5 |
 | 6.0 Team roster | `team-roster-manage.html` | Manage dialog | `ia/docs/pages/team-roster.md` | in colour |
+| 6.0 Team roster | `team-roster-revoke.html` | Revoke an invite, dialog | `ia/docs/pages/team-roster.md` | after |
+| 6.0 Team roster | `team-roster-member.html` | Manage a member, dialog | `ia/docs/pages/team-roster.md` | after |
+| 6.0 Team roster | `team-roster-remove.html` | Remove a member, dialog | `ia/docs/pages/team-roster.md` | after |
 | 7.0 Share with owner | `share-owner.html` | Default | `ia/docs/pages/share-owner.md` | in colour |
+| 7.0 Share with owner | `share-owner-dip.html` | Dipping team | `ia/docs/pages/share-owner.md` | after |
+| 7.0 Share with owner | `share-owner-access.html` | Owner has access | `ia/docs/pages/share-owner.md` | after |
+| 7.0 Share with owner | `share-owner-revoke.html` | Revoke access, dialog | `ia/docs/pages/share-owner.md` | after |
 | 7.1 Invite owner + upgrade | `invite-owner.html` | Default | `ia/docs/pages/invite-owner.md` | 6 |
 | 7.1 Invite owner + upgrade | `invite-owner-sent.html` | Sent | `ia/docs/pages/invite-owner.md` | 6 |
 | 7.2 Upgrade / paywall | `upgrade.html` | Default | `ia/docs/pages/upgrade.md` | 6 |
 | 7.3 Payment failed | `payment-failed.html` | Payment failed | `ia/docs/pages/payment-failed.md` | 6 |
 | 8.0 Settings shell | `settings.html` | Default | `ia/docs/pages/settings.md` | 5 |
 | 8.1 Plan / subscription | `settings-plan.html` | Default | `ia/docs/pages/settings-plan.md` | 5 |
+| 8.1 Plan / subscription | `settings-plan-free.html` | On Free | `ia/docs/pages/settings-plan.md` | after |
 | 8.1 Plan / subscription | `settings-plan-confirm.html` | Confirm | `ia/docs/pages/settings-plan.md` | after |
 | 8.1 Plan / subscription | `settings-plan-loading.html` | Changing | `ia/docs/pages/settings-plan.md` | after |
 | 8.1 Plan / subscription | `settings-plan-error.html` | Change failed | `ia/docs/pages/settings-plan.md` | after |
@@ -102,9 +127,17 @@
 | 8.4 Account settings | `settings-account-delete.html` | Delete | `ia/docs/pages/settings-account.md` | 5 |
 | 9.0 Owner dashboard | `owner-dashboard.html` | Default | `ia/docs/pages/owner-dashboard.md` | 6 |
 | 9.0 Owner dashboard | `owner-dashboard-empty.html` | Empty | `ia/docs/pages/owner-dashboard.md` | 6 |
+| 9.0 Owner dashboard | `owner-dashboard-preview.html` | Preview for the operator | `ia/docs/pages/owner-dashboard.md` | after |
+| 9.0 Owner dashboard | `owner-dashboard-dip.html` | Dipping team | `ia/docs/pages/owner-dashboard.md` | after |
+| 9.0 Owner dashboard | `owner-invite.html` | Invite email | `ia/docs/pages/owner-dashboard.md` | after |
+| 9.0 Owner dashboard | `owner-welcome.html` | First entry | `ia/docs/pages/owner-dashboard.md` | after |
 | 9.2 Monthly owner digest | `owner-digest.html` | Default | `ia/docs/pages/owner-digest.md` | 6 |
+| 9.2 Monthly owner digest | `owner-digest-dip.html` | Dipping team | `ia/docs/pages/owner-digest.md` | after |
+| 9.2 Monthly owner digest | `owner-digest-preview.html` | Preview for the operator | `ia/docs/pages/owner-digest.md` | after |
+| 9.2 Monthly owner digest | `owner-email.html` | Email settings | `ia/docs/pages/owner-digest.md` | after |
 | 10.0 Check-in entry | `checkin-entry.html` | Default | `ia/docs/pages/checkin-entry.md` | in colour |
 | 10.1 Pre-Q1 privacy disclosure | `checkin-privacy.html` | Default | `ia/docs/pages/checkin-privacy.md` | in colour |
+| 10.1 Pre-Q1 privacy disclosure | `checkin-left.html` | Left without answering | `ia/docs/pages/checkin-privacy.md` | after |
 | 10.2 Questions | `checkin-questions.html` | Default | `ia/docs/pages/checkin-questions.md` | in colour |
 | 10.2 Questions | `checkin-questions-loading.html` | Loading | `ia/docs/pages/checkin-questions.md` | in colour |
 | 10.3 Check-in complete | `checkin-complete.html` | Default | `ia/docs/pages/checkin-complete.md` | in colour |
@@ -135,26 +168,29 @@ Cut by flow or role, so that neighbours share patterns, states and data. A batch
 
 ## Canonical data
 
-One set for the whole stage. An agent copies it, never invents a second one. Where a grey screen says something else, the grey screen wins, except for the two rows marked (corrected).
+One set for the whole product. A new screen copies it and never invents a second one. Read again from the coloured screens on 29 December 2026: where a grey screen says something else, this table is right.
 
 | What | Value |
 |---|---|
 | Company | Acme Co. |
 | Operator | Priya, in full Priya Nair, priya@acme.co |
 | Owner | Marcus, marcus@acme.co |
-| Employees (corrected) | Yemi O. yemi@acme.co, Sam K. sam@acme.co, Ana R. ana@acme.co, Dev P. dev@acme.co. `company.com` stands only in a placeholder; a typed value in an input is corrected too |
+| Employees, the 18 of 6.0 | Dev P. (Invited), then all Active: Yemi O., Sam K., Ana R., Noor H., Ben T., Mia L., Omar S., Lucy W., Jan V., Ines C., Raj D., Ella F., Leo G., Zoe N., Max E., Tara J., Finn A. The address is the first name in small letters: yemi@acme.co. `company.com` stands only in a placeholder; a typed value in an input is corrected too |
 | Mistyped invites on 3.3 | `ana@compnay.com` and `dev@company,com`. They are the error being shown: keep them |
 | Mistyped address on 2.4, the request | `priya@acme,co`: the address of the operator with a comma for the dot, as in `dev@company,com` on 3.3. It is the error being shown: keep it |
-| Read | Steady, Dipping, Low; 7.4 out of 10; 72% of the team answered |
-| 7.0 (corrected) | "holding steady" in the lead; "Your owner sees a team-level signal only" |
-| Seats | 18 of 50; four people by name and 14 more |
-| Seats at the upgrade, 7.1 to 7.3 | 10 seats, $50 a month: an earlier moment, when the team still fitted Free |
-| Trend | one weekly series, oldest first: 44, 52, 48, 60, 55, 58, 56, 57. A screen takes as many from the end as it has bars. The alert of 4.0 and 4.2 has its own |
+| Read | the words are Steady, Dipping, Low. The week of Aug 3 is Steady, 7.4 out of 10, or in the dip series Dipping, 5.9. 72% of the team answered, in both |
+| 7.0 | "holding steady" in the lead; "Your owner sees a team-level signal only" |
+| Seats | 18 of 50 on Starter |
+| Seats at the upgrade, 7.1 to 7.3 | 18 seats, $90 a month: 18 x $5. Free covers up to 10, so the team is already over it |
+| Trend, the steady series | the score of each week by the date of its Monday, 2026: Jun 15 6.1, Jun 22 6.9, Jun 29 6.5, Jul 6 7.7, Jul 13 7.2, Jul 20 7.5, Jul 27 7.3, Aug 3 7.4. A picture shows the last five, 4.1 lists all eight. July on 9.2 is 7.4, the mean of its four weeks; June is 6.5 |
+| Trend, the dip series | the same to Jun 29, then Jul 6 7.5, Jul 13 7.2, Jul 20 7.3, Jul 27 6.7, Aug 3 5.9, Aug 10 5.7, Aug 17 5.8, Aug 24 6.2, Aug 31 6.7, Sep 7 7.0, Sep 14 7.3. The alert of 4.2 belongs to Aug 3, the recovery to Sep 14. On the dip digest August is 5.9 and July 7.2 |
+| On a week that is open | four scores and the word Open, no number for Aug 3 |
 | Company size | 10 to 24 people |
-| Plans | Free $0, Starter $5, Growth $9 per seat a month; the bill is $90 a month, on Growth $162 (18 seats); the next billing cycle starts on Aug 12 2026; the earlier invoice is $85 for 17 seats |
+| Plans | Free $0, Starter $5, Growth $9 per seat a month; the bill is $90 a month, on Growth $162 (18 seats); the next billing cycle starts on Aug 12 2026; the invoices are Jul 12 2026, 18 seats, $90, and Jun 12 2026, 17 seats, $85 |
 | Programs | Steady Weeks, Move More, Money Calm, Team Ties |
 | Join link and code | brio.app/join/steady-otter, STEADY-OTTER |
-| Dates | Jul 12 2026, Aug 12 2026, June |
+| Owner invited | Jun 12, the day Starter began |
+| A check-in | goes out on Monday, closes at the end of Friday |
 | Contacts | support@brio.example, wellbeing@brio.app |
 
 ## Subagent contract
@@ -171,7 +207,7 @@ Handed over word for word. The parent fills the five values in angle brackets be
 > 3. Your rows in `wireframes/docs/screens.md`; `wireframes/docs/conventions.md`.
 > 4. `voice/docs/microcopy.md`, your screens, and its section "Stage 12"; your IA node.
 > 5. Your row in `design/kit/docs/responsive.md`, Part B, and in `design/kit/docs/motion.md`, "Screen by screen".
-> 6. `design/kit/docs/architecture.md`, Usage rules U1 to U12.
+> 6. `design/kit/docs/architecture.md`, Usage rules.
 > 7. `design/kit/<component>.html` for every component and pattern on your screen: "When to use it", Constraints, and "Added at stage 12" where there is one.
 > 8. `design/kit/shell.html` for the shell, and the example screen for the file around it.
 >
@@ -241,7 +277,7 @@ Handed over word for word. The parent fills the five values in angle brackets be
 | `width:36%` in the usage bar | `w36` |
 | any margin or padding | dropped: the system sets the rhythm |
 
-| Media placeholder (`.lbl`) | Picture from `design/visuals/` |
+| Media placeholder (`.lbl`) | Picture from `design/visuals/`. History: Horizon has no such pictures, and they left on 29 December 2026 (D-55); the folder keeps only the prompts |
 |---|---|
 | 2.1 Log in | `team-table.jpg`, as on 2.0 |
 | 1.0 Pricing, 1.1 Security and privacy | `product-owner-view.jpg` |

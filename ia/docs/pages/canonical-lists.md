@@ -27,13 +27,15 @@ Source: CLAUDE.md business model. All prices are hypotheses [?], benchmarked in 
 
 | Tier | Seats | Key unlocks | Price [?] |
 |------|-------|-------------|-----------|
-| Free | up to 10 | 1 active program, weekly 1-question pulse, aggregate to operator only, 3 to 5 programs | 0 |
-| Starter | up to 50 | full library, full pulse with trends, owner dashboard | ~4 to 6 per seat / month [?] |
-| Growth | 51 to 200+ | multi-team aggregation, advanced trend analytics, integrations, priority support | ~8 to 10 per seat / month [?] |
+| Free | up to 10 | any of the four programs, one at a time, weekly pulse of 1 to 3 questions, aggregate to operator only | 0 |
+| Starter | up to 50 | full pulse with trends, owner dashboard | $5 per seat / month [?] |
+| Growth | 51 to 200+ | multi-team aggregation, advanced trend analytics, integrations, priority support | $9 per seat / month [?] |
 
 Consumed by: 1.0 Pricing, 7.2 Upgrade, 8.1 Plan and subscription. The owner dashboard being a paid unlock is a fixed product rule.
 
 **Growth.** "51 to 200+" is who the plan is made for, not a minimum: a smaller team may choose Growth (D-41).
+
+**On every plan** one program runs at a time, it may be any of the four, and its check-in asks 1 to 3 questions. The library is not a paid benefit (D-55).
 
 ## L3 - Company-size buckets
 

@@ -14,7 +14,7 @@
 
 1. **Nav + header** (0.1 operator, Programs active): H1 "Set up the check-in", subhead naming the program. Back to 5.1. First screen on mobile.
 2. **Question picker**: a short curated list for the program's category; the operator selects 1 to 3, with a live "N of 3 selected" counter. Each selected question carries a type control, word scale or slider. Curated, not free-text authoring (that keeps the employee check-in low-effort and consistent). This is the item 3 / J4 surface.
-3. **Cadence**: weekly in the MVP (the free tier is weekly, one question). Shown as a fixed weekly cadence, with the days said in words and not chosen: the check-in goes out every Monday and closes at the end of Friday. The first one goes out when the program starts. A choice of the day and heavier cadences are deferred [?].
+3. **Cadence**: weekly in the MVP, on every plan with 1 to 3 questions (D-55). Shown as a fixed weekly cadence, with the days said in words and not chosen: the check-in goes out every Monday and closes at the end of Friday. The first one goes out when the program starts. A choice of the day and heavier cadences are deferred [?].
 4. **Privacy mechanics (D1), the key block**: two fixed, non-configurable statements, phrased plainly, not toggles.
    - **Minimum-N of 5:** "A score appears only after the check-in closes, and only if at least 5 people answered." Protects against identifying anyone in a small team.
    - **No live count:** "While a cycle is open, no one, not you and not the team, sees a live count of who has answered." Closes the small-team timing-inference vector (founder decision D1, June 2026, research/strategy.md Section 5).

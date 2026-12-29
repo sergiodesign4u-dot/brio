@@ -14,7 +14,7 @@
 2. **Heading and context**: a plain line ("Give your owner the big picture"), and when reached from a positive milestone, a contextual note ("Your team's pulse is trending up, a good moment to loop in your owner").
 3. **What your owner will see (aggregate-only preview)**: the exact owner view rendered as a preview, the team score, trend, and participation as a share, reusing the pulse element from 4.0 / 4.1. Labelled clearly as the owner's view.
 4. **The privacy boundary (sees / never sees)**: the canonical 0.3 Privacy-disclosure, owner-facing variant, as two plain lists. Sees: team score, trend, participation share. Never sees: individual responses, names, who answered, any drill-down. This is the differentiator, made visible in the product at the exact moment of sharing.
-5. **Invite your owner (primary, with the plan gate)**: the primary action. If the operator is on a paid plan, it proceeds to invite the owner (owner email) toward 9.0. If on the free plan, it routes to 7.1, where the owner dashboard is unlocked. The paid nature is stated honestly here, not sprung later.
+5. **The primary action (with the plan gate)**: on a paid plan it is "Send invite" (owner email, toward 9.0), and nothing is sold. On the free plan it is "Invite your owner", which routes to 7.1, where the owner dashboard is unlocked; the paid nature is stated honestly here, not sprung later. The sale of Starter starts from the Free dashboard (D-55).
 
 ### Components used
 
@@ -23,14 +23,14 @@
 ### States
 
 - **Default, free plan:** preview, the sees / never-sees boundary, and Invite your owner routing to 7.1 (upgrade required), with the paid nature stated plainly.
-- **Default, paid plan:** the same preview and boundary, and Invite your owner proceeds to the owner-email invite directly (toward 9.0).
+- **Default, paid plan:** the same preview and boundary, and "Send invite" sends the owner invite directly (toward 9.0). No price, no plan and no upgrade are named (D-55).
 - **Owner already invited or live:** the owner's access status is shown ("your owner has access"), with a link to 9.0 Owner dashboard and a way to manage or revoke access.
 - **Pre-minimum-N (no aggregate yet):** if the team has not reached the minimum of 5 responses, the preview shows the same "waiting for 5" state the owner would see; sharing is still allowed, and the owner sees only that waiting state until N is met (honest, and consistent with 4.3 and D1).
 - **Reached from a milestone:** the contextual positive-moment line is shown above the preview.
 
 ### Primary CTA
 
-Invite your owner. On a paid plan it proceeds to invite directly; on the free plan it routes to 7.1 for the paid unlock. The value exchange is honest: the operator upgrades to give the owner visibility, and the privacy boundary is shown before any invite, never after.
+"Send invite" on a paid plan, which sells nothing (D-55); "Invite your owner" on the free plan, which routes to 7.1 for the paid unlock. The value exchange is honest: the operator upgrades to give the owner visibility, and the privacy boundary is shown before any invite, never after.
 
 ### Adaptive (mobile-first)
 

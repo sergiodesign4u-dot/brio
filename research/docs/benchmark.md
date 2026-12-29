@@ -26,9 +26,9 @@ Five best-in-class products from outside the direct competitor set, chosen becau
 | Product | Category | Why chosen |
 |---------|----------|------------|
 | Culture Amp | Employee survey platform (enterprise) | Most detailed publicly documented anonymity threshold architecture in the category. Three-tier indirect identification protection. |
-| Oura Ring (for Organizations) | Wearable health tracking (B2B tier) | Explicitly opt-in employer data layer, business-model-as-privacy-argument, DoD isolation case study. Source: ouraring.com, organizations.ouraring.com |
-| Apple Health | Consumer health data platform | Gold standard for privacy-as-product-identity. Privacy Nutrition Labels, on-device processing, "not even Apple can access" framing. Source: apple.com/health, apple.com/privacy |
-| Typeform | Anonymous survey tool (SMB/enterprise) | Widely used for "anonymous" surveys - but privacy is configuration, not architecture. Included as a cautionary case. Source: typeform.com |
+| Oura Ring (for Organizations) | Wearable health tracking (B2B tier) | Explicitly opt-in employer data layer, business-model-as-privacy-argument, DoD isolation case study. States "Oura Member data is not for sale" (ouraring.com/blog/health-data-privacy, visited June 2026). Source: ouraring.com, organizations.ouraring.com |
+| Apple Health | Consumer health data platform | Gold standard for privacy-as-product-identity. Privacy Nutrition Labels, on-device processing, "not even Apple can access" framing, which holds only with two-factor authentication on iCloud and is not absolute (visited June 2026). Source: apple.com/health, apple.com/privacy |
+| Typeform | Anonymous survey tool (SMB/enterprise) | Widely used for "anonymous" surveys - but privacy is configuration, not architecture. Included as a cautionary case. $29 to $99 a month (typeform.com/pricing, visited June 2026). Source: typeform.com |
 | Limeade (now WebMD Health Services) | Employee wellbeing platform | Employer-as-data-controller model. Represents the anti-pattern Brio is designed to replace. Source: limeade.com |
 
 ---

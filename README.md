@@ -17,13 +17,13 @@ This is a clickable product, not an application: no data, no API, no router. Eve
 
 ## Find your way
 
-**How it behaves.** Steps, states, errors and validation of every flow, with a source on each row, and the three questions nobody has answered yet: [handoff/docs/behaviour.md](handoff/docs/behaviour.md).
+**How it behaves.** Steps, states, errors and validation of every flow, with a source on each row, and the two questions nobody has answered yet: [handoff/docs/behaviour.md](handoff/docs/behaviour.md).
 
 **What a screen is made of.** Screen to components to tokens to text, and the reverse list, which says what moves when a token changes: [handoff/docs/map.md](handoff/docs/map.md). It is generated, so do not edit it.
 
 **The design system.** The code is [design/system/](design/system/), one import, with its rules in [design/system/CLAUDE.md](design/system/CLAUDE.md). To learn why it looks this way and how to grow it, start at [design/kit/why.html](https://sergiodesign4u-dot.github.io/brio/design/kit/why.html). Desktop and phone are on [Responsive](https://sergiodesign4u-dot.github.io/brio/design/kit/responsive.html), durations and curves on [Motion](https://sergiodesign4u-dot.github.io/brio/design/kit/motion.html).
 
-**A new screen.** It is assembled under the contract in [design/kit/docs/rollout.md](design/kit/docs/rollout.md). What it lacks enters the system first.
+**A new screen.** Start at [handoff/docs/one-shot.md](handoff/docs/one-shot.md): what to read, in what order, where the files are registered and what proves the work. The contract of the file itself is in [design/kit/docs/rollout.md](design/kit/docs/rollout.md). What a screen lacks enters the system first.
 
 **Words.** How Brio speaks is in [voice/docs/voice.md](voice/docs/voice.md). Every string of the product is in [voice/docs/microcopy.md](voice/docs/microcopy.md), and that file owns them.
 
@@ -49,9 +49,9 @@ The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [A
 
 ## Status
 
-**The new look, Horizon, is live (published on 23 December 2026).** The look and its reasons: `design/concept/redesign.html`, D-43 to D-54. The version before it is the tag `v1.0`.
+**The new look, Horizon, is live (published on 23 December 2026).** The look and its reasons: `design/concept/redesign.html`, D-43 to D-55. The version before it is the tag `v1.0`.
 
-- **Done:** the design system carries it, and all 140 pages stand on it. The user accepted all of them (D-49 to D-52).
+- **Done:** the design system carries it, and all 140 pages stand on it. The user accepted all of them (D-49 to D-52). The audit of 29 December 2026 was repaired the same day (D-55): a way back leads to the state the person is in, and no coloured screen leads to the grey ones.
 - **Next:** the First Test with live teams (section 8 of `research/docs/lean-ux-canvas.md`; the plan is accepted and kept out of this repository until the test ends; nothing has been run), a pass with a screen reader, the check-in and the dashboard on a real iPhone, and a lawyer for the texts (`handoff/docs/behaviour.md`, D-51).
 
 *This table and the flags in `/_nav.js` are the only places that hold status. How each stage went is on its page.*

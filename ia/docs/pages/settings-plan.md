@@ -6,14 +6,14 @@
 
 **Purpose:** give the operator a plain read of what they are on and what it costs, how many seats are used, a way to change plan, and a record of past charges. It is the billing home for the paying customer. **Jobs:** item 1 (business model, the tiers and pricing) and item 8 (the owner dashboard is the paid unlock, so the upgrade path lives here too). Persona: Priya (operator, the buyer). Design Principle 2 (make the operator feel in control, no billing jargon).
 
-**URL / slug:** `/app/settings/plan`, operator app, rendered as the active section of the 8.0 shell. **Breadcrumbs:** `Settings / Plan`. **Reached from:** 8.0 Settings (the Plan row, the default section on desktop). **Forward:** a change between plans opens its own dialog on this page (a 0.5 Dialog, drawn after the roll-out straight in `design/`), since 7.2 only sells Starter to a Free account, and a move to Free names 6.0 Team roster. Back to 8.0.
+**URL / slug:** `/app/settings/plan`, operator app, rendered as the active section of the 8.0 shell. **Breadcrumbs:** `Settings / Plan`. **Reached from:** 8.0 Settings (the Plan row, the default section on desktop). **Forward:** a change between plans opens its own dialog on this page (a 0.5 Dialog, drawn after the roll-out straight in `design/`), since 7.2 takes the payment only from a Free account, for Starter or for Growth (D-55), and a move to Free names 6.0 Team roster. Back to 8.0.
 
 ### Content blocks (mobile-first priority)
 
 1. **Section context**: inside the app chrome, "Settings / Plan"; on mobile a back to the Settings index.
 2. **Current tier card**: which plan the account is on (Free, Starter, or Growth), the per-seat price (flagged a hypothesis), the billing cadence, and the next renewal date. The plain answer to "what am I paying and when".
 3. **Seats and usage**: how many seats are used of the plan's limit (for example, 18 of 50), tied to team size, with a simple usage bar. This is the honest read that drives an upgrade before the limit is hit.
-4. **Change plan**: the primary action. From Free it opens 7.2 Upgrade or paywall; from a paid plan it opens the change of plan dialog (the same 0.5 modal) to upgrade, or to downgrade. Below it, the tier comparison (the 0.6 tiers via the 7.1 plan cards) with the current plan marked and a per-tier action.
+4. **Change plan**: the primary action. From Free it opens 7.2 Upgrade or paywall, for Starter or for Growth, charged at once (D-55); from a paid plan it opens the change of plan dialog (the same 0.5 modal) to upgrade, or to downgrade. Below it, the tier comparison (the 0.6 tiers via the 7.1 plan cards) with the current plan marked and a per-tier action.
 5. **Invoices**: a list of past charges (date, amount as a hypothesis, download), so the operator has a billing record. Download is a stub at wireframe level.
 
 ### Components used

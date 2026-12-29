@@ -317,7 +317,7 @@ The third instrument: every line of "Done when" in the stage pack, answered. Kep
 | Shell form derived from 03a, the model not reopened | done | three answers in The shell; form A chosen by the user; D-29 |
 | One navigation carrier at every width, by computed style and Tab | done | step 3 and the step 6 sweep, 1750 frames |
 | Patterns adapt in their own files | done | Feature section and Outcome head by container, Closing CTA centred; none in a screen |
-| Asymmetric pixel check, both halves closed | done | 360: geometry moved on 2 pages, both accepted exceptions; 1280: 19 pages, each with its row; pairs in `screens/stage10/` |
+| Asymmetric pixel check, both halves closed | done | 360: geometry moved on 2 pages, both accepted exceptions; 1280: 19 pages, each with its row; the shown pairs stand on `pixel-proof.html`, the full set is in the git history up to commit `6cb3cb4` |
 | Width sweep 320 to 1600, gulfs named and closed, no horizontal scroll | done | 59 widths; gulfs: 6.0 at 320 (closed), `kit.html` at 320 (closed), the stand rail at 900 (named) |
 | Measure holds, in ch | done | after the critique no running text over the measure at 1200 and above |
 | `responsive.html` built, in the stand panel after Geometry, registered, all sections filled | done | eleven sections with Critique; `done:true` on the Responsive child since step 2 |

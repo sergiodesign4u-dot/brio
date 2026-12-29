@@ -11,7 +11,7 @@
 ### Content blocks (mobile-first priority)
 
 1. **Minimal check-in top bar with a persistent anonymity anchor**: the Brio mark and the company name, plus a small "Your name is never shown with your answers" reminder (the full disclosure was 10.1; here it is only a quiet anchor so trust carries through every question).
-2. **Progress**: "Question 1 of 3" (or dots), so effort is bounded and the end is visible (J4). A one-question free-tier check-in shows a single step.
+2. **Progress**: "Question 1 of 3" (or dots), so effort is bounded and the end is visible (J4). A check-in of one question, possible on any plan, shows a single step.
 3. **The question**: one question per screen, its text the focus of the screen. One question at a time keeps each screen tiny and each answer considered.
 4. **The answer input**: word scale or slider, whichever the operator chose in 5.2. Word scale is a row of options from struggling to great; slider is a track with end labels and a readout. Quick taps, nothing to type.
 5. **Move on**: Next to the following question; Back to the previous one within the flow; on the last question the primary becomes Submit.
@@ -24,7 +24,7 @@ The 10.0 / 10.1 check-in chrome (minimal top bar, no nav, no account). The word 
 
 - **Question (word scale type):** the question, a row of worded options, Next (or Submit on the last).
 - **Question (slider type):** the question, a slider with end labels and a live value, Next (or Submit).
-- **One-question check-in (free tier):** a single question, Submit directly, no multi-step progress.
+- **One-question check-in (any plan):** a single question, Submit directly, no multi-step progress.
 - **Nothing chosen:** the button of the question (Next, or Submit on the last) waits, disabled, until there is an answer.
 - **In progress:** progress indicator advances; Back returns to the prior answer without losing it.
 - **Submitting (loading):** after Submit, a brief sending state; this is the F2 Submit transition, no double submit.
@@ -51,3 +51,5 @@ Questions is a private, token-gated employee surface. It is not indexed and carr
 ## Canonical reuse and next
 
 Questions renders, on the employee side, exactly what the operator set up in 5.2 (the same 1 to 3 curated questions and answer types), keeping the employee's job to quick taps under 30 seconds (Principle 5). It reuses the 10.0 / 10.1 check-in chrome and invents nothing global; the privacy promise is not repeated (it is 10.1), only a small persistent anchor remains. A failed submit routes to 10.6 with answers preserved, never a dead-end. Next in cluster 10: 10.3 Check-in complete (the thank-you and closure, no individual score shown to the employee), then the 10.4 expired / 10.5 already-submitted / 10.6 submit-error states.
+
+*Updated 29 December 2026 (D-55).* A check-in has 1 to 3 questions on every plan.

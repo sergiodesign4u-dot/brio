@@ -145,6 +145,8 @@
     <p class="hero-intro">The body of the check-in: the employee answers the 1 to 3 questions the operator configured, in under 30 seconds, with quick word scale or slider taps and nothing to type. This is the employee-side render of 5.2 Check-in setup (the same curated questions and answer types). One question per screen, a progress indicator, then Submit. A failed submit goes to 10.6 with answers preserved, never a dead-end. For Yemi the employee. Serves J4 and item 3; on flow F2. Private token-gated surface, so noindex. Source of truth: ia/docs/pages/checkin-questions.md.</p>
   </section>
 
+  <div class="callout"><strong>Updated after publication.</strong> A check-in has 1 to 3 questions on every plan; one question is not a mark of the free tier (D-55).</div>
+
   <!-- Blocks -->
   <section id="blocks">
     <div class="section-label">Mobile-first priority</div>
@@ -152,7 +154,7 @@
     <p>One question per screen keeps each step tiny and each answer considered (Principle 5, low effort). The privacy promise is not repeated here (it is 10.1); only a small persistent "Your name is never shown with your answers" anchor remains, so trust carries through every question.</p>
     <ol>
       <li><strong>Minimal top bar with an anonymity anchor</strong>: the Brio mark and the company name, plus a small "Your name is never shown with your answers" reminder.</li>
-      <li><strong>Progress</strong>: "Question 1 of 3" (or dots), so effort is bounded and the end is visible (J4). A one-question free-tier check-in shows a single step.</li>
+      <li><strong>Progress</strong>: "Question 1 of 3" (or dots), so effort is bounded and the end is visible (J4). A one-question check-in, on any plan, shows a single step.</li>
       <li><strong>The question</strong>: one question per screen, its text the focus.</li>
       <li><strong>The answer input</strong>: word scale or slider, whichever the operator chose in 5.2. Quick taps, nothing to type.</li>
       <li><strong>Move on</strong>: Next to the following question, Back to the previous one; on the last question the primary becomes Submit.</li>
@@ -257,7 +259,7 @@
       </div>
 
       <div>
-        <div class="wf-cap" style="margin-bottom:8px;">Mobile 360px, one-question check-in (free tier)</div>
+        <div class="wf-cap" style="margin-bottom:8px;">Mobile 360px, one-question check-in (any plan)</div>
         <div class="wf-phone">
           <div class="wf-phoneinner">
             <div class="wf-checkbar"><span class="wf-logo">Brio</span><div class="co">for Acme</div><div class="wf-minianon"><span>&#128274;</span><span>Anonymous</span></div></div>
@@ -277,7 +279,7 @@
             </div>
           </div>
         </div>
-        <div class="wf-note">free tier = weekly, one question &middot; Submit directly, no multi-step progress &middot; still under 30s.</div>
+        <div class="wf-note">one question chosen, any plan &middot; Submit directly, no multi-step progress &middot; still under 30s.</div>
       </div>
     </div>
   </section>
@@ -292,7 +294,7 @@
         <tbody>
           <tr><td>Question (word scale)</td><td>the question, a row of worded options, progress</td><td>Next (or Submit on the last)</td></tr>
           <tr><td>Question (slider)</td><td>the question, a slider with end labels and a live value</td><td>Next (or Submit)</td></tr>
-          <tr><td>One-question (free tier)</td><td>a single question, no multi-step progress</td><td>Submit directly</td></tr>
+          <tr><td>One-question (any plan)</td><td>a single question, no multi-step progress</td><td>Submit directly</td></tr>
           <tr><td>Nothing chosen</td><td>the question without an answer</td><td>the button waits, disabled, until there is an answer</td></tr>
           <tr><td>In progress</td><td>progress advances; Back returns without losing the answer</td><td>Back / Next</td></tr>
           <tr><td>Submitting (loading)</td><td>a brief sending state, no double submit (F2 Submit)</td><td>route on result</td></tr>

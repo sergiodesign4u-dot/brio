@@ -69,3 +69,5 @@ Program library is inside the operator app, a private zone. It is **not indexed*
 ## Canonical reuse and next
 
 Program library reuses 0.1, 0.4, and 0.6 and invents nothing; it defines only the thin in-node facet set. It also sets the listing template above, which 5.1 and any later grid follow. Next page: 5.1 Program detail / manage (the card opened into a full page), per the persona-priority order.
+
+*Updated 29 December 2026 (D-55).* Every plan may choose any of the four programs, one at a time.

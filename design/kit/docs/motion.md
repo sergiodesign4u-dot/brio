@@ -21,19 +21,20 @@ A movement for which none of the three can be named does not enter the product.
 | Token | Value | Job | Moments | Origin |
 |---|---|---|---|---|
 | `--dur-fast` | 150ms | answer | hover, selected, chevron | The one duration the census found, carried forward |
-| `--dur-base` | 220ms | link inside a component | disclosure text, dialog leaving | About one and a half times the answer, the smallest step that reads as another speed |
-| `--dur-slow` | 320ms | link, a large element | dialog arriving | The same step up again. One reader in the product |
-| `--dur-loop` | 1600ms | status | skeleton, one way of the pulse | The fourth duration, decided by the user at step 1. A rhythm, not a speed |
+| `--dur-base` | 220ms | link inside a component | disclosure text, the Toast, dialog leaving | About one and a half times the answer, the smallest step that reads as another speed |
+| `--dur-slow` | 320ms | link, a large element; the way of the switch | dialog arriving, a step of the Story, the switch | The same step up again |
+| `--dur-loop` | 1600ms | status; the switch under the pointer | skeleton, one way of the pulse; the stars and rays of the switch (D-50) | The fourth duration, decided by the user at step 1. A rhythm, not a speed |
 
 | Token | Value | Where | Origin |
 |---|---|---|---|
 | `--ease-standard` | cubic-bezier(.4, 0, .2, 1) | every answer, and the loop | From the job. The even fade of C3 comes from running it there and back |
 | `--ease-enter` | cubic-bezier(0, 0, .2, 1) | disclosure text, dialog arriving | From the job. C1 and C2 gave the fade and the direction, not the curve |
-| `--ease-exit` | cubic-bezier(.4, 0, 1, 1) | dialog leaving | From the job, the reverse of arrival |
+| `--ease-exit` | cubic-bezier(.4, 0, 1, 1) | dialog and toast leaving | From the job, the reverse of arrival |
+| `--ease-even` | linear | the rays of the switch, a turn that never stops | D-50: any other curve would limp |
 
 | Token | Value | Where | Origin |
 |---|---|---|---|
-| `--move-md` | 12px (.75rem) | dialog arriving | C2, half of its 24px |
+| `--move-md` | 12px (.75rem) | dialog and toast arriving | C2, half of its 24px |
 | `--opacity-loop` | .6 | skeleton, the low point | C3, raised from .5 |
 
 A focus ring appears at once, with no duration: a person on a keyboard is looking for it.
@@ -121,7 +122,7 @@ Organisms: 12 = 5 that move + 7 that stand still on purpose.
 | Public footer | hover, focus | MOVES | ink, under the pointer | answer | `color` 150ms |  |
 | Content grid | none | STILL |  |  | `all` 0s | layout. A reflow is not animated |
 
-All 38 components: 13 move, 25 stand still on purpose.
+All 38 components of stage 11: 13 move, 25 stand still on purpose. Today there are 40 and 15 of them move: the Story, the Toast, the switch of the Status pill and the Sky came later. The Copy field is no longer counted, because the movement is of the Button inside it (counted from the css on 29 December 2026).
 
 ### Added with Horizon
 
@@ -143,7 +144,7 @@ With less motion a sky is one still frame, and a change of weather is at once. O
 | Requirements list | met, not met | still | | | at once: it answers typing |
 | See row, Plan card, Question set | none of their own | still | | | |
 
-The bar of time in the Toast is drawn still: running, it would be a new duration, which is the user's decision. In the table "Screen by screen", 8.3, 8.4 gain the switch (answer) and 11.4 gains the Toast.
+The bar of time in the Toast is drawn still: running, it would be a new duration, which is the user's decision. The switch and the Toast stand in the table "Screen by screen".
 
 ## Screen states
 
@@ -166,7 +167,7 @@ Ten states checked against the tone of the voice document, 0 disagree. No line o
 
 ## Patterns
 
-Patterns: 8 = 0 that move + 8 that stand still on purpose. What answers inside them is a component. There is no split view in Brio, so no detail panel to bring in.
+At stage 11 there were eight, and none moved: all stand still on purpose. The Closing CTA and the Feature section left with D-48, so six are here today. What answers inside them is a component. There is no split view in Brio, so no detail panel to bring in.
 
 | Pattern | Verdict | Why |
 |---|---|---|
@@ -187,9 +188,9 @@ Nothing moves when the shell changes at 45rem either. It happens while a person 
 
 ## Screen by screen
 
-The inventory below is sorted by moment; this cut is sorted by screen, for whoever colours one at stage 12. It is counted, not written: every grey page was opened in a browser with its shell and searched for the components that move. 99 pages, 8 of them with no motion at all.
+The inventory below is sorted by moment; this cut is sorted by screen, for whoever draws the next one. It is counted, not written: the markup of every coloured page was searched on 29 December 2026 for the components that move. 140 pages, a Sky on 113 of them; on 4 the Sky is the only thing that moves. At stage 11 it was counted on the 99 grey pages.
 
-**How to read a row.** Each component brings its own movement, with its duration, curve and reduced motion, from the table Components. Nothing is added on the screen. A focus ring and an underline are on every page and answer at once, so they are not repeated here. A Toast will join with M2 of the backlog.
+**How to read a row.** Each component brings its own movement, with its duration, curve and reduced motion, from the table Components. Nothing is added on the screen. A focus ring and an underline are on every page and answer at once, so they are not repeated here. A Sky drifts, and with less motion it is one still frame.
 
 **A screen and its dialog stay two documents** (decided by the user on 22 December 2026). A coloured page repeats its grey original: a link leads to the page where the dialog stands open, so the dialog does not move in the prototype. How it opens in place, with the focus and the keys, is live on `dialog.html`, and the developer takes it from there at stage 13. **A state that belongs to a component is not drawn on a screen.** "Copied" is one: the grey page shows the row at rest, and so does the coloured one. No screen carries a script for a state.
 
@@ -197,88 +198,111 @@ The inventory below is sorted by moment; this cut is sorted by screen, for whoev
 
 | Node | Screen | Answer | Link | Status |
 |---|---|---|---|---|
-| 0.0 | home-operator.html | Button, App bar, Public footer |  |  |
-| 0.0 | home-owner.html | Button, App bar, Public footer |  |  |
-| 0.0 | index.html | Button, App bar, Public footer |  |  |
-| 1.0 | pricing.html | Button, App bar, Public footer |  |  |
-| 1.1 | security-privacy.html | Button, App bar, Public footer |  |  |
-| 1.2 | about.html | Button, App bar, Public footer |  |  |
-| 1.3 | contact-error.html | Button, Input, App bar, Public footer |  |  |
-| 1.3 | contact-sent.html | Button, App bar, Public footer |  |  |
-| 1.3 | contact.html | Input, App bar, Public footer |  |  |
-| 1.4 | help.html | Button, Input, App bar, Public footer |  |  |
-| 1.5 | segment-landing.html | Button, App bar, Public footer |  |  |
+| 0.0 | index.html | Button, App bar, Public footer, and `home.js` (D-54) | Story | Sky |
+| 0.0 | home-operator.html | Button, App bar, Public footer |  | Sky |
+| 0.0 | home-owner.html | Button, App bar, Public footer |  | Sky |
+| 1.0 | pricing.html | Button, App bar, Public footer |  | Sky |
+| 1.1 | security-privacy.html | Button, App bar, Public footer |  | Sky |
+| 1.2 | about.html | Button, App bar, Public footer |  | Sky |
+| 1.3 | contact.html | Button, Input, App bar, Public footer |  | Sky |
+| 1.3 | contact-error.html | Button, Input, App bar, Public footer |  | Sky |
+| 1.3 | contact-sent.html | Button, App bar, Public footer |  | Sky |
+| 1.4 | help.html | Button, Input, Copy field, App bar, Public footer |  | Sky |
+| 1.5 | segment-landing.html | Button, App bar, Public footer |  | Sky |
 | 1.6 | legal.html | Button, App bar, Public footer |  |  |
-| 2.0 | signup-error.html | Input, App bar |  |  |
-| 2.0 | signup-loading.html | Input, App bar |  |  |
-| 2.0 | signup.html | Input, App bar |  |  |
-| 2.1 | login-error.html | Input, App bar |  |  |
-| 2.1 | login-loading.html | Input, App bar |  |  |
-| 2.1 | login.html | Input, App bar |  |  |
-| 2.2 | magic-link-sent.html | Button, App bar |  |  |
-| 2.3 | link-expired.html | App bar |  |  |
-| 2.4 | reset-password-error.html | App bar |  |  |
-| 2.4 | reset-password-loading.html | Input, App bar |  |  |
-| 2.4 | reset-password-request-error.html | Input, App bar |  |  |
-| 2.4 | reset-password-request-loading.html | Input, App bar |  |  |
-| 2.4 | reset-password-request-sent.html | Button, App bar |  |  |
-| 2.4 | reset-password-request.html | Input, App bar |  |  |
-| 2.4 | reset-password-success.html | App bar |  |  |
-| 2.4 | reset-password.html | Input, App bar |  |  |
-| 3.0 | onboarding-company-error.html | Input, Radio option |  |  |
-| 3.0 | onboarding-company-loading.html | Input, Radio option |  |  |
-| 3.0 | onboarding-company.html | Input, Radio option |  |  |
-| 3.1 | onboarding-program-error.html | no motion: only solid buttons, links and text, and they answer at once |  |  |
+| 2.0 | signup.html | Button, Input, App bar |  | Sky |
+| 2.0 | signup-error.html | Button, Input, App bar |  | Sky |
+| 2.0 | signup-loading.html | Input, App bar |  | Sky |
+| 2.1 | login.html | Button, Input, App bar |  | Sky |
+| 2.1 | login-error.html | Button, Input, App bar |  | Sky |
+| 2.1 | login-loading.html | Input, App bar |  | Sky |
+| 2.1 | login-deleted.html | Button, Input, App bar |  | Sky |
+| 2.1 | login-owner.html | Button, Input, App bar |  | Sky |
+| 2.2 | magic-link-sent.html | Button, App bar |  | Sky |
+| 2.3 | link-expired.html | Button, App bar |  | Sky |
+| 2.4 | reset-password-request.html | Button, Input, App bar |  | Sky |
+| 2.4 | reset-password-request-error.html | Button, Input, App bar |  | Sky |
+| 2.4 | reset-password-request-loading.html | Input, App bar |  | Sky |
+| 2.4 | reset-password-request-sent.html | Button, App bar |  | Sky |
+| 2.4 | reset-password.html | Button, Input, App bar |  | Sky |
+| 2.4 | reset-password-error.html | Button, App bar |  | Sky |
+| 2.4 | reset-password-loading.html | Input, App bar |  | Sky |
+| 2.4 | reset-password-success.html | Button, App bar |  | Sky |
+| 3.0 | onboarding-company.html | Input, Radio option |  | Sky |
+| 3.0 | onboarding-company-error.html | Button, Input, Radio option |  | Sky |
+| 3.0 | onboarding-company-loading.html | Input, Radio option |  | Sky |
+| 3.1 | onboarding-program.html | Button |  | Sky |
 | 3.1 | onboarding-program-loading.html |  |  | Skeleton |
-| 3.1 | onboarding-program.html | Button |  |  |
-| 3.2 | onboarding-invite-loading.html | Button, Input, Copy field |  |  |
-| 3.2 | onboarding-invite.html | Button, Input, Copy field |  |  |
-| 3.3 | invite-send-error.html | Button, Input, Copy field |  |  |
-| 4.0 | dashboard-alert.html | Button, App bar, App footer |  |  |
-| 4.0 | dashboard-empty.html | App bar, App footer |  |  |
-| 4.0 | dashboard-error.html | Button, App bar, App footer |  |  |
-| 4.0 | dashboard-loading.html | App bar, App footer |  | Skeleton |
-| 4.0 | dashboard-noprogram.html | App bar, App footer |  |  |
-| 4.0 | dashboard-open.html | Button, App bar, App footer |  |  |
-| 4.0 | dashboard.html | Button, App bar, App footer |  |  |
-| 4.1 | team-pulse-empty.html | App bar, App footer |  |  |
-| 4.1 | team-pulse-error.html | Button, App bar, App footer |  |  |
-| 4.1 | team-pulse-loading.html | App bar, App footer |  | Skeleton |
-| 4.1 | team-pulse-nodata.html | Button, App bar, App footer |  |  |
-| 4.1 | team-pulse-open.html | Button, App bar, App footer |  |  |
-| 4.1 | team-pulse.html | Button, App bar, App footer |  |  |
-| 4.2 | threshold-alert-error.html | Button, App bar, App footer |  |  |
-| 4.2 | threshold-alert-loading.html | App bar, App footer |  | Skeleton |
-| 4.2 | threshold-alert-recovered.html | Button, App bar, App footer |  |  |
-| 4.2 | threshold-alert.html | Button, App bar, App footer |  |  |
-| 5.0 | program-library-empty.html | Button, Chip, App bar, App footer |  |  |
-| 5.0 | program-library-error.html | Button, App bar, App footer |  |  |
+| 3.1 | onboarding-program-error.html | Button |  |  |
+| 3.1 | onboarding-library.html | Button |  | Sky |
+| 3.2 | onboarding-invite.html | Button, Input, Copy field |  | Sky |
+| 3.2 | onboarding-invite-loading.html | Button, Input, Copy field |  | Sky |
+| 3.2 | onboarding-invite-sent.html | Button, Input, Copy field |  | Sky |
+| 3.3 | invite-send-error.html | Button, Input, Copy field |  | Sky |
+| 4.0 | dashboard.html | Button, App bar, App footer |  | Sky |
+| 4.0 | dashboard-empty.html | Button, App bar, App footer |  | Sky |
+| 4.0 | dashboard-open.html | Button, App bar, App footer |  | Sky |
+| 4.0 | dashboard-loading.html | App bar, App footer |  | Skeleton, Sky |
+| 4.0 | dashboard-error.html | Button, App bar, App footer |  | Sky |
+| 4.0 | dashboard-noprogram.html | Button, App bar, App footer |  | Sky |
+| 4.0 | dashboard-alert.html | Button, App bar, App footer |  | Sky |
+| 4.0 | dashboard-first.html | Button, App bar, App footer |  | Sky |
+| 4.0 | dashboard-first-noinvite.html | Button, App bar, App footer |  | Sky |
+| 4.0 | dashboard-shared.html | Button, App bar, App footer |  | Sky |
+| 4.0 | dashboard-free.html | Button, App bar, App footer |  | Sky |
+| 4.1 | team-pulse.html | Button, App bar, App footer |  | Sky |
+| 4.1 | team-pulse-empty.html | Button, App bar, App footer |  | Sky |
+| 4.1 | team-pulse-open.html | Button, App bar, App footer |  | Sky |
+| 4.1 | team-pulse-loading.html | App bar, App footer |  | Skeleton, Sky |
+| 4.1 | team-pulse-error.html | Button, App bar, App footer |  | Sky |
+| 4.1 | team-pulse-nodata.html | Button, App bar, App footer |  | Sky |
+| 4.1 | team-pulse-dip.html | Button, App bar, App footer |  | Sky |
+| 4.1 | team-pulse-free.html | Button, App bar, App footer |  | Sky |
+| 4.2 | threshold-alert.html | Button, Input, App bar, App footer |  | Sky |
+| 4.2 | threshold-alert-error.html | Button, App bar, App footer |  | Sky |
+| 4.2 | threshold-alert-loading.html | App bar, App footer |  | Skeleton, Sky |
+| 4.2 | threshold-alert-recovered.html | Button, App bar, App footer |  | Sky |
+| 5.0 | program-library.html | Button, App bar, App footer |  | Sky |
+| 5.0 | program-library-empty.html | Button, App bar, App footer |  | Sky |
+| 5.0 | program-library-error.html | Button, App bar, App footer |  | Sky |
 | 5.0 | program-library-loading.html | App bar, App footer |  | Skeleton |
-| 5.0 | program-library.html | Button, Chip, App bar, App footer |  |  |
-| 5.1 | program-detail-draft.html | App bar, App footer |  |  |
-| 5.1 | program-detail-end.html | Button, App bar, App footer | Dialog, already open here |  |
-| 5.1 | program-detail-ended.html | Button, App bar, App footer |  |  |
-| 5.1 | program-detail-error.html | Button, App bar, App footer |  |  |
+| 5.1 | program-detail.html | Button, App bar, App footer |  | Sky |
+| 5.1 | program-detail-saved.html | Button, App bar, App footer |  | Sky |
+| 5.1 | program-detail-draft.html | Button, App bar, App footer |  | Sky |
+| 5.1 | program-detail-draft-move.html | Button, App bar, App footer |  | Sky |
+| 5.1 | program-detail-draft-money.html | Button, App bar, App footer |  | Sky |
+| 5.1 | program-detail-draft-ties.html | Button, App bar, App footer |  | Sky |
+| 5.1 | program-detail-end.html | Button, App bar, App footer | Dialog, already open here | Sky |
+| 5.1 | program-detail-ended.html | Button, App bar, App footer |  | Sky |
+| 5.1 | program-detail-error.html | Button, App bar, App footer |  | Sky |
 | 5.1 | program-detail-loading.html | App bar, App footer |  | Skeleton |
-| 5.1 | program-detail-notfound.html | Button, App bar, App footer |  |  |
-| 5.1 | program-detail.html | Button, App bar, App footer |  |  |
+| 5.1 | program-detail-notfound.html | Button, App bar, App footer |  | Sky |
+| 5.2 | check-in-setup.html | Button, Select, Radio option, App bar, App footer |  |  |
 | 5.2 | check-in-setup-error.html | Button, Select, Radio option, App bar, App footer |  |  |
 | 5.2 | check-in-setup-loading.html | Button, App bar, App footer |  | Skeleton |
-| 5.2 | check-in-setup.html | Button, Select, Radio option, App bar, App footer |  |  |
-| 6.0 | team-roster-empty.html | Button, Input, Copy field, App bar, App footer |  |  |
-| 6.0 | team-roster-error.html | Button, App bar, App footer |  |  |
-| 6.0 | team-roster-loading.html | App bar, App footer |  | Skeleton |
-| 6.0 | team-roster-manage.html | Button, Input, Copy field, App bar, App footer | Dialog, already open here |  |
-| 6.0 | team-roster-open.html | Button, Input, Copy field, App bar, App footer |  |  |
-| 6.0 | team-roster-pending.html | Button, Input, Copy field, App bar, App footer |  |  |
-| 6.0 | team-roster.html | Button, Input, Copy field, App bar, App footer |  |  |
-| 7.0 | share-owner.html | Button, App bar, App footer |  |  |
-| 7.1 | invite-owner-sent.html | Button, App bar, App footer |  |  |
+| 5.2 | checkin-preview.html | Button |  | Sky |
+| 6.0 | team-roster.html | Button, Input, Copy field, App bar, App footer |  | Sky |
+| 6.0 | team-roster-empty.html | Button, Input, Copy field, App bar, App footer |  | Sky |
+| 6.0 | team-roster-pending.html | Button, Input, Copy field, App bar, App footer |  | Sky |
+| 6.0 | team-roster-sent.html | Button, Input, Copy field, App bar, App footer |  | Sky |
+| 6.0 | team-roster-open.html | Button, Input, Copy field, App bar, App footer |  | Sky |
+| 6.0 | team-roster-loading.html | App bar, App footer |  | Skeleton, Sky |
+| 6.0 | team-roster-error.html | Button, App bar, App footer |  | Sky |
+| 6.0 | team-roster-manage.html | Button, Input, Copy field, App bar, App footer | Dialog, already open here | Sky |
+| 6.0 | team-roster-revoke.html | Button, Input, Copy field, App bar, App footer | Dialog, already open here | Sky |
+| 6.0 | team-roster-member.html | Button, Input, Copy field, App bar, App footer | Dialog, already open here | Sky |
+| 6.0 | team-roster-remove.html | Button, Input, Copy field, App bar, App footer | Dialog, already open here | Sky |
+| 7.0 | share-owner.html | Button, App bar, App footer |  | Sky |
+| 7.0 | share-owner-dip.html | Button, App bar, App footer |  | Sky |
+| 7.0 | share-owner-access.html | Button, App bar, App footer |  | Sky |
+| 7.0 | share-owner-revoke.html | Button, App bar, App footer | Dialog, already open here | Sky |
 | 7.1 | invite-owner.html | Button, Input, App bar, App footer |  |  |
+| 7.1 | invite-owner-sent.html | Button, App bar, App footer |  | Sky |
 | 7.2 | upgrade.html | Button, Input, App bar, App footer | Dialog, already open here |  |
 | 7.3 | payment-failed.html | Button, Input, App bar, App footer | Dialog, already open here |  |
 | 8.0 | settings.html | App bar, App footer |  |  |
-| 8.1 | settings-plan.html | App bar, App footer |  |  |
+| 8.1 | settings-plan.html | Button, App bar, App footer |  |  |
+| 8.1 | settings-plan-free.html | Button, App bar, App footer |  |  |
 | 8.1 | settings-plan-confirm.html | Button, App bar, App footer | Dialog, already open here |  |
 | 8.1 | settings-plan-loading.html | Button, App bar, App footer | Dialog, already open here |  |
 | 8.1 | settings-plan-error.html | Button, App bar, App footer | Dialog, already open here |  |
@@ -286,26 +310,34 @@ The inventory below is sorted by moment; this cut is sorted by screen, for whoev
 | 8.1 | settings-plan-scheduled.html | Button, App bar, App footer |  |  |
 | 8.1 | settings-plan-scheduled-free.html | Button, App bar, App footer |  |  |
 | 8.2 | settings-privacy.html | App bar, App footer |  |  |
-| 8.3 | settings-notifications.html | App bar, App footer (On / Off waits for M1) |  |  |
-| 8.4 | settings-account-delete.html | Button, Input, App bar, App footer (On / Off waits for M1) | Dialog, already open here |  |
-| 8.4 | settings-account.html | Button, Input, App bar, App footer (On / Off waits for M1) |  |  |
-| 9.0 | owner-dashboard-empty.html | no motion: only solid buttons, links and text, and they answer at once |  |  |
-| 9.0 | owner-dashboard.html | no motion: only solid buttons, links and text, and they answer at once |  |  |
-| 9.2 | owner-digest.html | no motion: only solid buttons, links and text, and they answer at once |  |  |
-| 10.0 | checkin-entry.html | Button, Input |  |  |
-| 10.1 | checkin-privacy.html | Proof disclosure, chevron | Proof disclosure |  |
-| 10.2 | checkin-questions-loading.html | Button |  | Skeleton |
-| 10.2 | checkin-questions.html | Radio option |  |  |
-| 10.3 | checkin-complete.html | no motion: only solid buttons, links and text, and they answer at once |  |  |
-| 10.4 | checkin-expired.html | Input |  |  |
-| 10.5 | checkin-already.html | no motion: only solid buttons, links and text, and they answer at once |  |  |
-| 10.6 | checkin-submit-error.html | no motion: only solid buttons, links and text, and they answer at once |  |  |
-| 11.0 | not-found.html | Button, Input, App bar, Public footer |  |  |
-| 11.3 | cookie-consent-manage.html | Button, App bar, Public footer (On / Off waits for M1) | Dialog, already open here |  |
-| 11.3 | cookie-consent.html | Button, App bar, Public footer |  |  |
-| 11.4 | toast.html | Button, App bar, Public footer | Dialog, already open here |  |
-| system | maintenance.html | no motion: only solid buttons, links and text, and they answer at once |  |  |
-| system | server-error.html | Button |  |  |
+| 8.3 | settings-notifications.html | Status pill, the switch, App bar, App footer |  |  |
+| 8.4 | settings-account.html | Button, Input, Status pill, the switch, Copy field, App bar, App footer |  |  |
+| 8.4 | settings-account-delete.html | Button, Input, Status pill, the switch, Copy field, App bar, App footer | Dialog, already open here |  |
+| 9.0 | owner-dashboard.html | App bar |  | Sky |
+| 9.0 | owner-dashboard-empty.html | App bar |  | Sky |
+| 9.0 | owner-dashboard-preview.html | App bar |  | Sky |
+| 9.0 | owner-dashboard-dip.html | App bar |  | Sky |
+| 9.0 | owner-invite.html | Button |  |  |
+| 9.0 | owner-welcome.html | Button |  | Sky |
+| 9.2 | owner-digest.html | Button |  | Sky |
+| 9.2 | owner-digest-dip.html | Button |  | Sky |
+| 9.2 | owner-digest-preview.html | Button, App bar |  | Sky |
+| 9.2 | owner-email.html | Button, Status pill, the switch |  |  |
+| 10.0 | checkin-entry.html | Button, Input |  | Sky |
+| 10.1 | checkin-privacy.html | Button, Proof disclosure, chevron | Proof disclosure | Sky |
+| 10.1 | checkin-left.html | Button |  | Sky |
+| 10.2 | checkin-questions.html |  |  | Sky |
+| 10.2 | checkin-questions-loading.html |  |  | Sky |
+| 10.3 | checkin-complete.html |  |  | Sky |
+| 10.4 | checkin-expired.html | Button, Input |  | Sky |
+| 10.5 | checkin-already.html |  |  | Sky |
+| 10.6 | checkin-submit-error.html | Button |  | Sky |
+| 11.0 | not-found.html | Button, Input, Copy field, App bar, Public footer |  | Sky |
+| 11.1 | server-error.html | Button |  | Sky |
+| 11.2 | maintenance.html | Button |  | Sky |
+| 11.3 | cookie-consent.html | Button, App bar, Public footer |  | Sky |
+| 11.3 | cookie-consent-manage.html | Button, App bar, Public footer | Dialog, already open here | Sky |
+| 11.4 | toast.html | Button, App bar, Public footer, Toast, Dismiss | Toast |  |
 
 ## Cost of a frame
 

@@ -10,8 +10,8 @@
  * drawn by _proto.css, and stands outside .wf-screen.
  *
  * The only manual edit is a row below. A label that ends with a number opens a node, and
- * the rows after it are the states of that node, up to the next number. With no grey file
- * behind it, the row says grey: false and the link to the original is not built.
+ * the rows after it are the states of that node, up to the next number. grey: false says that
+ * the screen was drawn straight in colour. No link leads from here to the grey prototype (D-55).
  */
 
 window.DESIGN_NAV = {
@@ -281,8 +281,6 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
     out.appendChild(el('div', 'ds-group-t', 'Out of the product'));
     out.appendChild(link(null, '\u2190 The whole project', '../index.html'));
     out.appendChild(link(null, 'Design system', 'kit/overview.html'));
-    /* one way only: the grey prototype is frozen and never links forward to colour */
-    if (current && current.s.grey !== false) out.appendChild(link(null, 'Grey original \u2197', '../wireframes/' + here));
     mount.appendChild(out);
 
     /* wide: the tree is always open and stands where you are. Narrow: it waits behind its summary. */
@@ -357,7 +355,8 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
         p.querySelector('.tot').textContent = i === 0 ? (n <= 10 ? 'Covers your whole team' : 'Covers up to 10 people, your team has ' + n)
           : i === 1 && n > 50 ? 'Covers up to 50 people, your team has ' + n : '$' + (rate * n).toLocaleString('en-US') + ' a month for ' + n + ' people';
         p.classList.toggle('rec', fits);
-        p.querySelector('.wf-btn').classList.toggle('solid', fits);
+        var choose = p.querySelector('.wf-btn');   /* an owner has none: the operator changes the plan */
+        if (choose) choose.classList.toggle('solid', fits);
         if (fits) p.querySelector('.ph').appendChild(chip);
       });
     };
@@ -401,18 +400,41 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
       else if (n) save.removeAttribute('aria-disabled'); else save.setAttribute('aria-disabled', 'true');
     };
     if (from && from[1] === 'draft') boxes.forEach(function (b) { b.checked = false; });
+    try {   /* the preview gives back the program and the questions that were chosen */
+      var kept = JSON.parse(sessionStorage.getItem('brio-setup'));
+      if (kept && kept.back && kept.q === location.search) boxes.forEach(function (b, i) { b.checked = kept.on[i]; });
+      sessionStorage.removeItem('brio-setup');
+      setup.closest('.wf-screen').querySelectorAll('a[href="checkin-preview.html"]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          sessionStorage.setItem('brio-setup', JSON.stringify({ q: location.search, on: [].map.call(boxes, function (b) { return b.checked; }) }));
+        });
+      });
+    } catch (e) {}
     save.addEventListener('click', function (e) { if (save.getAttribute('aria-disabled')) e.preventDefault(); });
     setup.addEventListener('change', tally);
     tally();
   }
 
-  /* 7.2: the total follows the seats. */
+  /* 7.2: the total follows the seats, and there is a seat for everyone on the team. From Free, Growth is paid
+   * here too, and it has no upper size (D-55). */
   var paid = document.getElementById('seats'), total = document.querySelector('.price-total');
-  if (paid && total) paid.addEventListener('input', function () {
-    var n = Math.max(1, Math.min(50, Math.round(+paid.value) || 1));
-    total.querySelector('.wf-micro').textContent = n + (n === 1 ? ' seat' : ' seats') + ' \u00D7 $5, billed monthly';
-    total.querySelector('.big').textContent = '$' + n * 5 + ' / month';
-  });
+  var grow = here === 'upgrade.html' && /[?&]plan=growth\b/.test(location.search);
+  if (grow) {
+    document.getElementById('up-title').textContent = 'Upgrade to Growth';
+    document.querySelector('.wf-dialog-h + .wf-micro').textContent = 'Turns on the owner dashboard, the full pulse with trends, multi-team, and integrations, for a team of any size. You can leave without being charged.';
+    paid.removeAttribute('max');
+  }
+  if (paid && total) {
+    var rate = grow ? 9 : 5, bill = function () {
+      var n = Math.max(+paid.min, Math.min(+paid.max || Infinity, Math.round(+paid.value) || 0));
+      total.querySelector('.wf-micro').textContent = n + ' seats \u00D7 $' + rate + ', billed monthly';
+      total.querySelector('.big').textContent = '$' + (n * rate).toLocaleString('en-US') + ' / month';
+      return n;
+    };
+    paid.addEventListener('input', bill);
+    paid.addEventListener('change', function () { paid.value = bill(); });
+    bill();
+  }
 
   /* 1.4: the search filters the answers on the page; 11.0 sends its words here. */
   var find = document.querySelector('.wf-content form[role="search"] input[name="q"]'), rows = document.querySelectorAll('.wf-list-row.qa');
@@ -537,6 +559,14 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
     out52.setAttribute('href', 'settings-privacy.html'); out52.textContent = 'Back to Privacy center';
   }
 
+  if (current && current.s.f === 'checkin-preview.html') try {
+    var kept52 = JSON.parse(sessionStorage.getItem('brio-setup'));
+    if (kept52) document.querySelectorAll('.wf-screen a[href="check-in-setup.html"]').forEach(function (a) {
+      a.setAttribute('href', 'check-in-setup.html' + kept52.q);
+      a.addEventListener('click', function () { kept52.back = true; sessionStorage.setItem('brio-setup', JSON.stringify(kept52)); });
+    });
+  } catch (e) {}
+
   /* 9.2: Unsubscribe turns the digest off at once, and the page says so (audit R28). */
   var digest = document.getElementById('digest');
   if (digest) {
@@ -552,7 +582,7 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
   if (current && current.s.f === 'magic-link-sent.html' && /[?&]owner\b/.test(location.search)) {
     document.querySelector('.wf-lead strong').textContent = 'marcus@acme.co';
     document.querySelector('.wf-narrow a[href="dashboard.html"]').setAttribute('href', 'owner-dashboard.html');
-    document.querySelector('.wf-narrow a[href="login.html"]').setAttribute('href', 'login-owner.html');
+    document.querySelectorAll('.wf-screen a[href="login.html"]').forEach(function (a) { a.setAttribute('href', 'login-owner.html'); });
   }
 
   /* 0.0 to 3.1: the program chosen on the home page is the one that setup confirms. */
@@ -611,13 +641,165 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
     else if (f === 'home-operator.html' || document.querySelector('.wf-tabs')) who = 'operator';
     else if (f === 'index.html' || node.cluster === 2 || node.cluster === 10) who = null;
     try { if (who) sessionStorage.setItem('brio-who', who); else sessionStorage.removeItem('brio-who'); } catch (e) {}
-    if (who) {   /* the bar of a public page offers the way back in, not a second log in (audit R91) */
-      var into = who === 'owner' ? 'owner-dashboard.html' : 'dashboard.html';
-      document.querySelectorAll('.wf-appbar a[href="login.html"]').forEach(function (a) { a.remove(); });
-      document.querySelectorAll('.wf-appbar a[href="signup.html"]').forEach(function (a) { a.textContent = 'Dashboard'; a.setAttribute('href', into); });
-    }
-    if (who) document.querySelectorAll('.wf-appbar a[href="index.html"]').forEach(function (a) { a.setAttribute('href', 'home-' + who + '.html'); });
+    visit(f, who);
   }
+
+  /* The state a person is in goes with them: a tab, a way back and a link of the settings lead to the page of
+   * the same week, plan, program and owner, not to the main state (D-55). The page that shows a state sets it,
+   * the shared pages read it. The product knows this from its data. */
+  function visit(f, who) {
+    var key = 'brio-state', st = {};
+    try { st = JSON.parse(sessionStorage.getItem(key)) || {}; } catch (e) {}
+    if (node.cluster === 2 || node.cluster === 10 || f === 'index.html') st = {};
+    var weeks = { 'dashboard.html': 'steady', 'dashboard-free.html': 'steady', 'dashboard-shared.html': 'steady', 'team-pulse-free.html': 'steady',
+      'threshold-alert-recovered.html': 'steady', 'dashboard-alert.html': 'dip', 'threshold-alert.html': 'dip', 'team-pulse-dip.html': 'dip',
+      'share-owner-dip.html': 'dip', 'dashboard-open.html': 'open', 'team-pulse-open.html': 'open', 'team-roster-open.html': 'open',
+      'dashboard-first.html': 'first', 'dashboard-first-noinvite.html': 'noinvite', 'dashboard-empty.html': 'few', 'team-pulse-empty.html': 'few',
+      'dashboard-noprogram.html': 'ended', 'program-detail-ended.html': 'ended', 'program-library-empty.html': 'ended', 'team-pulse-nodata.html': 'ended' };
+    if (weeks[f]) st.week = weeks[f];
+    else if (f === 'team-pulse.html' && st.week !== 'ended') st.week = 'steady';   /* the results of an ended program stand here too */
+    if (/^onboarding-|^(dashboard|team-pulse|settings-plan)-free\.html$/.test(f) || (!st.plan && /^dashboard-first/.test(f))) st.plan = 'free';
+    else if (st.plan !== 'growth' && /^(dashboard|dashboard-shared|dashboard-alert|team-pulse|team-pulse-dip|settings-plan|share-owner-access|invite-owner-sent)\.html$/.test(f)) st.plan = 'starter';
+    if (/^(dashboard-shared|share-owner-access|invite-owner-sent)\.html$/.test(f)) st.owner = true;
+    else if (/^(dashboard|dashboard-free|share-owner)\.html$/.test(f)) st.owner = false;
+    if (f === 'settings-plan-scheduled.html') st.next = 'Growth';
+    else if (f === 'settings-plan-scheduled-free.html') st.next = 'Free';
+    else if (/^settings-plan(-free)?\.html$/.test(f)) st.next = null;
+    if (/^owner-(dashboard|digest)-dip\.html$/.test(f)) st.read = 'dip';
+    else if (/^owner-(dashboard|digest)\.html$/.test(f)) st.read = 'steady';
+    var origin = st.from;
+    if (f !== 'upgrade.html' && f !== 'payment-failed.html') st.from = f;
+    var keep = function () { try { sessionStorage.setItem(key, JSON.stringify(st)); } catch (e) {} };
+    keep();
+
+    var free = st.plan === 'free';
+    var home = { dip: 'dashboard-alert.html', open: 'dashboard-open.html', first: 'dashboard-first.html', noinvite: 'dashboard-first-noinvite.html',
+      few: 'dashboard-empty.html', ended: 'dashboard-noprogram.html' }[st.week] || (st.owner ? 'dashboard-shared.html' : free ? 'dashboard-free.html' : 'dashboard.html');
+    var read = st.read === 'dip' ? 'owner-dashboard-dip.html' : 'owner-dashboard.html';
+    var to = { 'dashboard.html': home, 'owner-dashboard.html': read,
+      'team-roster.html': { open: 'team-roster-open.html', first: 'team-roster-pending.html', noinvite: 'team-roster-empty.html' }[st.week],
+      'program-library.html': st.week === 'ended' ? 'program-library-empty.html' : null,
+      'share-owner.html': st.owner ? 'share-owner-access.html' : st.week === 'dip' ? 'share-owner-dip.html' : null,
+      'settings-plan.html': free ? 'settings-plan-free.html' : st.next ? 'settings-plan-scheduled' + (st.next === 'Free' ? '-free' : '') + '.html' : null };
+    if (f === 'share-owner-revoke.html') delete to['share-owner.html'];          /* here the link is the act itself */
+    if (/^settings-plan-scheduled/.test(f)) delete to['settings-plan.html'];     /* and here: "Cancel the change" */
+    if (node.cluster !== 2) document.querySelectorAll('.wf-screen a[href], .wf-overlay a[href]').forEach(function (a) {
+      var t = to[a.getAttribute('href')];
+      if (t) a.setAttribute('href', t);
+    });
+    var at = function (sel, fn) { document.querySelectorAll(sel).forEach(fn); };
+
+    /* 4.1 after the owner has access: nothing left to share (audit R97). */
+    if (st.owner && /^team-pulse(-dip)?\.html$/.test(f)) at('.wf-say .wf-btns a[href^="share-owner"]', function (a) {
+      if (a.classList.contains('solid')) a.nextElementSibling.classList.add('solid');
+      a.remove();
+    });
+
+    /* 7.0 and 7.1 on a paid plan: the owner dashboard is included, and nothing is sold twice. */
+    if (st.plan && !free) {
+      if (/^share-owner(-dip)?\.html$/.test(f)) at('.wf-say .means > p', function (p) {
+        p.textContent = p.textContent.replace('The owner dashboard is a paid feature. You turn it on when you invite your owner.', 'Your plan includes the owner dashboard.');
+      });
+      if (f === 'invite-owner.html') {
+        at('.wf-content .wf-lead', function (p) { p.textContent = 'Enter your owner\'s email. Your plan includes the owner dashboard, so there is nothing more to pay.'; });
+        at('aside[aria-label="Plan comparison"]', function (x) { x.remove(); });
+        at('a[href="upgrade.html"]', function (a) { a.setAttribute('href', 'invite-owner-sent.html'); a.textContent = 'Send invite'; });
+      }
+    }
+    if (f === 'invite-owner-sent.html') {
+      if (origin === 'invite-owner.html' && !st.bought) at('.wf-say .means > p', function (p) { p.textContent = p.textContent.replace(/^Starter is on.*? seats\. /, ''); });
+      else if (st.seats) at('.wf-say .means > p', function (p) { p.textContent = p.textContent.replace('$90 / month for 18', '$' + st.seats * 5 + ' / month for ' + st.seats); });
+      st.bought = false; keep();
+    }
+
+    /* 7.2 goes back to the page it was opened from. Only 7.1 has an invite to send. */
+    if (f === 'upgrade.html') {
+      var asked = origin === 'invite-owner.html' || !origin, after = { 'team-pulse-free.html': 'team-pulse.html', 'settings-plan-free.html': 'settings-plan.html' }[origin] || 'dashboard.html';
+      if (grow) after = 'settings-plan.html';
+      if (!asked) {
+        at('.wf-dialog a[href="invite-owner-sent.html"]', function (a) { a.setAttribute('href', after); });
+        at('.wf-dialog a[href^="share-owner"]', function (a) { a.setAttribute('href', origin); });
+      }
+      at('.wf-dialog .wf-btn.solid', function (a) {
+        a.addEventListener('click', function () { st.plan = grow ? 'growth' : 'starter'; st.seats = bill(); st.bought = asked; keep(); });
+      });
+    }
+
+    /* 8.1 on Growth: the same page with the plan that was bought. */
+    if (f === 'settings-plan.html' && st.plan === 'growth') {
+      var part = function (name) { return document.querySelector('.wf-content section[aria-label="' + name + '"]'); };
+      part('Current plan').querySelector('.huge').textContent = 'Growth';
+      part('Current plan').querySelector('.wf-lead').textContent = '$9 / seat / month, billed monthly';
+      part('Current plan').querySelector('.wf-micro').textContent = 'Includes the owner dashboard.';
+      part('Current plan').querySelector('.wf-btns').remove();
+      part('Seats and usage').querySelector('.wf-metric').innerHTML = (st.seats || 18) + ' <span>seats</span>';
+      part('Seats and usage').querySelector('.wf-usebar').remove();
+      part('Seats and usage').querySelector('.wf-micro').textContent = 'Tied to your team size.';
+      var plans8 = part('Compare plans').querySelectorAll('.wf-list-row'), now8 = plans8[1].querySelector('.wf-status');
+      plans8[2].querySelector('a').replaceWith(now8);
+      plans8[0].querySelector('a').remove();   /* a move down from Growth has no page: behaviour.md */
+      part('Compare plans').querySelector('.wf-list + .wf-micro').remove();
+      part('Invoices').remove();
+    }
+
+    /* 8.1 with a change already planned: to refuse a second one keeps the first. */
+    if (st.next && /^settings-plan-(confirm|downgrade|error)\.html$/.test(f)) at('.wf-dialog .wf-btns a[href^="settings-plan-scheduled"]', function (a) {
+      if (a.textContent.trim() === 'Stay on Starter') a.textContent = 'Keep the change to ' + st.next;
+    });
+
+    /* The name Brio and the way back in on a public page, for a person who is logged in (audit R59, R91). */
+    if (who) {
+      var into = who === 'owner' ? read : home;
+      at('.wf-appbar a[href="login.html"]', function (a) { a.remove(); });
+      at('.wf-appbar a[href="signup.html"]', function (a) { a.textContent = 'Dashboard'; a.setAttribute('href', into); });
+      at('.wf-screen a[href="index.html"]', function (a) { a.setAttribute('href', 'home-' + who + '.html'); });
+      if (node.cluster < 2 || node.cluster === 11) {   /* 1.0 and the others: an account exists, so nothing leads to a second one */
+        at('.pcta a[href="signup.html"]', function (a) {   /* the card of Free: the plan is in the settings, and an owner does not change it */
+          if (who === 'owner') a.remove(); else { a.textContent = 'See your plan'; a.setAttribute('href', to['settings-plan.html'] || 'settings-plan.html'); }
+        });
+        at('.wf-content a[href="signup.html"]', function (a) { a.textContent = who === 'owner' ? 'Go to the owner dashboard' : 'Go to your dashboard'; a.setAttribute('href', into); });
+        at('.wf-content a[href^="signup.html?plan="]', function (a) {
+          var big = /growth/.test(a.getAttribute('href'));
+          if (who === 'owner') a.remove();
+          else a.setAttribute('href', free ? 'upgrade.html' + (big ? '?plan=growth' : '') : big && st.plan !== 'growth' && !st.next ? 'settings-plan-confirm.html' : to['settings-plan.html'] || 'settings-plan.html');
+        });
+        at('.wf-content a[href^="signup.html?program="]', function (a) { a.textContent = who === 'owner' ? 'Go to the owner dashboard' : 'Browse programs'; a.setAttribute('href', who === 'owner' ? into : to['program-library.html'] || 'program-library.html'); });
+      }
+    }
+  }
+
+  /* Enter in a field presses the main button of its form. A form with a check of its own is left to it. */
+  document.addEventListener('keydown', function (e) {
+    var x = e.target;
+    if (e.key !== 'Enter' || e.defaultPrevented || !x.matches || !x.matches('.wf-screen form input:not([type="radio"]):not([type="checkbox"])')) return;
+    if (x.form.noValidate || x.form.querySelector('[type="submit"]')) return;
+    var go = x.form.querySelector('.wf-btn.solid') || x.form.querySelector('a.wf-btn');
+    e.preventDefault();
+    if (go) go.click();
+  });
+
+  /* Copy and Show answer the press. "Copied" is said only when the text is on the clipboard. */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.wf-screen button, .wf-overlay button'), word = b && b.textContent.trim();
+    if (word === 'Show' || word === 'Hide') {
+      var secret = b.closest('.wf-field').querySelector('input');
+      secret.type = word === 'Show' ? 'text' : 'password';
+      b.textContent = word === 'Show' ? 'Hide' : 'Show';
+      return;
+    }
+    if (!/^Copy( message| join link)?$/.test(word || '')) return;
+    var src = word === 'Copy message' ? document.querySelector('#message textarea') : b.parentNode.classList.contains('wf-copy') ? b.parentNode.querySelector('input') : document.querySelector('.wf-content .wf-copy input');
+    var row = b.closest('.wf-copy'), said = function () {
+      b.setAttribute('aria-live', 'polite');
+      b.textContent = 'Copied';
+      if (row) row.classList.add('on');
+      setTimeout(function () { b.textContent = word; if (row) row.classList.remove('on'); }, 2000);
+    }, old = function () {
+      src.select();
+      if (document.execCommand('copy')) said();
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(src.value).then(said, old); else old();
+  });
 
   /* 11.3: the word beside a consent box says what the box says. */
   document.querySelectorAll('.cookie-cat input:not(:disabled)').forEach(function (box) {

@@ -1,6 +1,6 @@
 # Lean UX Canvas v2 - Brio
 
-*Framework: Lean UX Canvas v2 (Jeff Gothelf). One-sheet strategy synthesized from Foundation Research: research/docs/competitors.md, research/docs/benchmark.md, research/docs/aarrr.md, research/docs/ux-patterns.md, and research/docs/research.md. Every claim carries a source. Unvalidated numbers are targets marked as hypotheses; unknowns are marked [?]. Supersedes research/strategy.md and research/product-model.md, which are retained for history only.*
+*Framework: Lean UX Canvas v2 (Jeff Gothelf). One-sheet strategy synthesized from Foundation Research: research/docs/competitors.md, research/docs/benchmark.md, research/docs/aarrr.md, research/docs/ux-patterns.md, and research/docs/research.md. Every claim carries a source. Unvalidated numbers are targets marked as hypotheses; unknowns are marked [?]. Supersedes research/strategy.md, which is retained for history only.*
 
 ---
 

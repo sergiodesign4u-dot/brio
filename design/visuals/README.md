@@ -2,6 +2,8 @@
 
 *Brio's own imagery, generated at stage 07 step 4. One colour grade for the whole product, and the prompt is recorded here so the style is reproducible rather than remembered. A visual is a system layer: a photograph chosen by feel on each screen would drift the same way an unnamed colour drifts.*
 
+> **The four pictures left on 29 December 2026 (D-55):** since Horizon no page shows them. Git keeps them (`git show 6cb3cb4:design/visuals/team-table.jpg`). This file stays as the record of the style and its prompts.
+
 ## Why generated rather than stock
 
 Attribute A5 asks for real small teams, documentary, natural light, and explicitly rejects both stock smiles and illustration. Stage 06 used two Unsplash photographs on the concept stand as a stand-in, and they did the job for a stand. They are not the product's own imagery: no control over the grade, no control over what the room contains, and the same picture sits on a thousand other sites. From here the product carries its own.

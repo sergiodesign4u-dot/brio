@@ -145,7 +145,7 @@ Asked before any rule was written: is there a brand platform, a tone-of-voice gu
 | The whole signal surface | **team pulse** / **pulse** | signal (in-app), reading | the chosen pattern is the Pulse Loop; the etalon H1 is "Your team pulse" (`ux-patterns.md` sec 6). "signal" stays for owner and marketing framing only ("a team-level signal") |
 | The number out of 10 | **score** | team number, rating, index | plain-language, `ux-patterns.md` B4 ("a 7.2/10 team score") |
 | The plain-language interpretation | **read** (a read, you read) | reading, insight | "insight" is the category buzzword Brio drops (P5); "read" is concrete |
-| Share of the team who responded | verb **answered**; heading **Participation** | took part, taking part | one verb; "72% of the team answered" is the concrete form. `research.md` uses "participation rate" for the metric, "answered" for the act |
+| Share of the team who responded | verb **answered**; heading **Took part** | taking part; Participation as a heading | the heading stands over the sentence "72% of the team answered" on every screen that shows the share (D-55). `research.md` uses "participation rate" for the metric, "answered" for the act |
 | Movement over time | **Trend** | Trend over time | brevity (P5); owner surfaces already say "Trend" |
 | The boss, to an employee | **your manager** (who cannot see) and **the owner** | your operator, your admin | employees do not know the word "operator"; `personas.md` Yemi asks "Can my manager see my answer?" For the resend action say "whoever set up this check-in," never "operator" |
 | The person who runs Brio, to themselves | **operator** (operator-facing and internal only) | admin, coordinator, manager | Brio's own term; never shown to employees |

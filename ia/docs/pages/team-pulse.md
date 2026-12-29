@@ -17,7 +17,7 @@
 3. **Trend over time**: a larger chart than the dashboard spark, the aggregate across recent closed cycles, so a decline is visible early (J2). Aggregate only, one value per cycle, never per person.
 4. **Participation rate**: the share of the team who answered this cycle (and its trend), never who. Feeds trust in the reading.
 5. **Minimum-N state**: when a cycle closes with fewer than 5 answers, the score area is replaced by "No score for this cycle." Shown only after the cycle has closed; an open cycle always shows the open state, whatever the number of answers, because a change at the fifth answer would be a live count (D-02). Also; past cycles that met the threshold still render in the trend. This is the same D1 math as 4.3, shown here in the detail.
-6. **Actions**: Share with your owner (to 7.0), the primary forward, and Adjust check-in (to 5.2). The interpretive next action from block 2 may point at either.
+6. **Actions**: Share with your owner (to 7.0), the primary forward, and Edit check-in (to 5.2). The interpretive next action from block 2 may point at either.
 7. **Privacy-proof mini** (0.3 condensed): "Aggregate only. You never see who answered," linking to 1.1.
 8. **App shell footer** (minimal): privacy link (1.1) and help.
 
@@ -37,7 +37,7 @@
 
 ### Primary CTA
 
-Share with your owner (to 7.0), the point where the operator turns the read into owner value; Adjust check-in (to 5.2) is the secondary path.
+Share with your owner (to 7.0), the point where the operator turns the read into owner value; Edit check-in (to 5.2) is the secondary path.
 
 ### Adaptive (mobile-first)
 

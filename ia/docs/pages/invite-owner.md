@@ -13,9 +13,9 @@
 1. **0.1 Navigation**: the operator app nav with the Owner tab active.
 2. **Heading**: "Invite your owner".
 3. **Owner email field**: a labelled email field (and an optional owner name), so the invite reaches the right person.
-4. **Plan comparison (owner dashboard = paid)**: a compact comparison of the current free plan and the paid Starter plan, with the owner dashboard shown as the paid unlock. Reuses the 0.6 canonical plan tiers. A line under the comparison says that Free covers up to 10 people, how many the team has, and what Starter costs for that team. Pricing is a hypothesis [?], benchmarked against competitors.
+4. **Plan comparison (owner dashboard = paid), on the free plan only**: a compact comparison of the current free plan and the paid Starter plan, with the owner dashboard shown as the paid unlock. Reuses the 0.6 canonical plan tiers. A line under the comparison says that Free covers up to 10 people, how many the team has, and what Starter costs for that team. Pricing is a hypothesis [?], benchmarked against competitors.
 5. **Condensed privacy reminder**: one 0.3 line ("your owner sees aggregate only, never individual data"), continuity with 7.0 without repeating the full boundary.
-6. **Primary action (plan-dependent)**: on the free plan, "Upgrade and invite" opens the 7.2 Upgrade dialog; on a paid plan, "Send invite" sends the owner invite directly. On success, the "invite sent" confirmation.
+6. **Primary action (plan-dependent)**: on the free plan, "Upgrade and invite" opens the 7.2 Upgrade dialog; on a paid plan nothing is sold (no plan comparison, no price, no upgrade), and "Send invite" sends the owner invite directly (D-55). On success, the "invite sent" confirmation.
 
 ### Components used
 
@@ -24,7 +24,7 @@
 ### States
 
 - **Default, free plan:** email field, plan comparison with the owner dashboard as the paid unlock, condensed privacy reminder, and Upgrade and invite (opens 7.2).
-- **Default, paid plan:** email field and Send invite, which sends the owner invite directly; no upgrade needed.
+- **Default, paid plan:** email field and "Send invite", which sends the owner invite directly. Nothing is sold: no plan comparison, no price, no upgrade (D-55).
 - **Email validation:** inline text for an invalid email (not color alone).
 - **Upgrade dialog open:** the 7.2 Upgrade or paywall dialog; on payment failure it routes to 7.3, and a recoverable exit returns here (F3 DE3).
 - **Sending / submitting:** the primary control shows an in-progress state; the field locks.

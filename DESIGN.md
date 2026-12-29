@@ -28,6 +28,7 @@ colors:
   plum-a45: "rgba(27, 10, 46, .45)"
   cream-a14: "rgba(255, 241, 226, .14)"
   black-a60: "rgba(0, 0, 0, .60)"
+  night-600: "#3D4F94"
 typography:
   display:
     fontFamily: "Funnel Display, system-ui, -apple-system, Segoe UI, sans-serif"
@@ -62,6 +63,10 @@ typography:
     fontSize: "15px"
     fontWeight: 500
     lineHeight: 1
+  action:
+    fontFamily: "Funnel Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "16px"
+    fontWeight: 600
   label:
     fontFamily: "Funnel Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "13px"
@@ -73,7 +78,6 @@ typography:
     fontSize: "12px"
     fontWeight: 400
 rounded:
-  xs: "3px"
   sm: "4px"
   md: "12px"
   lg: "20px"
@@ -93,14 +97,14 @@ components:
   button-primary:
     backgroundColor: "{colors.plum-900}"
     textColor: "{colors.white}"
-    typography: "{typography.ui}"
+    typography: "{typography.action}"
     rounded: "{rounded.md}"
     padding: "12px 20px"
     height: "52px"
   button-plain:
     backgroundColor: "{colors.white}"
     textColor: "{colors.plum-900}"
-    typography: "{typography.ui}"
+    typography: "{typography.action}"
     rounded: "{rounded.md}"
     padding: "12px 20px"
     height: "52px"
@@ -124,9 +128,10 @@ components:
   input:
     backgroundColor: "{colors.white}"
     textColor: "{colors.plum-900}"
-    typography: "{typography.ui}"
+    typography: "{typography.body}"
     rounded: "{rounded.md}"
     padding: "12px 16px"
+    height: "52px"
   badge-outcome:
     backgroundColor: "{colors.sun-100}"
     textColor: "{colors.plum-900}"
@@ -189,6 +194,7 @@ A primitive says what the value is; a role says why the colour is here; a sky sa
 | `--plum-a45` | `rgba(27, 10, 46, .45)` | the dialog ground |
 | `--cream-a14` | `rgba(255, 241, 226, .14)` | loading only, night |
 | `--black-a60` | `rgba(0, 0, 0, .60)` | the dialog ground at night |
+| `--night-600` | `#3D4F94` | the night sky of the switch: the far ridge of the rain (D-50) |
 
 ### Roles, both themes, measured
 
@@ -259,7 +265,7 @@ A primitive says what the value is; a role says why the colour is here; a sky sa
 - **Focused column** `--size-narrow: 30rem` (480px) for the employee check-in: one question, one action, under thirty seconds. Origin: layout direction 01, kept for the check-in when direction 02 was chosen for the operator (D-15).
 - **Column measures inside a page**, stage 12: `--size-col: 35rem` (560px) for a form, `--size-col-lg: 45rem` (720px) for a list. Origin: the 520, 560 and 720px of the grey originals.
 - **The operator layout is two columns**, `1.6fr` main and `1fr` rail, one column first and both side by side in a place over 42.5rem, a container query on the content column since stage 10 (42.5rem is the content column of a 720px screen; the width story is in `design/kit/docs/responsive.md`). Origin: layout direction 02, the working desk (D-15). The pulse, the participation, the privacy line and the next program are on one screen without scrolling.
-- **Spacing is a 4px scale**, `--space-1` to `--space-7` (4, 8, 12, 16, 20, 28, 40 pixels at the default root; rem since stage 10, so the rhythm follows the reader's font size). Origin: attribute A3, restraint carried by rhythm rather than by decoration. Three named insets are derived from the icon size rather than from the scale: `--space-icon-inset` 42, `--space-icon-inset-sm` 26, `--space-icon-stack` 34. The page inset ramps instead of jumping: `--space-page-top` 16 to 28, `--space-page-x` 16 to 20, `--space-page-bottom` 28 to 40, over 360 to 520 (stage 10).
+- **Spacing is a 4px scale**, `--space-1` to `--space-7` (4, 8, 12, 16, 20, 28, 40 pixels at the default root; rem since stage 10, so the rhythm follows the reader's font size). Origin: attribute A3, restraint carried by rhythm rather than by decoration. Two named insets are derived from the icon size rather than from the scale: `--space-icon-inset` 42, `--space-icon-inset-sm` 26. The page inset ramps instead of jumping: `--space-page-top` 16 to 28, `--space-page-x` 16 to 20, `--space-page-bottom` 28 to 40, over 360 to 520 (stage 10).
 - **Touch targets** are at least `--size-touch: 44px`. Origin: technical decision, WCAG 2.5.5, found by audit at stage 06 step 8 when controls stood at 41.
 - **Mobile chrome:** the shared roadmap is a fixed 52px bar under 900px and a 220px left rail above it. That is portfolio chrome, not product chrome.
 
@@ -272,23 +278,23 @@ A primitive says what the value is; a role says why the colour is here; a sky sa
 - **The shell is form A.** The four operator tabs move into the app bar; there is no rail, because the navigation model of `ia/docs/sitemap.md` has four top-level items and no permanent second level. One navigation carrier at every width, checked by computed style and by Tab. Origin: stage 10 step 3, the user's choice.
 - **Components answer to their place, not the screen.** The content column `.wf-content` declares `container-type`; the rules measure it, on two thresholds since D-48, each the content column of a screen width the product already switched at: 30rem (Outcome head), 42.5rem (Content grid, `.wf-grid4`, `.wf-contact`). Origin: stage 10 step 4, `responsive.md` Container thresholds.
 - **Measure.** Running text stops at `--container-text: 60ch` (the hero lead 62ch, the state sentence 46ch, the pulse sentence 44ch); the page column at `--container-page: 71.25rem`. A measured block in a centred place is centred as a block too. Origin: technical decision, two defects of stage 10 (the closing band, the micro after a block button).
-- **Type and inset ramp, never switch.** The six display steps are `clamp()` with a rem term, equal to the stage 08 scale at 360. The outcome badge (44 to 56px) and the page inset (16 to 28 / 20 / 40px) ramp over 360 to 520. No font size inside a query. Origin: WCAG 1.4.4, `tokens-audit.md`.
+- **Type and inset ramp, never switch.** Every large step is fluid with a rem term, on the width of the screen or of its place. The outcome badge (44 to 56px) and the page inset (16 to 28 / 20 / 40px) ramp over 360 to 520. No font size inside a query. Origin: WCAG 1.4.4, `tokens-audit.md`.
 - **The screen holds no width.** No `@media` in a screen file, ever: adaptation lives in a token, a component, a pattern or the shell (`architecture.md` Contribution to the system, `design/system/CLAUDE.md` rule 7). Origin: the inline style of stage 04, which this rule prevents from happening again at stage 12.
 
 ## Motion
 
 *Stage 11. The census, the inventory of moments, the measurements and the reasons: `design/kit/docs/motion.md`, shown live on `design/kit/motion.html`.*
 
-Motion does one of three jobs, or it is not there: **answer** (the action was taken), **link** (where this came from), **status** (work is still going on). 13 of 40 components move and none of the patterns does.
+Motion does one of three jobs, or it is not there: **answer** (the action was taken), **link** (where this came from), **status** (work is still going on). 15 of 40 components move, counted by a `transition` or an `animation` in their css and by `sky.js` for the Sky; the Copy field answers through the Button inside it. None of the patterns moves. The home page 0.0 is the one exception to the three jobs (D-54).
 
 | Token | Value | Job | Origin |
 |---|---|---|---|
 | `--dur-fast` | 150ms | answer: hover, selected, the chevron | the one duration the product had before the stage |
-| `--dur-base` | 220ms | link inside a component, and the dialog leaving | about one and a half times the answer |
-| `--dur-slow` | 320ms | link, a large element: the dialog arriving | the same step up again |
-| `--dur-loop` | 1600ms | status: the skeleton, nothing else | the user, stage 11 step 1 |
-| `--ease-standard`, `--ease-enter`, `--ease-exit` | three curves, no overshoot | answers and the loop, arriving, leaving | the job; Brio is calm |
-| `--move-md` | .75rem (12px) | the dialog rises | half of the reference |
+| `--dur-base` | 220ms | link inside a component, the toast, and the dialog leaving | about one and a half times the answer |
+| `--dur-slow` | 320ms | link, a large element: the dialog arriving, a step of the Story, the way of the switch | the same step up again |
+| `--dur-loop` | 1600ms | status: the skeleton; and the stars and rays of the switch under the pointer | the user, stage 11 step 1 and D-50 |
+| `--ease-standard`, `--ease-enter`, `--ease-exit`, `--ease-even` | four curves, no overshoot | answers and the loop; arriving; leaving; the rays of the switch, an even turn | the job; Brio is calm; D-50 |
+| `--move-md` | .75rem (12px) | the dialog and the toast rise | half of the reference |
 | `--opacity-loop` | .6 | the low point of the skeleton | the reference, made quieter |
 
 - **They have no theme pair.** A duration is not a colour.
@@ -315,20 +321,20 @@ A consequence worth stating, and stage 08 tested it: a card is told apart from t
 
 **Line width is two primitives**, named at stage 08 because the focus ring stopped being a literal there: `--line-1` 1px for every border in the product, `--line-2` 2px for the focus ring and the current tab underline.
 
-**Icons** are Solar linear, one weight, stroke 1.5 on the 24px grid, inlined as SVG or painted from a CSS mask so the markup of a coloured copy stays identical to its grey original. No icon font, no runtime CDN. Origin: icon language in `DESIGN-artifacts.md`.
+**Icons** are Solar linear, one weight, stroke 1.5 on the 24px grid, inlined as SVG or painted from a CSS mask so the markup carries no drawing. No icon font, no runtime CDN. Origin: icon language in `DESIGN-artifacts.md`.
 
 ## Components
 
-Each entry is what the code actually does today on `design/dashboard.html`, its six states, and the eight screens of the employee check-in.
+Each entry is what the css in `design/system/components/` does today.
 
 - **Stage, Sky, Ridge.** The top of a screen. The ridge runs through the scores of five weeks, which stand in the markup as text. Pages: `design/kit/stage.html`, `sky.html`, `ridge.html`.
 - **Action button.** Solid in the ink of the ridge, `--glow-200` at night, 12px radius, 52px high, one per screen. The outline button has a boundary of 4.12 and more. The ring of focus is never removed.
 - **Card.** The ground, 20px radius, one hairline. On a screen with a sky the parts of a page are told by space and not by cards.
 - **Status and switch.** A dot and a word. The switch is a small horizon: the sun on the right by day, the moon and stars on the left by night, and On or Off is written beside it (D-50).
-- **Privacy strip.** Paper inside a white card, 8px radius, a shield drawn from a CSS mask in the action colour, text at `--size-ui`. It carries the mechanism sentence and it repeats on almost every screen. Origin: attribute A2, voice P2.
+- **Privacy strip.** `--bg-recessed` with a hairline, `--radius-md`, a shield drawn from a CSS mask in `--glyph-action`, text at `--text-15` in `--text-primary`. It carries the mechanism sentence and it repeats on almost every screen. Origin: attribute A2, voice P2.
 - **Outcome badge.** A circle in the soft accent with an ink glyph, 44px at 360 growing to 56px at 520 (one fluid token since stage 10). There is no green here. Origin: voice P3, decision D-16.
-- **Form field.** Label at `--size-label` in ink, input with an 8px radius and a `--color-line-strong` border, hint in muted under it. The focus ring is the action colour. The radio option is a full-width row; the chosen one takes the action colour on its border. Origin: attribute A1 and the wireframe structure.
-- **Claims list and the proof disclosure.** The five mechanism claims as rows in one card, and a `details` block that opens the actual owner view. It carries a chevron in the action colour, because proof that nobody opens is a promise again. Origin: attribute A2.
+- **Form field.** Label at `--text-14` in `--text-primary`; input with `--radius-md`, a `--line-control` border, 52px high, text at `--text-16`; hint in `--text-secondary` under it. The focus ring is `--color-focus`, and the edge of the focused field is `--line-action`. A field with an error takes `--line-alert` on `--bg-alert-soft`. The radio option is a full-width row; the chosen one takes `--line-action` on its border. Origin: attribute A1 and the wireframe structure.
+- **Claims list and the proof disclosure.** The five mechanism claims as rows in one card, and a `details` block that opens the actual owner view. It carries a chevron in `--glyph-action`, because proof that nobody opens is a promise again. Origin: attribute A2.
 
 ## Do's and Don'ts
 
@@ -356,47 +362,15 @@ The mechanical detector flags these as sizes off the ramp, and it is right about
 
 **Two further pieces of documentation chrome, declared here so the detector flag is a known one.** The stand sets code samples and markup blocks in `ui-monospace, SFMono-Regular, Menlo, monospace`, which is not a product family and never appears on a screen. And the stand's own layout carries plain lengths of its own (a 244px panel, a 900px reading column, measures in `ch`, tile heights). That is deliberate: a stand that reached for a product token it does not mean would start documenting a system it is not part of. The boundary is written into `design/kit/_page.css` at the top of the file.
 
----
-
-## Tokens still to be checked
-
-**Closed at stage 08.** The list stood as: `--radius-sm`, `--size-h2`, `--size-body`, `--size-ui`, `--size-micro`, `--size-eyebrow`, and the geometry group `--size-skel-line`, `--size-skel-block`, `--size-skel-act`, `--size-control-h`. Every one was audited: the type names folded into the scale, the geometry kept its own names because a skeleton height is not a type step, and all 83 variables were checked for an origin. **One value turned out to have none anywhere**, `--size-logo-h: 34px`, found independently by both instruments; its origin was recovered as the pair of `--size-logo-w` and written down.
-
-Nothing replaces this list. What stage 08 leaves open is in `design/kit/docs/backlog.md`, and it is a different kind of thing: five classes that stand on two or more still grey screens and that the stage 07 inventory never recorded, plus breakpoints and motion, which belong to stages 10 and 11.
-
-## State tokens
-
-*Born at stage 08 step 5 with the button, the first component that wears them, and born paired.*
-
-| Token | Light | Dark | What it is | Measured against | Light ratio | Dark ratio | Threshold |
-|---|---|---|---|---|---|---|---|
-| `--text-hover` | `--ink-900` | `--slate-200` | a link under the pointer | `--bg-surface` | 16.86 | 13.65 | 4.5, ink |
-| `--line-hover` | `--slate-600` | `--slate-400` | the border of a bordered control under the pointer | `--bg-surface` | 6.19 | 7.07 | 3.0, line |
-| `--color-focus` | `--blue-600` | `--blue-400` | the keyboard ring, `focus-visible` only, on every control and, since stage 09 step 5, every link | `--bg-surface` | 4.53 | 8.01 | 3.0, line |
-| `--color-focus` | `--blue-600` | `--blue-400` | the same ring on the page ground | `--bg-page` | 4.27 | 8.81 | 3.0, line |
-| `--opacity-disabled` | `.45` | `.5` | a control that cannot be pressed, muted rather than repainted | not a colour | | | none |
-
-*The ratios are the ones measured for the semantic roles above, where each state token also has its row; they are repeated here so the pair of a state can be read in one place.*
-
-**A state does not move the layout.** Hover and active change fill, ink and border colour. They do not shift the element, do not change its size, and do not add a border where there was none.
-
 ## Contribution to the system
 
-The product language grows in one direction only: **from the system to the screen.** A screen in `design/` is assembled from `design/system/index.css` and declares nothing of its own, so when a screen needs something the system does not have, the system grows first and the screen wears the result.
-
-- **A new value** becomes a token at its own level in `design/system/tokens.css`: a colour as a semantic role with its contrast measured, a raw size as a primitive. A state token is declared in both themes at once, or it does not exist.
-- **A new component** arrives as five things together: its css file, its page on the stand with its states in both themes, its row in the stand registry and in the inventory with its level, and its `@import` in the group of its level.
-- **A new composition** becomes a pattern only once it stands on three screens of the product. A pattern arranges components and tokens and adds no colour and no value of its own.
-- **A new movement** joins the css of the component or the pattern it belongs to and reads the motion tokens. A screen carries none, and a new duration is decided by the user.
-- **A new usage rule** is written once, with the place it comes from, and shown on every component page it names.
-
-The full rule, with the address of each kind, is the section "Contribution to the system" in `design/kit/docs/architecture.md`, visible on `design/kit/architecture.html`.
+From the system to the screen, never the other way. The full rule, with the address of each kind of addition, is the section "Contribution to the system" in `design/kit/docs/architecture.md`, visible on `design/kit/architecture.html`.
 
 ## Sources
 
 - `design/concept/docs/concept.md` - the attributes A1 to A5 and the designer's taste, the only place a visual decision may be traced to.
 - `design/concept/docs/references.md` - Signal as the base, restraint from Apple, product-as-proof from 1Password, mechanism content from Culture Amp and Oura.
-- `DESIGN-artifacts.md` - the stage 06 draft: identity, palette sampled from pixels, typography, icon language, UI tone. It stays as the first source and is not edited into a second product document.
+- `DESIGN-artifacts.md` - the stage 06 draft: identity, palette sampled from pixels, typography, icon language, UI tone. It is history: the values of today are in `tokens.css`, and this file is their written record.
 - `design/system/tokens.css` - where the values physically live. It arrived from `design/_theme.css` at stage 06 and `design/kit/kit.css` at stage 07, by file moves, and was split into two levels at stage 08. That file no longer exists.
 - `design/kit/docs/architecture.md` - the rules of the system: the two ladders, the two folders, how the theme and the states work, and how to add a component.
 - `design/kit/docs/tokens-audit.md` - the audit the split was made from, and the three lists of named changes.

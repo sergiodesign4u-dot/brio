@@ -10,7 +10,7 @@
 |---------|------|---------|
 | v1 | Phase 1 | Pre-research product model. All items marked as assumptions. Included AIDA tables. |
 | v2 | Phase 4.5 | Validated against Phase 3 competitive analysis and Phase 4 benchmark. AIDA tables updated but retained. |
-| v_refresh | Phase 7 re-run | Migrated from research/product-model.md (kept in place for history). Restructured: Objectives, Segments, Business Model, Riskiest Assumption. AIDA retired - AARRR is the single funnel (see research/aarrr.md). Diverge-then-converge trace added for riskiest assumption. All items re-validated against research/competitive-analysis.md and research/benchmark.md with cited sources. |
+| v_refresh | Phase 7 re-run | Migrated from research/product-model.md (deleted on 29 December 2026, in the git history up to commit 6cb3cb4). Restructured: Objectives, Segments, Business Model, Riskiest Assumption. AIDA retired - AARRR is the single funnel (see research/aarrr.md). Diverge-then-converge trace added for riskiest assumption. All items re-validated against research/competitive-analysis.md and research/benchmark.md with cited sources. |
 
 ---
 

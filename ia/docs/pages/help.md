@@ -87,7 +87,7 @@ Help is indexed and is a key SEO surface (the FAQPage schema is primary here). C
 
 **Plans and billing**
 - *Is there a free plan?* Yes. The free plan covers up to 10 people with one active program and a basic weekly check-in. [?]
-- *What do I get when I upgrade?* Paid plans add the full program library, trends, and the owner dashboard; pricing is per seat. [?]
+- *What do I get when I upgrade?* Paid plans add trends and the owner dashboard; pricing is per seat. [?]
 - *Can I change or cancel anytime?* Yes, from Settings then Plan. To cancel, move to Free, which covers up to 10 people. With a larger team, new check-ins stop until it fits. Moving from Free to a paid plan is charged at once. Other changes take effect from the next billing cycle. [?]
 
 ## Canonical reuse and next
@@ -95,3 +95,5 @@ Help is indexed and is a key SEO surface (the FAQPage schema is primary here). C
 Help is the main self-serve support hub and a key SEO surface: three FAQ groups (setup, privacy, billing) in the 1.1 wf-faq pattern, an in-help search, and a contact fallback to 1.3, in the public chrome, with a full A to E SEO block and the FAQPage schema as the primary type. It reuses the public chrome, the wf-faq groups, and the wf-help fallback, and invents nothing global; the privacy answers must not drift from the 1.1 spine, and final query volumes are [?] pending. Next in cluster 1: 1.5 Category / segment landing (the SEO template), then 1.6 Legal documents (the shared legal template), which closes cluster 1 and the Step 5 rollout.
 
 > **Changed at Rollout (stage 12, by the user).** Two answers were added: What counts as a seat, and What does the owner actually see. After v1.0 one more: Do employees need an account, which the home page already asks.
+
+*Updated 29 December 2026 (D-55).* The upgrade answer no longer names the program library.

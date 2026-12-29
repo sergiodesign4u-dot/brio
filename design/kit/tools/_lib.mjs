@@ -63,6 +63,8 @@ export async function pool(b, jobs, fn, ctx = {}, size = 5) {
 /* Load a page at a width that is measured, not assumed. */
 export async function load(page, url, width, theme = 'light') {
   await page.setViewportSize({ width, height: 900 });
+  /* the prototype carries a state from page to page (D-55); a check reads every page as a first visit */
+  await page.evaluate(() => { try { sessionStorage.clear(); } catch (e) {} });
   const res = await page.goto(url, { waitUntil: 'load' });
   if (!res.ok()) throw new Error(`${res.status()} ${url}`);
   const cw = await page.evaluate(async t => {

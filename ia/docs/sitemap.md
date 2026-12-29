@@ -214,7 +214,8 @@ INCLUDES: owner email · plan comparison (owner dashboard = paid) · 7.2 upgrade
 
 **7.2 Upgrade / paywall** · dialog · item 8 and business model
 INCLUDES: tier · seats · price · payment · "stay free" (back)
-→ 7.3 (on failure) · 7.0 (recoverable exit, F3 DE3)
+← 7.1 · 4.0, 4.1 and 8.1 on Free (D-55)
+→ 7.3 (on failure) · back to the page of origin (recoverable exit, F3 DE3)
 
 **7.3 Payment failed** · state (error) · recoverable, not a trap (F3 DE3)
 INCLUDES: reason · retry · "stay on the free tier, retry later"
