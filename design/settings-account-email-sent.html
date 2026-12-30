@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Account - Brio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="system/index.css">
+  <link rel="stylesheet" href="_proto.css">
+  <script src="_theme.js"></script>
+</head>
+<body>
+
+<aside class="ds-panel" id="ds-panel"></aside>
+
+<div>
+  <div class="wf-screen">
+    <a class="wf-skip" href="#content">Skip to content</a>
+    <nav class="wf-appbar" id="wf-appbar" aria-label="Brio app">
+      <div class="wf-appbar-inner">
+        <span class="wf-brand">Brio</span>
+        <div class="wf-tabs">
+          <a class="wf-tab" href="dashboard.html">Dashboard</a>
+          <a class="wf-tab" href="program-library.html">Programs</a>
+          <a class="wf-tab" href="team-roster.html">Team</a>
+          <a class="wf-tab" href="share-owner.html">Owner</a>
+        </div>
+        <span class="sp"></span>
+        <a class="wf-settings" href="settings.html" aria-current="page">Settings</a>
+      </div>
+    </nav>
+
+    <main class="wf-content full" id="content">
+      <header class="wf-part">
+        <p class="wf-eyebrow"><a href="settings.html">Settings</a></p>
+        <h1>Account</h1>
+      </header>
+      <section class="wf-part two" aria-label="Account details">
+        <h2>Account details</h2>
+        <div>
+          <div class="wf-col">
+            <form>
+              <div class="wf-field">
+                <label class="k" for="acct-name">Name</label>
+                <div class="wf-copy">
+                  <input class="wf-input" id="acct-name" value="Priya Nair">
+                  <button class="wf-btn" type="button" aria-label="Save name" disabled>Save</button>
+                </div>
+                <p class="wf-sr" id="name-say" role="status"></p>
+              </div>
+              <div class="wf-field">
+                <label class="k" for="acct-email">Email</label>
+                <div class="wf-copy">
+                  <input class="wf-input" id="acct-email" type="email" value="priya@acme.co" readonly>
+                  <a class="wf-btn" href="settings-account-email.html" aria-label="Change email">Change</a>
+                </div>
+                <p class="wf-body" role="status">Brio sent a link to <strong data-new>priya.nair@acme.co</strong>. Open it to <a href="settings-account-email-changed.html">confirm your new email</a>. Until then you log in with <span data-email>priya@acme.co</span>.</p>
+                <p class="wf-micro">The link expires in about 15 minutes.</p>
+                <div class="wf-btns"><button class="wf-btn" type="button">Resend</button><a class="wf-btn" href="settings-account.html">Cancel the change</a></div>
+              </div>
+              <div class="wf-field">
+                <label class="k" for="acct-pass">Password</label>
+                <div class="wf-copy">
+                  <input class="wf-input" id="acct-pass" type="password" value="password" readonly aria-label="Password">
+                  <a class="wf-btn" href="settings-account-password.html" aria-label="Change password">Change</a>
+                </div>
+              </div>
+            </form>
+            <div class="wf-list" role="list">
+              <div class="wf-list-row" role="listitem">
+                <span class="who">Log in with a magic link <small>Passwordless email log-in.</small></span>
+                <button class="wf-status on" type="button" role="switch" aria-checked="true" aria-label="Log in with a magic link"><span class="sw" aria-hidden="true"><b></b><i><b></b></i></span>On</button>
+              </div>
+            </div>
+            <div class="wf-btns"><a class="wf-btn" href="login.html">Log out</a></div>
+          </div>
+        </div>
+      </section>
+      <section class="wf-part two" aria-label="Delete account">
+        <h2>Delete account</h2>
+        <div>
+          <div class="wf-danger wf-col">
+            <p class="wf-body">Permanently erase your account and your company's data. This cannot be undone (GDPR erasure).</p>
+            <div class="wf-btns"><a class="wf-btn" href="settings-account-delete.html">Delete account</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wf-appfoot" id="wf-appfoot">
+      <div class="wf-appfoot-inner">
+        <a href="security-privacy.html">Privacy</a>
+        <a href="help.html">Help</a>
+      </div>
+    </footer>
+    <nav class="wf-tabbar" id="wf-tabbar" aria-label="Brio app tabs">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="program-library.html">Programs</a>
+      <a href="team-roster.html">Team</a>
+      <a href="share-owner.html">Owner</a>
+    </nav>
+  </div>
+</div>
+
+<script src="_nav.js"></script>
+<script src="system/controls.js"></script>
+</body>
+</html>

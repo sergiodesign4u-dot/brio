@@ -6,7 +6,7 @@
 
 99 state pages in 47 nodes. 25 are in colour, 74 are left: 69 of the MVP and 5 marked LATER. No node is without a grey original. This table is also the only readable map from a screen to its IA node; stage 13 reads it too.
 
-*Those are the numbers of the day the stage began. Today the table holds 140 pages in the same 47 nodes: the 99, and 41 drawn straight in `design/` later. The 41 have no grey file and carry "after" in the last column (counted on 29 December 2026).*
+*Those are the numbers of the day the stage began. Today the table holds 152 pages in the same 47 nodes: the 99, and 53 drawn straight in `design/` later. The 53 have no grey file and carry "after" in the last column (counted on 29 December 2026).*
 
 | Node | File, the same name in `wireframes/` and `design/` | State | IA node | Batch |
 |---|---|---|---|---|
@@ -104,6 +104,7 @@
 | 6.0 Team roster | `team-roster-revoke.html` | Revoke an invite, dialog | `ia/docs/pages/team-roster.md` | after |
 | 6.0 Team roster | `team-roster-member.html` | Manage a member, dialog | `ia/docs/pages/team-roster.md` | after |
 | 6.0 Team roster | `team-roster-remove.html` | Remove a member, dialog | `ia/docs/pages/team-roster.md` | after |
+| 6.0 Team roster | `team-roster-code.html` | Regenerate the join code, dialog | `ia/docs/pages/team-roster.md` | after |
 | 7.0 Share with owner | `share-owner.html` | Default | `ia/docs/pages/share-owner.md` | in colour |
 | 7.0 Share with owner | `share-owner-dip.html` | Dipping team | `ia/docs/pages/share-owner.md` | after |
 | 7.0 Share with owner | `share-owner-access.html` | Owner has access | `ia/docs/pages/share-owner.md` | after |
@@ -121,9 +122,20 @@
 | 8.1 Plan / subscription | `settings-plan-downgrade.html` | Confirm, down to Free | `ia/docs/pages/settings-plan.md` | after |
 | 8.1 Plan / subscription | `settings-plan-scheduled.html` | Change scheduled | `ia/docs/pages/settings-plan.md` | after |
 | 8.1 Plan / subscription | `settings-plan-scheduled-free.html` | Change to Free scheduled | `ia/docs/pages/settings-plan.md` | after |
+| 8.1 Plan / subscription | `settings-plan-growth.html` | On Growth | `ia/docs/pages/settings-plan.md` | after |
+| 8.1 Plan / subscription | `settings-plan-growth-starter.html` | Growth, confirm, down to Starter | `ia/docs/pages/settings-plan.md` | after |
+| 8.1 Plan / subscription | `settings-plan-growth-free.html` | Growth, confirm, down to Free | `ia/docs/pages/settings-plan.md` | after |
+| 8.1 Plan / subscription | `settings-plan-growth-scheduled-starter.html` | Growth, change to Starter scheduled | `ia/docs/pages/settings-plan.md` | after |
+| 8.1 Plan / subscription | `settings-plan-growth-scheduled-free.html` | Growth, change to Free scheduled | `ia/docs/pages/settings-plan.md` | after |
 | 8.2 Privacy center | `settings-privacy.html` | Default | `ia/docs/pages/settings-privacy.md` | 5 |
 | 8.3 Notifications | `settings-notifications.html` | Default | `ia/docs/pages/settings-notifications.md` | 5 |
 | 8.4 Account settings | `settings-account.html` | Default | `ia/docs/pages/settings-account.md` | 5 |
+| 8.4 Account settings | `settings-account-email.html` | Change the email, dialog | `ia/docs/pages/settings-account.md` | after |
+| 8.4 Account settings | `settings-account-email-error.html` | New email not valid | `ia/docs/pages/settings-account.md` | after |
+| 8.4 Account settings | `settings-account-email-sent.html` | New email waits to be confirmed | `ia/docs/pages/settings-account.md` | after |
+| 8.4 Account settings | `settings-account-email-changed.html` | Email changed | `ia/docs/pages/settings-account.md` | after |
+| 8.4 Account settings | `settings-account-password.html` | Change the password, dialog | `ia/docs/pages/settings-account.md` | after |
+| 8.4 Account settings | `settings-account-password-sent.html` | Password link sent | `ia/docs/pages/settings-account.md` | after |
 | 8.4 Account settings | `settings-account-delete.html` | Delete | `ia/docs/pages/settings-account.md` | 5 |
 | 9.0 Owner dashboard | `owner-dashboard.html` | Default | `ia/docs/pages/owner-dashboard.md` | 6 |
 | 9.0 Owner dashboard | `owner-dashboard-empty.html` | Empty | `ia/docs/pages/owner-dashboard.md` | 6 |
@@ -186,9 +198,10 @@ One set for the whole product. A new screen copies it and never invents a second
 | Trend, the dip series | the same to Jun 29, then Jul 6 7.5, Jul 13 7.2, Jul 20 7.3, Jul 27 6.7, Aug 3 5.9, Aug 10 5.7, Aug 17 5.8, Aug 24 6.2, Aug 31 6.7, Sep 7 7.0, Sep 14 7.3. The alert of 4.2 belongs to Aug 3, the recovery to Sep 14. On the dip digest August is 5.9 and July 7.2 |
 | On a week that is open | four scores and the word Open, no number for Aug 3 |
 | Company size | 10 to 24 people |
-| Plans | Free $0, Starter $5, Growth $9 per seat a month; the bill is $90 a month, on Growth $162 (18 seats); the next billing cycle starts on Aug 12 2026; the invoices are Jul 12 2026, 18 seats, $90, and Jun 12 2026, 17 seats, $85 |
+| Plans | Free $0, Starter $5, Growth $9 per seat a month; the bill is $90 a month, on Growth $162 (18 seats); the next billing cycle starts on Aug 12 2026; the invoices are Jul 12 2026, 18 seats, $90, and Jun 12 2026, 17 seats, $85. On Growth it is one month later: Growth began on Aug 12 2026, invoice $162, and the next cycle starts on Sep 12 2026 |
 | Programs | Steady Weeks, Move More, Money Calm, Team Ties |
-| Join link and code | brio.app/join/steady-otter, STEADY-OTTER |
+| Join link and code | brio.app/join/steady-otter, STEADY-OTTER; after "Regenerate code" brio.app/join/calm-heron, CALM-HERON |
+| The new email of the operator, 8.4 | priya.nair@acme.co; with the comma for the dot, `priya.nair@acme,co`, on the error: keep it |
 | Owner invited | Jun 12, the day Starter began |
 | A check-in | goes out on Monday, closes at the end of Friday |
 | Contacts | support@brio.example, wellbeing@brio.app |

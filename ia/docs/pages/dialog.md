@@ -4,7 +4,7 @@
 
 ## Purpose and jobs
 
-Several nodes open a dialog: 6.1 Resend or manage invite, 7.2 Upgrade or paywall, 8.1 Change of plan, 11.3 Cookie consent, and destructive confirmations (end a program, revoke a code, delete an account). Rather than re-specify a modal each time, the shell defines the chrome and the accessibility contract once; each instance is a variant that fills the body and the actions. It closes no job of its own and carries no H1.
+Several nodes open a dialog: 6.1 Resend or manage invite, 7.2 Upgrade or paywall, 8.1 Change of plan, 8.4 Change of email and of password, 11.3 Cookie consent, and destructive confirmations (end a program, revoke a code, delete an account). Rather than re-specify a modal each time, the shell defines the chrome and the accessibility contract once; each instance is a variant that fills the body and the actions. It closes no job of its own and carries no H1.
 
 ## Anatomy (the shell)
 
@@ -21,9 +21,9 @@ Several nodes open a dialog: 6.1 Resend or manage invite, 7.2 Upgrade or paywall
 
 | Variant | Instance | Body and actions |
 |---------|----------|------------------|
-| **Form** | 6.1 Resend or manage invite | fields (resend to selected, copy link, regenerate code); primary Send, secondary Close |
+| **Form** | 6.1 Resend or manage invite | fields (resend to selected, copy link); primary Send, secondary Close |
 | **Decision** | 7.2 Upgrade or paywall | tier, seats, price; primary Upgrade, secondary "Stay free" (a recoverable exit, F3 DE3) |
-| **Confirm (destructive)** | end a program, revoke a code, delete an account | a short message; primary is the destructive action, secondary Cancel, and Cancel holds the initial focus |
+| **Confirm (destructive)** | end a program, revoke an invite, regenerate the join code, delete an account | a short message; primary is the destructive action, secondary Cancel, and Cancel holds the initial focus |
 | **Non-modal banner** | 11.3 Cookie consent | borrows the shell chrome but is NOT a focus-trapping modal: a `role="region"` banner, because blocking the whole page for consent is user-hostile and "Reject" must be as easy as "Accept". Full spec and legal grounding at Step 6 |
 
 ## States

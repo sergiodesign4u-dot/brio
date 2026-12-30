@@ -894,7 +894,11 @@
 | team-roster-manage.html | Dialog | body | Dev P. - dev@acme.co - Invited | UGC |
 | team-roster-manage.html | Dialog | button | Resend | |
 | team-roster-manage.html | Dialog | button | Copy join link | |
-| team-roster-manage.html | Dialog | button | Regenerate code | |
+| team-roster.html | Invite | button | Regenerate code | |
+| team-roster-code.html | Dialog | heading | Regenerate the join code? | |
+| team-roster-code.html | Dialog | body | The code STEADY-OTTER and its join link stop working now. Share the new ones with people who have not joined yet. Everyone on your team stays on it, and invites sent by email keep working. | illustrative code |
+| team-roster-code.html | Dialog | button | Regenerate code / Keep this code | |
+| team-roster.html | Invite | state-message | The new code and join link are ready. The old ones no longer work. | after the dialog |
 | team-roster-manage.html | Dialog | button | Revoke invite | |
 | team-roster-manage.html | Dialog | link | Close | |
 
@@ -1008,7 +1012,7 @@
 | Nav | link | Open | per-row link |
 | Footer | body | Privacy center shows exactly what the owner can and cannot see. You can check it here, and show it to your team. | |
 
-#### 8.1 Plan / subscription (settings-plan.html, -confirm, -loading, -error, -downgrade, -scheduled, -scheduled-free)
+#### 8.1 Plan / subscription (settings-plan.html, -confirm, -loading, -error, -downgrade, -scheduled, -scheduled-free, -growth and its states)
 
 | State | Zone | Type | Text | Note |
 |-------|------|------|------|------|
@@ -1079,6 +1083,20 @@
 | settings-plan-scheduled-free.html | Current | state-message | Free starts on Aug 12, 2026. Until then your team stays on Starter. You are not charged again. New check-ins stop on that date until your team roster has 10 people or fewer. | illustrative date; "team roster" is a link; the second half only for a larger team |
 | settings-plan-scheduled-free.html | Seats | button | Cancel the change to Free | |
 | settings-plan-scheduled-free.html | Compare Free | status-badge | From Aug 12 | illustrative date |
+| settings-plan-growth.html | Current | plan-name | Growth | $9 / seat / month, billed monthly; the rest of the page as on settings-plan.html |
+| settings-plan-growth.html | Current | helper | Renews Sep 12, 2026. Includes the owner dashboard, multi-team, and integrations. | illustrative date |
+| settings-plan-growth.html | Seats | metric | 18 seats | helper "Tied to your team size." |
+| settings-plan-growth-starter.html | Dialog | heading | Change to Starter? |  |
+| settings-plan-growth-starter.html | Dialog | body | Starter starts on Sep 12, 2026. Until then your team stays on Growth. | illustrative date |
+| settings-plan-growth-starter.html | Dialog | list-item | Growth, now | helper "18 seats × $9, billed monthly"; $162 / month; the same on -free |
+| settings-plan-growth-starter.html | Dialog | list-item | Starter, from Sep 12, 2026 | helper "18 seats × $5, billed monthly. Up to 50 seats. Trends and the owner dashboard stay. Multi-team and integrations are not included."; $90 / month; never more than 50 seats, D-57 |
+| settings-plan-growth-starter.html | Dialog | list-item | New check-ins stop on Sep 12, 2026 | helper "Your team has {n} people and Starter covers up to 50. They start again when your team roster has 50 people or fewer. Nobody is removed automatically."; only for a team over 50; D-41 |
+| settings-plan-growth-starter.html | Dialog | helper | You are not charged today. The first Starter charge is on Sep 12, 2026: $90 for 18 seats. | illustrative |
+| settings-plan-growth-starter.html | Dialog | button | Change to Starter / Stay on Growth |  |
+| settings-plan-growth-free.html | Dialog | body | Free starts on Sep 12, 2026. Until then your team stays on Growth. You are not charged again. | the rest as on settings-plan-downgrade.html, with Sep 12 |
+| settings-plan-growth-free.html | Dialog | button | Change to Free / Stay on Growth |  |
+| settings-plan-growth-scheduled-starter.html | Current | state-message | Starter starts on Sep 12, 2026: $90 / month for 18 seats. Until then your team stays on Growth. | button "Cancel the change to Starter" |
+| settings-plan-growth-scheduled-free.html | Current | state-message | Free starts on Sep 12, 2026. Until then your team stays on Growth. You are not charged again. New check-ins stop on that date until your team roster has 10 people or fewer. | button "Cancel the change to Free" |
 
 #### 8.2 Privacy center (settings-privacy.html)
 
@@ -1119,7 +1137,7 @@
 | Toggle | toggle-label | On | switch state, each row |
 | Footer | privacy-strip | Notifications never include individual data, only aggregate results. | |
 
-#### 8.4 Account settings (settings-account.html, -delete)
+#### 8.4 Account settings (settings-account.html, -email, -password and their states, -delete)
 
 | State | Zone | Type | Text | Note |
 |-------|------|------|------|------|
@@ -1133,6 +1151,22 @@
 | settings-account.html | Form | button | Change | on Email and Password |
 | settings-account.html | Form | helper | A new email must be confirmed before it takes effect, so a typo cannot lock you out. | |
 | settings-account.html | Form | field-label | Password | |
+| settings-account.html | Form, name | state-message | Saved. | after Save; Save waits until the name has changed |
+| settings-account-email.html | Dialog | heading | Change your email |  |
+| settings-account-email.html | Dialog | body | Brio sends a link to the new address. Until you open it, you log in with priya@acme.co. | UGC (email) |
+| settings-account-email.html | Dialog | field-label | New email | placeholder "you@company.com" |
+| settings-account-email.html | Dialog | button | Send confirmation link |  |
+| settings-account-email.html | Dialog | button | Cancel | the same on -password |
+| settings-account-email-error.html | Dialog | error | Check the email for a typo. It should look like you@company.com. | as on 2.4 |
+| settings-account-email.html | Dialog | error | This is already your email. | in the prototype, by script |
+| settings-account-email-sent.html | Form, email | state-message | Brio sent a link to priya.nair@acme.co. Open it to confirm your new email. Until then you log in with priya@acme.co. | UGC (emails) |
+| settings-account-email-sent.html | Form, email | helper | The link expires in about 15 minutes. | as on 2.2; the same on -password-sent |
+| settings-account-email-sent.html | Form, email | button | Resend / Cancel the change | then "The link went to {email} again."; Resend also on -password-sent |
+| settings-account-email-changed.html | Form, email | state-message | Your email is changed. From now on you log in with priya.nair@acme.co. | UGC (email) |
+| settings-account-password.html | Dialog | heading | Change your password |  |
+| settings-account-password.html | Dialog | body | Brio sends a link to priya@acme.co. Open it to set a new password. Until then your password stays the same. | UGC (email) |
+| settings-account-password.html | Dialog | button | Send reset link | as on 2.4 |
+| settings-account-password-sent.html | Form, password | state-message | Brio sent a link to priya@acme.co. Open it to set a new password. Until then your password stays the same. | UGC (email) |
 | settings-account.html | Magic link | toggle-label | Log in with a magic link | |
 | settings-account.html | Magic link | helper | Passwordless email log-in. | |
 | settings-account.html | Magic link | toggle-label | On | switch state |
@@ -1449,7 +1483,7 @@
 - **Taken off at stage 12, by the decision of the user.** The hedges and prototype notes below stand in the grey files only. That a price is a hypothesis is said in the documents.
 - **Hypothesis hedges:** "Pricing is a working figure [?]" (invite-owner, upgrade); "Hypothesis" / "Hypothesis pricing" badges (pricing, settings-plan); "All pricing is a hypothesis". The `[?]` marker must not ship.
 - **Pending legal / contact:** "Last updated: pending legal review", "Final wording is pending legal review" (x5, legal), "Exact address pending", "support@brio.example", "Exact response times are being finalized" (contact).
-- **Prototype notes:** "Amounts are a hypothesis. Download is not wired up in this prototype." (settings-plan).
+- **Prototype notes:** "Amounts are a hypothesis. Download is not wired up in this prototype." (settings-plan, the grey screen).
 - **Wireframe nav aids (not product copy):** "Continue to confirmation" (checkin-questions-loading; "If sending fails" was removed after v1.0); "Back to Dashboard, or see the all screens hub" and the whole `toast.html` component-reference surface ("Component", "When to use which", "aria-live", "role=dialog").
 
 ### C5. Near-duplicate state messages worded differently
@@ -2193,9 +2227,8 @@ Gone with the old look: "Employee wellbeing, without surveillance" and its parag
 | invite-owner.html, on a paid plan, in the prototype, by script | Enter your owner's email. Your plan includes the owner dashboard, so there is nothing more to pay. / Send invite |
 | upgrade.html, to Growth, in the prototype, by script | Upgrade to Growth / Turns on the owner dashboard, the full pulse with trends, multi-team, and integrations, for a team of any size. You can leave without being charged. / {n} seats x $9, billed monthly |
 | settings-plan-free.html | Upgrade / 18 people on a plan for 10 / Starter covers up to 50 people, $90 / month for 18 seats. |
-| settings-plan.html, on Growth, in the prototype, by script | Growth / $9 / seat / month, billed monthly / Includes the owner dashboard. / {n} seats / Tied to your team size. |
 | settings-plan.html and its dialogs | 18 of 50 seats used |
-| settings-plan-confirm.html, -downgrade.html, -error.html, with a change planned, in the prototype, by script | Keep the change to {plan} |
+| settings-plan-confirm.html, -downgrade.html, -error.html, -growth-starter.html, -growth-free.html, with a change planned, in the prototype, by script | Keep the change to {plan} |
 | settings-notifications.html | Alert when the team dips |
 | checkin-questions-loading.html | This takes a moment. It finishes on its own, and your answer is only recorded once. When it is sent, you see the confirmation. |
 | every Copy button | Copied, for two seconds, only when the text is on the clipboard |

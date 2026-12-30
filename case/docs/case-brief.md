@@ -19,7 +19,7 @@ Small companies want to know how their team is. Their people do not trust an "an
 | "9 of 12, visual layer in progress" | 13 of 13, finished and published | `README.md`, Status |
 | Timeline Jun to Aug 2026 | Jun to Dec 2026 | `git log` |
 | Tags "Research and architecture", "Shown here: research, journey, architecture" | The whole product: research, architecture, interface, design system, hand-off | `README.md` |
-| 47 screens and 99 state pages | 47 screens, 140 pages with their states | `design/`, counted |
+| 47 screens and 99 state pages | 47 screens, 152 pages with their states | `design/`, counted |
 | Grey stills of the check-in and the dashboard | Colour stills in `case/media/`. Keep one grey still for the "before" | this folder |
 | Decision D4, "It looks like a privacy product, not a wellness brand" | The look has changed. See "The look is weather" below. "No success colour" still holds | `docs/decisions.md`, D-16, D-43 |
 | Diagram line "Workload is the driver" | The product names no cause: one question cannot know it. Use "The team is holding steady this week." | `design/dashboard.html` |
@@ -73,7 +73,7 @@ Keep the four mechanisms. Add what they look like now: before the question, the 
 
 *Pictures:* `pulse-dip`, `dashboard-dip`.
 
-### 7. A system that holds 140 pages
+### 7. A system that holds 152 pages
 
 > Every page is built from the same 40 components and 5 patterns, in a light and a dark theme. A page holds no styles of its own, and a script checks that.
 
@@ -94,7 +94,7 @@ Say this plainly. It is a strength of the case, and a reader who opens the repos
 | Number | What it is | Where |
 |---|---|---|
 | 47 | screens | `design/_nav.js` |
-| 140 | pages with their states | `design/*.html` without `overview.html` |
+| 152 | pages with their states | `design/*.html` without `overview.html` |
 | 54 | pages specified before a wireframe | `ia/docs/pages/` |
 | 40 and 5 | components and patterns | `design/system/components/`, `design/system/patterns/` |
 | 2 | themes, light and dark | `design/system/tokens.css` |

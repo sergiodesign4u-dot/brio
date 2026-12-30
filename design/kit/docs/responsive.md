@@ -420,16 +420,16 @@ Corpus: all 99 grey pages, grouped by the 47 nodes of `screens.md`. States live 
 | 5.0 Program library | program-library x4 | Chooses a program | wider: grid | auto-fill, already fluid | the split-view candidate with 5.1 is rejected, see below |
 | 5.1 Program detail | program-detail x7 | Runs the program | wider: grid | content grid of cards + description in a measure | |
 | 5.2 Check-in setup | check-in-setup x3 | Sets up the questions | wider: grid | questions + privacy preview side by side | J3 is visible during setup |
-| 6.0 Team roster | team-roster x7 | Invites and resends | wider: grid | invite card + list. 6.1 manage is a dialog, same | |
+| 6.0 Team roster | team-roster x7, and later its dialogs, -sent and -code | Invites and resends | wider: grid | invite card + list. 6.1 manage is a dialog, same | |
 | 7.0 Share with owner | share-owner | Hands the read to the owner | wider: grid | content grid | S2, J1 |
 | 7.1 Invite owner + upgrade | invite-owner, -sent | Invites the owner | wider: grid | content grid; the plan grid measures its own place (inline 460 in grey). -sent is the same | |
 | 7.2 Upgrade | upgrade | Decides about payment | same | dialog of fixed width; the plan grid inside measures the dialog (@container) | |
 | 7.3 Payment failed | payment-failed | Fixes the payment | same | dialog | |
 | 8.0 Settings | settings | Chooses a section | wider: air | list in a container (inline 640 in grey) | split-view 8.0 + 8.x is rejected, see below |
-| 8.1 Plan | settings-plan, and six states of a change | Looks at the plan and invoices | wider: grid | content grid | |
+| 8.1 Plan | settings-plan, on Free and on Growth, and the states of a change | Looks at the plan and invoices | wider: grid | content grid | |
 | 8.2 Privacy center | settings-privacy | Checks what the owner sees | wider: grid | content grid | J3 |
 | 8.3 Notifications | settings-notifications | Turns on emails | wider: air | list in a container (inline 720 in grey) | |
-| 8.4 Account | settings-account, -delete | Edits the account | wider: air | form in a container (560 in grey); deletion is a dialog | |
+| 8.4 Account | settings-account, -delete, -email, -password and their states | Edits the account | wider: air | form in a container (560 in grey); deletion is a dialog | |
 | 9.0 Owner dashboard | owner-dashboard, -empty | Marcus reads the number and the trend in 2 minutes | wider: air | one column in a measure (560 in grey). Deliberately not a grid | one read, principle 5 |
 | 9.2 Owner digest | owner-digest | Reads the email | same | email of 600px, rules of mail clients | |
 | 10.0-10.6 Check-in (7 nodes) | checkin-entry, -privacy, -questions x2, -complete, -expired, -already, -submit-error | Yemi answers in under 30 seconds | same | narrow column 480 | J4, J3: the disclosure before question 1 at any width |

@@ -47,14 +47,15 @@
                 <label class="k" for="acct-name">Name</label>
                 <div class="wf-copy">
                   <input class="wf-input" id="acct-name" value="Priya Nair">
-                  <button class="wf-btn" type="button" aria-label="Save name">Save</button>
+                  <button class="wf-btn" type="button" aria-label="Save name" disabled>Save</button>
                 </div>
+                <p class="wf-sr" id="name-say" role="status"></p>
               </div>
               <div class="wf-field">
                 <label class="k" for="acct-email">Email</label>
                 <div class="wf-copy">
                   <input class="wf-input" id="acct-email" type="email" value="priya@acme.co" readonly>
-                  <button class="wf-btn" type="button" aria-label="Change email">Change</button>
+                  <a class="wf-btn" href="settings-account-email.html" aria-label="Change email">Change</a>
                 </div>
                 <p class="wf-micro">A new email must be confirmed before it takes effect, so a typo cannot lock you out.</p>
               </div>
@@ -62,7 +63,7 @@
                 <label class="k" for="acct-pass">Password</label>
                 <div class="wf-copy">
                   <input class="wf-input" id="acct-pass" type="password" value="password" readonly aria-label="Password">
-                  <button class="wf-btn" type="button" aria-label="Change password">Change</button>
+                  <a class="wf-btn" href="settings-account-password.html" aria-label="Change password">Change</a>
                 </div>
               </div>
             </form>

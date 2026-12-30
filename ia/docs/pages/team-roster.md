@@ -36,6 +36,7 @@ So the members list and the participation rate sit on the same page but are neve
 - **Empty (first run, no members):** just the invite block with "Invite your team to get started"; no list yet. Never a dead-end.
 - **Pending invites:** members show an invited status with a Manage action (to 6.1).
 - **Open cycle (D1, no live count):** while a cycle is open, the participation area shows "results appear after the cycle closes" with no running tally, consistent with 4.4. The share appears only after the cycle closes at minimum-N.
+- **Regenerate the join code:** `design/team-roster-code.html`, a 0.5 dialog, because the old code and link stop at once. Then 6.0 shows the new ones and says so. Invites sent by email carry a link of their own and keep working (10.0, D-56).
 - **Loading:** skeleton invite block and list.
 - **Error:** "Could not load your team" with "Try again", plus a link to 4.0, never a dead-end (MS4).
 - **Guest / Owner:** redirect to 2.1 Log in / 9.0 Owner dashboard (owners do not manage the roster).

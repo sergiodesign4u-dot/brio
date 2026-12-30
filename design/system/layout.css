@@ -123,8 +123,9 @@
 :where(.wf-btns) > :where(span.wf-micro) {
   align-self: center;
 }
-/* a list and a strip between the words and the field of a dialog, 8.4 */
+/* a list, a strip or a field after the words of a dialog, 8.4 */
 :where(.wf-dialog) > :where(p) + :where(.wf-list),
+:where(.wf-dialog) > :where(p:not(.wf-micro)) + :where(.wf-field),
 :where(.wf-dialog) > :where(.wf-strip2) + :where(.wf-field) {
   margin-top: var(--space-4);
 }
@@ -157,6 +158,14 @@
   padding-bottom: var(--space-8);
 }
 .wf-stage + .wf-part {
+  padding-top: var(--space-7);
+}
+/* D-57. --space-8 is the air between two parts of a page. At the top of a screen with no sky there is
+ * no part above, only the bar, and a header is one block with what it names: both take the step a part
+ * takes under a sky. */
+.wf-content > header.wf-part:first-child,
+.wf-content > header.wf-part:first-child + .wf-part:not(.near),
+.wf-content > header.wf-part:first-child + form > .wf-part:first-child {
   padding-top: var(--space-7);
 }
 .wf-screen .wf-part h2 {

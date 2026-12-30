@@ -241,7 +241,7 @@ INCLUDES: check-in reminder toggle and cadence · weekly operator digest · mont
 
 **8.4 Account settings** · section · supporting (identity and password)
 INCLUDES: name · email · password · magic-link · sign out · delete account (GDPR erasure)
-→ 8.0 Settings
+→ 8.0 Settings · 2.4 Reset password (change password, by a link)
 
 ### Cluster 9 - Owner surface, aggregate-only, secondary  [O] (under 2 min, one read)
 

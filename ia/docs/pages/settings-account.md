@@ -24,8 +24,9 @@ The 8.0 Settings shell chrome (app chrome and the section pane), the auth input 
 ### States
 
 - **Default:** the name, email, password and magic-link, sign out, and the delete-account danger block.
-- **Editing a field:** Save enabled on change; a lightweight saved confirmation; errors keep the entered value, never a dead-end.
-- **Change email (pending verification):** a note that the new email must be confirmed (reuses the 2.2 pattern); the old email stays active until verified.
+- **Editing a field:** Save enabled on change; "Saved." under the field; errors keep the entered value, never a dead-end.
+- **Change email:** `design/settings-account-email.html`, a 0.5 dialog with one field; a wrong address is told under it, `design/settings-account-email-error.html`. Then 8.4 says where the link went, `design/settings-account-email-sent.html`, with Resend and a way to take the change back; the old email stays active until the link is opened. Opened, it leads to 8.4, which says that the email is changed, `design/settings-account-email-changed.html`.
+- **Change password:** `design/settings-account-password.html`, a 0.5 dialog that sends the link of 2.4 to the current email; `design/settings-account-password-sent.html` says so. A person who logs in with a link has no password to type, so the current one is not asked for (D-56).
 - **Delete confirm (0.5 dialog):** the destructive confirm, stating what is erased and requiring an explicit confirmation; Cancel is the always-present safe exit (close, Esc, and scrim all dismiss without deleting); the full 0.5 a11y contract applies.
 - **Deleting / deleted:** a brief working state, then sign-out and erasure; the account cannot be recovered, stated plainly. It ends on 2.1, which says that the account and the company data are deleted (`design/login-deleted.html`).
 - **Guest / Owner:** redirect to 2.1 Log in / 9.0 Owner dashboard.

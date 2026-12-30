@@ -587,3 +587,24 @@ Seen in the same pass, nothing to fix: twelve main screens at the top, the keybo
 10. **Pictures no page shows are deleted;** git keeps them. The prompts of the old photographs stay in `design/visuals/README.md`.
 
 **Left as it is:** a payment given up on 7.3 leads to 4.0, as D-52 says.
+
+## D-56 - The buttons that answered nothing, and the way down from Growth
+
+**29 December 2026.** The audit left five buttons without an answer and Growth without a way down. The user asked to draw them. Twelve new pages; the product is 152.
+
+1. **A name is saved in place.** "Save" wakes when the name has changed, and "Saved." stands under the field.
+2. **A new email waits for its link.** The old one logs in until then, and the change can be sent again or taken back.
+3. **A password is changed by the link of 2.4,** sent to the current email. Rejected: a dialog with the old and the new password, because a person who logs in with a link may have none, and 2.4 already sets one.
+4. **"Regenerate code" asks first,** because the old code and link stop at once. Nobody leaves the team, and an invite sent by email keeps working.
+5. **"Download" gives a PDF.** The one in the prototype says that it is a sample.
+6. **Growth has pages of its own,** not the page of Starter changed by the script. A move down to Starter or to Free follows D-41: it starts with the next paid month, is never refused, and can be taken back.
+7. **"Resend" on 2.2 and 2.4 says where the link went.** It answered nothing either, and the audit had missed it.
+
+**Not decided then:** what a team of more than 50 pays on Starter. Answered in D-57.
+
+## D-57 - Fifty seats after Growth, and a header with no hole above it
+
+**30 December 2026.** Two decisions of the user.
+
+1. **A team of more than 50 that moves from Growth to Starter pays for 50 seats,** the people the plan covers. New check-ins stop until the roster has 50 people or fewer (D-41), so a charge for everyone would sell what does not work. Rejected: a charge for every person on the team.
+2. **A screen with no sky starts close to its bar.** `--space-8`, 56 to 112px, is the air between two parts of a page. It also stood above the first header, where there is no part, and between a header and what it names. Both now take `--space-7`, 40px, the step a part already takes under a sky. The rule is one, in `design/system/layout.css`; 49 pages moved. Between two parts of a page nothing changed.

@@ -14,7 +14,7 @@
 2. **Current tier card**: which plan the account is on (Free, Starter, or Growth), the per-seat price (flagged a hypothesis), the billing cadence, and the next renewal date. The plain answer to "what am I paying and when".
 3. **Seats and usage**: how many seats are used of the plan's limit (for example, 18 of 50), tied to team size, with a simple usage bar. This is the honest read that drives an upgrade before the limit is hit.
 4. **Change plan**: the primary action. From Free it opens 7.2 Upgrade or paywall, for Starter or for Growth, charged at once (D-55); from a paid plan it opens the change of plan dialog (the same 0.5 modal) to upgrade, or to downgrade. Below it, the tier comparison (the 0.6 tiers via the 7.1 plan cards) with the current plan marked and a per-tier action.
-5. **Invoices**: a list of past charges (date, amount as a hypothesis, download), so the operator has a billing record. Download is a stub at wireframe level.
+5. **Invoices**: a list of past charges (date, amount as a hypothesis, download), so the operator has a billing record. Download gives the invoice as a PDF.
 
 ### Components used
 
@@ -30,6 +30,8 @@
 - **Change of plan, running:** `design/settings-plan-loading.html`. The dialog stays open, both actions are disabled, the pressed one says what is going on.
 - **Change of plan, failed:** `design/settings-plan-error.html`. The dialog and its numbers stay; the message stands beside Try again; the current plan is kept.
 - **Change of plan, down to Free:** `design/settings-plan-downgrade.html`. The same dialog, never a refusal: it is also the way to cancel. When the team is larger than the plan it says what stops, when, and what brings it back, with a way to 6.0. Nobody is removed automatically (D-41).
+- **On Growth:** `design/settings-plan-growth.html`. No plan above it, so there is no "Change plan"; the list beside opens a move down.
+- **Change of plan, down from Growth:** `design/settings-plan-growth-starter.html` and `design/settings-plan-growth-free.html`. The same dialog and the same rule: it starts with the next paid month, and a team larger than the plan is told what stops (D-41) and pays for the 50 seats Starter covers (D-57). Accepted: `design/settings-plan-growth-scheduled-starter.html`, `design/settings-plan-growth-scheduled-free.html` (D-56).
 - **Change of plan, scheduled:** `design/settings-plan-scheduled.html`, and `design/settings-plan-scheduled-free.html` for a move to Free. The accepted change is said in place: the date it starts, the current plan until then, and one action that takes it back.
 - **Loading:** skeleton for the tier card, usage, and invoices while billing resolves.
 - **Guest / Owner:** redirect to 2.1 Log in / 9.0 Owner dashboard (the owner does not manage the plan).

@@ -188,7 +188,7 @@ Nothing moves when the shell changes at 45rem either. It happens while a person 
 
 ## Screen by screen
 
-The inventory below is sorted by moment; this cut is sorted by screen, for whoever draws the next one. It is counted, not written: the markup of every coloured page was searched on 29 December 2026 for the components that move. 140 pages, a Sky on 113 of them; on 4 the Sky is the only thing that moves. At stage 11 it was counted on the 99 grey pages.
+The inventory below is sorted by moment; this cut is sorted by screen, for whoever draws the next one. It is counted, not written: the markup of every coloured page was searched on 29 December 2026 for the components that move. 152 pages, a Sky on 114 of them; on 4 the Sky is the only thing that moves. At stage 11 it was counted on the 99 grey pages.
 
 **How to read a row.** Each component brings its own movement, with its duration, curve and reduced motion, from the table Components. Nothing is added on the screen. A focus ring and an underline are on every page and answer at once, so they are not repeated here. A Sky drifts, and with less motion it is one still frame.
 
@@ -292,6 +292,7 @@ The inventory below is sorted by moment; this cut is sorted by screen, for whoev
 | 6.0 | team-roster-revoke.html | Button, Input, Copy field, App bar, App footer | Dialog, already open here | Sky |
 | 6.0 | team-roster-member.html | Button, Input, Copy field, App bar, App footer | Dialog, already open here | Sky |
 | 6.0 | team-roster-remove.html | Button, Input, Copy field, App bar, App footer | Dialog, already open here | Sky |
+| 6.0 | team-roster-code.html | Button, Input, Copy field, App bar, App footer | Dialog, already open here | Sky |
 | 7.0 | share-owner.html | Button, App bar, App footer |  | Sky |
 | 7.0 | share-owner-dip.html | Button, App bar, App footer |  | Sky |
 | 7.0 | share-owner-access.html | Button, App bar, App footer |  | Sky |
@@ -309,9 +310,20 @@ The inventory below is sorted by moment; this cut is sorted by screen, for whoev
 | 8.1 | settings-plan-downgrade.html | Button, App bar, App footer | Dialog, already open here |  |
 | 8.1 | settings-plan-scheduled.html | Button, App bar, App footer |  |  |
 | 8.1 | settings-plan-scheduled-free.html | Button, App bar, App footer |  |  |
+| 8.1 | settings-plan-growth.html | Button, App bar, App footer |  |  |
+| 8.1 | settings-plan-growth-starter.html | Button, App bar, App footer | Dialog, already open here |  |
+| 8.1 | settings-plan-growth-free.html | Button, App bar, App footer | Dialog, already open here |  |
+| 8.1 | settings-plan-growth-scheduled-starter.html | Button, App bar, App footer |  |  |
+| 8.1 | settings-plan-growth-scheduled-free.html | Button, App bar, App footer |  |  |
 | 8.2 | settings-privacy.html | App bar, App footer |  |  |
 | 8.3 | settings-notifications.html | Status pill, the switch, App bar, App footer |  |  |
 | 8.4 | settings-account.html | Button, Input, Status pill, the switch, Copy field, App bar, App footer |  |  |
+| 8.4 | settings-account-email.html | Button, Input, Status pill, the switch, Copy field, App bar, App footer | Dialog, already open here |  |
+| 8.4 | settings-account-email-error.html | Button, Input, Status pill, the switch, Copy field, App bar, App footer | Dialog, already open here |  |
+| 8.4 | settings-account-email-sent.html | Button, Input, Status pill, the switch, Copy field, App bar, App footer |  |  |
+| 8.4 | settings-account-email-changed.html | Button, Input, Status pill, the switch, Copy field, App bar, App footer |  |  |
+| 8.4 | settings-account-password.html | Button, Input, Status pill, the switch, Copy field, App bar, App footer | Dialog, already open here |  |
+| 8.4 | settings-account-password-sent.html | Button, Input, Status pill, the switch, Copy field, App bar, App footer |  |  |
 | 8.4 | settings-account-delete.html | Button, Input, Status pill, the switch, Copy field, App bar, App footer | Dialog, already open here |  |
 | 9.0 | owner-dashboard.html | App bar |  | Sky |
 | 9.0 | owner-dashboard-empty.html | App bar |  | Sky |
