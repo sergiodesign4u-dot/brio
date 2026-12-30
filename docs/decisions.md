@@ -608,3 +608,7 @@ Seen in the same pass, nothing to fix: twelve main screens at the top, the keybo
 
 1. **A team of more than 50 that moves from Growth to Starter pays for 50 seats,** the people the plan covers. New check-ins stop until the roster has 50 people or fewer (D-41), so a charge for everyone would sell what does not work. Rejected: a charge for every person on the team.
 2. **A screen with no sky starts close to its bar.** `--space-8`, 56 to 112px, is the air between two parts of a page. It also stood above the first header, where there is no part, and between a header and what it names. Both now take `--space-7`, 40px, the step a part already takes under a sky. The rule is one, in `design/system/layout.css`; 49 pages moved. Between two parts of a page nothing changed.
+
+## D-58 - The parts of a page with no sky stand closer
+
+**30 December 2026.** The user accepted it after D-57. Next to a header 40px under its bar, 96px between two parts looked like a hole. On a page that starts with a header and not with a sky, the parts and the end of the page take a new token, `--space-part`, 48 to 64px. A page under a sky keeps `--space-8`: there the space separates large scenes. Rejected: a smaller `--space-8` for every page, because it would also press the home page and the dashboards.

@@ -157,10 +157,18 @@
 .wf-part:last-child {
   padding-bottom: var(--space-8);
 }
+/* D-58. A page with no sky is a page of work: its parts stand closer. :where() keeps the weight of one
+ * class, so .near and the step under a header still win. */
+:where(.wf-content:has(> header.wf-part:first-child)) .wf-part {
+  padding-top: var(--space-part);
+}
+:where(.wf-content:has(> header.wf-part:first-child)) .wf-part:last-child {
+  padding-bottom: var(--space-part);
+}
 .wf-stage + .wf-part {
   padding-top: var(--space-7);
 }
-/* D-57. --space-8 is the air between two parts of a page. At the top of a screen with no sky there is
+/* D-57. The air between two parts of a page is wide. At the top of a screen with no sky there is
  * no part above, only the bar, and a header is one block with what it names: both take the step a part
  * takes under a sky. */
 .wf-content > header.wf-part:first-child,
