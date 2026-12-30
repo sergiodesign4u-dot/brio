@@ -42,7 +42,7 @@ This is a clickable product, not an application: no data, no API, no router. Eve
 The checks are in `design/kit/tools/` and `handoff/tools/`. They need Node and a global Playwright.
 
 - **A change to the system:** `capture.mjs` before and after, then `diff.mjs`. Whatever moved and was not meant to is a defect.
-- **A change to a screen:** `contract.mjs`, `errors.mjs`, `sweep.mjs` and `motion.mjs`, then your own eyes at phone and desktop width.
+- **A change to a screen:** `contract.mjs`, `errors.mjs`, `walks.mjs`, `sweep.mjs` and `motion.mjs`, then your own eyes at phone and desktop width.
 - **After either:** `node handoff/tools/map.mjs`, `node handoff/tools/a11y.mjs contrast` (also `focus`, `zoom`, `structure`), then `node handoff/tools/page.mjs`.
 
 The rules for Claude are in [CLAUDE.md](CLAUDE.md), for the Codex reviewer in [AGENTS.md](AGENTS.md).
