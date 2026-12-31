@@ -135,11 +135,11 @@ The theme lives in `tokens.css` and nowhere else. A role is declared twice at th
 | `.cookie-*` | 11.3 Cookie consent | the banner and its settings |
 | `.fb-note` | 11.4 Toast | a note under a section title |
 
-Three rules stand on no page today and wait to be deleted: `.wf-seepanel`, `.wf-pill` and `.wf-eta` (counted on 29 December 2026).
+**Updated 31 December 2026.** Eleven classes no screen wore left the system (D-59), these three among them: `.wf-seepanel`, `.wf-pill`, `.wf-eta`.
 
 The moment a second screen picks one of them up, it leaves the file and becomes a component with the full five. One is worth watching, because it carries the trust argument: `.wf-saved`.
 
-**Updated at stage 12.** The still grey one-offs entered `oneoff.css` before their screens; five classes became components (Requirements list, See row, Plan card, Question set, Toast) and the rest were merged into what exists. The rename map is in `rollout.md`.
+**Updated at stage 12.** The still grey one-offs entered `oneoff.css` before their screens; five classes became components (Requirements list, See row, Plan card, Question set, Toast) and the rest were merged into what exists. The rename map is in git, `288c1f9:design/kit/docs/rollout.md`.
 
 
 ---
@@ -196,7 +196,7 @@ The component part is the five things above with its reasoning; the composition 
 | # | Rule | Class | Where it comes from | Components | Check at a glance |
 |---|---|---|---|---|---|
 | U1 | One `h1` per screen. | composition | Counter: 100 of 100 grey pages, never two. Decided above: the wireframe contract in `CLAUDE.md` and `wireframes/docs/conventions.md` line 27 | none, base type | count `h1`: exactly one |
-| U2 | Outside the App bar and a Dialog, every `.wf-btn.solid` on a screen leads to the same place. A second action takes the outline `.wf-btn`. | composition | Decided above: "exactly one main action per screen" in the wireframe contract of `CLAUDE.md`, `conventions.md` lines 49 and 71. Counter: the literal "one solid per screen" fails on 15 pages, all of them repeats of one action (Pricing says "Start free" four times); by destination it holds on 98 of 99 pages. The one breach, `contact`, is in `backlog.md` | Button, Action pair | list the targets of every solid button outside `.wf-appbar` and `.wf-dialog`: one target |
+| U2 | Outside the App bar and a Dialog, every `.wf-btn.solid` on a screen leads to the same place. A second action takes the outline `.wf-btn`. | composition | Decided above: "exactly one main action per screen" in the wireframe contract of `CLAUDE.md`, `conventions.md` lines 49 and 71. Counter: the literal "one solid per screen" fails on 15 pages, all of them repeats of one action (Pricing says "Start free" four times); by destination it holds on 98 of 99 pages. The one breach, `contact`, was closed at stage 12 (`history.md`) | Button, Action pair | list the targets of every solid button outside `.wf-appbar` and `.wf-dialog`: one target |
 | U3 | One Dialog at a time, and at most one solid Button inside it. | composition | Counter: 7 grey screens carry a dialog, never two, never two solid buttons in one | Dialog, Button | count `.wf-dialog` and the solid buttons inside it: at most one each |
 | U6 | One Outcome badge per screen. | composition | Counter: 8 grey screens, never two | Outcome badge | count `.wf-badge`: at most one |
 | U7 | One Content grid per screen. | composition | Counter: on 33 grey screens, never two | Content grid | count `.wf-grid`: at most one |

@@ -146,7 +146,7 @@
       <li><strong>Payment</strong>: a card block (card number, expiry, security code). The structural place for the payment-provider element.</li>
       <li><strong>Primary and recoverable exit</strong>: "Upgrade now" (pay) as the primary; "Stay on Free" as the always-present exit back to the page of origin. On failure, to 7.3.</li>
     </ol>
-    <p><strong>Components used:</strong> the canonical 0.5 Dialog / modal shell (scrim, centered modal on desktop, bottom sheet on mobile, full a11y contract), the 0.6 Starter tier, and standard payment inputs. No new global; this is a 0.5 instance, registered as a 0.5 consumer.</p>
+    <p><strong>Components used:</strong> the canonical 0.5 Dialog / modal shell (scrim, one centered panel at every width (D-40), full a11y contract), the 0.6 Starter tier, and standard payment inputs. No new global; this is a 0.5 instance, registered as a 0.5 consumer.</p>
   </section>
 
   <!-- States -->
@@ -174,7 +174,7 @@
   <section id="mockup">
     <div class="section-label">Black and white, wireframe level</div>
     <h2>Wireframe</h2>
-    <p>No color and no brand: structure only, color arrives at Concept (stage 06). A centered modal over the dimmed 7.1 on desktop, a bottom sheet on mobile; the price is shown before payment and the recoverable exit is always present.</p>
+    <p>No color and no brand: structure only, color arrives at Concept (stage 06). A centered modal over the dimmed 7.1 at every width; the mobile drawing below is older than D-40 and shows a sheet; the price is shown before payment and the recoverable exit is always present.</p>
 
     <div class="wf-row">
       <div style="flex:1;min-width:320px;">
@@ -210,7 +210,7 @@
       </div>
 
       <div>
-        <div class="wf-cap" style="margin-bottom:8px;">Mobile 360px, bottom sheet</div>
+        <div class="wf-cap" style="margin-bottom:8px;">Mobile 360px, drawn before D-40: the dialog is centred</div>
         <div class="wf-phone">
           <div class="wf-scrim-fill"></div>
           <div class="wf-sheet">
@@ -225,7 +225,7 @@
             <div class="wf-plain" style="text-align:center;margin-top:9px;"><span class="wf-link">Stay on Free</span></div>
           </div>
         </div>
-        <div class="wf-note">bottom sheet with grab handle &middot; same order &middot; exit always in view.</div>
+        <div class="wf-note">older drawing, the product centres the dialog (D-40) &middot; same order &middot; exit always in view.</div>
       </div>
     </div>
   </section>

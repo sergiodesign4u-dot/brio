@@ -49,7 +49,7 @@ Resend (pending) is the primary; Revoke or Remove is the destructive secondary, 
 
 ### Adaptive (mobile-first)
 
-- **Mobile, base 360px:** a full-width sheet from the bottom, actions stacked, comfortable tap targets.
+- **Mobile, base 360px:** the same centered panel as on desktop, not a bottom sheet (D-40), actions stacked, comfortable tap targets.
 - **Desktop, 900px and up:** a centered modal over an inert, dimmed roster, per 0.5.
 
 ## Canonical reuse and next

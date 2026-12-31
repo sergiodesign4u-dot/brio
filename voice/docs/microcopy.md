@@ -270,7 +270,7 @@
 | contact.html | Aside 3 | body | Messages here are support requests, not wellbeing data. They are never mixed with the private, aggregate-only check-ins. | |
 | contact.html | Final CTA | heading | Start free in five minutes | |
 | contact.html | Final CTA | button | Start free | |
-| contact-error.html | Error banner | state-message | Could not send. Please try again, or email us directly at support@brio.example. | |
+| contact-error.html | Error banner | state-message | Could not send. Try again, or email us directly at support@brio.example. | |
 | contact-error.html | Form | button | Try again | divergence: "Try again" vs "Retry" |
 | contact-error.html | Form | button | Email us directly | |
 | contact-error.html | Form | helper | Your message is kept as you wrote it. | |
@@ -839,7 +839,7 @@
 | check-in-setup.html | Save bar | button | Back to program | |
 | check-in-setup.html | Save bar | helper | Your changes apply from the next cycle, not the open one. | program already active |
 | check-in-setup.html | Save bar | helper | This starts the program. The first check-in goes out now, or on Monday if you start on a Friday or at the weekend. | opened from a draft or an ended program |
-| check-in-setup-error.html | Error | state-message | Could not save. Your setup is kept, please try again. | cf company "Could not save. Your details are kept, please try again." |
+| check-in-setup-error.html | Error | state-message | Could not save. Your setup is kept. Try again. | cf company "Could not save. Your details are kept, please try again." |
 | check-in-setup-error.html | Save bar | button | Try again | divergence: "Try again" vs "Retry" |
 | check-in-setup-error.html | Save bar | helper | Your questions and cadence are kept as you left them. | |
 | check-in-setup-loading.html | Save bar | button | Saving... | busy state |
@@ -1025,7 +1025,7 @@
 | settings-plan.html | Seats | heading | Seats and usage | |
 | settings-plan.html | Seats | metric | 18 of 50 | illustrative |
 | settings-plan.html | Seats | metric | seats used | |
-| settings-plan.html | Seats | helper | Tied to your team size. If you reach 50, Brio prompts you to change plan and your check-ins keep running. | |
+| settings-plan.html | Seats | helper | Tied to your team size. If your team passes 50, Brio prompts you to change plan. An open check-in runs to its end, and new ones wait until your team fits or you change plan. | |
 | settings-plan.html | Seats | button | Change plan | |
 | settings-plan.html | Compare | heading | Compare plans | |
 | settings-plan.html | Compare Free | plan-name | Free | helper "Up to 10 seats. No owner dashboard." |
@@ -1656,7 +1656,7 @@ The grey screen is the source: it passed the voice pass (the user's decision, st
 | settings-account.html | Log in with a magic link |
 | settings-account.html | Passwordless email log-in. |
 | settings-notifications.html | Notifications never include individual data, only aggregate results. |
-| settings-plan.html | Tied to your team size. If you reach 50, Brio prompts you to change plan and your check-ins keep running. |
+| settings-plan.html | Tied to your team size. If your team passes 50, Brio prompts you to change plan. An open check-in runs to its end, and new ones wait until your team fits or you change plan. |
 | settings-privacy.html | No live count. While a cycle is open, no one sees a live count of who has answered. |
 | settings.html | Logged in as priya@acme.co |
 | settings.html | Your subscription, seats, and invoices |
@@ -2244,3 +2244,20 @@ Gone with the old look: "Employee wellbeing, without surveillance" and its parag
 | settings-privacy.html | You also see who was invited, never who answered / Any individual response, a name beside an answer, or who answered |
 | legal.html | Brio uses necessary cookies to run the site and keep you logged in. With your consent it also uses analytics cookies, to see how the site is used. It does not use advertising cookies. |
 | pricing.html, the card of Free for a logged-in operator, in the prototype, by script | See your plan |
+
+### The audit of 31 December 2026
+
+*D-59. Strings that are new or reworded, and strings the screens carried and this file had missed. "By script" means `design/_nav.js`, as above.*
+
+| File | String |
+|---|---|
+| maintenance.html | Expected back on Aug 7 by about 14:00 UTC |
+| share-owner-dip.html | Team wellbeing has dropped for two weeks in a row. Your owner sees this read, the trend, and how much of the team answered. |
+| owner-invite.html | Priya Nair runs wellbeing at Acme Co. with Brio. You can now see how the team is: one score, its trend, and what it means. It takes under two minutes. |
+| program-detail-draft-money.html | A low-pressure read on how settled the team feels about money stress this week. One short check-in each week, in the Financial category. The team answers in under 30 seconds. You read an aggregate pulse; no individual answers are ever shown to anyone. |
+| program-detail-draft-ties.html | A sense of how connected people feel to the team, reported as a share, never as who. One short check-in each week, in the Social category. The team answers in under 30 seconds. You read an aggregate pulse; no individual answers are ever shown to anyone. |
+| team-roster.html and its dialogs, after a cycle with fewer than 5 answers, by script | No share / The last cycle closed with fewer than 5 answers. That way no single answer can be singled out. |
+| share-owner.html, with no closed read, by script | An example of the owner's view. Aggregate only, never who. |
+| settings-plan-growth-scheduled-starter.html, a team of more than 50, by script | New check-ins stop on that date until your team roster has 50 people or fewer. |
+| every invoice, as a PDF, by script | Brio / Invoice, {date} / Billed to: {company}, {email} / {plan}, {n} seats, one month / Total: {sum} / A sample from the Brio prototype. No payment was made. |
+| threshold-alert.html and its states, title of the page | What changed - Brio |

@@ -25,6 +25,7 @@
 - **Free plan:** current tier is Free; the emphasis is the upgrade path (Starter unlocks the owner dashboard, item 8); no invoices yet.
 - **Paid plan (Starter or Growth):** current tier shown with renewal date and seats used; invoices present; change plan can upgrade or downgrade.
 - **Near the seat limit:** the usage bar is close to full; a gentle prompt to upgrade before the limit is hit (never a hard block in this MVP).
+- **Past 50 on Starter:** A team that passes 50 on Starter: an open check-in runs to its end, and no new one starts until the team is 50 or fewer or the plan is Growth (D-59).
 - **Past-due / payment failed:** a banner links to fix billing, tying to 7.3 Payment failed; the plan stays active per the recovery rule.
 - **Change of plan, confirm:** `design/settings-plan-confirm.html`. The plan now and the plan next, each with its seats and monthly bill, and the date the change starts: the next billing cycle. Nothing changes before the answer.
 - **Change of plan, running:** `design/settings-plan-loading.html`. The dialog stays open, both actions are disabled, the pressed one says what is going on.

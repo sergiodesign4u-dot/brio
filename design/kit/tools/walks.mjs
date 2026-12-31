@@ -6,7 +6,7 @@
 import { open } from './_lib.mjs';
 const tab = t => `.wf-tab:has-text("${t}")`, S = '.wf-appbar a[href="settings.html"]';
 /* name, first page, steps, last page, text on it ("!" in front: text that must not be there).
- * A step is a selector to click, fill:<selector>=<value> or key:<key>. */
+ * A step is a selector to click, fill:<selector>=<value>, key:<key>, back: or reload:. */
 const W = [
   ['1 alert tab','threshold-alert',[tab('Dashboard')],'dashboard-alert.html'],
   ['1 alert crumb','threshold-alert',['.wf-content a[href="dashboard-alert.html"]'],'dashboard-alert.html'],
@@ -29,7 +29,7 @@ const W = [
   ['6 shared pulse','dashboard-shared',['text=View full pulse'],'team-pulse.html','!Share with your owner'],
   ['6 shared settings owner','dashboard-shared',[S,tab('Owner')],'share-owner-access.html'],
   ['7 paid share','dashboard',['text=Share with your owner'],'share-owner.html','Your plan includes the owner dashboard'],
-  ['7 paid invite','dashboard',['text=Share with your owner','.wf-btn:has-text("Invite your owner")','text=Send invite'],'invite-owner-sent.html','!Starter is on'],
+  ['7 paid invite','dashboard',['text=Share with your owner','.wf-btn:has-text("Invite your owner")','main a:has-text("Send invite")'],'invite-owner-sent.html','!Starter is on'],
   ['7 revoke','share-owner-access',['a[href="share-owner-revoke.html"]','.wf-dialog .wf-btn:has-text("Revoke access")'],'share-owner.html','Your plan includes'],
   ['8 ended','program-detail-ended',[tab('Programs')],'program-library-empty.html'],
   ['8 ended results','program-detail-ended',['text=View results',tab('Programs')],'program-library-empty.html'],
@@ -92,6 +92,33 @@ const W = [
   ['31 enter invite-owner', 'invite-owner', ['fill:#owner-email=a@b.co', 'key:Enter'], 'upgrade.html'],
   ['31 enter checkin-expired', 'checkin-expired', ['fill:main input=a@b.co', 'key:Enter'], 'checkin-privacy.html'],
   ['31 enter contact', 'contact', ['fill:#ct-name=a@b.co', 'key:Enter'], 'contact.html'],
+  /* the audit of 31 December 2026 (D-59): an address, seats, a removed person and an act survive the way there and back.
+   * back: is the button Back of the browser, reload: loads the page again */
+  ['40 owner mail','invite-owner',['fill:#owner-email=boss@real.co','text=Upgrade and invite','text=Upgrade now'],'invite-owner-sent.html','The invite went to boss@real.co'],
+  ['40 owner mail access','dashboard',['text=Share with your owner','.wf-btn:has-text("Invite your owner")','fill:#owner-email=boss@real.co','main a:has-text("Send invite")','text=Back to dashboard',tab('Owner')],'share-owner-access.html','!marcus@acme.co'],
+  ['40 sent reload','dashboard',['text=Share with your owner','.wf-btn:has-text("Invite your owner")','main a:has-text("Send invite")','reload:'],'invite-owner-sent.html','!Starter is on'],
+  ['40 paid reload','invite-owner',['text=Upgrade and invite','text=Upgrade now','reload:'],'invite-owner-sent.html','Starter is on, $90'],
+  ['41 seats plan','settings-plan-free',['main a.wf-btn[href="upgrade.html"]','fill:#seats=25','text=Upgrade now'],'settings-plan.html','25 of 50'],
+  ['41 seats invoice','settings-plan-free',['main a.wf-btn[href="upgrade.html"]','fill:#seats=25','text=Upgrade now'],'settings-plan.html','!Jun 12, 2026'],
+  ['41 seats dialog','settings-plan-free',['main a.wf-btn[href="upgrade.html"]','fill:#seats=25','text=Upgrade now','text=Change plan'],'settings-plan-confirm.html','$225 / month'],
+  ['41 seats 1,000','settings-plan-free',['a[aria-label="Upgrade to Growth"]','fill:#seats=1000','text=Upgrade now'],'settings-plan-growth.html','1,000 seats'],
+  ['41 stop said','settings-plan-free',['a[aria-label="Upgrade to Growth"]','fill:#seats=51','text=Upgrade now','a[aria-label="Change to Starter"]','.wf-dialog .solid'],'settings-plan-growth-scheduled-starter.html','until your team roster has 50 people or fewer'],
+  ['42 few team','dashboard-empty',[tab('Team')],'team-roster.html','!72%'],
+  ['42 few owner','dashboard-empty',[tab('Owner')],'share-owner.html','!holding steady'],
+  ['43 mail after log in','settings-account-email',['fill:#new-email=priya@new.co','text=Send confirmation link','text=confirm your new email','text="Log out"','main >> text="Log in"',S],'settings.html','Logged in as priya@new.co'],
+  ['43 growth after log in','settings-plan-growth',[S,'main a[href^="settings-account"]','text="Log out"','main >> text="Log in"',S,'main a[href^="settings-plan"]'],'settings-plan-growth.html'],
+  ['43 mail reload','settings-account-email',['fill:#new-email=priya@new.co','text=Send confirmation link','text=confirm your new email','reload:'],'settings-account-email-changed.html','log in with priya@new.co'],
+  ['44 back plan','settings-plan',['text=Change plan','.wf-dialog .solid','text=when Growth starts','text=Cancel the change to Growth','back:'],'settings-plan.html'],
+  ['44 back planned','settings-plan-growth',['a[aria-label="Change to Starter"]','.wf-dialog .solid','back:','back:'],'settings-plan-growth-scheduled-starter.html'],
+  ['44 back mail','settings-account-email-sent',['text=Cancel the change','back:'],'settings-account.html'],
+  ['44 back mail done','settings-account-email',['fill:#new-email=priya@new.co','text=Send confirmation link','text=confirm your new email','back:',S],'settings.html','Logged in as priya@new.co'],
+  ['44 back paid','dashboard-free',['text=Upgrade to Starter','text=Upgrade now','back:','back:'],'dashboard.html'],
+  ['45 removed','team-roster',['a[aria-label="Manage, Yemi O."]','text=Remove from team','.wf-dialog .solid',tab('Dashboard'),tab('Team')],'team-roster.html','17 people'],
+  ['45 removed two','team-roster',['a[aria-label="Manage, Yemi O."]','text=Remove from team','.wf-dialog .solid','a[aria-label="Manage, Sam K."]','text=Remove from team','.wf-dialog .solid','reload:'],'team-roster.html?removed=sam','16 people'],
+  ['46 pending','team-roster-pending',[tab('Dashboard')],'dashboard-first.html'],
+  ['46 empty','team-roster-empty',[tab('Dashboard')],'dashboard-first-noinvite.html'],
+  ['46 draft','program-detail-draft',[tab('Dashboard')],'dashboard-noprogram.html'],
+  ['46 alert error','threshold-alert-error',[tab('Owner')],'share-owner-dip.html'],
 ];
 const only = process.argv[2] && new RegExp(process.argv[2]), jobs = W.filter(w => !only || only.test(w[0]));
 if (!jobs.length) { console.error('no walk has this name'); process.exit(2); }
@@ -106,7 +133,7 @@ await Promise.all([0, 1, 2].map(async () => { while (next < jobs.length) {
     if (!first.ok()) throw new Error(`${first.status()} ${start}`);
     for (const k of steps) {
       if (k.startsWith('fill:')) { const at = k.indexOf('='); await p.locator(k.slice(5, at)).first().fill(k.slice(at + 1)); continue; }
-      if (k.startsWith('key:')) await p.keyboard.press(k.slice(4)); else await p.locator(k).first().click();
+      if (k === 'back:') await p.goBack(); else if (k === 'reload:') await p.reload(); else if (k.startsWith('key:')) await p.keyboard.press(k.slice(4)); else await p.locator(k).first().click();
       await p.waitForLoadState('load'); await p.waitForTimeout(150);
     }
     const got = p.url().split('/').pop(), body = (await p.innerText('body')).replace(/\s+/g, ' ');

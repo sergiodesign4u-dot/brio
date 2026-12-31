@@ -30,6 +30,7 @@
 - **Sending / submitting:** the primary control shows an in-progress state; the field locks.
 - **Confirmation (invite sent):** a success state, "your owner will get a link", with a way to preview what the owner receives (9.2 Monthly owner digest) and what the owner sees (`design/owner-dashboard-preview.html`, a preview of 9.0 with a way back to 4.0). The operator never enters the page of the owner itself.
 - **Owner already has access:** the owner's status is shown, with manage or revoke, rather than a fresh invite.
+- **Invite older than 7 days:** An owner invite older than 7 days leads to the owner's log in, where a new link is asked for (D-59); no screen is drawn for it.
 
 ### Primary CTA
 

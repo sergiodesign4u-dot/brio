@@ -38,7 +38,7 @@ The privacy mechanism is structural and cannot be turned off:
 
 **Compliance boundary conditions, not legal advice.** US primary, Europe secondary. Programs are voluntary and participation-based, never health-outcome-based (ADA). No health, medical or genetic questions (GINA). No clinical health data; mood check-ins are not clinical, and where exactly that line falls needs legal confirmation before launch (HIPAA-adjacent). Aggregate-only architecture supports GDPR data minimisation by construction; individual responses must remain deletable, and EU data residency is an open infrastructure decision.
 
-**Business model, still hypothesis:** per-seat SaaS. Free up to 10 employees, one program, operator-only score. Starter around $4-6 per seat for the full library, trends, and the owner dashboard - the owner dashboard is the paid feature, and the operator upgrades in order to give the owner visibility. Growth around $8-10 per seat for 51 to 200+, multi-team, integrations. All figures are benchmarked guesses, not commitments.
+**Business model, still hypothesis:** per-seat SaaS. Free up to 10 employees, one program, operator-only score. Starter around $4-6 per seat for trends and the owner dashboard - the owner dashboard is the paid feature, and the operator upgrades in order to give the owner visibility. Growth around $8-10 per seat for 51 to 200+, multi-team, integrations. All figures are benchmarked guesses, not commitments.
 
 ## Design principles
 

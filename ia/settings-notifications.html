@@ -146,22 +146,22 @@
     </div>
     <div class="crumb">IA / Detail Layer / Pages / Notifications (8.3) &middot; URL: /app/settings/notifications</div>
     <h1>Notifications</h1>
-    <p class="hero-intro">Where the operator decides what Brio sends and how often: the check-in reminders that keep participation up, the weekly team digest, the monthly owner digest (9.2), and how the threshold alert (4.2) is delivered. Unlike the read-only 8.2 Privacy center, these are real toggles. Email is the MVP channel; Slack is a later phase. Notifications never include individual data. For Priya the operator. Serves J4, item 9, item 10. Authenticated app view, so noindex. Source of truth: ia/docs/pages/settings-notifications.md.</p>
+    <p class="hero-intro">Where the operator decides what Brio sends: the check-in reminders that keep participation up, the weekly team digest, the monthly owner digest (9.2), and how the threshold alert (4.2) is delivered. Unlike the read-only 8.2 Privacy center, these are real toggles. Email is the MVP channel; Slack is a later phase. Notifications never include individual data. For Priya the operator. Serves J4, item 9, item 10. Authenticated app view, so noindex. Source of truth: ia/docs/pages/settings-notifications.md.</p>
   </section>
 
   <!-- Blocks -->
   <section id="blocks">
     <div class="section-label">Mobile-first priority</div>
     <h2>Content blocks</h2>
-    <p>Each notification is a toggle row: a label, a description, and an on or off switch, with cadence where it matters. The reminder cadence is the most consequential control, because it drives participation (H2).</p>
+    <p>Each notification is a toggle row: a label, a description, and an on or off switch. The switches are the only controls. The reminder switch is the most consequential, because it drives participation (H2).</p>
     <ol>
-      <li><strong>Check-in reminders</strong>: a toggle and one line that says when they go: weekly, sent Mondays. The day is not chosen in this version. The gentle nudge that keeps participation up (J4).</li>
+      <li><strong>Check-in reminders</strong>: a toggle and one line that says when they go: weekly, sent to everyone on Thursday (D-49). Neither the day nor the frequency is chosen in this version. The gentle nudge that keeps participation up (J4).</li>
       <li><strong>Weekly team digest (to you)</strong>: a toggle for the operator's weekly summary (item 9).</li>
       <li><strong>Monthly owner digest</strong>: a toggle for the owner's monthly email (item 10), the same digest as 9.2; disabled with a reason on a free plan or if no owner is invited.</li>
       <li><strong>Threshold alert delivery</strong>: a toggle for how the early-warning alert (4.2) reaches the operator, so a meaningful drop is not missed.</li>
       <li><strong>Channel and privacy note</strong>: email in the MVP, Slack deferred; a note that notifications never include individual data.</li>
     </ol>
-    <p><strong>Components used:</strong> the 8.0 shell chrome, a toggle-row pattern (label, description, and an on or off switch whose state is shown by position and text, not color), and cadence selects. The digests and alert this controls are 9.2 and 4.2. No new global is invented.</p>
+    <p><strong>Components used:</strong> the 8.0 shell chrome, a toggle-row pattern (label, description, and an on or off switch whose state is shown by position and text, not color). The digests and alert this controls are 9.2 and 4.2. No new global is invented.</p>
   </section>
 
   <!-- Wireframe -->
@@ -195,7 +195,7 @@
                 <div class="wf-notif">
                   <div class="wf-notrow">
                     <div class="nt"><div class="nlbl">Check-in reminders</div><div class="ndesc">A gentle nudge so the team completes the check-in.</div>
-                      <div class="nmeta"><span>Weekly, sent Mondays</span></div>
+                      <div class="nmeta"><span>Weekly, sent to everyone on Thursday</span></div>
                     </div>
                     <div class="wf-toggle"><span class="wf-switch on"><span class="knob"></span></span><span class="wf-swtxt">On</span></div>
                   </div>
@@ -218,7 +218,7 @@
           </div>
         </div>
         </div>
-        <div class="wf-note">real toggles (unlike read-only 8.2) &middot; reminder cadence drives participation (H2) &middot; owner digest = 9.2, threshold alert = 4.2 &middot; email MVP, Slack deferred &middot; no individual data.</div>
+        <div class="wf-note">real toggles (unlike read-only 8.2) &middot; reminders drive participation (H2) &middot; owner digest = 9.2, threshold alert = 4.2 &middot; email MVP, Slack deferred &middot; no individual data.</div>
       </div>
 
       <div>
@@ -232,7 +232,7 @@
               <div class="wf-notif">
                 <div class="wf-notrow">
                   <div class="nt"><div class="nlbl">Check-in reminders</div><div class="ndesc">A gentle nudge to complete the check-in.</div>
-                    <div class="nmeta"><span class="wf-select">Weekly <span class="cv">&#9662;</span></span></div>
+                    <div class="nmeta"><span>Weekly, sent to everyone on Thursday</span></div>
                   </div>
                   <div class="wf-toggle"><span class="wf-switch on"><span class="knob"></span></span><span class="wf-swtxt">On</span></div>
                 </div>
@@ -266,15 +266,15 @@
       <table>
         <thead><tr><th>State</th><th>What shows</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td>Default</td><td>reminders on (weekly); operator digest on; owner digest on for a paid account with an invited owner; threshold alert on</td><td>toggle, change cadence</td></tr>
+          <tr><td>Default</td><td>reminders on (weekly, on Thursday); operator digest on; owner digest on for a paid account with an invited owner; threshold alert on</td><td>toggle</td></tr>
           <tr><td>Owner not invited / free plan</td><td>the monthly owner digest toggle is disabled with a reason</td><td>link to 7.1 / 8.1</td></tr>
-          <tr><td>Reminders off</td><td>the cadence control is hidden or disabled; a gentle note that participation may drop</td><td>re-enable</td></tr>
+          <tr><td>Reminders off</td><td>the switch reads Off; a gentle note that participation may drop</td><td>re-enable</td></tr>
           <tr><td>Slack (deferred)</td><td>shown as a later phase, not switchable in the MVP</td><td>-</td></tr>
           <tr><td>Saving / saved</td><td>a lightweight saved confirmation on change; errors keep the prior state</td><td>-</td></tr>
         </tbody>
       </table>
     </div>
-    <p><strong>Primary CTA:</strong> none single; the toggles and cadence selects are the controls, and changes save in place. The reminder cadence (participation, H2) and the owner digest (item 10) are the most consequential.</p>
+    <p><strong>Primary CTA:</strong> none single; the switches are the only controls, and changes save in place. The reminder switch (participation, H2) and the owner digest (item 10) are the most consequential.</p>
   </section>
 
   <!-- SEO (noindex) -->
@@ -292,15 +292,15 @@
     <ul>
       <li>exactly one H1 ("Notifications" within the settings outline) for the accessible document outline</li>
       <li>each toggle is a labelled switch whose on or off state is conveyed by position and text, never by color alone</li>
-      <li>cadence selects are labelled; the deferred Slack channel is marked in text</li>
+      <li>the deferred Slack channel is marked in text</li>
       <li>tap targets at least 44px</li>
     </ul>
-    <div class="callout ok"><strong>The operator's control over the nudges.</strong> Notifications sets reminders and cadence, the weekly operator digest, the monthly owner digest (9.2), and the threshold alert delivery (4.2), inside the 8.0 shell and, unlike the read-only 8.2, actually switchable. It reuses the shell chrome and a thin toggle-row pattern, and invents nothing global; email is the MVP channel, Slack is deferred, and notifications never include individual data. Next in cluster 8: <strong>8.4 Account settings</strong> (identity, password, sign out, and delete account for GDPR erasure), which closes cluster 8.</div>
+    <div class="callout ok"><strong>The operator's control over the nudges.</strong> Notifications sets reminders, the weekly operator digest, the monthly owner digest (9.2), and the threshold alert delivery (4.2), inside the 8.0 shell and, unlike the read-only 8.2, actually switchable. It reuses the shell chrome and a thin toggle-row pattern, and invents nothing global; email is the MVP channel, Slack is deferred, and notifications never include individual data. Next in cluster 8: <strong>8.4 Account settings</strong> (identity, password, sign out, and delete account for GDPR erasure), which closes cluster 8.</div>
   </section>
 
   <footer>
     <p>Brio - Information Architecture, Detail Layer - Node 8.3 Notifications - July 2026</p>
-    <p style="margin-top:4px;">The operator's control over reminders and digest cadence: check-in reminders (weekly), the weekly team digest, the monthly owner digest (9.2), and the threshold alert delivery (4.2), all real toggles inside the 8.0 shell. Email is the MVP channel, Slack is deferred, and notifications never include individual data. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/settings-notifications.md.</p>
+    <p style="margin-top:4px;">The operator's control over reminders and digests: check-in reminders (weekly), the weekly team digest, the monthly owner digest (9.2), and the threshold alert delivery (4.2), all real toggles inside the 8.0 shell. Email is the MVP channel, Slack is deferred, and notifications never include individual data. Mockups are black and white; color arrives at Concept (stage 06). Source of truth: ia/docs/pages/settings-notifications.md.</p>
     <p style="margin-top:8px;"><a href="https://github.com/sergiodesign4u-dot/brio">github.com/sergiodesign4u-dot/brio</a></p>
   </footer>
 

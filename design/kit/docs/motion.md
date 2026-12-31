@@ -192,7 +192,7 @@ The inventory below is sorted by moment; this cut is sorted by screen, for whoev
 
 **How to read a row.** Each component brings its own movement, with its duration, curve and reduced motion, from the table Components. Nothing is added on the screen. A focus ring and an underline are on every page and answer at once, so they are not repeated here. A Sky drifts, and with less motion it is one still frame.
 
-**A screen and its dialog stay two documents** (decided by the user on 22 December 2026). A coloured page repeats its grey original: a link leads to the page where the dialog stands open, so the dialog does not move in the prototype. How it opens in place, with the focus and the keys, is live on `dialog.html`, and the developer takes it from there at stage 13. **A state that belongs to a component is not drawn on a screen.** "Copied" is one: the grey page shows the row at rest, and so does the coloured one. No screen carries a script for a state.
+**A screen and its dialog stay two documents** (decided by the user on 22 December 2026). A coloured page repeats its grey original: a link leads to the page where the dialog stands open, so the dialog does not move in the prototype. How it opens in place, with the focus and the keys, is live on `dialog.html`, and the developer takes it from there at stage 13. **A state that belongs to a component is not drawn on a screen.** "Copied" is one: the file shows the row at rest, and in the prototype `design/_nav.js` says the word after the press. No screen file carries a script for a state.
 
 **On a screen:** no `transition`, no `animation`, no `@keyframes`, no inline style of motion, no duration and no curve. Motion comes with the component.
 
@@ -457,7 +457,7 @@ Every one of the 38 components was read. These 25 do not move, and neither does 
 | Level | Component | Why it stands still |
 |---|---|---|
 | atom | Checkbox | The ring appears at once, the tick belongs to the browser |
-| atom | Status pill | A label. The On / Off of settings waits for M1 in `backlog.md` |
+| atom | Status pill | A label. The switch is its second role (M1, `history.md`) |
 | atom | Metric | A number that counts up decorates the signal. Principle 4: honest, not flattering |
 | atom | Spark | The same: bars that grow celebrate a trend |
 | atom | Outcome badge | Success states the fact and does not celebrate (voice, P3) |

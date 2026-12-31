@@ -15,7 +15,7 @@ READ FIRST, IN THIS ORDER
 3. handoff/docs/behaviour.md: the rules for every flow, then the rows of this feature. "no screen" marks a state that is required and not drawn: that is your work. What stands under "Not decided" is a question for the owner of the project, never a guess.
 4. handoff/docs/map.md: find the nearest screens of the same type and take the same components and patterns.
 5. Those screens in design/, and design/kit/<component>.html for each component you use: "When to use it" and Constraints.
-6. design/kit/docs/rollout.md, "Subagent contract": landmarks, the skeleton of the file, links, one solid button, open dialog, loading, errors, forbidden. Skip what it says about grey originals: that ended with the roll-out.
+6. design/kit/docs/rollout.md, "Contract of a screen": the skeleton of the file, landmarks, links, headings, one solid button, open dialog, loading, errors, forbidden, and "Names to know". The contract in rollout.md is short and every line of it holds.
 7. design/kit/docs/architecture.md, Usage rules, every row of the table; the retired ones are named under it. design/kit/docs/responsive.md and motion.md for the components you use.
 8. voice/docs/voice.md, and the rows of the nearest screens in voice/docs/microcopy.md.
 
@@ -32,7 +32,8 @@ IN THE FILE OF A SCREEN, WORD FOR WORD FROM design/system/CLAUDE.md
 
 WORDS
 - A string that exists is taken from microcopy.md as it is.
-- A new one is written by voice.md and entered in microcopy.md: file, zone, type, text, in the cluster of the screen. Then it goes on the screen, the same to the letter.
+- microcopy.md has two kinds of table. Section B goes by node and zone, the tables after it go by file. Where two rows name the same place, the later one counts.
+- A new one is written by voice.md and entered in microcopy.md, in a table by file at the end: file, text. Then it goes on the screen, the same to the letter.
 - An older string may break voice.md, "We sent" on 2.2 for one. The new string follows the rule; the old one goes to the backlog.
 - No promise about privacy, storage or law that the repository does not already make.
 
@@ -41,11 +42,12 @@ THE FILES
 - Copy the head, robots included, the theme script in it, the empty panel and the script at the end from the nearest screen of the same node.
 - Where an IA node and the coloured screens disagree about the shell, the bar, the footer or the layout, the screens and the usage rules are right.
 - No grey file is made in wireframes/: that folder is frozen. The row in design/_nav.js says grey: false: drawn straight in colour. A coloured screen never links to wireframes/ (D-55).
-- Link the feature from the screens it is reached from, and back. A tab or a way back leads to the state the person is in; the prototype keeps that memory in design/_nav.js.
+- Link the feature from the screens it is reached from, and back. A tab or a way back leads to the state the person is in; the prototype keeps that memory in design/_nav.js, function visit().
+  A state that belongs to a week gets its file in the map `weeks` there. A new kind of week also gets its page in `home`, and in `to` for every tab with a page of its own; without that the tabs lead to the main state. The plan, the owner and a planned change are set by the lines under `weeks`.
 
 REGISTER, OR THE SCREEN EXISTS ONLY ON DISK
-1. design/_nav.js: a row for each file, in its group.
-2. design/overview.html: the screen in its group, the count of the group, the total in the text.
+1. design/_nav.js: a row for each file, in its group. The order matters: a label that ends with a number, "Team 6.0", opens a node and is the page the node opens on; the rows after it, with no number, are its states, up to the next number.
+2. design/overview.html: the screen in its group, the count of the group, and the total, which is written by hand in several sentences: search the page for the old number.
 3. design/kit/docs/rollout.md, Estimate: a row for each file, with the node; the batch is "after".
 4. design/kit/docs/motion.md, "Screen by screen": a row for each file, and the same row in design/kit/motion.html. In design/kit/docs/responsive.md, Part B, the files join the row of their node; design/kit/responsive.html says the same.
 5. ia/docs/pages/<node>.md: the state is drawn now. Its page ia/<node>.html says the same. A new dialog is also named in ia/docs/pages/dialog.md; a new route between nodes in ia/docs/sitemap.md and ia/sitemap.html.
@@ -55,6 +57,8 @@ Nothing goes into wireframes/docs/. A count such as "N of 99 screens" elsewhere 
 CHECK, AND SHOW THE OUTPUT
 The whole set takes three to five minutes. Run the independent ones side by side. In zsh pass several files as an array or by name, not as one string.
 - node design/kit/tools/contract.mjs <your files>: 0 defects.
+- node design/kit/tools/errors.mjs <your files>: opens each page on a phone and on a desktop, presses every control that stays on the page, and lists what a script threw. 0 errors.
+- node design/kit/tools/walks.mjs: clicks through the prototype as a person does, and finds a link that is alive and wrong. 0 failed. A new way through the product gets its row in the list W of that file: name, first page, steps, last page, text on it.
 - node design/kit/tools/sweep.mjs and node design/kit/tools/motion.mjs: 0 defects.
 - node handoff/tools/a11y.mjs contrast, then focus, zoom, structure: 0 findings on your files.
 - node handoff/tools/map.mjs, then node handoff/tools/page.mjs.

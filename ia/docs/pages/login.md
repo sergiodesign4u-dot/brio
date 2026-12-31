@@ -34,6 +34,7 @@ A reduced 0.1 Navigation (pre-auth header variant), 0.2 Footer (public variant),
 - **Forgot password:** opens a reset request (enter email, we send a reset link), `design/reset-password-request.html`; the "check your email" confirmation reuses the 2.2 pattern. Both are states of node 2.4. The dedicated reset-password-entry screen reached from that email is node 2.4 Reset password (built at Step 6).
 - **Stale magic link:** an expired or already-used link lands on 2.3 Invalid or expired link. A stale reset link lands on its own state of 2.4, `design/reset-password-error.html`.
 - **After an account is deleted (8.4):** `design/login-deleted.html`. "Your account and company data are deleted." stands in place of the welcome.
+- **After the owner logs out (9.0):** `design/login-owner.html`. The log in asks for an email and sends a link, since the owner has no password (D-51).
 - **Already authenticated:** redirect to 4.0 Dashboard.
 
 ### Primary CTA

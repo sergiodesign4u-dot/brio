@@ -27,6 +27,7 @@ A reduced 0.1 Navigation (pre-auth header variant), the auth-page shell from 2.0
 - **Default (expired or used):** the attention mark, the explanation, Request a new link, and the support line.
 - **Requesting:** the Request a new link control shows an in-progress state.
 - **New link requested:** to 2.1 Log in, where the operator re-enters their email and receives a fresh link, which returns them to 2.2 Magic-link sent.
+- **Owner invite older than 7 days:** not this state. An owner invite older than 7 days leads to the owner's log in, where a new link is asked for (D-59); no screen is drawn for it.
 - **Already authenticated:** if the operator is in fact already signed in (for example the link was consumed in another tab), redirect to 4.0 Dashboard rather than showing an error.
 
 ### Primary CTA

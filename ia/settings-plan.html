@@ -176,7 +176,7 @@
       <li><strong>Current tier card</strong>: the plan (Free, Starter, or Growth), the per-seat price (hypothesis), the cadence, and the next renewal date.</li>
       <li><strong>Seats and usage</strong>: how many seats are used of the limit (for example, 18 of 50), tied to team size, with a usage bar.</li>
       <li><strong>Change plan</strong>: the primary action. From Free it opens 7.2 Upgrade or paywall, for Starter or Growth; from a paid plan it opens the change of plan dialog (the same 0.5 modal). Below it, the tier comparison (0.6 tiers, 7.1 cards) with the current plan marked.</li>
-      <li><strong>Invoices</strong>: past charges (date, amount as a hypothesis, download stub), so the operator has a record.</li>
+      <li><strong>Invoices</strong>: past charges (date, amount as a hypothesis, download as a PDF, D-56), so the operator has a record.</li>
     </ol>
     <p><strong>Components used:</strong> 0.6 tiers, the 7.1 plan cards (reused as a vertical comparison), 7.2 as the change-plan action from Free, the change of plan dialog from a paid plan, and the 8.0 shell chrome. The tier card, usage bar, and invoices list are section-specific, thin. No new global is invented; all pricing is a hypothesis.</p>
   </section>
@@ -284,6 +284,7 @@
           <tr><td>Free plan</td><td>current tier Free; the upgrade path is emphasized (Starter unlocks the owner dashboard); no invoices</td><td>Change plan (to 7.2)</td></tr>
           <tr><td>Paid (Starter / Growth)</td><td>tier, renewal, seats used; invoices present</td><td>upgrade or downgrade (the change of plan dialog)</td></tr>
           <tr><td>Near the seat limit</td><td>the usage bar close to full; a gentle upgrade prompt (no hard block in the MVP)</td><td>Change plan</td></tr>
+          <tr><td>Past 50 on Starter</td><td>A team that passes 50 on Starter: an open check-in runs to its end, and no new one starts until the team is 50 or fewer or the plan is Growth (D-59).</td><td>6.0 Team roster or change to Growth</td></tr>
           <tr><td>Past-due / payment failed</td><td>a banner links to fix billing (ties 7.3); plan stays active per the recovery rule</td><td>fix billing</td></tr>
           <tr><td>Change of plan, confirm</td><td>the plan now and the plan next, each with seats and monthly bill, and the start date, the next billing cycle: <a href="../design/settings-plan-confirm.html"><code>design/settings-plan-confirm.html</code></a></td><td>change, or stay on the current plan</td></tr>
           <tr><td>Change of plan, running</td><td>the dialog stays open, both actions are disabled, the pressed one says what is going on: <a href="../design/settings-plan-loading.html"><code>design/settings-plan-loading.html</code></a></td><td>-</td></tr>

@@ -612,3 +612,16 @@ Seen in the same pass, nothing to fix: twelve main screens at the top, the keybo
 ## D-58 - The parts of a page with no sky stand closer
 
 **30 December 2026.** The user accepted it after D-57. Next to a header 40px under its bar, 96px between two parts looked like a hole. On a page that starts with a header and not with a sky, the parts and the end of the page take a new token, `--space-part`, 48 to 64px. A page under a sky keeps `--space-8`: there the space separates large scenes. Rejected: a smaller `--space-8` for every page, because it would also press the home page and the dashboards.
+
+## D-59 - The repairs of the audit of 31 December 2026
+
+**31 December 2026.** The second full audit found 31 things, 19 that get in the way and 12 details; none harms a person or data. The user accepted the repairs and all four recommendations.
+
+1. **One rule for a team that outgrows its plan.** A team that passes 50 on Starter follows D-41 and D-57: an open check-in runs to its end, and no new one starts until the team is 50 or fewer or the plan is Growth. 8.1 promised that check-ins keep running. Rejected: letting them run while Brio only suggests Growth, because the same team would then be stopped after Growth and not before it.
+2. **An old link has a way on, and no new page.** An owner invite older than 7 days leads to `login-owner.html`, where a new link is asked for. A link for a new email older than 15 minutes leads back to 8.4, and the old email stays valid. Both are "no screen" rows in `behaviour.md`. Rejected: two more pages.
+3. **The prototype shows one program at work, Steady Weeks.** The wizard and 5.2 accept any of the four, and what follows does not change. This amends D-55.2, which promised that the program travels too. Rejected: drawing three more programs on 4.0, 4.1, 5.0 and 5.1.
+4. **What a person has done survives.** The address typed for the owner, the seats paid for, a changed email, a removed teammate and the plan stay after a reload, after logging out and in, and after the button Back of the browser. Only a guest on 0.0, a new account and an employee start from nothing.
+5. **After a cycle with fewer than 5 answers no page shows a share of the team.** 6.0 says why.
+6. **Closed rows and the journal of stage 12 live in `design/kit/docs/history.md`.** The contract for dressing grey screens gave way to a contract of a screen, a quarter of its length.
+7. **Eleven classes no screen wore and three pictures no page showed are deleted;** git keeps them.
+8. **`contract.mjs` guards the promise of privacy:** a live count, a score from fewer than 5, a check-in with no disclosure before it. It also reads the words the voice forbids, the solid buttons, the page behind a dialog and the registers of a new page.

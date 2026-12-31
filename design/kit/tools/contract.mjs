@@ -1,5 +1,6 @@
 /* The mechanical half of the rollout contract (stage 12): what a screen file may not hold.
  *   node design/kit/tools/contract.mjs [design/file.html ...]   no argument reads every coloured screen; exit 1 on a defect
+ * It also guards what the product promises: no live count, no score from fewer than 5, the disclosure before the check-in (D-02, D-59).
  * Text only, no browser. Without an argument it also reads the registry, design/_nav.js: a row with no file, a page named
  * there that does not exist, a link to wireframes/ (D-55). With files it asks only that each of them has its row.
  * Not judged: colour, size and classes inside an inline <svg>, the skeleton (fonts, _proto.css, scripts), other sites. */
@@ -28,6 +29,11 @@ const wrong = (h, from) => {
   if (h.includes('#') && p.endsWith('.html') && !idsAt(p).has(id)) return `dead anchor "${h}"`;
 };
 const nav = fs.readFileSync(path.join(ROOT, 'design/_nav.js'), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, ''), rows = new Set([...nav.matchAll(/\bf:\s*['"]([^'"]+)['"]/g)].map(m => m[1]));
+/* The promise of privacy and the voice, read in the words a person sees. A number of answers is legal only as the floor of 5. */
+const FORBIDDEN = /\b(successfully|insights?|empower\w*|thriv\w*|all-in-one|unlock\w*|actionable|please|awesome|congrat\w*)\b|\b(can|don|won|isn|aren|doesn|didn|couldn|wouldn|shouldn|hasn|haven|wasn|weren)['\u2019]t\b|\b(you|we|they)['\u2019](re|ve|ll)\b|\p{Extended_Pictographic}/iu;
+const words = t => t.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<\/?(b|strong|em|span|a|small|i)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' | ').replace(/&#39;|&rsquo;/g, "'").replace(/&\w+;/g, ' ').replace(/\s+/g, ' ');
+const COUNT = /\b\d+ (?:of \d+ |out of \d+ )?(?:people |teammates |of the team )?(?:have |has )?(?:already |now )?(?:answered|responded|replied|checked in)\b|\b\d+ (?:answers?|responses?|replies)\b(?: so far| in)?|\b\d+% (?:so far|of the team (?:has|have) answered)/gi;
+const DISCLOSURE = ['No one sees your answer', 'at least 5 people', 'only the team score', 'No live count while the check-in is open'];
 let bad = 0; const say = (f, m) => { bad++; console.log(`${f}: ${m}`); };
 for (const f of files) {
   const raw = bare(fs.readFileSync(path.join(ROOT, f), 'utf8'));
@@ -49,9 +55,26 @@ for (const f of files) {
   if (!/name="viewport"/.test(t)) say(f, 'no viewport');
   if (!/<html lang="en"/.test(t)) say(f, 'lang');
   if ((body.match(/<h1\b/g) || []).length !== 1) say(f, 'h1 is not one (U1)');
+  const seen5 = words(body), name5 = path.basename(f), open5 = /-open\.html$|^checkin-/.test(name5);
+  for (const m of seen5.match(COUNT) || []) { const n = +m.match(/\d+/)[0]; if (/^\d+ of/.test(m) && !open5) continue; if (n < 5 && !/%/.test(m)) say(f, `an answer of fewer than 5: "${m}"`); else if (open5 && n !== 5) say(f, `a count while the check-in is open: "${m}"`); }
+  if (name5 === 'checkin-privacy.html') for (const d of DISCLOSURE) if (!seen5.includes(d)) say(f, `the disclosure has lost "${d}"`);
+  if (name5 !== 'checkin-privacy.html' && /href="checkin-questions\.html"/.test(body) && !/^checkin-(questions|submit)/.test(name5)) say(f, 'leads to the question past the disclosure');
+  const no5 = seen5.match(FORBIDDEN); if (no5) say(f, `a word the voice forbids: "${no5[0]}"`);
+  if (/[a-z]!(?=[\s|]|$)/.test(seen5)) say(f, 'an exclamation');
+  const [back5, box5] = body.split(/<div class="wf-overlay"/), solid = h => new Set([...h.replace(/<nav class="wf-appbar"[\s\S]*?<\/nav>/, '').matchAll(/<(a|button)\b[^>]*\bclass="wf-btn[^"]*\bsolid\b[^"]*"[^>]*>([^<]*)/g)].map(m => m[0].match(/href="([^"?]*)/)?.[1] ?? m[2].trim()).filter(h => h[0] !== '#'));
+  if (solid(back5).size > 1) say(f, `solid buttons lead to ${[...solid(back5)].join(' and ')} (U2)`);
+  if (box5 && (box5.match(/\bclass="wf-btn[^"]*\bsolid\b/g) || []).length > 1) say(f, 'two solid buttons in a dialog');
+  if (box5 && !/<div class="wf-screen"[^>]*\binert\b/.test(body)) say(f, 'an open dialog and no inert behind it');
+  for (const g of tags(body)) { const c5 = (attrs(g).find(a => a[0] === 'class')?.[1] || '').split(/\s+/), r5 = attrs(g).find(a => a[0] === 'role')?.[1]; if (/^<div\b/i.test(g)) for (const [c, r] of [['wf-list', 'list'], ['wf-list-row', 'listitem']]) if (c5.includes(c) && r5 !== r) say(f, `div.${c} with no role="${r}"`); }
   for (const id of ['ds-panel']) if (!t.includes(`id="${id}"`)) say(f, `no #${id}`);
 }
 if (!named.length) {
+  /* the registers of a page, and the total that is written by hand */
+  const doc = p => fs.readFileSync(path.join(ROOT, p), 'utf8'), estimate = doc('design/kit/docs/rollout.md');
+  for (const f of files) if (!estimate.includes('`' + path.basename(f) + '`')) say(f, 'no row in design/kit/docs/rollout.md');
+  for (const p of ['README.md', 'CLAUDE.md', 'design/overview.html', 'case/docs/case-brief.md', 'case/case.html']) for (const [m, n] of doc(p).matchAll(/\b(\d{3}) pages\b/g)) if (+n !== files.length && +n !== 109 && +n !== 115 && +n !== 140) say(p, `says ${m}, there are ${files.length}`);
+  const last = [...doc('docs/decisions.md').matchAll(/^## D-(\d+)/gm)].map(m => +m[1]); last.forEach((n, i) => { if (n !== i + 1) say('docs/decisions.md', `D-${n} stands ${i + 1}th`); });
+  const count = doc('case/docs/case-brief.md').match(/\| (\d+) \| decisions written/)?.[1]; if (+count !== last.length) say('case/docs/case-brief.md', `says ${count} decisions, there are ${last.length}`);
   if (/wireframes/.test(nav)) say('design/_nav.js', 'link to wireframes/');
   /* every page the panel and the scripts name in quotes, the rows among them */
   for (const h of new Set([...nav.matchAll(/["']([\w./-]+\.html)\b/g)].map(m => m[1]))) if (!there(path.join(ROOT, 'design', h))) say('design/_nav.js', `${rows.has(h) ? 'row with no file' : 'dead address'}: ${h}`);

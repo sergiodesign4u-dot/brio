@@ -133,7 +133,7 @@ Every family moved up by one or two pixels, and it moved as a ramp rather than o
 
 ### 1. Missing from the system
 
-**Nothing, inside the coloured sample.** Every control on the 24 screens is drawn by a class that has a file, a page, a registry row and an `@import`. The gaps found are outside the sample, in the still grey product, and the dry run at step 9 lists them by name in `backlog.md`: five classes that stand on two or more grey screens and that the stage 07 inventory never recorded.
+**Nothing, inside the coloured sample.** Every control on the 24 screens is drawn by a class that has a file, a page, a registry row and an `@import`. The gaps found are outside the sample, in the still grey product, and the dry run at step 9 lists them by name in `history.md`: five classes that stand on two or more grey screens and that the stage 07 inventory never recorded.
 
 ### 2. Screens drawing past the system
 

@@ -26,6 +26,7 @@ The 8.0 Settings shell chrome (app chrome and the section pane), the auth input 
 - **Default:** the name, email, password and magic-link, sign out, and the delete-account danger block.
 - **Editing a field:** Save enabled on change; "Saved." under the field; errors keep the entered value, never a dead-end.
 - **Change email:** `design/settings-account-email.html`, a 0.5 dialog with one field; a wrong address is told under it, `design/settings-account-email-error.html`. Then 8.4 says where the link went, `design/settings-account-email-sent.html`, with Resend and a way to take the change back; the old email stays active until the link is opened. Opened, it leads to 8.4, which says that the email is changed, `design/settings-account-email-changed.html`.
+- **Expired email-change link:** An expired email-change link brings the person back to 8.4, and the old email stays valid (D-59); no screen is drawn for it.
 - **Change password:** `design/settings-account-password.html`, a 0.5 dialog that sends the link of 2.4 to the current email; `design/settings-account-password-sent.html` says so. A person who logs in with a link has no password to type, so the current one is not asked for (D-56).
 - **Delete confirm (0.5 dialog):** the destructive confirm, stating what is erased and requiring an explicit confirmation; Cancel is the always-present safe exit (close, Esc, and scrim all dismiss without deleting); the full 0.5 a11y contract applies.
 - **Deleting / deleted:** a brief working state, then sign-out and erasure; the account cannot be recovered, stated plainly. It ends on 2.1, which says that the account and the company data are deleted (`design/login-deleted.html`).
@@ -37,7 +38,7 @@ Per field, Save; for access, Change password and the magic-link toggle; Sign out
 
 ### Adaptive (mobile-first)
 
-- **Mobile, base 360px:** a back to the Settings index, then the fields stacked, sign out, and the danger block; the delete confirm is a bottom sheet (the 0.5 mobile variant).
+- **Mobile, base 360px:** a back to the Settings index, then the fields stacked, sign out, and the danger block; the delete confirm is the centered 0.5 dialog, as at every width (D-40).
 - **Desktop, 900px and up:** rendered in the 8.0 two-pane, the Account section in the pane; the delete confirm is a centered modal (the 0.5 desktop variant).
 
 ### SEO block (noindex)

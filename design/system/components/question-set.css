@@ -20,8 +20,7 @@ fieldset.ci-set > legend {
   font-size: var(--text-13);
   color: var(--text-secondary);
 }
-.ci-q,
-.pd-q {
+.ci-q {
   display: flex;
   flex-wrap: wrap;   /* the answer type goes under the question before the question is squeezed */
   align-items: center;
@@ -30,12 +29,10 @@ fieldset.ci-set > legend {
   min-height: var(--size-touch);
   border-bottom: var(--line-1) solid var(--line-hairline);
 }
-.ci-q:last-of-type,
-.pd-q:last-of-type {
+.ci-q:last-of-type {
   border-bottom: none;
 }
-.ci-q .qt,
-.pd-q .qt {
+.ci-q .qt {
   flex: 1;
   min-width: min(11rem, 75%);
   font-size: var(--text-15);

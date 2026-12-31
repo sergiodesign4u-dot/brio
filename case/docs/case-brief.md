@@ -1,6 +1,6 @@
 # Brio: brief for the case study
 
-*24 December 2026. For whoever updates the case on the portfolio, a person or an agent. The case that is live, serhiidesign.com/work/brio.html, was written when Brio had 9 stages of 12 and no colour. Brio is now finished and published. Every number below was measured in the repository on this date; the place is in the last column.*
+*24 December 2026, the numbers measured again on 31 December. For whoever updates the case on the portfolio, a person or an agent. The case that is live, serhiidesign.com/work/brio.html, was written when Brio had 9 stages of 12 and no colour. Brio is now finished and published. Every number below was measured in the repository; the place is in the last column.*
 
 ## The case in one minute
 
@@ -98,12 +98,10 @@ Say this plainly. It is a strength of the case, and a reader who opens the repos
 | 54 | pages specified before a wireframe | `ia/docs/pages/` |
 | 40 and 5 | components and patterns | `design/system/components/`, `design/system/patterns/` |
 | 2 | themes, light and dark | `design/system/tokens.css` |
-| 54 | decisions written down with their reasons | `docs/decisions.md` |
+| 59 | decisions written down with their reasons | `docs/decisions.md` |
 | 103 | findings in three rounds of audit | `design/kit/docs/audit-rounds.md` |
-| 0 of 8260 | frames that overflow, from 320 to 1600 wide | `design/kit/tools/sweep.mjs` |
+| 0 of 8968 | frames that overflow, from 320 to 1600 wide | `design/kit/tools/sweep.mjs` |
 | 5 | answers before any score appears | D-01 |
-
-`54` stands twice by chance: do not put both in one row.
 
 **Not results:** 65% participation, 40% as the floor, $5 a seat. They are hypotheses. Keep the `[?]`.
 

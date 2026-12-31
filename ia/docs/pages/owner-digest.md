@@ -27,7 +27,7 @@ An email template layout (distinct from the app chrome), the pulse read reused f
 - **Default (minimum-N met):** the month's score, the honest sentence, the trend, participation share, the privacy line, and Open your dashboard.
 - **Minimum-N not met:** the email says "not enough responses yet for a score this month", with no partial number and no individual data (the email form of 9.3), still inviting the owner to open the dashboard.
 - **Trending down (honest signal):** the same layout with a plainly worded drop, never softened, so a bad month is not hidden from the owner.
-- **Manage frequency / unsubscribe:** the footer links let the owner change cadence or stop the emails, respected immediately.
+- **Email settings / unsubscribe:** the footer links let the owner open the email settings or stop the emails, respected immediately (D-52).
 
 ### Primary CTA
 

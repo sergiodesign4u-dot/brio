@@ -6,7 +6,7 @@
 
 **Purpose:** let the operator give the owner a high-level, aggregate-only read of team wellbeing, and make the privacy boundary unmistakable before anyone is invited. The operator sees exactly what the owner will and will not see, then invites the owner. Because the owner dashboard is a paid feature, the invite gates on the plan: already paid goes straight to inviting, otherwise it routes to the upgrade (7.1). **Jobs:** J1 (make the signal legible and shareable), J5 (prove value at the business level to the owner), S2 (bring the owner in). Persona: Priya (operator, deciding to loop in Marcus the owner). Fires from a positive milestone on 4.0 Dashboard (F3).
 
-**URL / slug:** `/app/owner` (operator app, Owner tab). **Breadcrumbs:** none; reached via the global Owner tab or a contextual prompt. **Reached from:** 4.0 Dashboard (contextual on a positive milestone, F3) and the global Owner tab. **Forward:** 7.1 Invite owner + upgrade (free plan, or paid unlock), 9.0 Owner dashboard (once the owner is live).
+**URL / slug:** `/app/owner` (operator app, Owner tab). **Breadcrumbs:** none; reached via the global Owner tab or a contextual prompt. **Reached from:** 4.0 Dashboard (contextual on a positive milestone, F3) and the global Owner tab. **Forward:** 7.1 Invite owner + upgrade (free plan, or paid unlock), the preview of 9.0 (once the owner is live; the operator never enters 9.0 itself).
 
 ### Content blocks (mobile-first priority)
 
@@ -24,7 +24,9 @@
 
 - **Default, free plan:** preview, the sees / never-sees boundary, and Invite your owner routing to 7.1 (upgrade required), with the paid nature stated plainly.
 - **Default, paid plan:** the same preview and boundary, and "Send invite" sends the owner invite directly (toward 9.0). No price, no plan and no upgrade are named (D-55).
-- **Owner already invited or live:** the owner's access status is shown ("your owner has access"), with a link to 9.0 Owner dashboard and a way to manage or revoke access.
+- **Owner already invited or live:** the owner's access status is shown ("your owner has access"), with "Preview the owner dashboard" (`design/owner-dashboard-preview.html`; the operator never enters 9.0 itself) and a way to revoke access: `design/share-owner-access.html`.
+- **Revoke access, confirm:** `design/share-owner-revoke.html`. A dialog asks first; the plan stays.
+- **Dipping team:** `design/share-owner-dip.html`. The preview says the drop plainly, and the invite stays available (D-49).
 - **Pre-minimum-N (no aggregate yet):** if the team has not reached the minimum of 5 responses, the preview shows the same "waiting for 5" state the owner would see; sharing is still allowed, and the owner sees only that waiting state until N is met (honest, and consistent with 4.3 and D1).
 - **Reached from a milestone:** the contextual positive-moment line is shown above the preview.
 

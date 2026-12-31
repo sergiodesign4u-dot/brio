@@ -235,8 +235,8 @@ INCLUDES: current tier · seats and usage · change plan (to 7.2) · invoices
 INCLUDES: canonical privacy-disclosure component (Step 3) · minimum-N=5 statement · no-live-count · owner can and cannot see panel · subscription-as-privacy statement
 → 8.0 Settings
 
-**8.3 Notifications** (reminders, digest cadence) · section · J4 + items 9, 10
-INCLUDES: check-in reminder toggle and cadence · weekly operator digest · monthly owner digest · threshold-alert delivery
+**8.3 Notifications** (reminders, digests) · section · J4 + items 9, 10
+INCLUDES: check-in reminder toggle · weekly operator digest · monthly owner digest · threshold-alert delivery
 → 8.0 Settings
 
 **8.4 Account settings** · section · supporting (identity and password)
@@ -351,7 +351,7 @@ Main job = "a guided system that tells me what to run and when." Both realizatio
 
 - **Global (always visible):** the 4 job tabs (Dashboard, Programs, Team, Owner) + Settings utility. Owner surface = single dashboard; employee surface = no nav.
 - **Contextual (appears inside a flow):** "Share this result with your owner" (fires on a positive pulse milestone), "Set up check-in" (inside a program), "Resend invite" (inside roster), threshold-alert banner (on Dashboard when it fires), pre-Q1 privacy disclosure (inside the check-in flow), upgrade prompt (on a free-tier limit or owner-invite tap).
-- **Deep (rare, tucked away):** Plan / subscription change, Privacy center detail, Notification cadence, Account settings, and the one-time onboarding wizard.
+- **Deep (rare, tucked away):** Plan / subscription change, Privacy center detail, Notification settings, Account settings, and the one-time onboarding wizard.
 
 ### Step 6 depth fixes
 

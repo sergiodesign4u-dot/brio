@@ -19,7 +19,7 @@
 
 ### Components used
 
-The canonical 0.5 Dialog / modal shell (scrim, centered modal on desktop, bottom sheet on mobile, with the full a11y contract), the 0.6 plan tier reference (Starter), and standard payment inputs. No new global is invented; this is a 0.5 instance, registered as a 0.5 consumer.
+The canonical 0.5 Dialog / modal shell (scrim, one centered panel at every width (D-40), with the full a11y contract), the 0.6 plan tier reference (Starter), and standard payment inputs. No new global is invented; this is a 0.5 instance, registered as a 0.5 consumer.
 
 ### States
 
@@ -40,7 +40,7 @@ Upgrade now (pay the computed monthly total). Stay on Free is the always-present
 
 ### Adaptive (mobile-first)
 
-- **Mobile, base 360px:** a bottom sheet with a grab handle, the tier and seats, the price, the payment block, then Upgrade now and Stay on Free. Single column; the sheet scrolls internally if the payment block is tall; nothing horizontally scrolls.
+- **Mobile, base 360px:** the same centered panel as on desktop, not a bottom sheet (D-40): the tier and seats, the price, the payment block, then Upgrade now and Stay on Free. Single column; the dialog scrolls internally if the payment block is tall; nothing horizontally scrolls.
 - **Desktop, 900px and up:** a centered modal over the dimmed page of origin, the same content in one column.
 
 ### SEO block (noindex)

@@ -61,7 +61,7 @@ Pricing is indexed. Copy is ready, not "fill later"; final query volumes are def
 - **H2:** Start free in five minutes
 
 **C. Ready SEO text**
-> Simple, transparent pricing for employee wellbeing, per seat. Start free for up to 10 people with one program and a weekly check-in. Upgrade for trends and the owner dashboard. No demo and no sales call.
+> Simple, transparent pricing for employee wellbeing, per seat. Start free for up to 10 people with any one program and a weekly check-in. Upgrade for trends and the owner dashboard. No demo and no sales call.
 
 **D. Structured data (schema.org)**
 - `Product` (or `SoftwareApplication`, name Brio) with `Offer` entries: Free (price 0), Starter (price hypothesis, priceCurrency USD), Growth (price hypothesis); `AggregateOffer` lowPrice 0
@@ -80,4 +80,4 @@ Pricing is indexed. Copy is ready, not "fill later"; final query volumes are def
 
 Pricing is the first indexed page of the Detail rollout: the public pre-auth chrome (0.1, 0.2), the 0.6 tiers via the 7.1 plan cards, the owner-dashboard-is-paid callout, and the subscription-as-privacy note, with a full A to E SEO block and ready copy. It reuses the public chrome, the tiers, and the plan cards, and invents nothing global; all pricing is a hypothesis, and there is no demo (item 1, self-serve). Next in cluster 1: 1.1 Security and privacy (the public, indexable instance of the 0.3 privacy-disclosure, Brio's differentiator made public), then 1.2 About, 1.3 Contact, 1.4 Help / FAQ, 1.5 Category / segment landing (the SEO template), and 1.6 Legal documents (the shared legal template).
 
-> **Changed at Rollout (stage 12, by the user).** The paid plans have their own buttons, Choose Starter and Choose Growth. Growth starts at 51 people.
+> **Changed at Rollout (stage 12, by the user).** The paid plans have their own buttons, Choose Starter and Choose Growth. Growth is made for 51 and more people and is open to a team of any size (D-41).

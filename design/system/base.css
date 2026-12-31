@@ -127,21 +127,6 @@ a:focus-visible {
   padding: 0;
   margin: 0 0 var(--space-2);
 }
-.wf-mkt section {
-  margin-bottom: var(--space-7);
-}
-.wf-mkt section:last-child {
-  margin-bottom: 0;
-}
-.wf-mkt h2 {
-  font-family: var(--font-display);
-  font-size: var(--text-section);
-  font-weight: var(--weight-display);
-  line-height: var(--leading-heading);
-  letter-spacing: -.04em;
-  text-wrap: balance;
-  margin-bottom: var(--space-4);
-}
 .wf-body {
   font-size: var(--text-15);
   color: var(--text-secondary);

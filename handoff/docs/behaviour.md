@@ -242,9 +242,12 @@ Nodes no flow passes through, and whose behaviour cannot be read from the look.
 | 6.1 Manage | opens the person it stands beside. Invited: send again, copy, revoke. Active: copy, remove. Revoking and removing are confirmed inside the same dialog; then 6.0 says what was done. Past answers of a removed person stay in the team score, and the seat leaves the next invoice | `design/team-roster-manage.html`, `-revoke.html`, `-member.html`, `-remove.html`; D-51 |
 | 6.0 the status of a person | "Regenerate code" asks first, then makes a new join code and stops the old one and its link at once; an invite sent by email carries a link of its own and keeps working (`checkin-expired.md`, the token); "Active" is set by opening the invite, never by an answer, and the list changes on Mondays only, for everyone at once | `design/team-roster.html`, `design/team-roster-code.html`; D-51, D-56 |
 | 9.0 the way in and out | the owner has no password: the invite email opens `owner-welcome.html`, then 9.0; "Log out" leads to `login-owner.html`, which sends a link; the role of the address decides whether the link opens 4.0 or 9.0 | `design/owner-invite.html`, `design/owner-welcome.html`; D-51 |
+| 7.1, 9.0 An invite of the owner older than 7 days | the link leads to `login-owner.html`, where a new one is asked for; **no screen** says that the old one has ended | `design/owner-invite.html`; D-59 |
+| 8.4 A link for a new email older than 15 minutes | the link leads to 8.4; the old email stays valid and the change can be sent again; **no screen** says it | `design/settings-account-email-sent.html`; D-59 |
 | 3.1 another program | `onboarding-library.html`, inside the wizard; a choice returns to 3.1 | D-51 |
 | 8.1 Change of plan | asked in a dialog. "Change plan" opens the next plan up, the list beside it opens any other; the size of a plan is who it is made for, not a minimum. The change starts with the next paid month and nothing is charged before; from Free the way up is 7.2, to Starter and to Growth, charged at once (D-55). On Growth there is no plan above, so there is no "Change plan"; the list opens a move down to Starter or to Free, by the same rule. With a change already planned, refusing another one keeps the first. While it runs both buttons are disabled; when it fails the current plan is kept; accepted, it is said on 8.1 with its date and can be taken back. Running and failed are drawn on the move to Growth and hold for every plan | `design/settings-plan-confirm.html`, `design/settings-plan-downgrade.html`, `design/settings-plan-loading.html`, `design/settings-plan-error.html`, `design/settings-plan-scheduled.html`, `design/settings-plan-scheduled-free.html`, `design/settings-plan-growth.html` and its four states; `settings-plan.md`; D-41, D-56 |
 | 8.1 From Growth to Starter, more than 50 people | the move is allowed and 50 seats are paid for, the people Starter covers; new check-ins stop until the roster has 50 people or fewer | `design/settings-plan-growth-starter.html`; D-41, D-57 |
+| 8.1 Starter and the person number 51 | an open check-in runs to its end; new ones wait until the team is 50 or fewer, or the plan is Growth. Nobody is removed. Brio prompts for a change of plan | `design/settings-plan.html`; D-59 |
 | 8.1 A second change before the date | the last choice counts and replaces the one that waits; the dialog adds one sentence about it | mc: settings-plan-confirm.html, "Dialog, replaced"; D-42 |
 | 8.1 After the move to Free | past trends and the owner dashboard are kept and hidden; a paid plan shows them again. How long they are kept belongs to question 2 below | `design/settings-plan-downgrade.html`; D-42 |
 | 8.3 Notifications | reminders go on Thursday, to everyone and never by who has answered (D-49); every change saves in place; the owner digest is disabled with a reason while there is no owner, **no screen** for that | `settings-notifications.md` |
@@ -257,12 +260,14 @@ Nodes no flow passes through, and whose behaviour cannot be read from the look.
 
 **What runs in the prototype runs from `design/_nav.js`,** the script of the panel beside the screen, because a coloured file carries no script. In the application it belongs to its screens. The panel itself is not part of the product.
 
-- **The state goes with the person** (D-55): the week (steady, dipping, open, first, ended), the plan, a planned change, the program, the access of the owner. A tab, a way back and a link of the settings lead to the page of the same state. The application knows it from its data.
+- **The state goes with the person** (D-55): the week (steady, dipping, open, first, ended), the plan, a planned change, the access of the owner and the address typed for them, the people taken off the team, the email and the name of 8.4, the join code. Logging out and in keeps it; a guest on 0.0, a new account and an employee start from nothing. A tab, a way back and a link of the settings lead to the page of the same state. The application knows it from its data. **The program is not among them:** the wizard and 5.2 accept any of the four, and the dashboard, 5.0 and 5.1 always show Steady Weeks at work (D-59).
+- **Back in the browser** never brings back what an act has ended: a cancelled change, a plan already paid, an email already confirmed. The page of what is true now opens instead (D-59).
+- **A team in the prototype has 18 people.** Another number of seats bought on 7.2 stands on 7.2 and 8.1 and for the whole team there; 6.0 keeps its 18 names.
 - **Buttons that wait:** 3.0, 8.4, 10.2, and the setup of 5.2 with its three questions.
-- **Counting and choosing:** the total of 7.2 with its seats, the search and the filters of 1.4 and 5.0, the consent words of 11.3, the digest switch of 9.2.
+- **Counting and choosing:** the total of 7.2 with its seats, the prices of 0.0 and 1.0 with their slider, the search of 1.4, the consent words of 11.3, the digest switch of 9.2.
 - **Answers to a press:** Copy says "Copied" only when the text is on the clipboard; Show and Hide on a password; Enter in a field presses the main button of its form; Resend says where the link went; Download gives a PDF.
 - **Forms with a check:** 1.3, the invite by email on 3.2 and 6.0, the new email of 8.4.
-- **Kept between pages:** the size of the team from 3.0, the program chosen in the wizard, the questions ticked on 5.2 while the preview is open, the home a logged-in person returns to.
+- **Kept between pages:** the program chosen on 0.0 as far as 3.1, the questions ticked on 5.2 while the preview is open, the home a logged-in person returns to.
 
 ## Not decided
 
@@ -273,7 +278,7 @@ Two questions stay open on purpose. They need facts that do not exist yet, and a
 | 1 | How is a second answer recognised, and an answer found when a person asks to delete it, without tying a name to an answer? The two promises pull in opposite directions | engineering and a lawyer together | any answer is collected |
 | 2 | Where data is stored, how long it and its backups live, the hidden history of a company on Free included, encryption, who has access | the product owner, a lawyer, engineering | launch; 1.1 and 1.6 stay silent about it until then |
 
-**Handed over as a list, not drawn:** every row above marked "no screen". The same screens are gathered in `design/kit/docs/rollout.md`, "Questions of the subagents"; the rows there marked fixed are history.
+**Handed over as a list, not drawn:** every row above marked "no screen". An older list of the same screens stands in `design/kit/docs/history.md`, "Questions of the subagents".
 
 ## Roll call
 

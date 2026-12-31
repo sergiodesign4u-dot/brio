@@ -45,16 +45,16 @@ Verdicts: **absent** (no answer in the repository), **elsewhere** (the answer ex
 | A33 | No line for the screen reader on `team-roster-loading.html` | roll-out, batch 5 | answered during stage 12 | none | `microcopy.md`; added |
 | A34 | `role="list"` on a `nav` of links; a switch named only "On"; `p.wf-card-h`; is Settings marked | roll-out, batch 5 | answered during stage 12 | none | the contract; fixed |
 | A35 | 6.0 open lists 17 people, the canonical data 18 | roll-out, batch 5 | answered during stage 12 | none | fixed by the decision of the user: Dev P., Invited |
-| A36 | IA 8.1, 8.3, 8.4 name states with no grey screen: free, near the limit, past due, cadence, saved, pending email, deleting | roll-out, batch 5 | absent | 2 and 5 | `behaviour.md`, Outside the four flows; the list in `rollout.md` |
+| A36 | IA 8.1, 8.3, 8.4 name states with no grey screen: free, near the limit, past due, cadence, saved, pending email, deleting | roll-out, batch 5 | absent | 2 and 5 | `behaviour.md`, Outside the four flows; the list in `history.md` |
 | A37 | The owner shell is not on the kit page | roll-out, batch 6 | answered during stage 12 | none | `shell.html`; added |
 | A38 | `hidden` does nothing on `.wf-err` | roll-out, batch 6 | answered during stage 12 | none | `error-text.css`; fixed |
 | A39 | The title of a state: "Payment failed" or the grey "Declined" | roll-out, batch 6 | answered during stage 12 | none | the Estimate; "Payment failed" |
-| A40 | IA 7.1 to 7.3, 9.0, 9.2 name states with no grey screen: Send invite, sending, owner has access, processing, repeated failure, trending down, access ended, the digest with no score | roll-out, batch 6 | absent | 2 and 5 | `behaviour.md`, flows 2 and 3; the list in `rollout.md` |
+| A40 | IA 7.1 to 7.3, 9.0, 9.2 name states with no grey screen: Send invite, sending, owner has access, processing, repeated failure, trending down, access ended, the digest with no score | roll-out, batch 6 | absent | 2 and 5 | `behaviour.md`, flows 2 and 3; the list in `history.md` |
 | A41 | One solid button against U2, `closing-cta.html`, `plan.html` | roll-out, batch 7 | answered during stage 12 | none | the contract; fixed: U2 on public pages |
 | A42 | Log in is `.wf-settings` on `shell.html` and `.wf-navlink` on the screens; two trust lines in the footer | roll-out, batch 7 | answered during stage 12 | none | `shell.html`; fixed |
 | A43 | The title of a public page: from the IA node or "Brio - Name (1.0)" | roll-out, batch 7 | answered during stage 12 | none | the IA node; `index` and `contact` corrected |
 | A44 | Cookie categories: checkbox or switch | roll-out, batch 7 | answered during stage 12 | none | `checkbox.html`; checkboxes, as in grey. The word beside them does not follow the tick: static prototype |
-| A45 | IA 0.0, 1.0, 1.1, 11.0, 11.1, 11.3 name things with no grey screen: the app entry in the public bar for a logged-in visitor, a 404 inside the app, `noindex, follow`, a self-contained 500 page, the US opt-out, the reopened banner | roll-out, batch 7 | absent | 2 and 5 | the list in `rollout.md`, named on the page under Left out on purpose |
+| A45 | IA 0.0, 1.0, 1.1, 11.0, 11.1, 11.3 name things with no grey screen: the app entry in the public bar for a logged-in visitor, a 404 inside the app, `noindex, follow`, a self-contained 500 page, the US opt-out, the reopened banner | roll-out, batch 7 | absent | 2 and 5 | the list in `history.md`, named on the page under Left out on purpose |
 | A46 | Terms of Service and Cookie Policy are named by the product and written nowhere; the lawful basis, the place of storage and the term of backups are not decided | roll-out, batch 7 | absent | 5 | the page, Left out on purpose; `behaviour.md`, Not decided |
 
 ## B. Could not understand: the agent of step 1
@@ -62,9 +62,9 @@ Verdicts: **absent** (no answer in the repository), **elsewhere** (the answer ex
 | # | Question | Where it looked | Found by | Verdict | Step | What the check showed | Closed by |
 |---|---|---|---|---|---|---|---|
 | B1 | Where is a new state first drawn, now that `wireframes/` is frozen | CLAUDE.md, conventions.md, D-03, D-36, rollout.md | step 1 | on purpose | 5, 7 | intended: from the IA node straight into `design/`. Goes to `docs/decisions.md` | D-40.1 |
-| B2 | How a new composition becomes a pattern when no grey screens appear any more | architecture.md 138, CLAUDE.md, patterns.html | step 1 | absent | 5 | a decision of the user: count on the coloured product, which is whole now | D-40.2; the stand says the new rule since 29 December 2026, `backlog.md` H11 closed |
+| B2 | How a new composition becomes a pattern when no grey screens appear any more | architecture.md 138, CLAUDE.md, patterns.html | step 1 | absent | 5 | a decision of the user: count on the coloured product, which is whole now | D-40.2; the stand says the new rule since 29 December 2026, `history.md` H11 closed |
 | B3 | The full list of places where a new coloured screen is registered | design/_nav.js 12, overview.html, rollout.md, motion.md | step 1 | absent | 7 | `design/_nav.js` says "one row", and `design/overview.html` carries its own row and counter by hand | `one-shot.md`, "REGISTER IT" |
-| B4 | The "Grey original" link of a screen that has no grey file | design/_nav.js 210 | step 1 | absent | 7 | the link is always built and would lead to a 404: a debt for `backlog.md`, the code is not touched here | `backlog.md` H3 |
+| B4 | The "Grey original" link of a screen that has no grey file | design/_nav.js 210 | step 1 | absent | 7 | the link is always built and would lead to a 404: a debt for `backlog.md`, the code is not touched here | `history.md` H3 |
 | B5 | Stack, API, database, data model | signup.md 22, research/, DESIGN.md | step 1 | absent | 5 | signup.md leans on a "tech-stack hypothesis" that is written nowhere | D-40.3; `signup.md` |
 | B6 | Is the next work done in this prototype or in an application elsewhere | README.md, AGENTS.md | step 1 | absent | 5 | the border of the package | D-40.3; the page, What this package is, and is not |
 | B7 | Where the behaviour of the product belongs, when some of it lives in the navigator of the prototype | motion.md, design/_nav.js 217 | step 1 | absent | 2 | 3.0, 5.2, 8.4 and 11.3 | `behaviour.md`, Outside the four flows |
@@ -78,7 +78,7 @@ Verdicts: **absent** (no answer in the repository), **elsewhere** (the answer ex
 | B15 | Is ending a program confirmed, undone, or both | toast.md 24, program-detail-end.html | step 1 | conflict | 2 | the screens confirm and offer no undo; toast.md offers it | D-39.9: the dialog, no undo |
 | B16 | Can several programs run at once, and which one does the Dashboard read | canonical-lists.md 28, dashboard.md | step 1 | absent | 2 | was not decided: Free has one active program, Starter is silent | D-39.7 |
 | B17 | Which size maps to which program | canonical-lists.md 45 | step 1 | on purpose | 2 | an honest `[?]`: the mechanism is fixed, the content is not | D-39.8 |
-| B18 | Which wording is the check-in question | voice.md 157, 5.1, 5.2, 10.2 | step 1 | conflict | backlog | a defect of the product: the dictionary wants one wording, 5.1 and 5.2 carry the other | `backlog.md` H1 |
+| B18 | Which wording is the check-in question | voice.md 157, 5.1, 5.2, 10.2 | step 1 | conflict | backlog | a defect of the product: the dictionary wants one wording, 5.1 and 5.2 carry the other | `history.md` H1 |
 | B19 | Who owns the text: `microcopy.md` or the grey screen | microcopy.md 57, D-36, rollout.md 175 | step 1 | conflict | 5 | `microcopy.md` since stage 12. Its own Section B still says the grey screen is current | D-40.7; `microcopy.md`, Section B; `rollout.md` |
 | B20 | Try again or Retry | voice.md 164, toast.md, team-roster.md | step 1 | conflict | 5 | "Try again". Two IA nodes kept the old word | `toast.md`, `team-roster.md` |
 | B21 | The order of buttons in a dialog on a phone, and is there an X | dialog.md 15 and 54, dialog.css | step 1 | conflict | 5 | no dialog of the product carries an X; IA still asks for one and for a bottom sheet | D-40.6; `dialog.md` |

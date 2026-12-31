@@ -3,49 +3,6 @@
  * design/kit/docs/inventory.md and shown on geometry.html, because a selector in
  * the system that appears in no list is a decision nobody made.
  */
-.wf-grid4 > .wf-card {   /* stage 12: the gap of the grid is the distance */
-  margin-bottom: 0;
-}
-.wf-grid4 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(max(8rem, 50% - var(--space-3)), 100%), 1fr));   /* two by two first, never three and one; one when the reader doubles the text */
-  gap: var(--space-3);
-}
-/* Width, stage 10: measured on the PLACE, the content column declared in
- * base.css, with the content grid's threshold: over 42.5rem, the content column
- * of a 720px screen, where the media query switched until stage 10. Mobile first.
- * Listed in design/kit/docs/responsive.md, Container thresholds. */
-@container (width > 42.5rem) {
-  .wf-grid4 {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-.wf-tags {
-  display: flex;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-.pg-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-col-min), 100%), 1fr));
-  gap: var(--grid-gap);
-}
-.wf-contact {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);   /* the form first, the aside under it */
-  gap: var(--space-6);
-  align-items: start;
-  margin-bottom: var(--space-7);   /* stage 12: the section after the split stood 0px under its last card at 360 */
-}
-/* Width, stage 10: measured on the PLACE, the content column declared in
- * base.css, with the content grid's threshold: over 42.5rem, the content column
- * of a 720px screen, where the media query switched until stage 10. Mobile first.
- * Listed in design/kit/docs/responsive.md, Container thresholds. */
-@container (width > 42.5rem) {
-  .wf-contact {
-    grid-template-columns: 1.4fr 1fr;
-  }
-}
 /* Stage 12. One column at its own measure, for a block or a whole screen: settings,
  * the owner view, the background of an upgrade. Replaces the inline max-width of
  * nine grey pages. */
@@ -54,23 +11,6 @@
 }
 .wf-col.lg {
   max-width: var(--size-col-lg);
-}
-.owner-col {
-  max-width: var(--size-col);
-  margin: 0 auto;
-}
-/* A mark beside a strip or a heading: 1.0 and 1.4 (backlog R5). */
-.wf-beside {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-.wf-beside:has(> h2) {
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
-.wf-beside > h2 {
-  margin: 0;
 }
 /* A legal document: the contents beside the text, over the same 42.5rem of place
  * as the content grid, and above the text under it (backlog R3). */
@@ -97,7 +37,7 @@
  * states its own margin always wins, and this only answers where the gap was zero.
  * Found by dressing all 74 grey pages and measuring the gap between siblings. ---- */
 /* small text under a block */
-:where(.wf-list, .wf-grid4, .wf-plans, .wf-usebar, .wf-copy, .pd-q, .ci-q, .price-total, .wf-dialog-h, .cookie-cat, .wf-radio) + :where(.wf-micro),
+:where(.wf-list, .wf-plans, .wf-usebar, .wf-copy, .ci-q, .price-total, .wf-dialog-h, .cookie-cat, .wf-radio) + :where(.wf-micro),
 :where(.wf-card, .wf-dialog) > :where(p) + :where(.wf-micro) {
   margin-top: var(--space-3);
 }
@@ -108,7 +48,7 @@
 /* a block under small text, a metric or another block */
 :where(.wf-micro, .wf-body, .wf-err, .wf-metric, .ci-count) + :where(.wf-field, .wf-copy, .wf-plan, .ci-set, fieldset, .cookie-cat, .ci-q, .wf-btns, .wf-btn),
 :where(.wf-plan, .price-total, .wf-plans) + :where(.wf-field, fieldset, .wf-micro),
-:where(.wf-list, .wf-card, .wf-btns) + :where(.wf-list, .wf-card, .wf-strip2, .wf-btns):where(:not(.wf-grid4 > *, .pg-grid > *)) {   /* the cells of a grid keep the gap of the grid */
+:where(.wf-list, .wf-card, .wf-btns) + :where(.wf-list, .wf-card, .wf-strip2, .wf-btns) {
   margin-top: var(--space-4);
 }
 /* two paragraphs under the heading of a part, 6.0 */
@@ -129,8 +69,8 @@
 :where(.wf-dialog) > :where(.wf-strip2) + :where(.wf-field) {
   margin-top: var(--space-4);
 }
-/* a card after a form, 3.3 (stage 12): the form ends with its buttons */
-:where(form) + :where(.wf-card) {
+/* a card or a list after a form, 3.3 and 8.4: the form ends with its buttons */
+:where(form) + :where(.wf-card, .wf-list) {
   margin-top: var(--space-4);
 }
 /* a heading with no lead before the block, 3.1 error (batch 2) */
@@ -138,7 +78,7 @@
   margin-top: var(--space-5);
 }
 /* the first block under a page header, and the sections of a page without a grid */
-:where(.wf-content, .owner-col) > :where(header) + :where(*) {
+:where(.wf-content) > :where(header) + :where(*) {
   margin-top: var(--space-5);
 }
 :where(.wf-content) > :where(section) + :where(section) {

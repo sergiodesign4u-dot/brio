@@ -2,7 +2,7 @@
 
 *The decision record of how Brio behaves with width. Stage 12 reads its own screen's row in the width audit instead of deciding it again; stage 13 reads the registry instead of guessing. Shown on [`design/kit/responsive.html`](../responsive.html). Values live in `design/system/tokens.css`; this file says where each one came from.*
 
-*Updated 23 December 2026 (D-48): ten components and two patterns left the system (listed at the end of `inventory.md`). The rows about them below record their own time.*
+*Updated 23 December 2026 (D-48): ten components and two patterns left the system (listed at the end of `inventory.md`). On 31 December 2026 five layout helpers left too: `.wf-grid4`, `.wf-tags`, `.pg-facets`, `.pg-grid`, `.wf-contact` (D-59). The rows about them below record their own time.*
 
 **What the stage does not do.** Brio has been responsive since stage 04: every screen is a live mobile-first page. This stage does not add responsiveness, it names what exists, moves it into the system and puts it on tokens. There is no mobile, tablet and desktop version: there is one layout that breathes, with one named change of behaviour.
 
@@ -70,8 +70,6 @@ Every `@container` threshold a component uses, with the place that declares `con
 | Alert banner | `components/alert.css` | `@container (max-width: 30rem)` | `.wf-content` | At or under 480px of place the action beside the tag and the sentence is squeezed to a few words a line, so the sentence takes its own line and the action goes under it. 30rem is the content column of a 520px screen, the width the four media queries switched at, so a phone does not move |
 | Content grid | `components/content-grid.css` | `@container (width > 42.5rem)`, mobile first | `.wf-content` | Under 680px of place the rail would be narrower than about 250px, (680 - 28) / 2.6, and a card in it wraps its number and its sentence. 42.5rem is the content column of a 720px screen, so without a scrollbar it turns where the media query at 720px did, in step with the shell |
 | Hero | `components/hero.css` | `@container (width > 45rem)`, mobile first | `.wf-content` | At or under 720px of place the copy column would fall under the 18ch of the display heading, so the visual goes below the copy. 45rem is the content column of a 760px screen, where the media query switched |
-| Four up row `.wf-grid4` | `layout.css` | `@container (width > 42.5rem)`, mobile first | `.wf-content` | The content grid's threshold, reused: four items need the width of a 720px screen; under it they stand two by two, never three and one |
-| Contact split `.wf-contact` | `layout.css` | `@container (width > 42.5rem)`, mobile first | `.wf-content` | Same threshold: under 680px of place the aside would be narrower than about 270px, (680 - 28) / 2.4 |
 | Feature section `.wf-grid3` | `patterns/feature-section.css` | `@container (width > 42.5rem)`, mobile first | `.wf-content` | Same threshold: three cards under about 215px each, (680 - 32) / 3, wrap their sentence to a word a line |
 | Outcome head, the lead's gap | `patterns/outcome-head.css` | `@container (max-width: 30rem)` | `.wf-content` | The Alert banner's threshold, reused: the content column of a 520px screen, where the media query switched. Under it the gap to the action tightens from 20 to 12px |
 | Plan card row `.wf-plans` (stage 12) | `components/plan.css` | `@container (width > 42.5rem)`, mobile first | `.wf-content` | Same threshold: three plans a row, one under it, never two and an orphan |

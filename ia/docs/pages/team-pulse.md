@@ -31,6 +31,8 @@
 - **Minimum-N not met:** the cycle has closed and the score area shows "No score for this cycle"; the trend still shows past cycles that met the threshold; the action becomes Edit check-in (to 5.2). Never a dead-end.
 - **Cycle open (4.4 logic):** the current cycle reads "results appear after it closes," no running tally; closed cycles still show.
 - **No data yet (first run):** guidance to set up or invite, rather than an empty chart (to 5.0 or 6.0).
+- **Dipping:** `design/team-pulse-dip.html`. The team dropped two weeks in a row, said plainly, with a way to 4.2 and to share with the owner (D-49).
+- **On Free:** `design/team-pulse-free.html`. The score of the last check-in, no trend (D-52).
 - **Loading:** skeleton read and chart.
 - **Error:** "Could not load the pulse, retry" plus a link to 4.0, never a dead-end (MS4).
 - **Guest / Owner:** redirect to 2.1 Log in / 9.0 Owner dashboard (the owner has an aggregate-only surface).

@@ -38,7 +38,7 @@ Try again, to 7.2 Upgrade. Stay on the free tier, retry later is the always-pres
 
 ### Adaptive (mobile-first)
 
-- **Mobile, base 360px:** a bottom sheet with the attention mark, the reason, the reassurance, then Try again and Stay on the free tier. Single column; nothing horizontally scrolls.
+- **Mobile, base 360px:** the same centered panel as on desktop, not a bottom sheet (D-40), with the attention mark, the reason, the reassurance, then Try again and Stay on the free tier. Single column; nothing horizontally scrolls.
 - **Desktop, 900px and up:** a centered modal over the dimmed 7.1, the same content in one column, matching 7.2 so the failure reads as a state of the same upgrade, not a new screen.
 
 ### SEO block (noindex)

@@ -36,6 +36,11 @@ E1 is a core MVP job: make the non-expert operator feel competent. So the pulse 
 - **Pre-minimum-N empty (4.3):** the cycle closed with fewer than 5 answers; "No score for this cycle" and Edit check-in (to 5.2). Shown only after the cycle has closed; an open cycle always shows the open state, whatever the number of answers, because a change at the fifth answer would be a live count (D-02). A registered state, never a dead-end; this is the D1 privacy math made visible (J3, E2).
 - **Cycle open, no live count (4.4):** "This cycle is open," with the day it closes ("It closes at the end of Friday, and results appear after that"), and no live count, for anyone. A registered state that closes the timing-inference vector (J3, D1).
 - **No program yet (first run):** if no program is running, the card guides to pick one (to 5.0), rather than showing an empty pulse.
+- **First week:** `design/dashboard-first.html`. The first check-in is out, no score and no live count.
+- **First week, nobody invited:** `design/dashboard-first-noinvite.html`. The program is ready and no invite has gone out.
+- **Owner has access:** `design/dashboard-shared.html`. The score as usual, and the owner sees the same read (D-49).
+- **On Free:** `design/dashboard-free.html`. The score of the last check-in, no trend (D-52).
+- **Threshold dip:** `design/dashboard-alert.html`. The team dropped two weeks in a row, with a way to 4.2.
 - **Loading:** skeleton pulse card and panels.
 - **Error:** "Could not load your pulse, retry" plus a link to Programs, never a dead-end (MS4).
 - **Owner role:** the operator dashboard is operator-only; an owner is sent to 9.0 Owner dashboard (aggregate-only). Guest to 2.1 Log in.

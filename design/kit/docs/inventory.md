@@ -87,7 +87,7 @@
 | 24 | **List row** `.wf-list-row` | **content**: name plus status, name plus status plus row link. **state**: default, pending, active | 19 | 19 | no |none: its underline is at once |
 | 25 | **Claims list** `.wf-claims` | **content**: five rows, lead plus body | 2 | 2 | no |none: no state |
 | 26 | **Plan card** `.wf-plan` | **size**: default, `sm`. **emphasis**: default, `rec`. **Added at stage 12** | 3 | 3 | no | none: its Button answers |
-| 27 | **Question set** `.ci-set` | **role**: choose `.ci-q`, read `.pd-q`. **Added at stage 12** | 6 | 2 | no | none: its controls answer |
+| 27 | **Question set** `.ci-set` | **content**: the questions of `.ci-q`. **Added at stage 12** | 6 | 2 | no | none: its controls answer |
 | 28 | **Toast** `.fb-toast` | **outcome**: `ok`, `err`. **state**: open, closed. **Added at stage 12** | 1 | 1 | no | link, answer |
 
 **Stage 12, new values on old axes.** Card: **emphasis** `.wf-danger`. Claims list: the row `.wf-claim`. List row: **content** `qa`. Alert banner: **emphasis** `settled`. Pulse card and List: no frame inside a Card.
@@ -175,7 +175,7 @@ The privacy strip on 42 of 99 screens is the most repeated component in the prod
 
 ## One-off, not going into the kit
 
-**Updated at stage 12, step 5.** 42 components: 18 atoms, 12 molecules, 12 organisms. Of the list below, `.wf-plan`, `.wf-plans` became a component; `.wf-faq*`, `.wf-flow`, `.wf-team`, `.wf-search`, `.wf-quick`, `.wf-show`, `.wf-rec`, `.wf-hyp` were merged into what exists (map in `rollout.md`); the rest have rules in `oneoff.css`. Layout helpers added: `.wf-col`, `.owner-col`, `.wf-beside`, `.wf-legal`, and the rhythm rules.
+**Updated at stage 12, step 5.** 42 components: 18 atoms, 12 molecules, 12 organisms. Of the list below, `.wf-plan`, `.wf-plans` became a component; `.wf-faq*`, `.wf-flow`, `.wf-team`, `.wf-search`, `.wf-quick`, `.wf-show`, `.wf-rec`, `.wf-hyp` were merged into what exists (map in git, `288c1f9:design/kit/docs/rollout.md`); the rest have rules in `oneoff.css`. Layout helpers added: `.wf-col`, `.owner-col`, `.wf-beside`, `.wf-legal`, and the rhythm rules.
 
 Each of these appears on exactly one screen. They stay where they are until stage 12 proves otherwise.
 
@@ -188,6 +188,8 @@ Each of these appears on exactly one screen. They stay where they are until stag
 ## Layout helpers, in the system but not components
 
 *Compositions rather than components: they arrange things and carry no identity of their own. No colour, no type, no radius. They go to `design/system/layout.css` and are shown on `geometry.html`.*
+
+**Updated 31 December 2026 (D-59).** Every helper named in the two paragraphs below left the system, because no screen wore it, and so did `.owner-col`, `.wf-beside`, `.wf-mkt`, `.wf-pill`, `.wf-eta`, `.wf-seepanel` and `.pd-q`. What arranges a page now: `.wf-part` with `two` and `near`, `.wf-col`, `.wf-grounds`, `.wf-legal`.
 
 `.wf-grid4` (a four up card row on the marketing pages), `.wf-tags` (a row of chips), `.pg-facets` and `.pg-grid` (the program library filter row and its reflowing grid), `.wf-contact` (the contact page's two column split). **Moved out at stage 09:** `.wf-grid3` and `.wf-cta-final` stand on three and seven screens and became the Feature section and Closing CTA patterns in `design/system/patterns/`. `.wf-hero-grid` is **not** in this list: it is the hero's own composition and moves into `hero.css` with it.
 

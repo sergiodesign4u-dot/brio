@@ -439,7 +439,7 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
   if (paid && total) {
     var rate = grow ? 9 : 5, bill = function () {
       var n = Math.max(+paid.min, Math.min(+paid.max || Infinity, Math.round(+paid.value) || 0));
-      total.querySelector('.wf-micro').textContent = n + ' seats \u00D7 $' + rate + ', billed monthly';
+      total.querySelector('.wf-micro').textContent = n.toLocaleString('en-US') + ' seats \u00D7 $' + rate + ', billed monthly';
       total.querySelector('.big').textContent = '$' + (n * rate).toLocaleString('en-US') + ' / month';
       return n;
     };
@@ -492,15 +492,27 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
   /* 6.0 and 6.1: Manage opens the person it stands beside, and the list says what was done (audit R100, R22). */
   var people = [].slice.call(document.querySelectorAll('.wf-list-row a[href*="?who="]'));
   if (people.length) {
+    var ask6 = /[?&](who|removed|revoked|resent)=([a-z]+)/.exec(location.search), left6 = [];
+    try {   /* a person who was removed, or an invite that was revoked, does not come back to the list */
+      var kept6 = JSON.parse(sessionStorage.getItem('brio-state')) || {};
+      left6 = kept6.left || [];
+      if (ask6 && /^re(moved|voked)$/.test(ask6[1]) && left6.indexOf(ask6[2]) < 0) { kept6.left = left6.concat(ask6[2]); sessionStorage.setItem('brio-state', JSON.stringify(kept6)); }
+    } catch (e) {}
+    people = people.filter(function (a) {
+      var id = a.search.slice(5), gone = left6.indexOf(id) >= 0 && !(ask6 && ask6[2] === id);
+      if (gone) a.closest('.wf-list-row').remove();
+      return !gone;
+    });
+    var head6 = document.querySelector('[aria-label="Members"] h2');
+    if (head6 && left6.length) head6.textContent = head6.textContent.replace(/^\d+/, people.length);
     try {   /* the dialog goes back to the list it was opened from: 6.0, the open week or the pending invites */
       if (/^team-roster(-open|-pending)?\.html$/.test(here)) sessionStorage.setItem('brio-team', here);
       var list6 = sessionStorage.getItem('brio-team');
       if (list6) document.querySelectorAll('.wf-dialog a[href^="team-roster.html"]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace('team-roster.html', list6)); });
     } catch (e) {}
-    var ask6 = /[?&](who|removed|revoked|resent)=([a-z]+)/.exec(location.search);
-    var link = ask6 && people.filter(function (a) { return a.search === '?who=' + ask6[2]; })[0];
-    if (link) {
-      var line = link.closest('.wf-list-row'), name = line.querySelector('.who').firstChild.data.trim(), mail = line.querySelector('small').textContent;
+    var hit6 = ask6 && people.filter(function (a) { return a.search === '?who=' + ask6[2]; })[0];
+    if (hit6) {
+      var line = hit6.closest('.wf-list-row'), name = line.querySelector('.who').firstChild.data.trim(), mail = line.querySelector('small').textContent;
       if (ask6[1] === 'who') {
         document.querySelectorAll('.wf-dialog [data-who]').forEach(function (x) { x.textContent = name; });
         document.querySelectorAll('.wf-dialog [data-mail]').forEach(function (x) { x.textContent = mail; });
@@ -662,17 +674,35 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
   function visit(f, who) {
     var key = 'brio-state', st = {};
     try { st = JSON.parse(sessionStorage.getItem(key)) || {}; } catch (e) {}
-    if (node.cluster === 2 || node.cluster === 10 || f === 'index.html') st = {};
+    /* A guest, a new account and an employee start from nothing. Logging in or a new password does not: the account is the same. */
+    if (/^(index|signup|login-deleted)/.test(f) || node.cluster === 10) st = {};
+    /* Back in the browser opens a page that an act has ended: a cancelled change, a plan already paid. It leads to what is true now. */
+    var over = st.over = st.over || {}, trip = performance.getEntriesByType('navigation')[0];
+    if (over[f]) {
+      if (trip && trip.type === 'back_forward') { location.replace(over[f]); return; }
+      delete over[f];
+    }
+    window.addEventListener('pageshow', function (e) {   /* the page came back whole from the memory of the browser */
+      if (!e.persisted) return;
+      var now = {};
+      try { now = JSON.parse(sessionStorage.getItem(key)) || {}; } catch (x) {}
+      if (now.over && now.over[f]) { location.replace(now.over[f]); return; }
+      Object.keys(st).forEach(function (k) { delete st[k]; });
+      Object.assign(st, now); over = st.over = st.over || {};
+    });
     var weeks = { 'dashboard.html': 'steady', 'dashboard-free.html': 'steady', 'dashboard-shared.html': 'steady', 'team-pulse-free.html': 'steady',
       'threshold-alert-recovered.html': 'steady', 'dashboard-alert.html': 'dip', 'threshold-alert.html': 'dip', 'team-pulse-dip.html': 'dip',
       'share-owner-dip.html': 'dip', 'dashboard-open.html': 'open', 'team-pulse-open.html': 'open', 'team-roster-open.html': 'open',
       'dashboard-first.html': 'first', 'dashboard-first-noinvite.html': 'noinvite', 'dashboard-empty.html': 'few', 'team-pulse-empty.html': 'few',
-      'dashboard-noprogram.html': 'ended', 'program-detail-ended.html': 'ended', 'program-library-empty.html': 'ended', 'team-pulse-nodata.html': 'ended' };
+      'dashboard-noprogram.html': 'ended', 'program-detail-ended.html': 'ended', 'program-library-empty.html': 'ended', 'team-pulse-nodata.html': 'ended',
+      'program-detail-draft.html': 'ended', 'team-roster-pending.html': 'first', 'team-roster-empty.html': 'noinvite',
+      'threshold-alert-loading.html': 'dip', 'threshold-alert-error.html': 'dip' };
     if (weeks[f]) st.week = weeks[f];
     else if (f === 'team-pulse.html' && st.week !== 'ended') st.week = 'steady';   /* the results of an ended program stand here too */
     if (/^onboarding-|^(dashboard|team-pulse|settings-plan)-free\.html$/.test(f) || (!st.plan && /^dashboard-first/.test(f))) st.plan = 'free';
     else if (/^settings-plan-growth/.test(f)) st.plan = 'growth';
     else if (/^settings-plan/.test(f) || (st.plan !== 'growth' && /^(dashboard|dashboard-shared|dashboard-alert|team-pulse|team-pulse-dip|share-owner-access|invite-owner-sent)\.html$/.test(f))) st.plan = 'starter';
+    if (st.plan === 'free') st.seats = null;
     if (/^(dashboard-shared|share-owner-access|invite-owner-sent)\.html$/.test(f)) st.owner = true;
     else if (/^(dashboard|dashboard-free|share-owner)\.html$/.test(f)) st.owner = false;
     if (f === 'settings-plan-scheduled.html') st.next = 'Growth';
@@ -700,11 +730,49 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
     if (f === 'share-owner-revoke.html') delete to['share-owner.html'];          /* here the link is the act itself */
     if (/^settings-plan(-growth)?-scheduled/.test(f)) delete to['settings-plan' + (st.plan === 'growth' ? '-growth' : '') + '.html'];     /* and here: "Cancel the change" */
     if (f === 'settings-account-email-sent.html') delete to['settings-account.html'];
-    if (node.cluster !== 2) document.querySelectorAll('.wf-screen a[href], .wf-overlay a[href]').forEach(function (a) {
+    document.querySelectorAll('.wf-screen a[href], .wf-overlay a[href]').forEach(function (a) {
       var t = to[a.getAttribute('href')];
       if (t) a.setAttribute('href', t);
     });
     var at = function (sel, fn) { document.querySelectorAll(sel).forEach(fn); };
+    var done = function (page, now) { over[page] = now; delete over[now]; };
+
+    /* An act ends the page it was made on, for the button Back of the browser. */
+    at('.wf-content a[href]', function (a) {   /* 8.1 and 8.4: "Cancel the change" */
+      if (/^Cancel the change/.test(a.textContent.trim())) a.addEventListener('click', function () { done(f, a.getAttribute('href')); keep(); });
+    });
+    if (/^settings-plan/.test(f)) at('.wf-dialog a[href*="-scheduled"]', function (a) {
+      a.addEventListener('click', function () {
+        if (/^(Stay|Keep) /.test(a.textContent.trim())) return;
+        if (st.next) over[to['settings-plan.html']] = a.getAttribute('href');
+        done(st.plan === 'growth' ? 'settings-plan-growth.html' : 'settings-plan.html', a.getAttribute('href')); keep();
+      });
+    });
+
+    /* 4.0 closed with fewer than 5 answers: no share of the team, and no word about it, on any other page. */
+    if (st.week === 'few' && /^team-roster/.test(f)) at('.wf-content section[aria-label="Participation"] > div', function (x) {
+      x.querySelector('.huge').textContent = 'No share';
+      x.querySelector('.wf-lead').textContent = 'The last cycle closed with fewer than 5 answers. That way no single answer can be singled out.';
+    });
+    if (f === 'share-owner.html' && /^(few|open|first|noinvite)$/.test(st.week)) {
+      at('.wf-say .means > p', function (p) { p.textContent = p.textContent.replace(/^Your team's pulse is holding steady.*?owner\. /, ''); });
+      at('.wf-content figcaption', function (x) { x.textContent = 'An example of the owner\'s view. Aggregate only, never who.'; });
+    }
+
+    /* 7.1 to 7.2, 7.3 and 7.0: the address of the owner that was typed. */
+    if (f === 'invite-owner.html') at('#owner-email', function (x) {
+      if (st.to) x.value = st.to;
+      at('.wf-content form .wf-btn.solid', function (a) {
+        a.addEventListener('click', function () { st.to = x.value.trim().toLowerCase(); if (!free) st.bought = false; keep(); });
+      });
+    });
+    else if (st.to) {
+      at('.wf-screen input[value="marcus@acme.co"]', function (x) { x.value = st.to; });
+      if (/^(invite-owner-sent|share-owner-(access|revoke)|owner-(email|welcome))\.html$/.test(f)) {
+        var walk7 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), t7;
+        while ((t7 = walk7.nextNode())) t7.data = t7.data.split('marcus@acme.co').join(st.to);
+      }
+    }
 
     /* 4.1 after the owner has access: nothing left to share (audit R97). */
     if (st.owner && /^team-pulse(-dip)?\.html$/.test(f)) at('.wf-say .wf-btns a[href^="share-owner"]', function (a) {
@@ -724,9 +792,8 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
       }
     }
     if (f === 'invite-owner-sent.html') {
-      if (origin === 'invite-owner.html' && !st.bought) at('.wf-say .means > p', function (p) { p.textContent = p.textContent.replace(/^Starter is on.*? seats\. /, ''); });
+      if (st.bought === false) at('.wf-say .means > p', function (p) { p.textContent = p.textContent.replace(/^Starter is on.*? seats\. /, ''); });
       else if (st.seats) at('.wf-say .means > p', function (p) { p.textContent = p.textContent.replace('$90 / month for 18', '$' + st.seats * 5 + ' / month for ' + st.seats); });
-      st.bought = false; keep();
     }
 
     /* 7.2 goes back to the page it was opened from. Only 7.1 has an invite to send. */
@@ -738,27 +805,33 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
         at('.wf-dialog a[href^="share-owner"]', function (a) { a.setAttribute('href', origin); });
       }
       at('.wf-dialog .wf-btn.solid', function (a) {
-        a.addEventListener('click', function () { st.plan = grow ? 'growth' : 'starter'; st.seats = bill(); st.bought = asked; keep(); });
+        a.addEventListener('click', function () { st.plan = grow ? 'growth' : 'starter'; st.seats = bill(); st.bought = asked;
+          over['settings-plan-free.html'] = grow ? 'settings-plan-growth.html' : 'settings-plan.html'; over['dashboard-free.html'] = 'dashboard.html'; over['team-pulse-free.html'] = 'team-pulse.html';
+          keep(); });
       });
     }
 
-    /* 8.1 on Growth bought on 7.2: the seats that were paid for, and the one invoice there is. */
-    if (/^settings-plan-growth/.test(f) && st.seats) {
-      var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), t8, n8 = st.seats, usd = function (n) { return '$' + n.toLocaleString('en-US'); };
+    /* 8.1 on a plan bought on 7.2: the seats that were paid for, and the one invoice there is. */
+    if (/^settings-plan/.test(f) && !free && st.seats) {
+      var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), t8, n8 = st.seats, num = function (n) { return n.toLocaleString('en-US'); }, usd = function (n) { return '$' + num(n); };
       at('.wf-content section[aria-label="Invoices"] .wf-list-row:nth-child(n + 2)', function (r) { r.remove(); });
       while ((t8 = walk.nextNode())) {   /* Starter is paid for the people it covers, up to 50 (D-57) */
         var s8 = Math.min(n8, 50);
-        t8.data = t8.data.replace(/\b18(?= (seats|people)|\s*$)/, /\$90|\u00D7 \$5/.test(t8.data) ? s8 : n8).replace('$162', usd(n8 * 9)).replace('$90', usd(s8 * 5));
+        t8.data = t8.data.replace(/\b18(?= (seats|people|of 50)|\s*$)/, num(/\$90|\u00D7 \$5|of 50/.test(t8.data) ? s8 : n8)).replace('$162', usd(n8 * 9)).replace('$90', usd(s8 * 5));
       }
+      at('.wf-usebar', function (x) { x.setAttribute('aria-label', s8 + ' of 50 seats used'); x.firstElementChild.style.width = s8 * 2 + '%'; });
+      if (n8 > 50 && f === 'settings-plan-growth-scheduled-starter.html') at('.wf-content .wf-lead[role="status"]', function (x) {
+        x.append(' New check-ins stop on that date until your ', link('', 'team roster', 'team-roster.html'), ' has 50 people or fewer.');
+      });
       if (n8 > 50 && f === 'settings-plan-growth-starter.html') at('.wf-dialog .wf-list', function (l) {   /* D-41: never refused, and it says what stops */
         var r = el('div', 'wf-list-row'), w = el('span', 'who', 'New check-ins stop on Sep 12, 2026 ');
-        w.append(el('small', '', 'Your team has ' + n8 + ' people and Starter covers up to 50. They start again when your team roster has 50 people or fewer. Nobody is removed automatically.'));
+        w.append(el('small', '', 'Your team has ' + num(n8) + ' people and Starter covers up to 50. They start again when your team roster has 50 people or fewer. Nobody is removed automatically.'));
         r.setAttribute('role', 'listitem'); r.append(w); l.append(r);
       });
     }
 
     /* 8.4: the name is saved in place, a new email waits until its link is opened. */
-    account(f, st, keep, at);
+    account(f, st, keep, at, done);
 
     /* 6.0: a new join code stops the old one, and every page of the team shows the new one. */
     var codes = ['STEADY-OTTER', 'CALM-HERON', 'QUIET-MAPLE', 'CLEAR-RIVER'], fresh6 = /[?&]code=new\b/.test(location.search);
@@ -801,14 +874,20 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
     }
   }
 
-  function account(f, st, keep, at) {
+  function account(f, st, keep, at, done) {
     if (f === 'settings-account.html' || f === 'settings-account-email-changed.html') {
-      if (f !== 'settings-account.html') st.email = st.mail || 'priya.nair@acme.co';
+      if (f !== 'settings-account.html') st.email = st.mail || st.email || 'priya.nair@acme.co';
       st.mail = null;
     } else if (f === 'settings-account-email-sent.html') st.mail = st.mail || 'priya.nair@acme.co';
     keep();
     if (/-(email-sent|email-changed|password-sent)\.html$/.test(f)) at('.wf-field > [role="status"].wf-body', function (x) { x.scrollIntoView({ block: 'center' }); });
+    at('.wf-content a[href="settings-account-email-changed.html"]', function (a) {
+      a.addEventListener('click', function () { done(f, 'settings-account.html'); keep(); });
+    });
     if (st.email) {
+      if (node.cluster === 2) at('.wf-lead strong, input[value="priya@acme.co"]', function (x) {   /* the log in and the reset of the same account */
+        if (x.value) x.value = st.email; else if (x.textContent === 'priya@acme.co') x.textContent = st.email;
+      });
       at('[data-email]', function (x) { x.textContent = st.email; });
       at('#acct-email', function (x) { x.value = st.email; });
       if (f === 'settings.html') at('.wf-content .wf-micro', function (x) { x.textContent = x.textContent.replace('priya@acme.co', st.email); });
@@ -841,7 +920,7 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
         var a = mail.value.trim(), old = document.getElementById('new-email-err');
         var wrong = !a || !mail.validity.valid ? 'Check the email for a typo. It should look like you@company.com.' : a.toLowerCase() === (st.email || 'priya@acme.co') ? 'This is already your email.' : '';
         if (old) old.remove();
-        if (!wrong) { st.mail = a.toLowerCase(); keep(); return; }
+        if (!wrong) { st.mail = a.toLowerCase(); done('settings-account.html', 'settings-account-email-sent.html'); keep(); return; }
         e.preventDefault();
         var m = el('span', 'wf-err', wrong); m.id = 'new-email-err'; m.setAttribute('role', 'alert');
         mail.after(m); mail.setAttribute('aria-invalid', 'true'); mail.setAttribute('aria-describedby', m.id); mail.focus();
@@ -866,7 +945,9 @@ window.DESIGN_NAV.clusters = ['Home', 'Public pages', 'Sign up and log in', 'Set
     var b = e.target.closest && e.target.closest('.wf-content section[aria-label="Invoices"] button');
     if (!b) return;
     var row = b.closest('.wf-list-row'), date = row.querySelector('.who').firstChild.data.trim(), what = row.querySelector('small').textContent, sum = row.querySelector('.wf-micro').textContent;
-    var lines = [[24, 'Brio'], [14, 'Invoice, ' + date], [11, 'Billed to: Acme Co., priya@acme.co'], [11, what + ', one month'], [14, 'Total: ' + sum], [9, 'A sample from the Brio prototype. No payment was made.']];
+    var payer = 'priya@acme.co';
+    try { payer = JSON.parse(sessionStorage.getItem('brio-state')).email || payer; } catch (x) {}
+    var lines = [[24, 'Brio'], [14, 'Invoice, ' + date], [11, 'Billed to: Acme Co., ' + payer], [11, what + ', one month'], [14, 'Total: ' + sum], [9, 'A sample from the Brio prototype. No payment was made.']];
     var text = 'BT 56 780 Td ' + lines.map(function (l) { return '/F1 ' + l[0] + ' Tf 0 -34 Td (' + l[1].replace(/[()\\]/g, '\\$&') + ') Tj'; }).join(' ') + ' ET';
     var parts = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>', '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>',
       '<</Length ' + text.length + '>>\nstream\n' + text + '\nendstream', '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>'];

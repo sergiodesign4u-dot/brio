@@ -15,7 +15,7 @@ const res = await pool(b, jobs, async (page, { f, w }) => {
   const seen = [], on = e => seen.push(e.message);
   page.on('pageerror', on);
   await load(page, b.url(f), w);
-  pressed += await page.evaluate(() => {
+  const mine = await page.evaluate(() => {
     document.addEventListener('click', e => { if (e.target.closest('a[href]')) e.preventDefault(); }, true);
     document.addEventListener('submit', e => e.preventDefault(), true);
     const list = [...document.querySelectorAll('.wf-screen :is(button, summary, input[type=checkbox], input[type=radio])')]
@@ -26,6 +26,7 @@ const res = await pool(b, jobs, async (page, { f, w }) => {
     });
     return list.length;
   }).catch(e => { seen.push(`left the page: ${e.message.split('\n')[0]}`); return 0; });
+  pressed += mine;   /* after the await: three tabs count at once */
   await page.waitForTimeout(50);
   page.off('pageerror', on);
   return seen.map(m => `${f} ${w}: ${m}`);
